@@ -51,6 +51,18 @@
   font-weight: 600;
 }
 
+.api-status-dot.is-online {
+  color: var(--color-primary);
+}
+
+.api-status-dot.is-offline {
+  color: var(--color-accent);
+}
+
+.api-status-dot.is-checking {
+  color: var(--color-text-muted);
+}
+
 .navbar-nav {
   display: flex;
   align-items: center;

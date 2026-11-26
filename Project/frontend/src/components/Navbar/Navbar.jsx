@@ -1,10 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Compass, Menu, X, UserCheck, LogIn } from 'lucide-react';
 import { NAV_LINKS } from '../../data/homepageData.js';
+import { fetchHealthStatus } from '../../services/apiClient.js';
 import './Navbar.css';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [apiStatus, setApiStatus] = useState('checking');
+
+  useEffect(() => {
+    let active = true;
+    fetchHealthStatus()
+      .then((res) => {
+        if (active && res?.data?.status === 'UP') {
+          setApiStatus('online');
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setApiStatus('offline');
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLinkClick = () => {
     setMobileOpen(false);
@@ -19,7 +40,12 @@ export default function Navbar() {
           </span>
           <span className="brand-text">
             <strong>Heritage of Bangladesh</strong>
-            <small>64 Districts • One Platform</small>
+            <small>
+              64 Districts •{' '}
+              <span className={`api-status-dot is-${apiStatus}`}>
+                API {apiStatus === 'online' ? 'Connected' : apiStatus === 'offline' ? 'Offline' : 'Checking'}
+              </span>
+            </small>
           </span>
         </a>
 
