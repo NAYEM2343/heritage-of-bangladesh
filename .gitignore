@@ -1,15 +1,35 @@
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
+# Dependencies
 node_modules/
+
+# Uploads
 uploads/
 **/uploads/
 
+# Build output
+dist/
+build/
+
+# Logs
 *.log
 npm-debug.log*
+
+# Coverage
 coverage/
+
+# Editor and operating system
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
 Thumbs.db
 
+# Temporary files
+*.tmp
+*.temp
+
+# Antigravity temporary files
 .cph/
