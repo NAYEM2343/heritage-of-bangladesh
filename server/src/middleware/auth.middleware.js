@@ -13,6 +13,14 @@ function authenticateToken(req, res, next) {
 
     const token = authHeader.split(' ')[1];
 
+    if (!process.env.JWT_SECRET) {
+        console.error('JWT_SECRET environment variable is not configured.');
+        return res.status(500).json({
+            success: false,
+            message: 'Authentication configuration error.'
+        });
+    }
+
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 

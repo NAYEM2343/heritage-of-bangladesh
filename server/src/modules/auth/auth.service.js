@@ -53,6 +53,11 @@ async function registerUser({ full_name, email, phone, password }) {
         };
     } catch (error) {
         await connection.rollback();
+        if (error.code === 'ER_DUP_ENTRY') {
+            const dupErr = new Error('Email or phone is already registered');
+            dupErr.statusCode = 409;
+            throw dupErr;
+        }
         throw error;
     } finally {
         connection.release();

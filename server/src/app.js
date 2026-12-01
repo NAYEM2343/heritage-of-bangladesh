@@ -2,6 +2,8 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const notFoundHandler = require('./middleware/notFound.middleware');
+const errorHandler = require('./middleware/error.middleware');
 
 const app = express();
 
@@ -50,5 +52,36 @@ app.use('/api/users', userRoutes);
 // Heritage router registration
 const heritageRoutes = require('./modules/heritage/heritage.routes');
 app.use('/api/heritage', heritageRoutes);
+
+// Divisions & Districts router registration
+const { divisionRouter, districtRouter } = require('./modules/districts/district.routes');
+app.use('/api/divisions', divisionRouter);
+app.use('/api/districts', districtRouter);
+
+// Visited districts router registration
+const visitedRoutes = require('./modules/visited/visited.routes');
+app.use('/api/visited', visitedRoutes);
+
+// Tourism routes (public destinations & guides)
+const destinationRoutes = require('./modules/tourism/destination.routes');
+const guideRoutes = require('./modules/tourism/guide.routes');
+app.use('/api/destinations', destinationRoutes);
+app.use('/api/guides', guideRoutes);
+
+// Marketplace routes (public products)
+const productRoutes = require('./modules/marketplace/product.routes');
+app.use('/api/products', productRoutes);
+
+// Community routes (posts, comments, likes)
+const communityPostRoutes = require('./modules/community/post.routes');
+app.use('/api/community/posts', communityPostRoutes);
+
+// Admin routes (overview, heritage management, community moderation)
+const adminRoutes = require('./modules/admin/admin.routes');
+app.use('/api/admin', adminRoutes);
+
+// 404 & global error handling middleware (must be mounted after all routes)
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 module.exports = app;

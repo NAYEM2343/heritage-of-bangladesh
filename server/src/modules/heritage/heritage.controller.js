@@ -5,33 +5,208 @@
 
 const heritageService = require('./heritage.service');
 
+function parsePositiveInt(val) {
+  if (typeof val !== 'string' && typeof val !== 'number') return null;
+  const str = String(val).trim();
+  if (!/^[1-9]\d*$/.test(str)) return null;
+  const num = Number(str);
+  return Number.isSafeInteger(num) ? num : null;
+}
+
+function parseNonNegativeInt(val) {
+  if (typeof val !== 'string' && typeof val !== 'number') return null;
+  const str = String(val).trim();
+  if (!/^\d+$/.test(str)) return null;
+  const num = Number(str);
+  return Number.isSafeInteger(num) ? num : null;
+}
+
+function parseListQuery(query) {
+  const { district_id, category_id, division_id, q, search, sort, limit, offset } = query;
+
+  let lim = 20;
+  if (limit !== undefined && limit !== '') {
+    lim = parsePositiveInt(limit);
+    if (lim === null || lim > 100) {
+      return { error: 'Invalid limit; must be an integer between 1 and 100' };
+    }
+  }
+
+  let off = 0;
+  if (offset !== undefined && offset !== '') {
+    off = parseNonNegativeInt(offset);
+    if (off === null) {
+      return { error: 'Invalid offset; must be a non-negative integer' };
+    }
+  }
+
+  let parsedDistrictId;
+  if (district_id !== undefined && district_id !== '') {
+    parsedDistrictId = parsePositiveInt(district_id);
+    if (parsedDistrictId === null) {
+      return { error: 'Invalid district_id; must be a positive integer' };
+    }
+  }
+
+  let parsedCategoryId;
+  if (category_id !== undefined && category_id !== '') {
+    parsedCategoryId = parsePositiveInt(category_id);
+    if (parsedCategoryId === null) {
+      return { error: 'Invalid category_id; must be a positive integer' };
+    }
+  }
+
+  let parsedDivisionId;
+  if (division_id !== undefined && division_id !== '') {
+    parsedDivisionId = parsePositiveInt(division_id);
+    if (parsedDivisionId === null) {
+      return { error: 'Invalid division_id; must be a positive integer' };
+    }
+  }
+
+  const rawKeyword = q !== undefined ? q : search;
+  let keyword;
+  if (rawKeyword !== undefined) {
+    if (typeof rawKeyword !== 'string') {
+      return { error: 'Invalid search query; must be a string' };
+    }
+    const trimmed = rawKeyword.trim();
+    if (trimmed.length > 100) {
+      return { error: 'Search query must not exceed 100 characters' };
+    }
+    if (trimmed.length > 0) {
+      keyword = trimmed;
+    }
+  }
+
+  let sortKey = 'newest';
+  if (sort !== undefined && sort !== '') {
+    if (typeof sort !== 'string' || !Object.prototype.hasOwnProperty.call(heritageService.SORT_OPTIONS, sort)) {
+      return { error: `Invalid sort option; allowed: ${Object.keys(heritageService.SORT_OPTIONS).join(', ')}` };
+    }
+    sortKey = sort;
+  }
+
+  return {
+    params: {
+      district_id: parsedDistrictId,
+      category_id: parsedCategoryId,
+      division_id: parsedDivisionId,
+      q: keyword,
+      sort: sortKey,
+      limit: lim,
+      offset: off,
+    },
+  };
+}
 
 /**
  * GET /api/heritage
- * Public endpoint – list published heritage records with optional pagination
- * and filtering by district_id and category_id.
+ * Public endpoint – list published heritage records with pagination,
+ * sorting, keyword search, and filtering by district_id, category_id, division_id.
  */
 async function list(req, res) {
   try {
-    const { district_id, category_id, limit, offset } = req.query;
-    // Validate pagination parameters
-    let lim = limit !== undefined ? Number(limit) : 20;
-    let off = offset !== undefined ? Number(offset) : 0;
-    if (!Number.isInteger(lim) || lim < 0 || lim > 100) {
-      return res.status(400).json({ success: false, message: 'Invalid limit; must be integer between 0 and 100' });
+    const parsed = parseListQuery(req.query);
+    if (parsed.error) {
+      return res.status(400).json({ success: false, message: parsed.error });
     }
-    if (!Number.isInteger(off) || off < 0) {
-      return res.status(400).json({ success: false, message: 'Invalid offset; must be non‑negative integer' });
-    }
-    const records = await heritageService.listPublished({
-      district_id: district_id ? Number(district_id) : undefined,
-      category_id: category_id ? Number(category_id) : undefined,
-      limit: lim,
-      offset: off,
+
+    const { records, total } = await heritageService.listPublished(parsed.params);
+    return res.status(200).json({
+      success: true,
+      data: records,
+      pagination: {
+        total,
+        limit: parsed.params.limit,
+        offset: parsed.params.offset,
+      },
     });
-    return res.status(200).json({ success: true, data: records });
   } catch (err) {
     console.error('Heritage list error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * GET /api/heritage/categories
+ * Public endpoint – list all heritage categories with published record counts.
+ */
+async function listCategories(req, res) {
+  try {
+    const categories = await heritageService.listCategories();
+    return res.status(200).json({ success: true, data: categories });
+  } catch (err) {
+    console.error('Heritage categories error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * GET /api/heritage/admin/records
+ * ADMIN-only – list heritage records across all statuses (Draft, Published, Archived).
+ */
+async function listAdmin(req, res) {
+  try {
+    const parsed = parseListQuery(req.query);
+    if (parsed.error) {
+      return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const { status } = req.query;
+    let normalizedStatus;
+    if (status !== undefined && status !== '') {
+      if (typeof status !== 'string') {
+        return res.status(400).json({ success: false, message: 'Invalid status filter' });
+      }
+      const match = heritageService.VALID_ADMIN_STATUSES.find(
+        (s) => s.toLowerCase() === status.trim().toLowerCase()
+      );
+      if (!match) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid status filter; allowed: ${heritageService.VALID_ADMIN_STATUSES.join(', ')}`,
+        });
+      }
+      normalizedStatus = match;
+    }
+
+    const { records, total } = await heritageService.listAdminRecords({
+      ...parsed.params,
+      status: normalizedStatus,
+    });
+    return res.status(200).json({
+      success: true,
+      data: records,
+      pagination: {
+        total,
+        limit: parsed.params.limit,
+        offset: parsed.params.offset,
+      },
+    });
+  } catch (err) {
+    console.error('Heritage admin list error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * GET /api/heritage/admin/records/:id
+ * ADMIN-only – fetch a single heritage record regardless of status.
+ */
+async function getAdminById(req, res) {
+  try {
+    const id = parsePositiveInt(req.params.id);
+    if (!id) {
+      return res.status(400).json({ success: false, message: 'Invalid id parameter' });
+    }
+    const record = await heritageService.getAnyById(id);
+    if (!record) {
+      return res.status(404).json({ success: false, message: 'Record not found' });
+    }
+    return res.status(200).json({ success: true, data: record });
+  } catch (err) {
+    console.error('Heritage admin getById error:', err);
     return res.status(500).json({ success: false, message: 'Server error' });
   }
 }
@@ -42,8 +217,8 @@ async function list(req, res) {
  */
 async function getById(req, res) {
   try {
-    const id = Number(req.params.id);
-    if (Number.isNaN(id)) {
+    const id = parsePositiveInt(req.params.id);
+    if (!id) {
       return res.status(400).json({ success: false, message: 'Invalid id parameter' });
     }
     const record = await heritageService.getPublishedById(id);
@@ -57,6 +232,49 @@ async function getById(req, res) {
   }
 }
 
+function validateImagesPayload(images) {
+  if (images === undefined) return { value: undefined };
+  if (!Array.isArray(images)) {
+    return { error: 'Images must be an array' };
+  }
+  if (images.length > 20) {
+    return { error: 'Maximum of 20 images allowed' };
+  }
+  const cleanImages = [];
+  for (const img of images) {
+    if (typeof img !== 'object' || img === null || Array.isArray(img)) {
+      return { error: 'Each image must be an object' };
+    }
+    if (!img.image_url || typeof img.image_url !== 'string' || img.image_url.trim() === '') {
+      return { error: 'Each image must have a non-empty image_url string' };
+    }
+    const cleanUrl = img.image_url.trim();
+    if (cleanUrl.length > 255) {
+      return { error: 'image_url must not exceed 255 characters' };
+    }
+    let cleanCaption = null;
+    if (img.caption !== undefined && img.caption !== null) {
+      if (typeof img.caption !== 'string') {
+        return { error: 'Image caption must be a string' };
+      }
+      cleanCaption = img.caption.trim();
+      if (cleanCaption.length > 255) {
+        return { error: 'Image caption must not exceed 255 characters' };
+      }
+      if (cleanCaption === '') cleanCaption = null;
+    }
+    if (img.is_primary !== undefined && typeof img.is_primary !== 'boolean' && img.is_primary !== 0 && img.is_primary !== 1) {
+      return { error: 'is_primary must be boolean or 0/1' };
+    }
+    cleanImages.push({
+      image_url: cleanUrl,
+      caption: cleanCaption,
+      is_primary: img.is_primary ? 1 : 0,
+    });
+  }
+  return { value: cleanImages };
+}
+
 /**
  * POST /api/heritage
  * ADMIN‑only – create a new heritage record.
@@ -64,39 +282,21 @@ async function getById(req, res) {
  */
 async function create(req, res) {
   try {
-    const { data, images } = req.body;
-    if (!data || typeof data !== 'object') {
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+    const { data, images } = body;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
       return res.status(400).json({ success: false, message: 'Missing or invalid record data' });
     }
-    // Image payload validation
-    if (images !== undefined) {
-      if (!Array.isArray(images)) {
-        return res.status(400).json({ success: false, message: 'Images must be an array' });
-      }
-      if (images.length > 20) {
-        return res.status(400).json({ success: false, message: 'Maximum of 20 images allowed' });
-      }
-      for (const img of images) {
-        if (typeof img !== 'object' || img === null) {
-          return res.status(400).json({ success: false, message: 'Each image must be an object' });
-        }
-        if (!img.image_url || typeof img.image_url !== 'string' || img.image_url.trim() === '') {
-          return res.status(400).json({ success: false, message: 'Each image must have a non‑empty image_url string' });
-        }
-        if (img.caption !== undefined && typeof img.caption !== 'string') {
-          return res.status(400).json({ success: false, message: 'Image caption must be a string' });
-        }
-        if (img.is_primary !== undefined && typeof img.is_primary !== 'boolean' && img.is_primary !== 0 && img.is_primary !== 1) {
-          return res.status(400).json({ success: false, message: 'is_primary must be boolean or 0/1' });
-        }
-      }
+    const imgCheck = validateImagesPayload(images);
+    if (imgCheck.error) {
+      return res.status(400).json({ success: false, message: imgCheck.error });
     }
     // Do not trust client‑supplied created_by; use authenticated admin ID
     if (!req.user || !req.user.id) {
       return res.status(401).json({ success: false, message: 'Authentication required' });
     }
     const safeData = { ...data, created_by: req.user.id };
-    const created = await heritageService.createRecord(safeData, images || []);
+    const created = await heritageService.createRecord(safeData, imgCheck.value || []);
     return res.status(201).json({ success: true, data: created });
   } catch (err) {
     console.error('Heritage create error:', err);
@@ -114,45 +314,60 @@ async function create(req, res) {
  */
 async function update(req, res) {
   try {
-    const id = Number(req.params.id);
-    if (Number.isNaN(id)) {
+    const id = parsePositiveInt(req.params.id);
+    if (!id) {
       return res.status(400).json({ success: false, message: 'Invalid id parameter' });
     }
-    const { data, images } = req.body;
-    if (!data || typeof data !== 'object') {
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+    const { data, images } = body;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
       return res.status(400).json({ success: false, message: 'Missing or invalid record data' });
     }
-    // Image payload validation (same as create)
-    if (images !== undefined) {
-      if (!Array.isArray(images)) {
-        return res.status(400).json({ success: false, message: 'Images must be an array' });
-      }
-      if (images.length > 20) {
-        return res.status(400).json({ success: false, message: 'Maximum of 20 images allowed' });
-      }
-      for (const img of images) {
-        if (typeof img !== 'object' || img === null) {
-          return res.status(400).json({ success: false, message: 'Each image must be an object' });
-        }
-        if (!img.image_url || typeof img.image_url !== 'string' || img.image_url.trim() === '') {
-          return res.status(400).json({ success: false, message: 'Each image must have a non‑empty image_url string' });
-        }
-        if (img.caption !== undefined && typeof img.caption !== 'string') {
-          return res.status(400).json({ success: false, message: 'Image caption must be a string' });
-        }
-        if (img.is_primary !== undefined && typeof img.is_primary !== 'boolean' && img.is_primary !== 0 && img.is_primary !== 1) {
-          return res.status(400).json({ success: false, message: 'is_primary must be boolean or 0/1' });
-        }
-      }
+    const imgCheck = validateImagesPayload(images);
+    if (imgCheck.error) {
+      return res.status(400).json({ success: false, message: imgCheck.error });
     }
     // Ensure created_by cannot be changed
-    if (Object.prototype.hasOwnProperty.call(data, 'created_by')) {
-      delete data.created_by;
+    const safeData = { ...data };
+    if (Object.prototype.hasOwnProperty.call(safeData, 'created_by')) {
+      delete safeData.created_by;
     }
-    const updated = await heritageService.updateRecord(id, data, images);
+    const updated = await heritageService.updateRecord(id, safeData, imgCheck.value);
     return res.status(200).json({ success: true, data: updated });
   } catch (err) {
     console.error('Heritage update error:', err);
+    if (err.message.includes('Invalid')) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    if (err.message.includes('not found')) {
+      return res.status(404).json({ success: false, message: err.message });
+    }
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * PATCH /api/heritage/admin/records/:id/status
+ * ADMIN-only – update heritage record publication status (Draft, Published, Archived).
+ */
+async function updateStatus(req, res) {
+  try {
+    const id = parsePositiveInt(req.params.id);
+    if (!id) {
+      return res.status(400).json({ success: false, message: 'Invalid id parameter' });
+    }
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { status } = body;
+    if (!status || typeof status !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: `Status is required; allowed: ${heritageService.VALID_ADMIN_STATUSES.join(', ')}`,
+      });
+    }
+    const updated = await heritageService.updateRecordStatus(id, status);
+    return res.status(200).json({ success: true, data: updated });
+  } catch (err) {
+    console.error('Heritage status update error:', err);
     if (err.message.includes('Invalid')) {
       return res.status(400).json({ success: false, message: err.message });
     }
@@ -177,9 +392,12 @@ async function remove(req, res) {
 
 module.exports = {
   list,
+  listCategories,
+  listAdmin,
+  getAdminById,
   getById,
   create,
   update,
+  updateStatus,
   remove,
-
 };

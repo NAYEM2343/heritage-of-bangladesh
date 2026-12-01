@@ -21,9 +21,13 @@ function buildSetClause(data) {
   const fields = [];
   const values = [];
   for (const col of RECORD_COLUMNS) {
-    if (Object.prototype.hasOwnProperty.call(data, col)) {
+    if (Object.prototype.hasOwnProperty.call(data, col) && data[col] !== undefined) {
       fields.push(`${col} = ?`);
-      values.push(data[col]);
+      if (col === 'attributes_json' && data[col] !== null && typeof data[col] === 'object') {
+        values.push(JSON.stringify(data[col]));
+      } else {
+        values.push(data[col]);
+      }
     }
   }
   return { fields, values };
@@ -44,6 +48,58 @@ async function verifyDistrictId(districtId) {
   return rows.length > 0;
 }
 
+const VALID_ADMIN_STATUSES = ['Draft', 'Published', 'Archived'];
+
+function normalizeHeritageStatus(status) {
+  if (typeof status !== 'string') return null;
+  const match = VALID_ADMIN_STATUSES.find(
+    (s) => s.toLowerCase() === status.trim().toLowerCase()
+  );
+  return match || null;
+}
+
+function validateRecordFields(data) {
+  if (data.district_id !== undefined && (!Number.isInteger(Number(data.district_id)) || Number(data.district_id) <= 0)) {
+    throw new Error('Invalid district_id');
+  }
+  if (data.category_id !== undefined && (!Number.isInteger(Number(data.category_id)) || Number(data.category_id) <= 0)) {
+    throw new Error('Invalid category_id');
+  }
+  if (data.title !== undefined) {
+    if (typeof data.title !== 'string' || !data.title.trim() || data.title.trim().length > 180) {
+      throw new Error('Invalid title; must be a non-empty string up to 180 characters');
+    }
+    data.title = data.title.trim();
+  }
+  if (data.details !== undefined) {
+    if (typeof data.details !== 'string' || !data.details.trim()) {
+      throw new Error('Invalid details; must be a non-empty string');
+    }
+    data.details = data.details.trim();
+  }
+  if (data.summary !== undefined && data.summary !== null) {
+    if (typeof data.summary !== 'string' || data.summary.length > 500) {
+      throw new Error('Invalid summary; must be a string up to 500 characters');
+    }
+  }
+  if (data.specialty_tag !== undefined && data.specialty_tag !== null) {
+    if (typeof data.specialty_tag !== 'string' || data.specialty_tag.length > 120) {
+      throw new Error('Invalid specialty_tag; must be a string up to 120 characters');
+    }
+  }
+  if (data.attributes_json !== undefined && data.attributes_json !== null) {
+    if (typeof data.attributes_json === 'string') {
+      try {
+        JSON.parse(data.attributes_json);
+      } catch {
+        throw new Error('Invalid attributes_json; must be valid JSON');
+      }
+    } else if (typeof data.attributes_json !== 'object') {
+      throw new Error('Invalid attributes_json; must be a JSON object, array, or valid JSON string');
+    }
+  }
+}
+
 // CREATE – ADMIN only
 async function createRecord(data, images = []) {
   // Required fields enforcement
@@ -55,22 +111,29 @@ async function createRecord(data, images = []) {
     throw new Error(`Missing required fields: ${missing.join(', ')}`);
   }
 
+  const normalizedStatus = normalizeHeritageStatus(data.status);
+  if (!normalizedStatus) {
+    throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+  }
+  const cleanData = { ...data, status: normalizedStatus };
+  validateRecordFields(cleanData);
+
   // Foreign key validation
-  if (data.category_id && !(await verifyCategoryId(data.category_id))) {
+  if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id))) {
     throw new Error('Invalid category_id');
   }
-  if (data.district_id && !(await verifyDistrictId(data.district_id))) {
+  if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id))) {
     throw new Error('Invalid district_id');
   }
 
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
-    const { fields, values } = buildSetClause(data);
+    const { fields, values } = buildSetClause(cleanData);
     // Append created_by explicitly (trusted value supplied by controller)
-    if (Object.prototype.hasOwnProperty.call(data, 'created_by')) {
+    if (Object.prototype.hasOwnProperty.call(cleanData, 'created_by')) {
       fields.push('created_by');
-      values.push(data.created_by);
+      values.push(cleanData.created_by);
     }
     if (fields.length === 0) {
       throw new Error('No valid fields to insert');
@@ -89,7 +152,7 @@ async function createRecord(data, images = []) {
       );
     }
     await connection.commit();
-    return { id: recordId, ...data, images };
+    return await getAnyById(recordId);
   } catch (err) {
     await connection.rollback();
     throw err;
@@ -98,52 +161,191 @@ async function createRecord(data, images = []) {
   }
 }
 
-// READ single – public, only Published
-async function getPublishedById(id) {
-  const [rows] = await pool.query(
-    'SELECT id, district_id, category_id, title, summary, details, specialty_tag, attributes_json, status FROM heritage_records WHERE id = ? AND status = "Published"',
-    [id]
-  );
-  if (!rows.length) return null;
-  const record = rows[0];
-  const [imgRows] = await pool.query(
-    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ?',
-    [id]
-  );
-  record.images = imgRows;
-  return record;
-}
+const SORT_OPTIONS = {
+  newest: 'hr.created_at DESC, hr.id DESC',
+  oldest: 'hr.created_at ASC, hr.id ASC',
+  title_asc: 'hr.title ASC, hr.id ASC',
+  title_desc: 'hr.title DESC, hr.id DESC',
+};
 
-// Helper to fetch a record regardless of its status (used by updateRecord)
-async function getAnyById(id) {
-  const [rows] = await pool.query('SELECT * FROM heritage_records WHERE id = ?', [
-    id,
-  ]);
-  if (!rows.length) return null;
-  const record = rows[0];
-  const [imgRows] = await pool.query(
-    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ?',
-    [id]
-  );
-  record.images = imgRows;
-  return record;
-}
-
-// LIST – public, only Published, pagination & optional filters
-async function listPublished({ district_id, category_id, limit = 20, offset = 0 }) {
-  const where = ['status = "Published"'];
+// Build shared WHERE clause for heritage list queries
+function buildListFilters({ district_id, category_id, division_id, q, status }, includeStatusFilter = true) {
+  const where = [];
   const params = [];
+
+  if (includeStatusFilter) {
+    where.push('hr.status = ?');
+    params.push(status || 'Published');
+  } else if (status) {
+    where.push('hr.status = ?');
+    params.push(status);
+  }
+
   if (district_id) {
-    where.push('district_id = ?');
+    where.push('hr.district_id = ?');
     params.push(district_id);
   }
   if (category_id) {
-    where.push('category_id = ?');
+    where.push('hr.category_id = ?');
     params.push(category_id);
   }
-  const sql = `SELECT id, district_id, category_id, title, summary, details, specialty_tag, attributes_json, status FROM heritage_records WHERE ${where.join(' AND ')} ORDER BY created_at DESC LIMIT ? OFFSET ?`;
-  params.push(Number(limit), Number(offset));
-  const [rows] = await pool.query(sql, params);
+  if (division_id) {
+    where.push('d.division_id = ?');
+    params.push(division_id);
+  }
+  if (q) {
+    const pattern = `%${q}%`;
+    where.push('(hr.title LIKE ? OR hr.summary LIKE ? OR hr.details LIKE ? OR hr.specialty_tag LIKE ?)');
+    params.push(pattern, pattern, pattern, pattern);
+  }
+
+  return {
+    whereClause: where.length ? `WHERE ${where.join(' AND ')}` : '',
+    params,
+  };
+}
+
+// READ single – public, only Published (no internal created_by/timestamps)
+async function getPublishedById(id) {
+  const [rows] = await pool.query(
+    `SELECT hr.id, hr.district_id, hr.category_id, hr.title, hr.summary, hr.details,
+            hr.specialty_tag, hr.attributes_json, hr.status,
+            d.name AS district_name, d.slug AS district_slug,
+            dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug,
+            hc.name AS category_name, hc.slug AS category_slug
+     FROM heritage_records hr
+     INNER JOIN districts d ON d.id = hr.district_id
+     INNER JOIN divisions dv ON dv.id = d.division_id
+     INNER JOIN heritage_categories hc ON hc.id = hr.category_id
+     WHERE hr.id = ? AND hr.status = "Published"`,
+    [id]
+  );
+  if (!rows.length) return null;
+  const record = rows[0];
+  const [imgRows] = await pool.query(
+    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
+    [id]
+  );
+  record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;
+  record.images = imgRows;
+  return record;
+}
+
+// Helper to fetch a record regardless of its status (used by updateRecord and admin read)
+async function getAnyById(id) {
+  const [rows] = await pool.query(
+    `SELECT hr.*,
+            d.name AS district_name, d.slug AS district_slug,
+            dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug,
+            hc.name AS category_name, hc.slug AS category_slug
+     FROM heritage_records hr
+     INNER JOIN districts d ON d.id = hr.district_id
+     INNER JOIN divisions dv ON dv.id = d.division_id
+     INNER JOIN heritage_categories hc ON hc.id = hr.category_id
+     WHERE hr.id = ?`,
+    [id]
+  );
+  if (!rows.length) return null;
+  const record = rows[0];
+  const [imgRows] = await pool.query(
+    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
+    [id]
+  );
+  record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;
+  record.images = imgRows;
+  return record;
+}
+
+// LIST – public, only Published, pagination, sorting, search & filters
+async function listPublished({ district_id, category_id, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
+  const orderBy = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
+  const { whereClause, params } = buildListFilters(
+    { district_id, category_id, division_id, q, status: 'Published' },
+    true
+  );
+
+  const countSql = `
+    SELECT COUNT(*) AS total
+    FROM heritage_records hr
+    INNER JOIN districts d ON d.id = hr.district_id
+    ${whereClause}
+  `;
+  const [countRows] = await pool.query(countSql, params);
+  const total = countRows[0].total;
+
+  const dataSql = `
+    SELECT hr.id, hr.district_id, hr.category_id, hr.title, hr.summary, hr.details,
+           hr.specialty_tag, hr.attributes_json, hr.status,
+           d.name AS district_name, d.slug AS district_slug,
+           dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug,
+           hc.name AS category_name, hc.slug AS category_slug,
+           (SELECT hi.image_url
+            FROM heritage_images hi
+            WHERE hi.heritage_record_id = hr.id
+            ORDER BY hi.is_primary DESC, hi.id ASC
+            LIMIT 1) AS primary_image_url
+    FROM heritage_records hr
+    INNER JOIN districts d ON d.id = hr.district_id
+    INNER JOIN divisions dv ON dv.id = d.division_id
+    INNER JOIN heritage_categories hc ON hc.id = hr.category_id
+    ${whereClause}
+    ORDER BY ${orderBy}
+    LIMIT ? OFFSET ?
+  `;
+  const [rows] = await pool.query(dataSql, [...params, Number(limit), Number(offset)]);
+  return { records: rows, total };
+}
+
+// LIST – ADMIN only, includes Draft/Published/Archived
+async function listAdminRecords({ status, district_id, category_id, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
+  const orderBy = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
+  const { whereClause, params } = buildListFilters(
+    { status, district_id, category_id, division_id, q },
+    false
+  );
+
+  const countSql = `
+    SELECT COUNT(*) AS total
+    FROM heritage_records hr
+    INNER JOIN districts d ON d.id = hr.district_id
+    ${whereClause}
+  `;
+  const [countRows] = await pool.query(countSql, params);
+  const total = countRows[0].total;
+
+  const dataSql = `
+    SELECT hr.id, hr.district_id, hr.category_id, hr.title, hr.summary, hr.details,
+           hr.specialty_tag, hr.attributes_json, hr.status, hr.created_by, hr.created_at, hr.updated_at,
+           d.name AS district_name, d.slug AS district_slug,
+           dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug,
+           hc.name AS category_name, hc.slug AS category_slug,
+           (SELECT hi.image_url
+            FROM heritage_images hi
+            WHERE hi.heritage_record_id = hr.id
+            ORDER BY hi.is_primary DESC, hi.id ASC
+            LIMIT 1) AS primary_image_url
+    FROM heritage_records hr
+    INNER JOIN districts d ON d.id = hr.district_id
+    INNER JOIN divisions dv ON dv.id = d.division_id
+    INNER JOIN heritage_categories hc ON hc.id = hr.category_id
+    ${whereClause}
+    ORDER BY ${orderBy}
+    LIMIT ? OFFSET ?
+  `;
+  const [rows] = await pool.query(dataSql, [...params, Number(limit), Number(offset)]);
+  return { records: rows, total };
+}
+
+// LIST CATEGORIES – public read-only
+async function listCategories() {
+  const [rows] = await pool.query(
+    `SELECT hc.id, hc.name, hc.slug, hc.description, hc.sort_order,
+            COUNT(hr.id) AS published_count
+     FROM heritage_categories hc
+     LEFT JOIN heritage_records hr ON hr.category_id = hc.id AND hr.status = "Published"
+     GROUP BY hc.id, hc.name, hc.slug, hc.description, hc.sort_order
+     ORDER BY hc.sort_order ASC, hc.id ASC`
+  );
   return rows;
 }
 
@@ -163,20 +365,31 @@ async function updateRecord(id, data, images) {
     }
 
     // Prevent changing created_by via updates
-    if (Object.prototype.hasOwnProperty.call(data, 'created_by')) {
-      delete data.created_by;
+    const cleanData = { ...data };
+    if (Object.prototype.hasOwnProperty.call(cleanData, 'created_by')) {
+      delete cleanData.created_by;
     }
 
+    if (Object.prototype.hasOwnProperty.call(cleanData, 'status') && cleanData.status !== undefined) {
+      const normalizedStatus = normalizeHeritageStatus(cleanData.status);
+      if (!normalizedStatus) {
+        throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+      }
+      cleanData.status = normalizedStatus;
+    }
+
+    validateRecordFields(cleanData);
+
     // Foreign key validation (if fields provided)
-    if (data.category_id && !(await verifyCategoryId(data.category_id))) {
+    if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id))) {
       throw new Error('Invalid category_id');
     }
-    if (data.district_id && !(await verifyDistrictId(data.district_id))) {
+    if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id))) {
       throw new Error('Invalid district_id');
     }
 
     // Build UPDATE clause
-    const { fields, values } = buildSetClause(data);
+    const { fields, values } = buildSetClause(cleanData);
     if (fields.length) {
       const sql = `UPDATE heritage_records SET ${fields.join(', ')} WHERE id = ?`;
       await connection.query(sql, [...values, id]);
@@ -203,6 +416,29 @@ async function updateRecord(id, data, images) {
   }
 }
 
+// UPDATE STATUS – ADMIN only (Draft, Published, Archived)
+async function updateRecordStatus(id, status) {
+  const normalizedStatus = normalizeHeritageStatus(status);
+  if (!normalizedStatus) {
+    throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+  }
+
+  const [exist] = await pool.query(
+    'SELECT id FROM heritage_records WHERE id = ? LIMIT 1',
+    [id]
+  );
+  if (!exist.length) {
+    throw new Error('Record not found');
+  }
+
+  await pool.query(
+    'UPDATE heritage_records SET status = ?, updated_at = NOW() WHERE id = ?',
+    [normalizedStatus, id]
+  );
+
+  return getAnyById(id);
+}
+
 // DELETE – not permitted (per requirement)
 async function deleteRecord() {
   throw new Error('Deletion of heritage records is not permitted');
@@ -211,11 +447,18 @@ async function deleteRecord() {
 module.exports = {
   createRecord,
   getPublishedById,
+  getAnyById,
   listPublished,
+  listAdminRecords,
+  listCategories,
   updateRecord,
+  updateRecordStatus,
   deleteRecord,
   // helpers for controller validation
   verifyCategoryId,
   verifyDistrictId,
+  normalizeHeritageStatus,
   RECORD_COLUMNS,
+  SORT_OPTIONS,
+  VALID_ADMIN_STATUSES,
 };

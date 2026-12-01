@@ -1,14 +1,32 @@
-
 const authService = require('./auth.service');
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function register(req, res) {
     try {
-        const { full_name, email, phone, password } = req.body;
+        const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+        const { full_name, email, phone, password } = body;
 
-        if (!full_name || !email || !password) {
+        if (typeof full_name !== 'string' || !full_name.trim() || typeof email !== 'string' || !email.trim() || typeof password !== 'string') {
             return res.status(400).json({
                 success: false,
                 message: 'Full name, email and password are required'
+            });
+        }
+
+        const cleanName = full_name.trim();
+        if (cleanName.length > 120) {
+            return res.status(400).json({
+                success: false,
+                message: 'Full name must not exceed 120 characters'
+            });
+        }
+
+        const cleanEmail = email.trim().toLowerCase();
+        if (cleanEmail.length > 160 || !EMAIL_REGEX.test(cleanEmail)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide a valid email address'
             });
         }
 
@@ -19,10 +37,28 @@ async function register(req, res) {
             });
         }
 
+        let cleanPhone = null;
+        if (phone !== undefined && phone !== null) {
+            if (typeof phone !== 'string') {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Phone must be a string'
+                });
+            }
+            const trimmedPhone = phone.trim();
+            if (trimmedPhone.length > 25) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Phone must not exceed 25 characters'
+                });
+            }
+            cleanPhone = trimmedPhone === '' ? null : trimmedPhone;
+        }
+
         const user = await authService.registerUser({
-            full_name: full_name.trim(),
-            email: email.trim().toLowerCase(),
-            phone,
+            full_name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
             password
         });
 
@@ -43,9 +79,10 @@ async function register(req, res) {
 
 async function login(req, res) {
     try {
-        const { email, password } = req.body;
+        const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+        const { email, password } = body;
 
-        if (!email || !password) {
+        if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
             return res.status(400).json({
                 success: false,
                 message: 'Email and password are required'
