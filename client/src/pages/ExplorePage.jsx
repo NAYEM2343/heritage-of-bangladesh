@@ -11,6 +11,7 @@ import {
   fetchDivisions,
   fetchHeritageCategories,
   fetchPublicHeritageRecords,
+  parsePositiveHeritageId,
 } from '../services/heritageService.js';
 import './ExplorePage.css';
 
@@ -144,18 +145,21 @@ export default function ExplorePage() {
           {status === 'ready' ? (
             filteredRecords.length > 0 ? (
               <ExploreHeritageGrid label="Heritage records">
-                {filteredRecords.map((record) => (
-                  <ExploreHeritageCard
-                    key={record.id ?? record.title}
-                    title={record.title}
-                    description={record.summary || record.details || undefined}
-                    image={record.primary_image_url || undefined}
-                    category={record.category_name || undefined}
-                    location={formatRecordLocation(record)}
-                    href={record.slug ? `/heritage/${record.slug}` : undefined}
-                    headingLevel={2}
-                  />
-                ))}
+                {filteredRecords.map((record) => {
+                  const validId = parsePositiveHeritageId(record.id);
+                  return (
+                    <ExploreHeritageCard
+                      key={record.id ?? record.title}
+                      title={record.title}
+                      description={record.summary || record.details || undefined}
+                      image={record.primary_image_url || undefined}
+                      category={record.category_name || undefined}
+                      location={formatRecordLocation(record)}
+                      href={validId ? `/heritage/${validId}` : undefined}
+                      headingLevel={2}
+                    />
+                  );
+                })}
               </ExploreHeritageGrid>
             ) : (
               <ExploreResultsState status="empty" />

@@ -36,7 +36,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: 'explore', element: <ExplorePage /> },
-          { path: 'heritage/:slug', element: <HeritageDetailPage /> },
+          { path: 'heritage/:id', element: <HeritageDetailPage /> },
           { path: 'discover', element: <DiscoverPage /> },
           { path: 'discover/:divisionSlug', element: <DivisionDetailPage /> },
           { path: 'destinations', element: <DestinationsPage /> },

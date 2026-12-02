@@ -1,0 +1,109 @@
+.hb-heritage-detail {
+  box-sizing: border-box;
+  background-color: var(--hb-bg-primary);
+  color: var(--hb-text-primary);
+  padding: var(--hb-space-8) 0 var(--hb-space-16);
+}
+
+.hb-heritage-detail__container {
+  box-sizing: border-box;
+  max-width: var(--hb-container-max);
+  margin: 0 auto;
+  padding: 0 var(--hb-margin-x);
+}
+
+.hb-heritage-detail__nav {
+  margin-bottom: var(--hb-space-6);
+}
+
+.hb-heritage-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: 44px;
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+  font-weight: 500;
+  color: var(--hb-text-secondary);
+  text-decoration: none;
+  transition: color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-heritage-detail__back:hover {
+  color: var(--hb-text-primary);
+}
+
+.hb-heritage-detail__state {
+  box-sizing: border-box;
+  max-width: 46rem;
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  padding: var(--hb-space-6);
+}
+
+.hb-heritage-detail__eyebrow {
+  margin: 0 0 var(--hb-space-3) 0;
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-heritage-detail__state-title {
+  margin: 0 0 var(--hb-space-3) 0;
+}
+
+.hb-heritage-detail__state-message {
+  margin: 0 0 var(--hb-space-6) 0;
+}
+
+.hb-heritage-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-3);
+}
+
+.hb-heritage-detail__loading-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-3);
+}
+
+.hb-heritage-detail__loading-text {
+  margin: 0;
+}
+
+.hb-heritage-detail__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--hb-bg-brand);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: hb-heritage-detail-spin 0.9s linear infinite;
+}
+
+@keyframes hb-heritage-detail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .hb-heritage-detail__state {
+    padding: var(--hb-space-10);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-heritage-detail {
+    padding: var(--hb-space-12) 0 var(--hb-space-24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-heritage-detail__back {
+    transition: none;
+  }
+
+  .hb-heritage-detail__spinner {
+    animation: none;
+  }
+}

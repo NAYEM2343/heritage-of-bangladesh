@@ -1,0 +1,180 @@
+import { useId, useState } from "react";
+import "./HeritageDetailContent.css";
+
+// Extra single-value fields to show when present on the record.
+// Add or remove [key, label] pairs here to match your data.
+const EXTRA_FIELDS = [
+  ["period", "Period"],
+  ["address", "Address"],
+  ["status", "Status"],
+  ["source", "Source"],
+];
+
+const toText = (value) => {
+  if (typeof value === "string") return value.trim();
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return "";
+};
+
+// Returns the first value that is non-empty text, so API fields win over aliases.
+const firstText = (...values) => {
+  for (const value of values) {
+    const text = toText(value);
+    if (text) return text;
+  }
+  return "";
+};
+
+const toParagraphs = (value) => {
+  if (Array.isArray(value)) return value.map(toText).filter(Boolean);
+  return toText(value)
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+};
+
+/**
+ * Detail content for one heritage record.
+ *
+ * record: an object. All fields are optional and read defensively.
+ *   API fields (preferred):
+ *     title, summary, details, primary_image_url,
+ *     category_name, district_name, division_name
+ *   Generic fallbacks, used only when the API field is missing or empty:
+ *     name, description, image (URL string or { src | url, alt, caption }),
+ *     imageAlt, category, district, division
+ *   Other optional fields:
+ *     period, address, status, source, tags (array of strings)
+ *
+ * headingLevel: optional, 1 to 6 (default 1) for the record title.
+ *
+ * Requires React 18+ (uses useId).
+ */
+export default function HeritageDetailContent({ record, headingLevel = 1 }) {
+  const titleId = `hb-heritage-detail-content-title-${useId()}`;
+  const [failedImageSrc, setFailedImageSrc] = useState(null);
+
+  if (!record || typeof record !== "object") return null;
+
+  const title = firstText(record.title, record.name);
+  const summary = toParagraphs(record.summary);
+  const details = toParagraphs(record.details ?? record.description);
+  const category = firstText(record.category_name, record.category);
+  const district = firstText(record.district_name, record.district);
+  const division = firstText(record.division_name, record.division);
+  const location = [district, division].filter(Boolean).join(", ");
+
+  const imageObject =
+    record.image && typeof record.image === "object" ? record.image : {};
+  const imageSrc = firstText(
+    record.primary_image_url,
+    typeof record.image === "string" ? record.image : "",
+    imageObject.src,
+    imageObject.url
+  );
+  const imageCaption = toText(imageObject.caption);
+  const imageAltRaw = imageObject.alt ?? record.imageAlt;
+  const imageAlt = typeof imageAltRaw === "string" ? imageAltRaw : title;
+  // Track the failed URL (not a boolean) so a new record's image gets a fresh try.
+  const showImage = Boolean(imageSrc) && failedImageSrc !== imageSrc;
+
+  const facts = EXTRA_FIELDS.map(([key, label]) => [label, toText(record[key])]).filter(
+    ([, value]) => value
+  );
+  const tags = Array.isArray(record.tags) ? record.tags.map(toText).filter(Boolean) : [];
+
+  const level = Math.min(6, Math.max(1, Number(headingLevel) || 1));
+  const Heading = `h${level}`;
+  const hasHeader = Boolean(category || title || summary.length || location);
+  const hasFacts = facts.length > 0 || tags.length > 0;
+
+  if (!hasHeader && !showImage && !details.length && !hasFacts) return null;
+
+  return (
+    <article
+      className="hb-heritage-detail-content"
+      aria-labelledby={title ? titleId : undefined}
+    >
+      {hasHeader && (
+        <header className="hb-heritage-detail-content__header">
+          {category && (
+            <p className="hb-heritage-detail-content__category">
+              <span className="hb-heritage-detail-content__sr-only">Category: </span>
+              {category}
+            </p>
+          )}
+
+          {title && (
+            <Heading id={titleId} className="hb-heritage-detail-content__title">
+              {title}
+            </Heading>
+          )}
+
+          {location && (
+            <p className="hb-heritage-detail-content__location">
+              <span className="hb-heritage-detail-content__sr-only">Location: </span>
+              {location}
+            </p>
+          )}
+
+          {summary.map((paragraph, index) => (
+            <p className="hb-heritage-detail-content__summary" key={index}>
+              {paragraph}
+            </p>
+          ))}
+        </header>
+      )}
+
+      {showImage && (
+        <figure className="hb-heritage-detail-content__figure">
+          <img
+            className="hb-heritage-detail-content__image"
+            src={imageSrc}
+            alt={imageAlt}
+            decoding="async"
+            onError={() => setFailedImageSrc(imageSrc)}
+          />
+          {imageCaption && (
+            <figcaption className="hb-heritage-detail-content__caption">
+              {imageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
+      {details.length > 0 && (
+        <div className="hb-heritage-detail-content__body">
+          {details.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      )}
+
+      {hasFacts && (
+        <dl className="hb-heritage-detail-content__facts">
+          {facts.map(([label, value]) => (
+            <div className="hb-heritage-detail-content__fact" key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+
+          {tags.length > 0 && (
+            <div className="hb-heritage-detail-content__fact">
+              <dt>Tags</dt>
+              <dd>
+                <ul className="hb-heritage-detail-content__tags" role="list">
+                  {tags.map((tag, index) => (
+                    <li className="hb-heritage-detail-content__tag" key={`${tag}-${index}`}>
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+    </article>
+  );
+}
