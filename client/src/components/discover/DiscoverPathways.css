@@ -1,0 +1,158 @@
+/* DiscoverPathways: all selectors are namespaced with .hb-discover-pathways */
+
+.hb-discover-pathways {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default. */
+  --hb-discover-pathways-bg: var(--hb-bg-primary);
+  --hb-discover-pathways-card-bg: var(--hb-bg-secondary);
+  --hb-discover-pathways-text: var(--hb-text-primary);
+  --hb-discover-pathways-text-soft: var(--hb-text-secondary);
+  --hb-discover-pathways-accent: var(--hb-accent-terracotta);
+  --hb-discover-pathways-border: var(--hb-border-hairline);
+  --hb-discover-pathways-border-hover: var(--hb-accent-terracotta);
+  --hb-discover-pathways-focus: var(--hb-border-focus);
+
+  background: var(--hb-discover-pathways-bg);
+  color: var(--hb-discover-pathways-text);
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 7vw, 5rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-pathways.hb-surface-dark {
+  --hb-discover-pathways-bg: var(--hb-bg-brand);
+  --hb-discover-pathways-card-bg: var(--hb-bg-brand-hover);
+  --hb-discover-pathways-text: var(--hb-text-inverse);
+  --hb-discover-pathways-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-pathways-accent: var(--hb-accent-gold);
+  --hb-discover-pathways-border: var(--hb-border-dark);
+  --hb-discover-pathways-border-hover: var(--hb-accent-gold);
+  --hb-discover-pathways-focus: var(--hb-border-focus-inverse);
+}
+
+.hb-discover-pathways__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.hb-discover-pathways__heading {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--hb-discover-pathways-text);
+}
+
+/* List: 1 column on small screens, 3 on large; minmax(0, 1fr) prevents overflow */
+.hb-discover-pathways__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .hb-discover-pathways__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hb-discover-pathways__item {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Card */
+.hb-discover-pathways__card {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.4rem 1.5rem 1.5rem;
+  border: 1.5px solid var(--hb-discover-pathways-border);
+  border-radius: 1.25rem;
+  background: var(--hb-discover-pathways-card-bg);
+  transition: border-color 0.15s ease;
+}
+
+.hb-discover-pathways__card--linked:hover {
+  border-color: var(--hb-discover-pathways-border-hover);
+}
+
+/* The Bengali word is the memorable element of each pathway */
+.hb-discover-pathways__glyph {
+  margin: 0 0 0.2rem;
+  font-family: var(--hb-font-bn-display);
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hb-discover-pathways-accent);
+}
+
+.hb-discover-pathways__title {
+  margin: 0;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--hb-discover-pathways-text);
+}
+
+.hb-discover-pathways__description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hb-discover-pathways-text-soft);
+}
+
+/* The title link stretches over the whole card; its accessible name stays the title */
+.hb-discover-pathways__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hb-discover-pathways__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.hb-discover-pathways__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hb-discover-pathways__link:focus-visible {
+  outline: none;
+}
+
+.hb-discover-pathways__link:focus-visible::after {
+  outline: 2px solid var(--hb-discover-pathways-focus);
+  outline-offset: 2px;
+}
+
+.hb-discover-pathways__chevron {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  box-sizing: content-box;
+  align-self: flex-end;
+  color: var(--hb-discover-pathways-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-discover-pathways__card {
+    transition: none;
+  }
+}

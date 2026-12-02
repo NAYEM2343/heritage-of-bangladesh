@@ -1,16 +1,11 @@
 import DiscoverIntro from '../components/discover/DiscoverIntro.jsx';
-import RoutePlaceholder from '../components/ui/RoutePlaceholder.jsx';
+import DiscoverPathways from '../components/discover/DiscoverPathways.jsx';
 
 export default function DiscoverPage() {
   return (
     <>
       <DiscoverIntro />
-      <RoutePlaceholder
-        eyebrow="ARCHIVE ROUTE · REGIONAL ATLAS"
-        title="Discover Bangladesh"
-        banglaTitle="বাংলাদেশ পরিচিতি"
-        routePath="/discover"
-      />
+      <DiscoverPathways />
     </>
   );
 }
