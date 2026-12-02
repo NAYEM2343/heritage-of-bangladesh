@@ -1,0 +1,290 @@
+/* DiscoverFeaturedStories: all selectors are namespaced with .hb-discover-featured-stories */
+
+.hb-discover-featured-stories {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default. */
+  --hb-discover-featured-stories-bg: var(--hb-bg-primary);
+  --hb-discover-featured-stories-plate-bg: var(--hb-bg-secondary);
+  --hb-discover-featured-stories-text: var(--hb-text-primary);
+  --hb-discover-featured-stories-text-soft: var(--hb-text-secondary);
+  --hb-discover-featured-stories-accent: var(--hb-accent-terracotta);
+  --hb-discover-featured-stories-rule: var(--hb-border-hairline);
+
+  background: var(--hb-discover-featured-stories-bg);
+  color: var(--hb-discover-featured-stories-text);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-featured-stories.hb-surface-dark {
+  --hb-discover-featured-stories-bg: var(--hb-bg-brand);
+  --hb-discover-featured-stories-plate-bg: var(--hb-bg-brand-hover);
+  --hb-discover-featured-stories-text: var(--hb-text-inverse);
+  --hb-discover-featured-stories-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-featured-stories-accent: var(--hb-accent-gold);
+  --hb-discover-featured-stories-rule: var(--hb-border-dark);
+}
+
+.hb-discover-featured-stories__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header */
+.hb-discover-featured-stories__header {
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+}
+
+.hb-discover-featured-stories__heading {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--hb-discover-featured-stories-text);
+}
+
+/* List: 1 column on mobile; minmax(0, 1fr) prevents horizontal overflow */
+.hb-discover-featured-stories__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-discover-featured-stories__item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Story: an editorial entry set under a hairline rule, not a boxed card */
+.hb-discover-featured-stories__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  min-width: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hb-discover-featured-stories-rule);
+}
+
+/* Image area */
+.hb-discover-featured-stories__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--hb-discover-featured-stories-plate-bg);
+}
+
+.hb-discover-featured-stories__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fallback plate: a framed lattice with the story's Bengali word,
+   in the manner of a plate in a printed monograph */
+.hb-discover-featured-stories__placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--hb-discover-featured-stories-plate-bg);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 0.9rem,
+      var(--hb-discover-featured-stories-rule) 0.9rem calc(0.9rem + 1px)
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 0.9rem,
+      var(--hb-discover-featured-stories-rule) 0.9rem calc(0.9rem + 1px)
+    );
+}
+
+.hb-discover-featured-stories__placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid var(--hb-discover-featured-stories-rule);
+  pointer-events: none;
+}
+
+.hb-discover-featured-stories__placeholder-word {
+  padding: 0.1em 0.7em;
+  background: var(--hb-discover-featured-stories-plate-bg);
+  font-family: var(--hb-font-bn-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--hb-discover-featured-stories-accent);
+}
+
+/* Text */
+.hb-discover-featured-stories__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.hb-discover-featured-stories__category {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hb-discover-featured-stories-text-soft);
+}
+
+.hb-discover-featured-stories__category::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--hb-discover-featured-stories-accent);
+}
+
+.hb-discover-featured-stories__title {
+  margin: 0;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--hb-discover-featured-stories-text);
+}
+
+.hb-discover-featured-stories__description {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--hb-discover-featured-stories-text-soft);
+}
+
+/* Subtle reading indicator (decorative) */
+.hb-discover-featured-stories__indicator {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  box-sizing: content-box;
+  color: var(--hb-discover-featured-stories-accent);
+  transition: transform 0.25s ease;
+}
+
+.hb-discover-featured-stories__card:hover .hb-discover-featured-stories__indicator {
+  transform: translateX(0.3rem);
+}
+
+/* Tablet: two columns. With exactly three stories, the first spans the width. */
+@media (min-width: 40rem) {
+  .hb-discover-featured-stories__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:first-child
+    .hb-discover-featured-stories__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:first-child
+    .hb-discover-featured-stories__title {
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  }
+}
+
+/* Desktop: with exactly three stories, one lead story beside two shorter entries.
+   Without three, the list becomes a plain three-column set. */
+@media (min-width: 64rem) {
+  .hb-discover-featured-stories__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hb-discover-featured-stories__list--editorial {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:first-child
+    .hb-discover-featured-stories__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* The two supporting entries sit image-left, text-right */
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:not(:first-child)
+    .hb-discover-featured-stories__card {
+    display: grid;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:not(:first-child)
+    .hb-discover-featured-stories__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:not(:first-child)
+    .hb-discover-featured-stories__title {
+    font-size: clamp(1.25rem, 1.8vw, 1.45rem);
+  }
+
+  .hb-discover-featured-stories__list--editorial
+    > .hb-discover-featured-stories__item:not(:first-child)
+    .hb-discover-featured-stories__placeholder-word {
+    padding: 0.1em 0.4em;
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-discover-featured-stories__indicator {
+    transition: none;
+  }
+
+  .hb-discover-featured-stories__card:hover .hb-discover-featured-stories__indicator {
+    transform: none;
+  }
+}

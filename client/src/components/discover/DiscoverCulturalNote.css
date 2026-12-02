@@ -1,0 +1,107 @@
+/* DiscoverCulturalNote: all selectors are namespaced with .hb-discover-cultural-note */
+
+.hb-discover-cultural-note {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default. */
+  --hb-discover-cultural-note-bg: var(--hb-bg-secondary);
+  --hb-discover-cultural-note-text: var(--hb-text-primary);
+  --hb-discover-cultural-note-text-soft: var(--hb-text-secondary);
+  --hb-discover-cultural-note-accent: var(--hb-accent-terracotta);
+  --hb-discover-cultural-note-marker: var(--hb-accent-gold);
+  --hb-discover-cultural-note-rule: var(--hb-border-hairline);
+
+  background: var(--hb-discover-cultural-note-bg);
+  color: var(--hb-discover-cultural-note-text);
+  padding: clamp(3rem, 9vw, 6.5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-cultural-note.hb-surface-dark {
+  --hb-discover-cultural-note-bg: var(--hb-bg-brand);
+  --hb-discover-cultural-note-text: var(--hb-text-inverse);
+  --hb-discover-cultural-note-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-cultural-note-accent: var(--hb-accent-gold);
+  --hb-discover-cultural-note-rule: var(--hb-border-dark);
+}
+
+.hb-discover-cultural-note__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Ornament: a fine line with a central diamond */
+.hb-discover-cultural-note__ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 14rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.hb-discover-cultural-note__ornament::before,
+.hb-discover-cultural-note__ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hb-discover-cultural-note-rule);
+}
+
+.hb-discover-cultural-note__diamond {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--hb-discover-cultural-note-marker);
+  transform: rotate(45deg);
+}
+
+/* Label: Bengali over English */
+.hb-discover-cultural-note__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.hb-discover-cultural-note__label-bn {
+  font-family: var(--hb-font-bn-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hb-discover-cultural-note-accent);
+}
+
+.hb-discover-cultural-note__label-en {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--hb-discover-cultural-note-text-soft);
+}
+
+/* Statement */
+.hb-discover-cultural-note__figure {
+  margin: 0;
+}
+
+.hb-discover-cultural-note__quote {
+  margin: 0;
+  padding: 0;
+}
+
+.hb-discover-cultural-note__quote p {
+  margin: 0;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.6rem, 3.8vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--hb-discover-cultural-note-text);
+}

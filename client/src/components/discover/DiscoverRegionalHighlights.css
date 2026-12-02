@@ -1,0 +1,183 @@
+/* DiscoverRegionalHighlights: all selectors are namespaced with .hb-discover-regional-highlights */
+
+.hb-discover-regional-highlights {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default; the linen ground gives the page a change
+     of rhythm after the neighbouring sections. */
+  --hb-discover-regional-highlights-bg: var(--hb-bg-linen);
+  --hb-discover-regional-highlights-plate-bg: var(--hb-bg-secondary);
+  --hb-discover-regional-highlights-text: var(--hb-text-primary);
+  --hb-discover-regional-highlights-text-soft: var(--hb-text-secondary);
+  --hb-discover-regional-highlights-accent: var(--hb-accent-terracotta);
+  --hb-discover-regional-highlights-marker: var(--hb-accent-gold);
+  --hb-discover-regional-highlights-rule: var(--hb-border-hairline);
+
+  background: var(--hb-discover-regional-highlights-bg);
+  color: var(--hb-discover-regional-highlights-text);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-regional-highlights.hb-surface-dark {
+  --hb-discover-regional-highlights-bg: var(--hb-bg-brand);
+  --hb-discover-regional-highlights-plate-bg: var(--hb-bg-brand-hover);
+  --hb-discover-regional-highlights-text: var(--hb-text-inverse);
+  --hb-discover-regional-highlights-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-regional-highlights-accent: var(--hb-accent-gold);
+  --hb-discover-regional-highlights-rule: var(--hb-border-dark);
+}
+
+.hb-discover-regional-highlights__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header */
+.hb-discover-regional-highlights__header {
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+}
+
+.hb-discover-regional-highlights__heading {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--hb-discover-regional-highlights-text);
+}
+
+/* List: 1 column on mobile; minmax(0, 1fr) prevents horizontal overflow */
+.hb-discover-regional-highlights__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3.5vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-discover-regional-highlights__item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Entry */
+.hb-discover-regional-highlights__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* Image area */
+.hb-discover-regional-highlights__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--hb-discover-regional-highlights-plate-bg);
+}
+
+.hb-discover-regional-highlights__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fallback plate: contour-like arcs rising from one corner, like the lines of a
+   river map, with a small diamond at their origin */
+.hb-discover-regional-highlights__plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--hb-discover-regional-highlights-plate-bg);
+  background-image: repeating-radial-gradient(
+    circle at 0 100%,
+    transparent 0 0.9rem,
+    var(--hb-discover-regional-highlights-rule) 0.9rem calc(0.9rem + 1px)
+  );
+}
+
+.hb-discover-regional-highlights__plate::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--hb-discover-regional-highlights-marker);
+  transform: rotate(45deg);
+}
+
+/* Text */
+.hb-discover-regional-highlights__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--hb-discover-regional-highlights-rule);
+}
+
+.hb-discover-regional-highlights__name {
+  margin: 0;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--hb-discover-regional-highlights-text);
+}
+
+.hb-discover-regional-highlights__bn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--hb-font-bn-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hb-discover-regional-highlights-accent);
+}
+
+/* Subtle visual marker: a small diamond */
+.hb-discover-regional-highlights__marker {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--hb-discover-regional-highlights-marker);
+  transform: rotate(45deg);
+}
+
+.hb-discover-regional-highlights__description {
+  margin: 0.2rem 0 0;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--hb-discover-regional-highlights-text-soft);
+}
+
+/* Tablet: two columns */
+@media (min-width: 40rem) {
+  .hb-discover-regional-highlights__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: three columns, with the middle column dropped slightly for an
+   editorial, staggered rhythm */
+@media (min-width: 64rem) {
+  .hb-discover-regional-highlights__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hb-discover-regional-highlights__item:nth-child(3n + 2) {
+    margin-top: 2.5rem;
+  }
+}

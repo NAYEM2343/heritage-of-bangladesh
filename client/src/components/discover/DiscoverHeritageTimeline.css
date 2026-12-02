@@ -1,0 +1,204 @@
+/* DiscoverHeritageTimeline: all selectors are namespaced with .hb-discover-heritage-timeline */
+
+.hb-discover-heritage-timeline {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default. */
+  --hb-discover-heritage-timeline-bg: var(--hb-bg-primary);
+  --hb-discover-heritage-timeline-text: var(--hb-text-primary);
+  --hb-discover-heritage-timeline-text-soft: var(--hb-text-secondary);
+  --hb-discover-heritage-timeline-text-muted: var(--hb-text-muted);
+  --hb-discover-heritage-timeline-accent: var(--hb-accent-terracotta);
+  --hb-discover-heritage-timeline-line: var(--hb-text-muted);
+  --hb-discover-heritage-timeline-rule: var(--hb-border-hairline);
+  --hb-discover-heritage-timeline-gap: clamp(1rem, 2vw, 1.75rem);
+
+  background: var(--hb-discover-heritage-timeline-bg);
+  color: var(--hb-discover-heritage-timeline-text);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-heritage-timeline.hb-surface-dark {
+  --hb-discover-heritage-timeline-bg: var(--hb-bg-brand);
+  --hb-discover-heritage-timeline-text: var(--hb-text-inverse);
+  --hb-discover-heritage-timeline-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-heritage-timeline-text-muted: var(--hb-text-inverse-muted);
+  --hb-discover-heritage-timeline-accent: var(--hb-accent-gold);
+  --hb-discover-heritage-timeline-line: var(--hb-text-inverse-muted);
+  --hb-discover-heritage-timeline-rule: var(--hb-border-dark);
+}
+
+.hb-discover-heritage-timeline__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header */
+.hb-discover-heritage-timeline__header {
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.hb-discover-heritage-timeline__heading {
+  margin: 0 0 1rem;
+  max-width: 20ch;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--hb-discover-heritage-timeline-text);
+}
+
+.hb-discover-heritage-timeline__introduction {
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--hb-discover-heritage-timeline-text-soft);
+}
+
+/* Track: vertical on mobile and tablet; minmax(0, 1fr) prevents overflow */
+.hb-discover-heritage-timeline__track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-discover-heritage-timeline__item {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 clamp(1.75rem, 4vw, 2.5rem) 2rem;
+}
+
+.hb-discover-heritage-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Connecting line (vertical) */
+.hb-discover-heritage-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(0.25rem - 0.5px);
+  top: 1rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--hb-discover-heritage-timeline-line);
+}
+
+.hb-discover-heritage-timeline__item:last-child::before {
+  display: none;
+}
+
+/* Marker: a small diamond */
+.hb-discover-heritage-timeline__marker {
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  z-index: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--hb-discover-heritage-timeline-accent);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.hb-discover-heritage-timeline__item:hover .hb-discover-heritage-timeline__marker {
+  transform: rotate(45deg) scale(1.35);
+}
+
+/* Text */
+.hb-discover-heritage-timeline__index,
+.hb-discover-heritage-timeline__span {
+  margin: 0 0 0.35rem;
+  font-family: var(--hb-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--hb-discover-heritage-timeline-text-muted);
+}
+
+.hb-discover-heritage-timeline__span {
+  margin-top: -0.1rem;
+}
+
+.hb-discover-heritage-timeline__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--hb-discover-heritage-timeline-text);
+}
+
+.hb-discover-heritage-timeline__description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--hb-discover-heritage-timeline-text-soft);
+}
+
+/* Orientation note */
+.hb-discover-heritage-timeline__note {
+  max-width: 44rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hb-discover-heritage-timeline-rule);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--hb-discover-heritage-timeline-text-muted);
+}
+
+/* Desktop: horizontal timeline, one column per period */
+@media (min-width: 64rem) {
+  .hb-discover-heritage-timeline__track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: var(--hb-discover-heritage-timeline-gap);
+    max-width: none;
+  }
+
+  .hb-discover-heritage-timeline__item,
+  .hb-discover-heritage-timeline__item:last-child {
+    padding: 1.9rem 0 0;
+  }
+
+  /* Connecting line (horizontal), running on into the next marker */
+  .hb-discover-heritage-timeline__item::before,
+  .hb-discover-heritage-timeline__item:last-child::before {
+    display: block;
+    left: 0.5rem;
+    right: calc(-1 * var(--hb-discover-heritage-timeline-gap));
+    top: calc(0.55rem - 0.5px);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .hb-discover-heritage-timeline__item:last-child::before {
+    right: 0;
+  }
+
+  .hb-discover-heritage-timeline__description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-discover-heritage-timeline__marker {
+    transition: none;
+  }
+
+  .hb-discover-heritage-timeline__item:hover .hb-discover-heritage-timeline__marker {
+    transform: rotate(45deg);
+  }
+}

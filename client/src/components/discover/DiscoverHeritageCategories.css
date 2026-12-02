@@ -1,0 +1,223 @@
+/* DiscoverHeritageCategories: all selectors are namespaced with .hb-discover-heritage-categories */
+
+.hb-discover-heritage-categories {
+  /* Component-scoped variables, mapped to the shared project tokens.
+     Light archival theme by default. */
+  --hb-discover-heritage-categories-bg: var(--hb-bg-primary);
+  --hb-discover-heritage-categories-plate-bg: var(--hb-bg-secondary);
+  --hb-discover-heritage-categories-hover-bg: var(--hb-accent-gold-tint);
+  --hb-discover-heritage-categories-text: var(--hb-text-primary);
+  --hb-discover-heritage-categories-text-soft: var(--hb-text-secondary);
+  --hb-discover-heritage-categories-accent: var(--hb-accent-terracotta);
+  --hb-discover-heritage-categories-marker: var(--hb-accent-gold);
+  --hb-discover-heritage-categories-rule: var(--hb-border-hairline);
+  --hb-discover-heritage-categories-focus: var(--hb-border-focus);
+
+  background: var(--hb-discover-heritage-categories-bg);
+  color: var(--hb-discover-heritage-categories-text);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body);
+}
+
+/* Explicit dark section: inverse text on the dark brand surface */
+.hb-discover-heritage-categories.hb-surface-dark {
+  --hb-discover-heritage-categories-bg: var(--hb-bg-brand);
+  --hb-discover-heritage-categories-plate-bg: var(--hb-bg-brand-hover);
+  --hb-discover-heritage-categories-hover-bg: var(--hb-bg-brand-hover);
+  --hb-discover-heritage-categories-text: var(--hb-text-inverse);
+  --hb-discover-heritage-categories-text-soft: var(--hb-text-inverse-muted);
+  --hb-discover-heritage-categories-accent: var(--hb-accent-gold);
+  --hb-discover-heritage-categories-rule: var(--hb-border-dark);
+  --hb-discover-heritage-categories-focus: var(--hb-border-focus-inverse);
+}
+
+.hb-discover-heritage-categories__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header */
+.hb-discover-heritage-categories__header {
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+}
+
+.hb-discover-heritage-categories__heading {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--hb-discover-heritage-categories-text);
+}
+
+/* Index grid: ruled like the contents page of a monograph.
+   Every item carries a right and bottom rule and the list carries the top and
+   left rules, so the lines stay correct at any column count. */
+.hb-discover-heritage-categories__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* minmax(0, 1fr) prevents overflow */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hb-discover-heritage-categories-rule);
+  border-left: 1px solid var(--hb-discover-heritage-categories-rule);
+}
+
+.hb-discover-heritage-categories__item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-right: 1px solid var(--hb-discover-heritage-categories-rule);
+  border-bottom: 1px solid var(--hb-discover-heritage-categories-rule);
+}
+
+/* Entry */
+.hb-discover-heritage-categories__entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition: background-color 0.2s ease;
+}
+
+.hb-discover-heritage-categories__entry--linked:hover {
+  background: var(--hb-discover-heritage-categories-hover-bg);
+}
+
+/* Optional image */
+.hb-discover-heritage-categories__media {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--hb-discover-heritage-categories-plate-bg);
+}
+
+.hb-discover-heritage-categories__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Decorative marker: a small diamond with a fine line that lengthens on hover */
+.hb-discover-heritage-categories__marker {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 0.6rem;
+  margin-bottom: 0.5rem;
+  transition: width 0.25s ease;
+}
+
+.hb-discover-heritage-categories__marker::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--hb-discover-heritage-categories-marker);
+  transform: rotate(45deg);
+}
+
+.hb-discover-heritage-categories__marker::after {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--hb-discover-heritage-categories-marker);
+}
+
+.hb-discover-heritage-categories__entry:hover .hb-discover-heritage-categories__marker {
+  width: 3.5rem;
+}
+
+/* Text */
+.hb-discover-heritage-categories__bn {
+  margin: 0;
+  font-family: var(--hb-font-bn-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hb-discover-heritage-categories-accent);
+}
+
+.hb-discover-heritage-categories__title {
+  margin: 0;
+  font-family: var(--hb-font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--hb-discover-heritage-categories-text);
+}
+
+.hb-discover-heritage-categories__description {
+  margin: 0.2rem 0 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--hb-discover-heritage-categories-text-soft);
+}
+
+/* Link (only rendered when an href is supplied): stretches over the whole entry */
+.hb-discover-heritage-categories__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hb-discover-heritage-categories__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hb-discover-heritage-categories__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hb-discover-heritage-categories__link:focus-visible {
+  outline: none;
+}
+
+.hb-discover-heritage-categories__link:focus-visible::after {
+  outline: 2px solid var(--hb-discover-heritage-categories-focus);
+  outline-offset: -4px;
+}
+
+/* Tablet: two columns */
+@media (min-width: 40rem) {
+  .hb-discover-heritage-categories__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: three columns */
+@media (min-width: 64rem) {
+  .hb-discover-heritage-categories__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-discover-heritage-categories__entry,
+  .hb-discover-heritage-categories__marker {
+    transition: none;
+  }
+
+  .hb-discover-heritage-categories__entry:hover .hb-discover-heritage-categories__marker {
+    width: 2.5rem;
+  }
+}
