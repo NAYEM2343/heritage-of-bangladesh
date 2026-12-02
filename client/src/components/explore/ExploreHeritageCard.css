@@ -1,0 +1,181 @@
+/* ExploreHeritageCard: all selectors are prefixed with .hb-explore-heritage-card */
+
+.hb-explore-heritage-card {
+  --hb-bg: #f8faf6;
+  --hb-text: #0f3b33;          /* delta green */
+  --hb-text-soft: #3b4f49;
+  --hb-border: rgba(63, 125, 88, 0.45);
+  --hb-border-hover: #3f7d58;  /* paddy */
+  --hb-media-bg: #dfe8dd;
+  --hb-marker: #c79a3b;        /* sonar gold */
+  --hb-focus: #27336f;         /* indigo-dye */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1.5px solid var(--hb-border);
+  border-radius: 1.25rem;
+  background: var(--hb-bg);
+  color: var(--hb-text);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: border-color 0.15s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hb-explore-heritage-card {
+    --hb-bg: #12302a;
+    --hb-text: #e8efe6;
+    --hb-text-soft: #b4c6bd;
+    --hb-border: rgba(143, 200, 165, 0.35);
+    --hb-border-hover: #8fc8a5;
+    --hb-media-bg: #0c1f1b;
+    --hb-focus: #b9c3f5;
+  }
+}
+
+.hb-explore-heritage-card--linked:hover {
+  border-color: var(--hb-border-hover);
+}
+
+/* Image */
+.hb-explore-heritage-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--hb-media-bg);
+}
+
+.hb-explore-heritage-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.hb-explore-heritage-card--linked:hover .hb-explore-heritage-card__image {
+  transform: scale(1.03);
+}
+
+/* Text */
+.hb-explore-heritage-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+/* The gold diamond echoes the lattice motif used across the Explore page */
+.hb-explore-heritage-card__category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hb-text-soft);
+}
+
+.hb-explore-heritage-card__category::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--hb-marker);
+  transform: rotate(45deg);
+}
+
+.hb-explore-heritage-card__title {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--hb-text);
+}
+
+/* The title link stretches over the whole card, so the entire card is clickable
+   while the link's accessible name stays just the title */
+.hb-explore-heritage-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hb-explore-heritage-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.hb-explore-heritage-card__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hb-explore-heritage-card__link:focus-visible {
+  outline: none;
+}
+
+.hb-explore-heritage-card__link:focus-visible::after {
+  outline: 2px solid var(--hb-focus);
+  outline-offset: 2px;
+}
+
+.hb-explore-heritage-card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--hb-text-soft);
+}
+
+.hb-explore-heritage-card__location {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--hb-text-soft);
+}
+
+.hb-explore-heritage-card__location-icon {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.hb-explore-heritage-card__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-explore-heritage-card,
+  .hb-explore-heritage-card__image {
+    transition: none;
+  }
+
+  .hb-explore-heritage-card--linked:hover .hb-explore-heritage-card__image {
+    transform: none;
+  }
+}

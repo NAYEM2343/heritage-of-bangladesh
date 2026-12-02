@@ -1,0 +1,137 @@
+import { useEffect, useRef } from 'react';
+import { Link, NavLink } from 'react-router';
+import './MobileNavDrawer.css';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Full-screen Sundarbans Deep (#14332A) navigation drawer for viewports < 1024px.
+ * Implements focus trapping, Escape-to-close, body scroll locking, and focus restoration.
+ */
+export default function MobileNavDrawer({
+  isOpen,
+  onClose,
+  links,
+  returnFocusRef,
+}) {
+  const drawerRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      const frameId = requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
+
+      const handleKeyDown = (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onClose();
+          return;
+        }
+
+        if (event.key === 'Tab' && drawerRef.current) {
+          const focusables = Array.from(
+            drawerRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+          );
+          if (focusables.length === 0) return;
+
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      document.addEventListener('keydown', handleKeyDown);
+
+      return () => {
+        cancelAnimationFrame(frameId);
+        document.body.style.overflow = previousOverflow;
+        document.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      returnFocusRef?.current?.focus();
+    }
+
+    return undefined;
+  }, [isOpen, onClose, returnFocusRef]);
+
+  if (!isOpen) {
+    return null;
+  }
+
+  return (
+    <div
+      id="mobile-nav-drawer"
+      ref={drawerRef}
+      className="hb-mobile-drawer hb-surface-dark"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Primary site navigation"
+    >
+      <div className="hb-mobile-drawer__top">
+        <Link to="/" className="hb-mobile-drawer__brand" onClick={onClose}>
+          <span className="hb-mobile-drawer__title">HERITAGE OF BANGLADESH</span>
+          <span className="hb-mobile-drawer__bn hb-bn-display" lang="bn">
+            বাংলাদেশের ঐতিহ্য
+          </span>
+        </Link>
+
+        <button
+          ref={closeButtonRef}
+          type="button"
+          className="hb-mobile-drawer__close"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+        >
+          CLOSE
+        </button>
+      </div>
+
+      <nav className="hb-mobile-drawer__nav" aria-label="Mobile navigation">
+        <ul className="hb-mobile-drawer__list">
+          {links.map((link, index) => (
+            <li className="hb-mobile-drawer__item" key={link.id}>
+              <NavLink
+                to={link.to}
+                className={({ isActive }) =>
+                  `hb-mobile-drawer__link${
+                    isActive ? ' hb-mobile-drawer__link--active' : ''
+                  }`
+                }
+                onClick={onClose}
+              >
+                <span className="hb-mono hb-mobile-drawer__index">
+                  0{index + 1}
+                </span>
+                <span className="hb-mobile-drawer__label">{link.label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="hb-mobile-drawer__footer">
+        <span className="hb-mono hb-mobile-drawer__note">
+          8 DIVISIONS · 64 DISTRICTS · HERITAGE ARCHIVE
+        </span>
+      </div>
+    </div>
+  );
+}

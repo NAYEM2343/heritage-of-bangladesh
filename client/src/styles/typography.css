@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Heritage of Bangladesh — Base Typography & Accessibility Layer
+   ========================================================================== */
+
+html {
+  font-size: 100%;
+  background-color: var(--hb-bg-primary);
+  color: var(--hb-text-primary);
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-body);
+  line-height: var(--hb-leading-body);
+  color: var(--hb-text-primary);
+  background-color: var(--hb-bg-primary);
+}
+
+/* --- Headings --- */
+h1, h2, h3, .hb-display {
+  font-family: var(--hb-font-display);
+  color: var(--hb-text-primary);
+  margin-top: 0;
+}
+
+.hb-display {
+  font-size: var(--hb-text-display);
+  font-weight: 500;
+  line-height: var(--hb-leading-display);
+  letter-spacing: var(--hb-tracking-display);
+}
+
+h1, .hb-h1 {
+  font-size: var(--hb-text-h1);
+  font-weight: 500;
+  line-height: var(--hb-leading-h1);
+  letter-spacing: var(--hb-tracking-h1);
+}
+
+h2, .hb-h2 {
+  font-size: var(--hb-text-h2);
+  font-weight: 500;
+  line-height: var(--hb-leading-h2);
+  letter-spacing: var(--hb-tracking-h2);
+}
+
+h3, .hb-h3 {
+  font-size: var(--hb-text-h3);
+  font-weight: 600;
+  line-height: var(--hb-leading-h3);
+  letter-spacing: var(--hb-tracking-h3);
+}
+
+/* --- Editorial Text Utilities --- */
+.hb-lead {
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-lead);
+  font-weight: 400;
+  line-height: var(--hb-leading-lead);
+  color: var(--hb-text-secondary);
+}
+
+.hb-prose {
+  max-width: var(--hb-prose-max);
+}
+
+.hb-eyebrow {
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-eyebrow);
+  font-weight: 600;
+  line-height: var(--hb-leading-eyebrow);
+  letter-spacing: var(--hb-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--hb-text-muted);
+}
+
+.hb-mono {
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+  font-weight: 400;
+  line-height: var(--hb-leading-mono);
+  letter-spacing: var(--hb-tracking-mono);
+  color: var(--hb-text-muted);
+}
+
+/* --- Explicit Bengali Typography Rules --- */
+:lang(bn),
+.hb-bn {
+  font-family: var(--hb-font-bn-body);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: var(--hb-leading-bn-body);
+}
+
+h1:lang(bn),
+h2:lang(bn),
+h3:lang(bn),
+.hb-display:lang(bn),
+.hb-bn-display {
+  font-family: var(--hb-font-bn-display);
+  letter-spacing: 0 !important;
+  line-height: var(--hb-leading-bn-heading);
+}
+
+.hb-display:lang(bn) {
+  line-height: var(--hb-leading-bn-display);
+}
+
+/* --- Dark Surface Antialiasing --- */
+.hb-surface-dark {
+  background-color: var(--hb-bg-brand);
+  color: var(--hb-text-inverse);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- WCAG 2.1 AA Focus States --- */
+:focus-visible {
+  outline: 2px solid var(--hb-border-focus);
+  outline-offset: 3px;
+}
+
+.hb-surface-dark :focus-visible {
+  outline-color: var(--hb-border-focus-inverse);
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

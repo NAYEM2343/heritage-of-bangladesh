@@ -1,0 +1,44 @@
+/* ExploreHeritageGrid: all selectors are prefixed with .hb-explore-heritage-grid */
+
+.hb-explore-heritage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* minmax(0, …) prevents horizontal overflow */
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-explore-heritage-grid__item {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-explore-heritage-grid__item > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tablets: up to 2 columns (a 1-column grid stays at 1) */
+@media (min-width: 40rem) {
+  .hb-explore-heritage-grid--cols-2,
+  .hb-explore-heritage-grid--cols-3,
+  .hb-explore-heritage-grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Large screens: the requested column count */
+@media (min-width: 64rem) {
+  .hb-explore-heritage-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hb-explore-heritage-grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

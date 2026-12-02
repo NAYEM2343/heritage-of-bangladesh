@@ -1,0 +1,93 @@
+/* ExploreDivisionFilter: all selectors are namespaced with .hb-division-filter */
+
+.hb-division-filter {
+  --hb-bg: #f8faf6;
+  --hb-text: #0f3b33;          /* delta green */
+  --hb-text-soft: #3b4f49;
+  --hb-border: #3f7d58;        /* paddy */
+  --hb-hover: rgba(15, 59, 51, 0.06);
+  --hb-focus: #27336f;         /* indigo-dye */
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 18rem;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hb-division-filter {
+    --hb-bg: #12302a;
+    --hb-text: #e8efe6;
+    --hb-text-soft: #a3b8ae;
+    --hb-border: #5fa27a;
+    --hb-hover: rgba(232, 239, 230, 0.08);
+    --hb-focus: #b9c3f5;
+    color-scheme: dark;
+  }
+}
+
+.hb-division-filter__label {
+  padding-left: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hb-text-soft);
+}
+
+.hb-division-filter__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hb-division-filter__select {
+  width: 100%;
+  min-height: 2.9rem;
+  margin: 0;
+  padding: 0.55rem 2.6rem 0.55rem 1.1rem;
+  border: 1.5px solid var(--hb-border);
+  border-radius: 999px;
+  background: var(--hb-bg);
+  color: var(--hb-text);
+  font: inherit;
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.hb-division-filter__select:hover {
+  background: color-mix(in srgb, var(--hb-bg) 92%, var(--hb-text));
+}
+
+.hb-division-filter__select:focus-visible {
+  outline: none;
+  border-color: var(--hb-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hb-focus) 28%, transparent);
+}
+
+.hb-division-filter__chevron {
+  position: absolute;
+  right: 1rem;
+  color: var(--hb-text-soft);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .hb-division-filter {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-division-filter__select {
+    transition: none;
+  }
+}

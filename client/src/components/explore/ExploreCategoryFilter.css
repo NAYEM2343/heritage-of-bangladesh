@@ -1,0 +1,117 @@
+/* ExploreCategoryFilter: all selectors are namespaced with .hb-category-filter */
+
+.hb-category-filter {
+  --hb-chip-bg: #f8faf6;
+  --hb-chip-text: #0f3b33;       /* delta green */
+  --hb-chip-border: #3f7d58;     /* paddy */
+  --hb-chip-hover: rgba(15, 59, 51, 0.08);
+  --hb-chip-active-bg: #0f3b33;
+  --hb-chip-active-text: #f4f7f1;
+  --hb-marker: #c79a3b;          /* sonar gold */
+  --hb-focus: #27336f;           /* indigo-dye */
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hb-category-filter {
+    --hb-chip-bg: #12302a;
+    --hb-chip-text: #e8efe6;
+    --hb-chip-border: #5fa27a;
+    --hb-chip-hover: rgba(232, 239, 230, 0.1);
+    --hb-chip-active-bg: #c79a3b;
+    --hb-chip-active-text: #0c1f1b;
+    --hb-marker: #0c1f1b;
+    --hb-focus: #b9c3f5;
+  }
+}
+
+/* Visually hidden, still announced by screen readers */
+.hb-category-filter__legend,
+.hb-category-filter__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hb-category-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hb-category-filter__item {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.hb-category-filter__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.05rem;
+  border: 1.5px solid var(--hb-chip-border);
+  border-radius: 999px;
+  background: var(--hb-chip-bg);
+  color: var(--hb-chip-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hb-category-filter__item:hover .hb-category-filter__chip {
+  background: var(--hb-chip-hover);
+}
+
+/* Selected: a gold diamond marker (echoing the lattice motif), so the state
+   is not communicated by color alone */
+.hb-category-filter__input:checked + .hb-category-filter__chip {
+  background: var(--hb-chip-active-bg);
+  border-color: var(--hb-chip-active-bg);
+  color: var(--hb-chip-active-text);
+  font-weight: 600;
+}
+
+.hb-category-filter__input:checked + .hb-category-filter__chip::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--hb-marker);
+  transform: rotate(45deg);
+}
+
+.hb-category-filter__input:focus-visible + .hb-category-filter__chip {
+  outline: 2px solid var(--hb-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .hb-category-filter__list {
+    gap: 0.5rem;
+  }
+
+  .hb-category-filter__chip {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-category-filter__chip {
+    transition: none;
+  }
+}

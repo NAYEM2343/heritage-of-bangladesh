@@ -1,0 +1,92 @@
+.hb-plate-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--hb-bg-primary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  padding: var(--hb-space-4);
+  transition:
+    box-shadow var(--hb-duration-editorial) var(--hb-ease-standard),
+    border-color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-plate-card:hover {
+  border-color: var(--hb-accent-gold);
+  box-shadow: var(--hb-shadow-hover);
+}
+
+.hb-plate-card:hover .hb-media-frame__img,
+.hb-plate-card:hover .hb-media-frame__placeholder {
+  transform: scale(1.03);
+}
+
+.hb-plate-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-top: var(--hb-space-4);
+}
+
+.hb-plate-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-2);
+  margin-bottom: var(--hb-space-2);
+}
+
+.hb-plate-card__code {
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-plate-card__title {
+  margin: 0 0 var(--hb-space-1) 0;
+}
+
+.hb-plate-card--lead .hb-plate-card__title {
+  font-size: var(--hb-text-h2);
+  line-height: var(--hb-leading-h2);
+  letter-spacing: var(--hb-tracking-h2);
+}
+
+.hb-plate-card__bn {
+  margin: 0 0 var(--hb-space-3) 0;
+  font-size: var(--hb-text-ui);
+  color: var(--hb-text-secondary);
+}
+
+.hb-plate-card__summary {
+  margin: 0 0 var(--hb-space-4) 0;
+  font-size: var(--hb-text-body);
+  line-height: var(--hb-leading-body);
+  color: var(--hb-text-secondary);
+  flex: 1 1 auto;
+}
+
+.hb-plate-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-2);
+  padding-top: var(--hb-space-3);
+  border-top: 1px solid var(--hb-border-hairline);
+}
+
+.hb-plate-card__tag {
+  color: var(--hb-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-plate-card {
+    transition: none;
+  }
+
+  .hb-plate-card:hover .hb-media-frame__img,
+  .hb-plate-card:hover .hb-media-frame__placeholder {
+    transform: none;
+  }
+}

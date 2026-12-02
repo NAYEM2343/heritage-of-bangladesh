@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Heritage of Bangladesh — Design Tokens (Archival Editorial Identity)
+   Prefix: --hb- (prevents collisions with Leaflet or existing stylesheets)
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces & Backgrounds --- */
+  --hb-bg-primary: #f6f2ea;          /* Archival Ivory */
+  --hb-bg-secondary: #ede6d8;        /* Warm Parchment */
+  --hb-bg-linen: #e4dac9;            /* Loom Linen / image mats */
+  --hb-bg-brand: #14332a;            /* Sundarbans Deep */
+  --hb-bg-brand-hover: #1e463a;      /* Forest Moss */
+
+  /* --- Text & Ink (WCAG 2.1 AA/AAA Verified) --- */
+  --hb-text-primary: #1c1f1d;        /* 14.8:1 on Ivory (AAA) */
+  --hb-text-secondary: #575b56;      /* 6.1:1 on Ivory (AA) */
+  --hb-text-muted: #666963;          /* 4.95:1 on Ivory (AA safe for small text) */
+  --hb-text-disabled: #848780;       /* Strictly for disabled UI & decorative rules */
+  --hb-text-inverse: #f6f2ea;        /* 12.9:1 on Sundarbans Deep (AAA) */
+  --hb-text-inverse-muted: #d5ccb9;  /* 9.4:1 on Sundarbans Deep (AAA) */
+
+  /* --- Cultural Accents --- */
+  --hb-accent-terracotta: #a84a2f;       /* 5.2:1 on Ivory; 5.2:1 with Ivory text (AA) */
+  --hb-accent-terracotta-hover: #8a3a22; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
+  --hb-accent-gold: #b08d4c;             /* Hairlines on light; 5.1:1 accent on dark */
+  --hb-accent-gold-tint: #dfd1b4;
+
+  /* --- Borders & Dividers --- */
+  --hb-border-hairline: #d5ccb9;
+  --hb-border-dark: #2c5246;
+  --hb-border-focus: #a84a2f;
+  --hb-border-focus-inverse: #b08d4c;
+
+  /* --- Semantic Status (Muted Editorial) --- */
+  --hb-status-verified: #2e6b4e;     /* 5.9:1 on Ivory (AA) */
+  --hb-status-caution: #945920;      /* 5.1:1 on Ivory (AA darkened for small text) */
+  --hb-status-critical: #99332b;     /* 6.3:1 on Ivory (AA) */
+
+  /* --- Font Families --- */
+  --hb-font-display: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
+  --hb-font-body: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --hb-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --hb-font-bn-display: 'Noto Serif Bengali', 'Cormorant Garamond', Georgia, serif;
+  --hb-font-bn-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* --- Type Scale (Mobile-First Defaults) --- */
+  --hb-text-display: 2.625rem;       /* 42px -> 72px desktop */
+  --hb-text-h1: 2.125rem;            /* 34px -> 52px desktop */
+  --hb-text-h2: 1.75rem;             /* 28px -> 36px desktop */
+  --hb-text-h3: 1.3125rem;           /* 21px -> 24px desktop */
+  --hb-text-lead: 1.0625rem;         /* 17px -> 20px desktop */
+  --hb-text-body: 0.9375rem;         /* 15px -> 16px desktop */
+  --hb-text-ui: 0.875rem;            /* 14px */
+  --hb-text-eyebrow: 0.6875rem;      /* 11px */
+  --hb-text-mono: 0.6875rem;         /* 11px -> 12px desktop */
+
+  /* --- Line Heights --- */
+  --hb-leading-display: 1.05;
+  --hb-leading-h1: 1.1;
+  --hb-leading-h2: 1.18;
+  --hb-leading-h3: 1.25;
+  --hb-leading-lead: 1.65;
+  --hb-leading-body: 1.7;
+  --hb-leading-ui: 1.5;
+  --hb-leading-eyebrow: 1.2;
+  --hb-leading-mono: 1.4;
+
+  /* --- Bengali Line Heights (+0.15 for matra & juktakkhor clearance) --- */
+  --hb-leading-bn-display: 1.25;
+  --hb-leading-bn-heading: 1.35;
+  --hb-leading-bn-body: 1.85;
+
+  /* --- Letter Spacing --- */
+  --hb-tracking-display: -0.025em;
+  --hb-tracking-h1: -0.02em;
+  --hb-tracking-h2: -0.015em;
+  --hb-tracking-h3: -0.01em;
+  --hb-tracking-ui: 0.01em;
+  --hb-tracking-button: 0.12em;
+  --hb-tracking-eyebrow: 0.16em;
+  --hb-tracking-mono: 0.06em;
+
+  /* --- Spacing Scale (Consistent 4px / 8px Rhythm) --- */
+  --hb-space-1: 0.25rem;             /* 4px */
+  --hb-space-2: 0.5rem;              /* 8px */
+  --hb-space-3: 0.75rem;             /* 12px */
+  --hb-space-4: 1rem;                /* 16px */
+  --hb-space-5: 1.25rem;             /* 20px */
+  --hb-space-6: 1.5rem;              /* 24px */
+  --hb-space-8: 2rem;                /* 32px */
+  --hb-space-10: 2.5rem;             /* 40px */
+  --hb-space-12: 3rem;               /* 48px */
+  --hb-space-14: 3.5rem;             /* 56px */
+  --hb-space-16: 4rem;               /* 64px */
+  --hb-space-24: 6rem;               /* 96px */
+  --hb-space-36: 9rem;               /* 144px */
+
+  /* --- Layout & Editorial Frame (Mobile-First) --- */
+  --hb-container-max: 1360px;
+  --hb-prose-max: 65ch;
+  --hb-margin-x: var(--hb-space-5);  /* 20px mobile */
+  --hb-gutter: var(--hb-space-4);    /* 16px mobile */
+  --hb-nav-height: 64px;
+
+  /* --- Shape, Elevation & Motion --- */
+  --hb-radius-sharp: 2px;
+  --hb-shadow-hover: 0 8px 24px -12px rgba(20, 51, 42, 0.12);
+  --hb-shadow-overlay: 0 16px 40px -12px rgba(20, 51, 42, 0.16);
+  --hb-duration-fast: 180ms;
+  --hb-duration-editorial: 350ms;
+  --hb-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Responsive Token Scaling (Mobile-First) --- */
+@media (min-width: 640px) {
+  :root {
+    --hb-margin-x: 1.75rem;          /* 28px */
+    --hb-gutter: var(--hb-space-6);  /* 24px */
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hb-margin-x: var(--hb-space-8); /* 32px */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hb-text-display: 4.5rem;       /* 72px */
+    --hb-text-h1: 3.25rem;           /* 52px */
+    --hb-text-h2: 2.25rem;           /* 36px */
+    --hb-text-h3: 1.5rem;            /* 24px */
+    --hb-text-lead: 1.25rem;         /* 20px */
+    --hb-text-body: 1rem;            /* 16px */
+    --hb-text-mono: 0.75rem;         /* 12px */
+    --hb-margin-x: var(--hb-space-12); /* 48px */
+    --hb-gutter: var(--hb-space-8);    /* 32px */
+    --hb-nav-height: 80px;
+  }
+}

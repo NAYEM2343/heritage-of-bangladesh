@@ -1,0 +1,30 @@
+.hb-kantha-divider {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--hb-space-4);
+  width: 100%;
+  margin: var(--hb-space-6) 0;
+}
+
+.hb-kantha-divider__line {
+  flex: 1 1 auto;
+  height: 0;
+  border-top: 1px dashed var(--hb-border-hairline);
+}
+
+.hb-kantha-divider__motif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--hb-accent-gold);
+}
+
+.hb-kantha-divider--dark .hb-kantha-divider__line {
+  border-top: 1px dashed var(--hb-border-dark);
+}
+
+.hb-kantha-divider--dark .hb-kantha-divider__motif {
+  color: var(--hb-accent-gold);
+}

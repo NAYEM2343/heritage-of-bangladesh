@@ -1,0 +1,10 @@
+.hb-main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hb-bg-primary);
+}
+
+.hb-main-layout__main {
+  flex: 1 1 auto;
+}
