@@ -1,0 +1,125 @@
+/* DiscoverIntro: all selectors are namespaced with .hb-discover-intro */
+
+.hb-discover-intro {
+  --hb-discover-bg: var(--hb-bg-secondary, #ede6d8);
+  --hb-discover-text: var(--hb-text-primary, #1c1f1d);
+  --hb-discover-text-soft: var(--hb-text-secondary, #575b56);
+  --hb-discover-accent: var(--hb-accent-terracotta, #a84a2f);
+  --hb-discover-line: var(--hb-border-hairline, #d5ccb9);
+  --hb-discover-ripple-bg: var(--hb-bg-brand, #14332a);
+  --hb-discover-gold: var(--hb-accent-gold, #b08d4c);
+
+  box-sizing: border-box;
+  background: var(--hb-discover-bg);
+  color: var(--hb-discover-text);
+  border-bottom: 1px solid var(--hb-discover-line);
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  font-family: var(--hb-font-body, system-ui, -apple-system, sans-serif);
+}
+
+.hb-discover-intro.hb-surface-dark {
+  --hb-discover-bg: var(--hb-bg-brand, #14332a);
+  --hb-discover-text: var(--hb-text-inverse, #f6f2ea);
+  --hb-discover-text-soft: var(--hb-text-inverse-muted, #d5ccb9);
+  --hb-discover-accent: var(--hb-accent-gold, #b08d4c);
+  --hb-discover-line: var(--hb-border-dark, #2c5246);
+  --hb-discover-ripple-bg: var(--hb-bg-brand-hover, #1e463a);
+}
+
+.hb-discover-intro__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+/* Label: Bengali word with a plain-language gloss */
+.hb-discover-intro__label {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 0 1.4rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--hb-discover-line);
+  border-radius: 999px;
+}
+
+.hb-discover-intro__label-bn {
+  font-family: var(--hb-font-bn-display, "Noto Serif Bengali", Georgia, serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--hb-discover-accent);
+}
+
+.hb-discover-intro__label-gloss {
+  font-size: 0.82rem;
+  color: var(--hb-discover-text-soft);
+}
+
+/* Heading */
+.hb-discover-intro__title {
+  margin: 0 0 1.4rem;
+  max-width: 17ch;
+  font-family: var(--hb-font-display, Georgia, serif);
+  font-size: clamp(2.2rem, 5.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--hb-discover-text);
+}
+
+/* Description */
+.hb-discover-intro__description {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--hb-discover-text-soft);
+}
+
+/* The one memorable element: concentric river ripples around a gold sun */
+.hb-discover-intro__ripple {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--hb-discover-ripple-bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--hb-discover-gold) 0 9%, transparent 9.5%),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 0.7rem,
+      color-mix(in srgb, var(--hb-discover-gold) 60%, transparent) 0.7rem calc(0.7rem + 2px)
+    );
+  box-shadow:
+    inset 0 0 0 7px var(--hb-discover-ripple-bg),
+    inset 0 0 0 9px color-mix(in srgb, var(--hb-discover-gold) 85%, transparent);
+  animation: hb-discover-intro-bloom 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hb-discover-intro-bloom {
+  from { clip-path: circle(0% at 50% 50%); }
+  to   { clip-path: circle(72% at 50% 50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-discover-intro__ripple {
+    animation: none;
+  }
+}
+
+/* Tablet and mobile: stack, with the ripple as a compact disc above the text */
+@media (max-width: 760px) {
+  .hb-discover-intro__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hb-discover-intro__ripple {
+    width: 7rem;
+  }
+}
