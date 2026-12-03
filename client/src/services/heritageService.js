@@ -23,6 +23,57 @@ async function requestEndpoint(url, label, validateData, { signal } = {}) {
   return payload;
 }
 
+const toNumberOrNull = (value) => {
+  if (value === null || value === undefined || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+};
+
+const toTextOrNull = (value) => {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+};
+
+function normalizeDistrict(raw) {
+  const id = toNumberOrNull(raw?.id);
+  const name = toTextOrNull(raw?.name);
+  if (id === null || !name) return null;
+  return {
+    id,
+    divisionId: toNumberOrNull(raw.division_id),
+    name,
+    slug: toTextOrNull(raw.slug),
+    overview: toTextOrNull(raw.overview),
+    latitude: toNumberOrNull(raw.latitude),
+    longitude: toNumberOrNull(raw.longitude),
+    divisionName: toTextOrNull(raw.division_name),
+    divisionSlug: toTextOrNull(raw.division_slug),
+    heritageCount: toNumberOrNull(raw.heritage_count) ?? 0,
+  };
+}
+
+function normalizeDivision(raw) {
+  const id = toNumberOrNull(raw?.id);
+  const name = toTextOrNull(raw?.name);
+  if (id === null || !name) return null;
+  return { id, name, slug: toTextOrNull(raw.slug) };
+}
+
+function normalizeHeritageRecord(raw) {
+  const id = toNumberOrNull(raw?.id);
+  const title = toTextOrNull(raw?.title);
+  if (id === null || !title) return null;
+  return {
+    id,
+    districtId: toNumberOrNull(raw.district_id),
+    title,
+    summary: toTextOrNull(raw.summary),
+    details: toTextOrNull(raw.details),
+    primaryImageUrl: toTextOrNull(raw.primary_image_url),
+  };
+}
+
 /**
  * Validate and parse a positive integer heritage record ID.
  *
@@ -116,4 +167,94 @@ export async function fetchDivisions({ signal } = {}) {
     { signal }
   );
   return payload.data;
+}
+
+/**
+ * Fetch all districts from GET /api/districts and normalize fields for Destinations.
+ *
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<Array<object>>}
+ */
+export async function fetchDestinationDistricts({ signal } = {}) {
+  const payload = await requestEndpoint(
+    '/api/districts',
+    'districts',
+    Array.isArray,
+    { signal }
+  );
+  return payload.data.map(normalizeDistrict).filter(Boolean);
+}
+
+/**
+ * Fetch all divisions from GET /api/divisions and normalize fields for Destinations.
+ *
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<Array<object>>}
+ */
+export async function fetchDestinationDivisions({ signal } = {}) {
+  const payload = await requestEndpoint(
+    '/api/divisions',
+    'divisions',
+    Array.isArray,
+    { signal }
+  );
+  return payload.data.map(normalizeDivision).filter(Boolean);
+}
+
+/**
+ * Fetch all published heritage records across pages from GET /api/heritage
+ * using pagination metadata so records beyond the first page are not omitted.
+ *
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<Array<object>>}
+ */
+export async function fetchAllHeritageRecords({ signal } = {}) {
+  const allRecords = [];
+  const limit = 100;
+  let offset = 0;
+
+  while (true) {
+    const payload = await requestEndpoint(
+      `/api/heritage?limit=${limit}&offset=${offset}`,
+      'heritage records',
+      Array.isArray,
+      { signal }
+    );
+
+    const pageRecords = payload.data
+      .map(normalizeHeritageRecord)
+      .filter(Boolean);
+    allRecords.push(...pageRecords);
+
+    const total = toNumberOrNull(payload.pagination?.total);
+    const pageLimit = toNumberOrNull(payload.pagination?.limit) ?? limit;
+    const returnedCount = payload.data.length;
+
+    if (returnedCount === 0) break;
+    if (total !== null) {
+      if (offset + returnedCount >= total) break;
+    } else if (returnedCount < pageLimit) {
+      break;
+    }
+
+    offset += returnedCount;
+  }
+
+  return allRecords;
+}
+
+/**
+ * Filter normalized heritage records by numeric districtId.
+ *
+ * @param {Array<object>} records
+ * @param {string | number | null | undefined} districtId
+ * @returns {Array<object>}
+ */
+export function filterHeritageByDistrict(records, districtId) {
+  const targetId = toNumberOrNull(districtId);
+  if (targetId === null || !Array.isArray(records)) return [];
+  return records.filter((record) => record?.districtId === targetId);
 }

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   DestinationsHero.css
+   Editorial Frame Wrapper Composing DestinationsIntro
+   ========================================================================== */
+
+.dest-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--dest-space-10) var(--dest-space-6) var(--dest-space-8);
+  box-sizing: border-box;
+  overflow-x: clip;
+
+  background-color: transparent;
+  color: var(--dest-text-primary);
+  border-bottom: 1px solid var(--dest-border-hairline);
+}
+
+.dest-hero::before {
+  content: "";
+  position: absolute;
+  inset: var(--dest-space-3);
+  border: 1px solid var(--dest-border-hairline);
+  pointer-events: none;
+}
+
+.dest-hero > * {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--dest-container-max);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.dest-hero :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--dest-border-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 64rem) {
+  .dest-hero {
+    padding: var(--dest-space-8) var(--dest-space-5) var(--dest-space-6);
+  }
+
+  .dest-hero::before {
+    inset: var(--dest-space-2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .dest-hero {
+    padding: var(--dest-space-6) var(--dest-space-4) var(--dest-space-5);
+  }
+
+  .dest-hero::before {
+    inset: var(--dest-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-hero,
+  .dest-hero::before,
+  .dest-hero * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

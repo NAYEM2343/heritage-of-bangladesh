@@ -1,0 +1,98 @@
+/* ==========================================================================
+   DestinationsTheme.css
+   Single reconciliation point for Destinations Phase 1 design aliases.
+   ========================================================================== */
+
+:root {
+  /* Surfaces & Backgrounds */
+  --dest-bg-primary: var(--hb-bg-primary);
+  --dest-bg-secondary: var(--hb-bg-secondary);
+  --dest-bg-linen: var(--hb-bg-linen);
+  --dest-bg-brand: var(--hb-bg-brand);
+  --dest-bg-brand-hover: var(--hb-bg-brand-hover);
+
+  /* Typography Ink Hierarchy */
+  --dest-text-primary: var(--hb-text-primary);
+  --dest-text-secondary: var(--hb-text-secondary);
+  --dest-text-muted: var(--hb-text-muted);
+  --dest-text-disabled: var(--hb-text-disabled);
+  --dest-text-inverse: var(--hb-text-inverse);
+  --dest-text-inverse-muted: var(--hb-text-inverse-muted);
+
+  /* Archival Accents */
+  --dest-accent-terracotta: var(--hb-accent-terracotta);
+  --dest-accent-terracotta-hover: var(--hb-accent-terracotta-hover);
+  --dest-accent-gold: var(--hb-accent-gold);
+  --dest-accent-gold-tint: var(--hb-accent-gold-tint);
+
+  /* Hairlines & Focus Rings */
+  --dest-border-hairline: var(--hb-border-hairline);
+  --dest-border-dark: var(--hb-border-dark);
+  --dest-border-focus: var(--hb-border-focus);
+  --dest-border-focus-inverse: var(--hb-border-focus-inverse);
+
+  /* Typography Families (Latin & Bengali) */
+  --dest-font-display: var(--hb-font-display);
+  --dest-font-body: var(--hb-font-body);
+  --dest-font-mono: var(--hb-font-mono);
+  --dest-font-bn-display: var(--hb-font-bn-display);
+  --dest-font-bn-body: var(--hb-font-bn-body);
+
+  /* Typography Scale, Leading & Tracking */
+  --dest-text-h2: var(--hb-text-h2);
+  --dest-text-h3: var(--hb-text-h3);
+  --dest-text-body: var(--hb-text-body);
+  --dest-text-ui: var(--hb-text-ui);
+  --dest-text-eyebrow: var(--hb-text-eyebrow);
+  --dest-text-mono: var(--hb-text-mono);
+
+  --dest-leading-h2: var(--hb-leading-h2);
+  --dest-leading-h3: var(--hb-leading-h3);
+  --dest-leading-body: var(--hb-leading-body);
+  --dest-leading-ui: var(--hb-leading-ui);
+  --dest-leading-eyebrow: var(--hb-leading-eyebrow);
+  --dest-leading-mono: var(--hb-leading-mono);
+  --dest-leading-bn-body: var(--hb-leading-bn-body);
+  --dest-leading-bn-heading: var(--hb-leading-bn-heading);
+
+  --dest-tracking-h2: var(--hb-tracking-h2);
+  --dest-tracking-h3: var(--hb-tracking-h3);
+  --dest-tracking-ui: var(--hb-tracking-ui);
+  --dest-tracking-eyebrow: var(--hb-tracking-eyebrow);
+  --dest-tracking-mono: var(--hb-tracking-mono);
+
+  /* Spacing Scale */
+  --dest-space-1: var(--hb-space-1);
+  --dest-space-2: var(--hb-space-2);
+  --dest-space-3: var(--hb-space-3);
+  --dest-space-4: var(--hb-space-4);
+  --dest-space-5: var(--hb-space-5);
+  --dest-space-6: var(--hb-space-6);
+  --dest-space-8: var(--hb-space-8);
+  --dest-space-10: var(--hb-space-10);
+  --dest-space-12: var(--hb-space-12);
+  --dest-space-14: var(--hb-space-14);
+  --dest-space-16: var(--hb-space-16);
+  --dest-space-24: var(--hb-space-24);
+  --dest-space-36: var(--hb-space-36);
+
+  /* Motion */
+  --dest-duration-fast: var(--hb-duration-fast);
+  --dest-duration-editorial: var(--hb-duration-editorial);
+  --dest-ease-standard: var(--hb-ease-standard);
+
+  /* Layout Container Ceiling (literal fallback: no container token in tokens.css) */
+  --dest-container-max: 82rem;
+}
+
+.dest-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

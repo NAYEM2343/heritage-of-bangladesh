@@ -1,0 +1,331 @@
+/* ==========================================================================
+   DistrictSelector.css
+   Archival Gazetteer Index for All 64 Districts Grouped by Division
+   ========================================================================== */
+
+.dest-selector {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+  color: var(--dest-text-primary);
+}
+
+.dest-selector *,
+.dest-selector *::before,
+.dest-selector *::after {
+  box-sizing: border-box;
+}
+
+.dest-selector__title {
+  margin: 0 0 var(--dest-space-2);
+  font-family: var(--dest-font-display);
+  font-size: var(--dest-text-h2);
+  font-weight: 400;
+  line-height: var(--dest-leading-h2);
+  letter-spacing: var(--dest-tracking-h2);
+  color: var(--dest-text-primary);
+}
+
+.dest-selector__title:lang(bn) {
+  font-family: var(--dest-font-bn-display);
+  line-height: var(--dest-leading-bn-heading);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dest-selector__intro {
+  margin: 0 0 var(--dest-space-5);
+  padding-bottom: var(--dest-space-4);
+  font-family: var(--dest-font-body);
+  font-size: var(--dest-text-body);
+  line-height: var(--dest-leading-body);
+  color: var(--dest-text-secondary);
+  border-bottom: 1px solid var(--dest-border-hairline);
+}
+
+.dest-selector__intro:lang(bn) {
+  font-family: var(--dest-font-bn-body);
+  line-height: var(--dest-leading-bn-body);
+}
+
+.dest-selector__state {
+  margin: 0;
+  padding: var(--dest-space-5) var(--dest-space-4);
+  font-family: var(--dest-font-body);
+  font-size: var(--dest-text-body);
+  line-height: var(--dest-leading-body);
+  color: var(--dest-text-secondary);
+  background-color: var(--dest-bg-linen);
+  border: 1px solid var(--dest-border-hairline);
+}
+
+.dest-selector__state p {
+  margin: 0 0 var(--dest-space-3);
+}
+
+.dest-selector__retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dest-space-2) var(--dest-space-4);
+  font-family: var(--dest-font-mono);
+  font-size: var(--dest-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--dest-tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: var(--dest-leading-eyebrow);
+  color: var(--dest-text-inverse);
+  background-color: var(--dest-bg-brand);
+  border: 1px solid var(--dest-bg-brand);
+  cursor: pointer;
+  transition:
+    background-color var(--dest-duration-fast) var(--dest-ease-standard),
+    border-color var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-selector__retry:hover {
+  background-color: var(--dest-bg-brand-hover);
+  border-color: var(--dest-bg-brand-hover);
+}
+
+.dest-selector__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dest-space-2);
+  margin: 0 0 var(--dest-space-6);
+  padding: 0;
+}
+
+.dest-selector__filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: var(--dest-space-2) var(--dest-space-3);
+  font-family: var(--dest-font-mono);
+  font-size: var(--dest-text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--dest-tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: var(--dest-leading-eyebrow);
+  color: var(--dest-text-secondary);
+  background-color: var(--dest-bg-primary);
+  border: 1px solid var(--dest-border-hairline);
+  cursor: pointer;
+  overflow-wrap: break-word;
+  word-break: normal;
+  transition:
+    background-color var(--dest-duration-fast) var(--dest-ease-standard),
+    border-color var(--dest-duration-fast) var(--dest-ease-standard),
+    color var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-selector__filter:lang(bn) {
+  font-family: var(--dest-font-bn-body);
+  line-height: var(--dest-leading-bn-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dest-selector__filter:hover {
+  color: var(--dest-text-primary);
+  background-color: var(--dest-bg-linen);
+  border-color: var(--dest-accent-terracotta);
+}
+
+.dest-selector__filter[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--dest-text-inverse);
+  background-color: var(--dest-bg-brand);
+  border-color: var(--dest-bg-brand);
+}
+
+.dest-selector__group {
+  margin: 0 0 var(--dest-space-6);
+}
+
+.dest-selector__group:last-child {
+  margin-bottom: 0;
+}
+
+.dest-selector__group-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dest-space-2);
+  margin: 0 0 var(--dest-space-3);
+  padding-bottom: var(--dest-space-2);
+  font-family: var(--dest-font-mono);
+  font-size: var(--dest-text-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--dest-tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: var(--dest-leading-eyebrow);
+  color: var(--dest-accent-terracotta);
+  border-bottom: 1px solid var(--dest-border-hairline);
+}
+
+.dest-selector__group-title:lang(bn) {
+  font-family: var(--dest-font-bn-display);
+  line-height: var(--dest-leading-bn-heading);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dest-selector__group-count {
+  flex-shrink: 0;
+  font-weight: 500;
+  letter-spacing: var(--dest-tracking-mono);
+  color: var(--dest-text-muted);
+}
+
+.dest-selector__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: var(--dest-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dest-selector__list > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dest-selector__district {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dest-space-2);
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--dest-space-2) var(--dest-space-3);
+  text-align: left;
+  font-family: var(--dest-font-body);
+  font-size: var(--dest-text-ui);
+  line-height: var(--dest-leading-ui);
+  letter-spacing: var(--dest-tracking-ui);
+  color: var(--dest-text-primary);
+  background-color: var(--dest-bg-primary);
+  border: 1px solid var(--dest-border-hairline);
+  cursor: pointer;
+  transition:
+    background-color var(--dest-duration-fast) var(--dest-ease-standard),
+    border-color var(--dest-duration-fast) var(--dest-ease-standard),
+    color var(--dest-duration-fast) var(--dest-ease-standard),
+    box-shadow var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-selector__district:hover {
+  background-color: var(--dest-bg-linen);
+  border-color: var(--dest-accent-terracotta);
+}
+
+.dest-selector__district[aria-pressed="true"] {
+  background-color: var(--dest-accent-gold-tint);
+  border-color: var(--dest-accent-terracotta);
+  box-shadow: inset 3px 0 0 var(--dest-accent-terracotta);
+  color: var(--dest-text-primary);
+  font-weight: 700;
+}
+
+.dest-selector__district-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.dest-selector__district-name:lang(bn) {
+  font-family: var(--dest-font-bn-body);
+  line-height: var(--dest-leading-bn-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dest-selector__badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  height: 1.3rem;
+  padding: 0 var(--dest-space-1);
+  font-family: var(--dest-font-mono);
+  font-size: var(--dest-text-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--dest-leading-mono);
+  letter-spacing: var(--dest-tracking-mono);
+  color: var(--dest-accent-terracotta);
+  background-color: var(--dest-accent-gold-tint);
+  border: 1px solid var(--dest-border-hairline);
+  border-radius: 9999px;
+}
+
+.dest-selector__district[aria-pressed="true"] .dest-selector__badge {
+  color: var(--dest-text-inverse);
+  background-color: var(--dest-accent-terracotta);
+  border-color: var(--dest-accent-terracotta);
+}
+
+.dest-selector :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--dest-border-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 64rem) {
+  .dest-selector__list {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+}
+
+/* Wider mobile breakpoint: two columns where district names remain comfortably readable */
+@media (max-width: 40rem) {
+  .dest-selector__title {
+    font-size: var(--dest-text-h3);
+    line-height: var(--dest-leading-h3);
+    letter-spacing: var(--dest-tracking-h3);
+  }
+
+  .dest-selector__filters {
+    gap: var(--dest-space-1);
+    margin-bottom: var(--dest-space-5);
+  }
+
+  .dest-selector__filter {
+    padding: var(--dest-space-1) var(--dest-space-2);
+  }
+
+  .dest-selector__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--dest-space-2);
+  }
+}
+
+/* Narrow mobile breakpoint (<= 384px / 24rem, including 375px viewport): single-column list so long English & Bengali names have ample width */
+@media (max-width: 24rem) {
+  .dest-selector__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-selector,
+  .dest-selector__retry,
+  .dest-selector__filter,
+  .dest-selector__district,
+  .dest-selector * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

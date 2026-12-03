@@ -1,0 +1,80 @@
+/* ==========================================================================
+   DestinationsWorkspace.css
+   Two-Column Editorial Layout Shell (Selector + District Info Panel)
+   ========================================================================== */
+
+.dest-workspace {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 0.95fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: var(--dest-space-10);
+
+  width: 100%;
+  max-width: var(--dest-container-max);
+  margin-inline: auto;
+  padding: var(--dest-space-10) var(--dest-space-6) var(--dest-space-16);
+  box-sizing: border-box;
+  overflow-x: clip;
+
+  background-color: transparent;
+  color: var(--dest-text-primary);
+}
+
+.dest-workspace *,
+.dest-workspace *::before,
+.dest-workspace *::after {
+  box-sizing: border-box;
+}
+
+.dest-workspace > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dest-workspace > :nth-child(2) {
+  position: relative;
+}
+
+@media (min-width: 60.0625rem) {
+  .dest-workspace > :nth-child(2)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--dest-space-10) * -0.5);
+    width: 1px;
+    background-color: var(--dest-border-hairline);
+    pointer-events: none;
+  }
+}
+
+.dest-workspace :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--dest-border-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  .dest-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dest-space-8);
+    padding: var(--dest-space-8) var(--dest-space-5) var(--dest-space-12);
+  }
+}
+
+@media (max-width: 40rem) {
+  .dest-workspace {
+    gap: var(--dest-space-6);
+    padding: var(--dest-space-6) var(--dest-space-4) var(--dest-space-10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-workspace,
+  .dest-workspace * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
