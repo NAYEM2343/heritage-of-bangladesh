@@ -18,6 +18,8 @@ const MAPPING_NAME_KEY = 'DatabaseName';
 const VIEW_WIDTH = 600;
 const VIEW_PADDING = 12;
 const MAX_REPORTED_PROBLEMS = 5;
+const CLUSTER_THRESHOLD = 6.5;
+const PIN_HIT_RADIUS = 6.5;
 
 const assetUrl = (file) => `${import.meta.env.BASE_URL ?? '/'}geo/${file}`;
 
@@ -240,7 +242,80 @@ function buildGeometry(features) {
     };
   });
 
-  return { paths, project, viewBox: `0 0 ${VIEW_WIDTH} ${height.toFixed(2)}` };
+  return { paths, project, viewHeight: Number(height.toFixed(2)), viewBox: `0 0 ${VIEW_WIDTH} ${height.toFixed(2)}` };
+}
+
+/**
+ * Group projected pins into connected spatial clusters when pins lie closer
+ * than CLUSTER_THRESHOLD SVG units. Never alters true coordinates [cx, cy].
+ */
+function buildPinClusters(pins, viewHeight) {
+  const visited = new Array(pins.length).fill(false);
+  const clusters = [];
+
+  for (let i = 0; i < pins.length; i += 1) {
+    if (visited[i]) continue;
+    const queue = [pins[i]];
+    visited[i] = true;
+    const members = [];
+
+    while (queue.length > 0) {
+      const current = queue.shift();
+      members.push(current);
+      for (let j = 0; j < pins.length; j += 1) {
+        if (visited[j]) continue;
+        const dist = Math.hypot(current.cx - pins[j].cx, current.cy - pins[j].cy);
+        if (dist <= CLUSTER_THRESHOLD) {
+          visited[j] = true;
+          queue.push(pins[j]);
+        }
+      }
+    }
+
+    if (members.length === 1) {
+      clusters.push({
+        id: `pin-${members[0].destination.id}`,
+        isCluster: false,
+        anchorX: members[0].cx,
+        anchorY: members[0].cy,
+        radius: 0,
+        items: [{ ...members[0], dx: members[0].cx, dy: members[0].cy }],
+      });
+      continue;
+    }
+
+    const anchorX = members.reduce((sum, p) => sum + p.cx, 0) / members.length;
+    const anchorY = members.reduce((sum, p) => sum + p.cy, 0) / members.length;
+    const minSpacing = 15;
+    const radius = Math.max(18, (members.length * minSpacing) / (2 * Math.PI));
+
+    const sorted = [...members].sort((a, b) => {
+      const angA = Math.atan2(a.cy - anchorY, a.cx - anchorX);
+      const angB = Math.atan2(b.cy - anchorY, b.cx - anchorX);
+      if (Math.abs(angA - angB) > 0.001) return angA - angB;
+      return a.destination.id - b.destination.id;
+    });
+
+    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+    const items = sorted.map((pin, idx) => {
+      const angle = -Math.PI / 2 + (2 * Math.PI * idx) / sorted.length;
+      const dx = clamp(anchorX + radius * Math.cos(angle), 16, VIEW_WIDTH - 16);
+      const dy = clamp(anchorY + radius * Math.sin(angle), 16, viewHeight - 16);
+      return { ...pin, dx, dy };
+    });
+
+    const clusterId = `cluster-${items.map((p) => p.destination.id).sort((a, b) => a - b).join('-')}`;
+    clusters.push({
+      id: clusterId,
+      isCluster: true,
+      anchorX,
+      anchorY,
+      radius,
+      items,
+    });
+  }
+
+  return clusters;
 }
 
 /* ---------- Loading ---------- */
@@ -319,7 +394,7 @@ const DestinationPin = memo(function DestinationPin({
       onFocus={() => onFocusPin(destination.id)}
       onBlur={() => onFocusPin(null)}
     >
-      <circle className="ddm__pin-hit" cx={cx} cy={cy} r={9} />
+      <circle className="ddm__pin-hit" cx={cx} cy={cy} r={PIN_HIT_RADIUS} />
       {isSelected ? (
         <circle className="ddm__pin-ring" cx={cx} cy={cy} r={7.5} aria-hidden="true" />
       ) : null}
@@ -353,10 +428,14 @@ export default function DestinationsDistrictMap({
   const [focusedCode, setFocusedCode] = useState(null);
   const [hoveredDestId, setHoveredDestId] = useState(null);
   const [focusedDestId, setFocusedDestId] = useState(null);
+  const [hoveredClusterId, setHoveredClusterId] = useState(null);
+  const [pinnedClusterId, setPinnedClusterId] = useState(null);
 
   useEffect(() => {
     setHoveredDestId(null);
     setFocusedDestId(null);
+    setHoveredClusterId(null);
+    setPinnedClusterId(null);
   }, [selectedDistrictId]);
 
   useEffect(() => {
@@ -433,6 +512,19 @@ export default function DestinationsDistrictMap({
     return list;
   }, [geometry, destinations, selectedDistrictId, selectedDestinationId, hoveredDestId, focusedDestId]);
 
+  const pinClusters = useMemo(() => {
+    if (!geometry || mappablePins.length === 0) return [];
+    return buildPinClusters(mappablePins, geometry.viewHeight);
+  }, [geometry, mappablePins]);
+
+  const focusedClusterId = useMemo(() => {
+    if (focusedDestId === null || focusedDestId === undefined) return null;
+    const hit = pinClusters.find((c) => c.isCluster && c.items.some((p) => p.destination.id === focusedDestId));
+    return hit ? hit.id : null;
+  }, [pinClusters, focusedDestId]);
+
+  const expandedClusterId = hoveredClusterId ?? focusedClusterId ?? pinnedClusterId;
+
   if (state.status === 'loading') {
     return (
       <div className="ddm ddm__state" role="status">
@@ -450,11 +542,15 @@ export default function DestinationsDistrictMap({
     );
   }
 
-  const handleSelect = (record) => onDistrictSelect?.(record);
+  const handleSelect = (record) => {
+    setPinnedClusterId(null);
+    onDistrictSelect?.(record);
+  };
   const handlePinSelect = (destination) => onDestinationSelect?.(destination);
-  const captionCode = hoveredCode ?? focusedCode ?? selectedCode;
-  const captionDistrictName = captionCode ? mapping.get(captionCode)?.name ?? null : null;
+
   const selectedDistrictName = selectedCode ? mapping.get(selectedCode)?.name ?? null : null;
+  const previewCode = selectedCode ? null : hoveredCode ?? focusedCode;
+  const previewDistrictName = previewCode ? mapping.get(previewCode)?.name ?? null : null;
 
   const activePinId = hoveredDestId ?? focusedDestId ?? selectedDestinationId;
   const activePin = activePinId !== null && activePinId !== undefined
@@ -465,10 +561,17 @@ export default function DestinationsDistrictMap({
     ? selectedDistrictName
       ? `${activePin.name} — ${selectedDistrictName}`
       : activePin.name
-    : captionDistrictName || 'Select a district on the map';
+    : selectedDistrictName || previewDistrictName || 'Select a district on the map';
 
   const overlayCodes = [...new Set([selectedCode, focusedCode].filter(Boolean))];
   const overlayPaths = geometry.paths.filter((p) => overlayCodes.includes(p.code));
+
+  // Render expanded cluster last so fanned pins stay above neighboring markers.
+  const orderedClusters = [...pinClusters].sort((a, b) => {
+    const aExp = a.id === expandedClusterId ? 1 : 0;
+    const bExp = b.id === expandedClusterId ? 1 : 0;
+    return aExp - bExp;
+  });
 
   return (
     <figure className="ddm">
@@ -478,6 +581,12 @@ export default function DestinationsDistrictMap({
         role="group"
         aria-label="Map of the 64 districts of Bangladesh"
         preserveAspectRatio="xMidYMid meet"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && expandedClusterId) {
+            setPinnedClusterId(null);
+            setHoveredClusterId(null);
+          }
+        }}
       >
         <g className="ddm__districts">
           {geometry.paths.map((p) => (
@@ -505,24 +614,129 @@ export default function DestinationsDistrictMap({
           ))}
         </g>
 
-        {mappablePins.length > 0 ? (
+        {orderedClusters.length > 0 ? (
           <g
             className="ddm__pins"
             role="group"
             aria-label={`Tourism destination pins in ${selectedDistrictName || 'selected district'}`}
           >
-            {mappablePins.map(({ destination, cx, cy }) => (
-              <DestinationPin
-                key={destination.id}
-                destination={destination}
-                cx={cx}
-                cy={cy}
-                isSelected={destination.id === selectedDestinationId}
-                onSelect={handlePinSelect}
-                onHover={setHoveredDestId}
-                onFocusPin={setFocusedDestId}
-              />
-            ))}
+            {orderedClusters.map((cluster) => {
+              if (!cluster.isCluster) {
+                const pin = cluster.items[0];
+                return (
+                  <DestinationPin
+                    key={pin.destination.id}
+                    destination={pin.destination}
+                    cx={pin.cx}
+                    cy={pin.cy}
+                    isSelected={pin.destination.id === selectedDestinationId}
+                    onSelect={handlePinSelect}
+                    onHover={setHoveredDestId}
+                    onFocusPin={setFocusedDestId}
+                  />
+                );
+              }
+
+              const isExpanded = cluster.id === expandedClusterId;
+              const hasSelectedPin = cluster.items.some(
+                (p) => p.destination.id === selectedDestinationId
+              );
+
+              return (
+                <g
+                  key={cluster.id}
+                  className={`ddm__cluster${isExpanded ? ' ddm__cluster--expanded' : ''}`}
+                  onMouseEnter={() => setHoveredClusterId(cluster.id)}
+                  onMouseLeave={() => {
+                    setHoveredClusterId((prev) => (prev === cluster.id ? null : prev));
+                    setHoveredDestId(null);
+                  }}
+                >
+                  {isExpanded ? (
+                    <>
+                      <circle
+                        className="ddm__spider-backdrop"
+                        cx={cluster.anchorX}
+                        cy={cluster.anchorY}
+                        r={cluster.radius + 12}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setPinnedClusterId(null);
+                        }}
+                      />
+                      {cluster.items.map((pin) => (
+                        <g key={`anchor-${pin.destination.id}`} aria-hidden="true">
+                          <line
+                            className="ddm__pin-leader"
+                            x1={pin.cx}
+                            y1={pin.cy}
+                            x2={pin.dx}
+                            y2={pin.dy}
+                          />
+                          <circle className="ddm__pin-anchor" cx={pin.cx} cy={pin.cy} r={1.8} />
+                        </g>
+                      ))}
+                      {cluster.items.map((pin) => (
+                        <DestinationPin
+                          key={pin.destination.id}
+                          destination={pin.destination}
+                          cx={pin.dx}
+                          cy={pin.dy}
+                          isSelected={pin.destination.id === selectedDestinationId}
+                          onSelect={handlePinSelect}
+                          onHover={setHoveredDestId}
+                          onFocusPin={setFocusedDestId}
+                        />
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      {cluster.items.map((pin) => (
+                        <DestinationPin
+                          key={pin.destination.id}
+                          destination={pin.destination}
+                          cx={pin.cx}
+                          cy={pin.cy}
+                          isSelected={pin.destination.id === selectedDestinationId}
+                          onSelect={handlePinSelect}
+                          onHover={setHoveredDestId}
+                          onFocusPin={setFocusedDestId}
+                        />
+                      ))}
+                      <g
+                        className={`ddm__cluster-badge${hasSelectedPin ? ' ddm__cluster-badge--selected' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${cluster.items.length} nearby destinations in ${selectedDistrictName || 'district'}; activate to spread pins`}
+                        aria-expanded={false}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setPinnedClusterId(cluster.id);
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setPinnedClusterId(cluster.id);
+                          }
+                        }}
+                      >
+                        <circle cx={cluster.anchorX} cy={cluster.anchorY} r={8.5} />
+                        <text
+                          x={cluster.anchorX}
+                          y={cluster.anchorY}
+                          dominantBaseline="central"
+                          textAnchor="middle"
+                        >
+                          {cluster.items.length}
+                        </text>
+                        <title>{`${cluster.items.length} destinations — hover or click to spread`}</title>
+                      </g>
+                    </>
+                  )}
+                </g>
+              );
+            })}
           </g>
         ) : null}
       </svg>

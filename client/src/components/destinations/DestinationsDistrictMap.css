@@ -129,6 +129,64 @@
   pointer-events: none;
 }
 
+.ddm__spider-backdrop {
+  fill: color-mix(in srgb, var(--hb-bg-primary) 88%, transparent);
+  stroke: var(--hb-border-hairline);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ddm__pin-leader {
+  stroke: var(--hb-bg-brand);
+  stroke-width: 1;
+  stroke-opacity: 0.75;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ddm__pin-anchor {
+  fill: var(--hb-accent-terracotta);
+  stroke: var(--hb-bg-primary);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ddm__cluster-badge {
+  cursor: pointer;
+  outline: none;
+}
+
+.ddm__cluster-badge circle {
+  fill: var(--hb-bg-brand);
+  stroke: var(--hb-bg-primary);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.ddm__cluster-badge--selected circle {
+  fill: var(--hb-accent-gold);
+  stroke: var(--hb-bg-brand);
+}
+
+.ddm__cluster-badge text {
+  fill: var(--hb-text-inverse);
+  font-family: var(--hb-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.ddm__cluster-badge--selected text {
+  fill: var(--hb-text-primary);
+}
+
+.ddm__cluster-badge:focus-visible circle {
+  stroke: var(--hb-border-focus);
+  stroke-width: 2.5;
+}
+
 .ddm__caption {
   min-height: 1.75rem;
   margin-top: var(--ddm-space-2);
