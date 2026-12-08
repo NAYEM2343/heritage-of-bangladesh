@@ -6,6 +6,65 @@ const SORT_OPTIONS = {
   name_desc: 'td.name DESC, td.id DESC',
 };
 
+function toCoordinateNumber(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * Batch-load geographical_locations for a list of destinations without
+ * multiplying rows or distorting pagination counts.
+ *
+ * @param {Array<object>} destinations
+ * @returns {Promise<Array<object>>}
+ */
+async function attachLocations(destinations) {
+  if (!Array.isArray(destinations) || destinations.length === 0) {
+    return destinations;
+  }
+
+  const destinationIds = destinations.map((d) => d.id);
+  const [locationRows] = await pool.query(
+    `SELECT id, district_id, destination_id, title, location_type, description, latitude, longitude
+     FROM geographical_locations
+     WHERE destination_id IN (?)
+     ORDER BY id ASC`,
+    [destinationIds]
+  );
+
+  const locationsByDest = new Map();
+  for (const row of locationRows) {
+    const latitude = toCoordinateNumber(row.latitude);
+    const longitude = toCoordinateNumber(row.longitude);
+    const normalized = {
+      id: row.id,
+      district_id: row.district_id,
+      title: row.title,
+      location_type: row.location_type,
+      description: row.description ?? null,
+      latitude,
+      longitude,
+    };
+    if (!locationsByDest.has(row.destination_id)) {
+      locationsByDest.set(row.destination_id, []);
+    }
+    locationsByDest.get(row.destination_id).push(normalized);
+  }
+
+  for (const dest of destinations) {
+    const locations = locationsByDest.get(dest.id) || [];
+    const primary = locations.find(
+      (loc) => loc.latitude !== null && loc.longitude !== null
+    );
+    dest.locations = locations;
+    dest.latitude = primary ? primary.latitude : null;
+    dest.longitude = primary ? primary.longitude : null;
+  }
+
+  return destinations;
+}
+
 /**
  * List destination categories along with published destination counts.
  */
@@ -88,6 +147,7 @@ async function listPublishedDestinations({
     [...params, Number(limit), Number(offset)]
   );
 
+  await attachLocations(rows);
   return { destinations: rows, total };
 }
 
@@ -122,6 +182,7 @@ async function getPublishedDestinationById(id) {
   );
   destination.primary_image_url = images.length ? images[0].image_url : null;
   destination.images = images;
+  await attachLocations([destination]);
   return destination;
 }
 

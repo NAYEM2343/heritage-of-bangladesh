@@ -240,7 +240,7 @@ function buildGeometry(features) {
     };
   });
 
-  return { paths, viewBox: `0 0 ${VIEW_WIDTH} ${height.toFixed(2)}` };
+  return { paths, project, viewBox: `0 0 ${VIEW_WIDTH} ${height.toFixed(2)}` };
 }
 
 /* ---------- Loading ---------- */
@@ -287,9 +287,59 @@ const District = memo(function District({
   );
 });
 
+const DestinationPin = memo(function DestinationPin({
+  destination,
+  cx,
+  cy,
+  isSelected,
+  onSelect,
+  onHover,
+  onFocusPin,
+}) {
+  return (
+    <g
+      className={`ddm__pin-group${isSelected ? ' ddm__pin-group--selected' : ''}`}
+      role="button"
+      tabIndex={0}
+      aria-label={destination.name}
+      aria-pressed={isSelected}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect(destination);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.stopPropagation();
+          onSelect(destination);
+        }
+      }}
+      onMouseEnter={() => onHover(destination.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onFocusPin(destination.id)}
+      onBlur={() => onFocusPin(null)}
+    >
+      <circle className="ddm__pin-hit" cx={cx} cy={cy} r={9} />
+      {isSelected ? (
+        <circle className="ddm__pin-ring" cx={cx} cy={cy} r={7.5} aria-hidden="true" />
+      ) : null}
+      <circle
+        className={`ddm__pin${isSelected ? ' ddm__pin--selected' : ''}`}
+        cx={cx}
+        cy={cy}
+        r={isSelected ? 5 : 3.8}
+      />
+      <title>{destination.name}</title>
+    </g>
+  );
+});
+
 export default function DestinationsDistrictMap({
   selectedDistrictId = null,
   onDistrictSelect,
+  destinations = [],
+  selectedDestinationId = null,
+  onDestinationSelect,
   geojsonUrl = assetUrl('bangladesh-districts.geojson'),
   mappingUrl = assetUrl('district-mapping.json'),
 }) {
@@ -301,6 +351,13 @@ export default function DestinationsDistrictMap({
   });
   const [hoveredCode, setHoveredCode] = useState(null);
   const [focusedCode, setFocusedCode] = useState(null);
+  const [hoveredDestId, setHoveredDestId] = useState(null);
+  const [focusedDestId, setFocusedDestId] = useState(null);
+
+  useEffect(() => {
+    setHoveredDestId(null);
+    setFocusedDestId(null);
+  }, [selectedDistrictId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -344,6 +401,38 @@ export default function DestinationsDistrictMap({
     return null;
   }, [mapping, selectedDistrictId]);
 
+  const mappablePins = useMemo(() => {
+    if (!geometry || selectedDistrictId === null || selectedDistrictId === undefined) return [];
+    const targetDistrictId = Number(selectedDistrictId);
+    const list = [];
+    for (const d of destinations) {
+      if (d?.districtId !== undefined && d?.districtId !== null && Number(d.districtId) !== targetDistrictId) {
+        continue;
+      }
+      if (
+        typeof d?.latitude !== 'number' ||
+        !Number.isFinite(d.latitude) ||
+        typeof d?.longitude !== 'number' ||
+        !Number.isFinite(d.longitude)
+      ) {
+        continue;
+      }
+      const [cx, cy] = geometry.project([d.longitude, d.latitude]);
+      if (Number.isFinite(cx) && Number.isFinite(cy)) {
+        list.push({ destination: d, cx, cy });
+      }
+    }
+    const activeId = hoveredDestId ?? focusedDestId ?? selectedDestinationId;
+    if (activeId !== null && activeId !== undefined) {
+      list.sort((a, b) => {
+        const aActive = a.destination.id === activeId ? 1 : 0;
+        const bActive = b.destination.id === activeId ? 1 : 0;
+        return aActive - bActive;
+      });
+    }
+    return list;
+  }, [geometry, destinations, selectedDistrictId, selectedDestinationId, hoveredDestId, focusedDestId]);
+
   if (state.status === 'loading') {
     return (
       <div className="ddm ddm__state" role="status">
@@ -362,8 +451,22 @@ export default function DestinationsDistrictMap({
   }
 
   const handleSelect = (record) => onDistrictSelect?.(record);
+  const handlePinSelect = (destination) => onDestinationSelect?.(destination);
   const captionCode = hoveredCode ?? focusedCode ?? selectedCode;
-  const captionName = captionCode ? mapping.get(captionCode)?.name ?? null : null;
+  const captionDistrictName = captionCode ? mapping.get(captionCode)?.name ?? null : null;
+  const selectedDistrictName = selectedCode ? mapping.get(selectedCode)?.name ?? null : null;
+
+  const activePinId = hoveredDestId ?? focusedDestId ?? selectedDestinationId;
+  const activePin = activePinId !== null && activePinId !== undefined
+    ? mappablePins.find((p) => p.destination.id === activePinId)?.destination ?? null
+    : null;
+
+  const captionText = activePin
+    ? selectedDistrictName
+      ? `${activePin.name} — ${selectedDistrictName}`
+      : activePin.name
+    : captionDistrictName || 'Select a district on the map';
+
   const overlayCodes = [...new Set([selectedCode, focusedCode].filter(Boolean))];
   const overlayPaths = geometry.paths.filter((p) => overlayCodes.includes(p.code));
 
@@ -401,11 +504,39 @@ export default function DestinationsDistrictMap({
             />
           ))}
         </g>
+
+        {mappablePins.length > 0 ? (
+          <g
+            className="ddm__pins"
+            role="group"
+            aria-label={`Tourism destination pins in ${selectedDistrictName || 'selected district'}`}
+          >
+            {mappablePins.map(({ destination, cx, cy }) => (
+              <DestinationPin
+                key={destination.id}
+                destination={destination}
+                cx={cx}
+                cy={cy}
+                isSelected={destination.id === selectedDestinationId}
+                onSelect={handlePinSelect}
+                onHover={setHoveredDestId}
+                onFocusPin={setFocusedDestId}
+              />
+            ))}
+          </g>
+        ) : null}
       </svg>
 
       <figcaption className="ddm__caption" aria-live="polite">
-        {captionName || 'Select a district on the map'}
+        {captionText}
       </figcaption>
+      {selectedDistrictName && mappablePins.length > 0 ? (
+        <p className="ddm__notice">
+          {mappablePins.length}{' '}
+          {mappablePins.length === 1 ? 'verified destination pin' : 'verified destination pins'} in{' '}
+          {selectedDistrictName}
+        </p>
+      ) : null}
     </figure>
   );
 }

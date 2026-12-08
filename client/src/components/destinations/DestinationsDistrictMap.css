@@ -81,6 +81,54 @@
   stroke-dasharray: 5 3;
 }
 
+/* Destination Pins */
+.ddm__pin-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.ddm__pin-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.ddm__pin {
+  fill: var(--hb-bg-brand);
+  stroke: var(--hb-bg-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 120ms ease,
+    transform 120ms ease;
+}
+
+.ddm__pin-group:hover .ddm__pin,
+.ddm__pin-group:focus-visible .ddm__pin {
+  fill: var(--hb-accent-terracotta-hover);
+  stroke: var(--hb-accent-gold);
+  stroke-width: 2.25;
+}
+
+.ddm__pin-group:focus-visible .ddm__pin-ring {
+  stroke: var(--hb-border-focus);
+}
+
+.ddm__pin--selected,
+.ddm__pin-group:hover .ddm__pin--selected {
+  fill: var(--hb-accent-gold);
+  stroke: var(--hb-bg-brand);
+  stroke-width: 2;
+}
+
+.ddm__pin-ring {
+  fill: none;
+  stroke: var(--hb-bg-brand);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
 .ddm__caption {
   min-height: 1.75rem;
   margin-top: var(--ddm-space-2);

@@ -4,6 +4,7 @@ import DestinationsDistrictMap from '../components/destinations/DestinationsDist
 import DestinationsWorkspace from '../components/destinations/DestinationsWorkspace';
 import DistrictInfoPanel from '../components/destinations/DistrictInfoPanel';
 import useDestinationsData from '../components/destinations/useDestinationsData';
+import useDistrictDestinations from '../components/destinations/useDistrictDestinations';
 import { filterHeritageByDistrict } from '../services/heritageService';
 import '../components/destinations/DestinationsTheme.css';
 import './DestinationsPage.css';
@@ -12,6 +13,14 @@ export default function DestinationsPage() {
   const { districts, heritage, reloadHeritage } = useDestinationsData();
   const [selectedId, setSelectedId] = useState(null);
   const [selectedMapRecord, setSelectedMapRecord] = useState(null);
+  const [selectedDestinationId, setSelectedDestinationId] = useState(null);
+
+  const {
+    destinationsState,
+    destinationDetailState,
+    reloadDestinations,
+    reloadDestinationDetail,
+  } = useDistrictDestinations(selectedId, selectedDestinationId);
 
   const selectedDistrict = useMemo(() => {
     if (selectedId === null || selectedId === undefined) return null;
@@ -36,6 +45,15 @@ export default function DestinationsPage() {
   const handleMapDistrictSelect = useCallback((record) => {
     setSelectedId(record?.id ?? null);
     setSelectedMapRecord(record ?? null);
+    setSelectedDestinationId(null);
+  }, []);
+
+  const handleDestinationSelect = useCallback((destination) => {
+    setSelectedDestinationId(destination?.id ?? null);
+  }, []);
+
+  const handleClearDestinationSelect = useCallback(() => {
+    setSelectedDestinationId(null);
   }, []);
 
   return (
@@ -46,6 +64,9 @@ export default function DestinationsPage() {
           <DestinationsDistrictMap
             selectedDistrictId={selectedId}
             onDistrictSelect={handleMapDistrictSelect}
+            destinations={destinationsState.items}
+            selectedDestinationId={selectedDestinationId}
+            onDestinationSelect={handleDestinationSelect}
           />
         </section>
         <DistrictInfoPanel
@@ -54,6 +75,13 @@ export default function DestinationsPage() {
           heritageStatus={heritage.status}
           heritageError={heritage.error}
           onRetryHeritage={reloadHeritage}
+          destinationsState={destinationsState}
+          destinationDetailState={destinationDetailState}
+          selectedDestinationId={selectedDestinationId}
+          onSelectDestination={handleDestinationSelect}
+          onClearDestinationSelect={handleClearDestinationSelect}
+          onRetryDestinations={reloadDestinations}
+          onRetryDestinationDetail={reloadDestinationDetail}
         />
       </DestinationsWorkspace>
     </>

@@ -1,11 +1,26 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, X } from 'lucide-react';
 import './DistrictInfoPanel.css';
 
+function formatCoordinate(lat, lon) {
+  if (typeof lat !== 'number' || typeof lon !== 'number') return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  return `${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E`;
+}
+
+function formatLocationType(type) {
+  if (!type) return null;
+  return type
+    .toLowerCase()
+    .split('_')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
 /**
- * Shows the selected district and its published heritage records.
- * Heritage images are intentionally not rendered in Phase 1: the referenced
- * files are not yet present in client/public/images/heritage.
+ * Shows the selected district's tourism destinations (synced with map pins)
+ * and its published heritage records in clearly separated sections.
  */
 export default function DistrictInfoPanel({
   district,
@@ -13,7 +28,30 @@ export default function DistrictInfoPanel({
   heritageStatus,
   heritageError,
   onRetryHeritage,
+  destinationsState = { status: 'idle', items: [], error: null },
+  destinationDetailState = { status: 'idle', record: null, error: null },
+  selectedDestinationId = null,
+  onSelectDestination,
+  onClearDestinationSelect,
+  onRetryDestinations,
+  onRetryDestinationDetail,
 }) {
+  const [failedImages, setFailedImages] = useState(() => new Set());
+
+  useEffect(() => {
+    setFailedImages(new Set());
+  }, [district?.id]);
+
+  const markImageFailed = (url) => {
+    if (!url) return;
+    setFailedImages((prev) => {
+      if (prev.has(url)) return prev;
+      const next = new Set(prev);
+      next.add(url);
+      return next;
+    });
+  };
+
   let content;
 
   if (!district) {
@@ -23,6 +61,202 @@ export default function DistrictInfoPanel({
       </p>
     );
   } else {
+    const destinationsList = destinationsState.items || [];
+    const listPreview =
+      selectedDestinationId !== null && selectedDestinationId !== undefined
+        ? destinationsList.find((item) => item.id === selectedDestinationId) ?? null
+        : null;
+    const activeDestination =
+      destinationDetailState.record?.id === selectedDestinationId
+        ? destinationDetailState.record
+        : listPreview;
+
+    let destinationsSection;
+    if (destinationsState.status === 'loading') {
+      destinationsSection = (
+        <p className="dest-panel__state" role="status">
+          Loading tourism destinations…
+        </p>
+      );
+    } else if (destinationsState.status === 'error') {
+      destinationsSection = (
+        <div className="dest-panel__state" role="alert">
+          <p>{destinationsState.error || 'Tourism destinations could not be loaded.'}</p>
+          {onRetryDestinations ? (
+            <button type="button" className="dest-panel__retry" onClick={onRetryDestinations}>
+              Try again
+            </button>
+          ) : null}
+        </div>
+      );
+    } else if (destinationsList.length === 0) {
+      destinationsSection = (
+        <p className="dest-panel__state">
+          No published tourism destinations are available for this district yet.
+        </p>
+      );
+    } else {
+      const selectedCoord = activeDestination
+        ? formatCoordinate(activeDestination.latitude, activeDestination.longitude)
+        : null;
+      const selectedImage =
+        activeDestination?.primaryImageUrl && !failedImages.has(activeDestination.primaryImageUrl)
+          ? activeDestination.primaryImageUrl
+          : null;
+      const primaryLocation = activeDestination?.locations?.[0] ?? null;
+      const locationTypeLabel = formatLocationType(primaryLocation?.locationType);
+
+      destinationsSection = (
+        <>
+          {selectedDestinationId !== null && selectedDestinationId !== undefined ? (
+            <div className="dest-panel__selected-dest" aria-live="polite">
+              <div className="dest-panel__selected-head">
+                <span className="dest-panel__dest-eyebrow">
+                  {activeDestination?.categoryName || 'Selected destination'}
+                </span>
+                {onClearDestinationSelect ? (
+                  <button
+                    type="button"
+                    className="dest-panel__clear-btn"
+                    onClick={onClearDestinationSelect}
+                  >
+                    <X aria-hidden="true" size={14} />
+                    Clear selection
+                  </button>
+                ) : null}
+              </div>
+
+              {destinationDetailState.status === 'error' && !activeDestination ? (
+                <div className="dest-panel__state" role="alert">
+                  <p>{destinationDetailState.error || 'Destination details could not be loaded.'}</p>
+                  {onRetryDestinationDetail ? (
+                    <button
+                      type="button"
+                      className="dest-panel__retry"
+                      onClick={onRetryDestinationDetail}
+                    >
+                      Try again
+                    </button>
+                  ) : null}
+                </div>
+              ) : activeDestination ? (
+                <>
+                  <h4 className="dest-panel__selected-title">{activeDestination.name}</h4>
+                  {selectedImage ? (
+                    <div className="dest-panel__dest-media">
+                      <img
+                        src={selectedImage}
+                        alt={activeDestination.name}
+                        className="dest-panel__dest-img"
+                        loading="lazy"
+                        onError={() => markImageFailed(selectedImage)}
+                      />
+                    </div>
+                  ) : null}
+                  {activeDestination.description ? (
+                    <p className="dest-panel__dest-desc">{activeDestination.description}</p>
+                  ) : null}
+                  <dl className="dest-panel__dest-meta">
+                    {locationTypeLabel ? (
+                      <div className="dest-panel__meta-row">
+                        <dt>Location type</dt>
+                        <dd>{locationTypeLabel}</dd>
+                      </div>
+                    ) : null}
+                    {selectedCoord ? (
+                      <div className="dest-panel__meta-row">
+                        <dt>Coordinates</dt>
+                        <dd>{selectedCoord}</dd>
+                      </div>
+                    ) : null}
+                    {activeDestination.bestSeason ? (
+                      <div className="dest-panel__meta-row">
+                        <dt>Best season</dt>
+                        <dd>{activeDestination.bestSeason}</dd>
+                      </div>
+                    ) : null}
+                    {activeDestination.entryInfo ? (
+                      <div className="dest-panel__meta-row">
+                        <dt>Visitor info</dt>
+                        <dd>{activeDestination.entryInfo}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  {destinationDetailState.status === 'loading' ? (
+                    <p className="dest-panel__loading-note" role="status">
+                      Loading full destination details…
+                    </p>
+                  ) : null}
+                  {destinationDetailState.status === 'error' ? (
+                    <p className="dest-panel__loading-note" role="alert">
+                      Showing summary data ({destinationDetailState.error})
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
+            </div>
+          ) : null}
+
+          <ul className="dest-panel__destinations">
+            {destinationsList.map((dest) => {
+              const isSelected = dest.id === selectedDestinationId;
+              const coordLabel = formatCoordinate(dest.latitude, dest.longitude);
+              const thumbUrl =
+                dest.primaryImageUrl && !failedImages.has(dest.primaryImageUrl)
+                  ? dest.primaryImageUrl
+                  : null;
+
+              return (
+                <li
+                  key={dest.id}
+                  className={`dest-panel__destination${isSelected ? ' dest-panel__destination--selected' : ''}`}
+                >
+                  <div className="dest-panel__destination-row">
+                    {thumbUrl ? (
+                      <img
+                        src={thumbUrl}
+                        alt={dest.name}
+                        className="dest-panel__dest-thumb"
+                        loading="lazy"
+                        onError={() => markImageFailed(thumbUrl)}
+                      />
+                    ) : null}
+                    <div className="dest-panel__destination-body">
+                      {dest.categoryName ? (
+                        <span className="dest-panel__dest-category">{dest.categoryName}</span>
+                      ) : null}
+                      <h4 className="dest-panel__record-title">{dest.name}</h4>
+                      {dest.description ? (
+                        <p className="dest-panel__record-summary">{dest.description}</p>
+                      ) : null}
+                      <div className="dest-panel__dest-footer">
+                        {coordLabel ? (
+                          <span className="dest-panel__dest-coords">
+                            <MapPin aria-hidden="true" size={13} />
+                            {coordLabel}
+                          </span>
+                        ) : null}
+                        {onSelectDestination ? (
+                          <button
+                            type="button"
+                            className="dest-panel__pin-btn"
+                            aria-pressed={isSelected}
+                            onClick={() => onSelectDestination(dest)}
+                          >
+                            {isSelected ? 'Selected on map' : 'Inspect pin'}
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      );
+    }
+
     let heritage;
     if (heritageStatus === 'loading') {
       heritage = (
@@ -65,6 +299,11 @@ export default function DistrictInfoPanel({
       );
     }
 
+    const destCountSuffix =
+      destinationsState.status === 'ready' ? ` (${destinationsList.length})` : '';
+    const heritageCountSuffix =
+      heritageStatus === 'ready' ? ` (${records.length})` : '';
+
     content = (
       <>
         <h2 id="dest-panel-title" className="dest-panel__title">
@@ -76,14 +315,20 @@ export default function DistrictInfoPanel({
         {district.overview ? (
           <p className="dest-panel__overview">{district.overview}</p>
         ) : null}
-        <h3 className="dest-panel__subtitle">Heritage records</h3>
-        {heritage}
-        <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
-          Tourism destinations
-        </h3>
-        <p className="dest-panel__state">
-          No tourism destinations with verified map coordinates are available for this district yet.
-        </p>
+
+        <section className="dest-panel__section" aria-label="Tourism destinations">
+          <h3 className="dest-panel__subtitle dest-panel__subtitle--brand">
+            Tourism destinations{destCountSuffix}
+          </h3>
+          {destinationsSection}
+        </section>
+
+        <section className="dest-panel__section" aria-label="Heritage records">
+          <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
+            Heritage records{heritageCountSuffix}
+          </h3>
+          {heritage}
+        </section>
       </>
     );
   }

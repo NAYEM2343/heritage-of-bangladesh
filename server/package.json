@@ -11,6 +11,7 @@
     "dev": "nodemon src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "seed:heritage": "node src/scripts/seedDemoHeritage.js",
+    "db:migrate": "node src/scripts/runMigrations.js",
     "test": "echo \"No tests configured yet\""
   },
   "keywords": [],
