@@ -1,0 +1,450 @@
+﻿[
+    {
+        "GeoJSONName":  "Barguna",
+        "GeoJSONCode":  "BGD.001.001",
+        "DatabaseID":  47,
+        "DatabaseName":  "Barguna",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Barishal",
+        "GeoJSONCode":  "BGD.001.002",
+        "DatabaseID":  48,
+        "DatabaseName":  "Barishal",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Bhola",
+        "GeoJSONCode":  "BGD.001.003",
+        "DatabaseID":  49,
+        "DatabaseName":  "Bhola",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Jhalokati",
+        "GeoJSONCode":  "BGD.001.004",
+        "DatabaseID":  50,
+        "DatabaseName":  "Jhalokathi",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Patuakhali",
+        "GeoJSONCode":  "BGD.001.005",
+        "DatabaseID":  51,
+        "DatabaseName":  "Patuakhali",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Pirojpur",
+        "GeoJSONCode":  "BGD.001.006",
+        "DatabaseID":  52,
+        "DatabaseName":  "Pirojpur",
+        "GeoDivision":  "Barishal"
+    },
+    {
+        "GeoJSONName":  "Bandarban",
+        "GeoJSONCode":  "BGD.002.001",
+        "DatabaseID":  14,
+        "DatabaseName":  "Bandarban",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Brahmanbaria",
+        "GeoJSONCode":  "BGD.002.002",
+        "DatabaseID":  15,
+        "DatabaseName":  "Brahmanbaria",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Chandpur",
+        "GeoJSONCode":  "BGD.002.003",
+        "DatabaseID":  16,
+        "DatabaseName":  "Chandpur",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Chattogram",
+        "GeoJSONCode":  "BGD.002.004",
+        "DatabaseID":  17,
+        "DatabaseName":  "Chattogram",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Cumilla",
+        "GeoJSONCode":  "BGD.002.005",
+        "DatabaseID":  18,
+        "DatabaseName":  "Cumilla",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Cox\u0027s Bazar",
+        "GeoJSONCode":  "BGD.002.006",
+        "DatabaseID":  19,
+        "DatabaseName":  "Cox\u0027s Bazar",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Feni",
+        "GeoJSONCode":  "BGD.002.007",
+        "DatabaseID":  20,
+        "DatabaseName":  "Feni",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Khagrachhari",
+        "GeoJSONCode":  "BGD.002.008",
+        "DatabaseID":  21,
+        "DatabaseName":  "Khagrachhari",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Lakshmipur",
+        "GeoJSONCode":  "BGD.002.009",
+        "DatabaseID":  22,
+        "DatabaseName":  "Lakshmipur",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Noakhali",
+        "GeoJSONCode":  "BGD.002.010",
+        "DatabaseID":  23,
+        "DatabaseName":  "Noakhali",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Rangamati",
+        "GeoJSONCode":  "BGD.002.011",
+        "DatabaseID":  24,
+        "DatabaseName":  "Rangamati",
+        "GeoDivision":  "Chattogram"
+    },
+    {
+        "GeoJSONName":  "Dhaka",
+        "GeoJSONCode":  "BGD.003.001",
+        "DatabaseID":  1,
+        "DatabaseName":  "Dhaka",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Faridpur",
+        "GeoJSONCode":  "BGD.003.002",
+        "DatabaseID":  2,
+        "DatabaseName":  "Faridpur",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Gazipur",
+        "GeoJSONCode":  "BGD.003.003",
+        "DatabaseID":  3,
+        "DatabaseName":  "Gazipur",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Gopalganj",
+        "GeoJSONCode":  "BGD.003.004",
+        "DatabaseID":  4,
+        "DatabaseName":  "Gopalganj",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Kishoreganj",
+        "GeoJSONCode":  "BGD.003.005",
+        "DatabaseID":  5,
+        "DatabaseName":  "Kishoreganj",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Madaripur",
+        "GeoJSONCode":  "BGD.003.006",
+        "DatabaseID":  6,
+        "DatabaseName":  "Madaripur",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Manikganj",
+        "GeoJSONCode":  "BGD.003.007",
+        "DatabaseID":  7,
+        "DatabaseName":  "Manikganj",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Munshiganj",
+        "GeoJSONCode":  "BGD.003.008",
+        "DatabaseID":  8,
+        "DatabaseName":  "Munshiganj",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Narayanganj",
+        "GeoJSONCode":  "BGD.003.009",
+        "DatabaseID":  9,
+        "DatabaseName":  "Narayanganj",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Narsingdi",
+        "GeoJSONCode":  "BGD.003.010",
+        "DatabaseID":  10,
+        "DatabaseName":  "Narsingdi",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Rajbari",
+        "GeoJSONCode":  "BGD.003.011",
+        "DatabaseID":  11,
+        "DatabaseName":  "Rajbari",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Shariatpur",
+        "GeoJSONCode":  "BGD.003.012",
+        "DatabaseID":  12,
+        "DatabaseName":  "Shariatpur",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Tangail",
+        "GeoJSONCode":  "BGD.003.013",
+        "DatabaseID":  13,
+        "DatabaseName":  "Tangail",
+        "GeoDivision":  "Dhaka"
+    },
+    {
+        "GeoJSONName":  "Bagerhat",
+        "GeoJSONCode":  "BGD.004.001",
+        "DatabaseID":  33,
+        "DatabaseName":  "Bagerhat",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Chuadanga",
+        "GeoJSONCode":  "BGD.004.002",
+        "DatabaseID":  34,
+        "DatabaseName":  "Chuadanga",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Jashore",
+        "GeoJSONCode":  "BGD.004.003",
+        "DatabaseID":  35,
+        "DatabaseName":  "Jashore",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Jhenaidah",
+        "GeoJSONCode":  "BGD.004.004",
+        "DatabaseID":  36,
+        "DatabaseName":  "Jhenaidah",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Khulna",
+        "GeoJSONCode":  "BGD.004.005",
+        "DatabaseID":  37,
+        "DatabaseName":  "Khulna",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Kushtia",
+        "GeoJSONCode":  "BGD.004.006",
+        "DatabaseID":  38,
+        "DatabaseName":  "Kushtia",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Magura",
+        "GeoJSONCode":  "BGD.004.007",
+        "DatabaseID":  39,
+        "DatabaseName":  "Magura",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Meherpur",
+        "GeoJSONCode":  "BGD.004.008",
+        "DatabaseID":  40,
+        "DatabaseName":  "Meherpur",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Narail",
+        "GeoJSONCode":  "BGD.004.009",
+        "DatabaseID":  41,
+        "DatabaseName":  "Narail",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Satkhira",
+        "GeoJSONCode":  "BGD.004.010",
+        "DatabaseID":  42,
+        "DatabaseName":  "Satkhira",
+        "GeoDivision":  "Khulna"
+    },
+    {
+        "GeoJSONName":  "Jamalpur",
+        "GeoJSONCode":  "BGD.005.001",
+        "DatabaseID":  61,
+        "DatabaseName":  "Jamalpur",
+        "GeoDivision":  "Mymensingh"
+    },
+    {
+        "GeoJSONName":  "Mymensingh",
+        "GeoJSONCode":  "BGD.005.002",
+        "DatabaseID":  62,
+        "DatabaseName":  "Mymensingh",
+        "GeoDivision":  "Mymensingh"
+    },
+    {
+        "GeoJSONName":  "Netrakona",
+        "GeoJSONCode":  "BGD.005.003",
+        "DatabaseID":  63,
+        "DatabaseName":  "Netrokona",
+        "GeoDivision":  "Mymensingh"
+    },
+    {
+        "GeoJSONName":  "Sherpur",
+        "GeoJSONCode":  "BGD.005.004",
+        "DatabaseID":  64,
+        "DatabaseName":  "Sherpur",
+        "GeoDivision":  "Mymensingh"
+    },
+    {
+        "GeoJSONName":  "Bogura",
+        "GeoJSONCode":  "BGD.006.001",
+        "DatabaseID":  25,
+        "DatabaseName":  "Bogura",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Joypurhat",
+        "GeoJSONCode":  "BGD.006.002",
+        "DatabaseID":  27,
+        "DatabaseName":  "Joypurhat",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Naogaon",
+        "GeoJSONCode":  "BGD.006.003",
+        "DatabaseID":  28,
+        "DatabaseName":  "Naogaon",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Natore",
+        "GeoJSONCode":  "BGD.006.004",
+        "DatabaseID":  29,
+        "DatabaseName":  "Natore",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Chapainababganj",
+        "GeoJSONCode":  "BGD.006.005",
+        "DatabaseID":  26,
+        "DatabaseName":  "Chapainawabganj",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Pabna",
+        "GeoJSONCode":  "BGD.006.006",
+        "DatabaseID":  30,
+        "DatabaseName":  "Pabna",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Rajshahi",
+        "GeoJSONCode":  "BGD.006.007",
+        "DatabaseID":  31,
+        "DatabaseName":  "Rajshahi",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Sirajganj",
+        "GeoJSONCode":  "BGD.006.008",
+        "DatabaseID":  32,
+        "DatabaseName":  "Sirajganj",
+        "GeoDivision":  "Rajshahi"
+    },
+    {
+        "GeoJSONName":  "Dinajpur",
+        "GeoJSONCode":  "BGD.007.001",
+        "DatabaseID":  53,
+        "DatabaseName":  "Dinajpur",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Gaibandha",
+        "GeoJSONCode":  "BGD.007.002",
+        "DatabaseID":  54,
+        "DatabaseName":  "Gaibandha",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Kurigram",
+        "GeoJSONCode":  "BGD.007.003",
+        "DatabaseID":  55,
+        "DatabaseName":  "Kurigram",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Lalmonirhat",
+        "GeoJSONCode":  "BGD.007.004",
+        "DatabaseID":  56,
+        "DatabaseName":  "Lalmonirhat",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Nilphamari",
+        "GeoJSONCode":  "BGD.007.005",
+        "DatabaseID":  57,
+        "DatabaseName":  "Nilphamari",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Panchagarh",
+        "GeoJSONCode":  "BGD.007.006",
+        "DatabaseID":  58,
+        "DatabaseName":  "Panchagarh",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Rangpur",
+        "GeoJSONCode":  "BGD.007.007",
+        "DatabaseID":  59,
+        "DatabaseName":  "Rangpur",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Thakurgaon",
+        "GeoJSONCode":  "BGD.007.008",
+        "DatabaseID":  60,
+        "DatabaseName":  "Thakurgaon",
+        "GeoDivision":  "Rangpur"
+    },
+    {
+        "GeoJSONName":  "Habiganj",
+        "GeoJSONCode":  "BGD.008.001",
+        "DatabaseID":  43,
+        "DatabaseName":  "Habiganj",
+        "GeoDivision":  "Sylhet"
+    },
+    {
+        "GeoJSONName":  "Moulvibazar",
+        "GeoJSONCode":  "BGD.008.002",
+        "DatabaseID":  44,
+        "DatabaseName":  "Maulvibazar",
+        "GeoDivision":  "Sylhet"
+    },
+    {
+        "GeoJSONName":  "Sunamganj",
+        "GeoJSONCode":  "BGD.008.003",
+        "DatabaseID":  45,
+        "DatabaseName":  "Sunamganj",
+        "GeoDivision":  "Sylhet"
+    },
+    {
+        "GeoJSONName":  "Sylhet",
+        "GeoJSONCode":  "BGD.008.004",
+        "DatabaseID":  46,
+        "DatabaseName":  "Sylhet",
+        "GeoDivision":  "Sylhet"
+    }
+]

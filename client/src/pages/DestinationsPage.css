@@ -1,0 +1,25 @@
+.destinations-map-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--dest-space-8) var(--dest-space-6);
+  box-sizing: border-box;
+  overflow-x: clip;
+  background-color: var(--dest-bg-secondary);
+  color: var(--dest-text-primary);
+  border-bottom: 1px solid var(--dest-border-hairline);
+}
+
+.destinations-map-stage__inner {
+  width: 100%;
+  max-width: var(--dest-container-max);
+  margin-inline: auto;
+}
+
+@media (max-width: 48rem) {
+  .destinations-map-stage {
+    padding: var(--dest-space-6) var(--dest-space-4);
+  }
+}

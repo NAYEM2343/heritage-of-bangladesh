@@ -1,12 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import DestinationsHero from '../components/destinations/DestinationsHero';
-import DestinationsMapStage from '../components/destinations/DestinationsMapStage';
+import DestinationsDistrictMap from '../components/destinations/DestinationsDistrictMap';
 import DestinationsWorkspace from '../components/destinations/DestinationsWorkspace';
 import DistrictSelector from '../components/destinations/DistrictSelector';
 import DistrictInfoPanel from '../components/destinations/DistrictInfoPanel';
 import useDestinationsData from '../components/destinations/useDestinationsData';
 import { filterHeritageByDistrict } from '../services/heritageService';
 import '../components/destinations/DestinationsTheme.css';
+import './DestinationsPage.css';
 
 export default function DestinationsPage() {
   const {
@@ -43,10 +44,21 @@ export default function DestinationsPage() {
     }
   }, []);
 
+  const handleMapDistrictSelect = useCallback((record) => {
+    setSelectedId(record?.id ?? null);
+  }, []);
+
   return (
     <>
       <DestinationsHero />
-      <DestinationsMapStage selectedDistrictName={selectedDistrict?.name ?? null} />
+      <section className="destinations-map-stage" aria-label="Bangladesh district map">
+        <div className="destinations-map-stage__inner">
+          <DestinationsDistrictMap
+            selectedDistrictId={selectedId}
+            onDistrictSelect={handleMapDistrictSelect}
+          />
+        </div>
+      </section>
       <DestinationsWorkspace>
         <DistrictSelector
           districts={districts}

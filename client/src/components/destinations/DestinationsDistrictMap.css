@@ -1,0 +1,119 @@
+/* ==========================================================================
+   DestinationsDistrictMap.css
+   Uses verified project tokens from tokens.css via local --ddm-* aliases.
+   ========================================================================== */
+.ddm {
+  --ddm-surface: var(--hb-bg-linen);
+  --ddm-text: var(--hb-text-primary);
+  --ddm-muted: var(--hb-text-muted);
+  --ddm-border: var(--hb-border-hairline);
+  --ddm-accent: var(--hb-accent-terracotta);
+  --ddm-font-body: var(--hb-font-body);
+  --ddm-font-display: var(--hb-font-display);
+  --ddm-space-2: var(--hb-space-2);
+  --ddm-space-4: var(--hb-space-4);
+  --ddm-radius: var(--hb-radius-sharp);
+
+  margin: 0;
+  color: var(--ddm-text);
+  font-family: var(--ddm-font-body);
+}
+
+.ddm__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  touch-action: manipulation;
+}
+
+/* National outline (outer half of a wide stroke shows beyond the fills). */
+.ddm__outline path {
+  fill: none;
+  stroke: var(--ddm-text);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Districts */
+.ddm__district {
+  fill: var(--ddm-surface);
+  stroke: var(--ddm-border);
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+  transition: fill 120ms ease;
+}
+
+.ddm__district:hover {
+  fill: color-mix(in srgb, var(--ddm-accent) 25%, var(--ddm-surface));
+}
+
+.ddm__district--selected,
+.ddm__district--selected:hover {
+  fill: color-mix(in srgb, var(--ddm-accent) 55%, var(--ddm-surface));
+}
+
+.ddm__district--unmapped {
+  cursor: default;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Raised outlines drawn above neighbours */
+.ddm__raised path {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ddm__raised--selected {
+  stroke: var(--ddm-accent);
+  stroke-width: 2.5;
+}
+
+.ddm__raised--focus {
+  stroke: var(--ddm-text);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
+.ddm__caption {
+  min-height: 1.75rem;
+  margin-top: var(--ddm-space-2);
+  font-family: var(--ddm-font-display);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.ddm__notice {
+  margin: var(--ddm-space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--ddm-muted);
+  text-align: center;
+}
+
+.ddm__state {
+  padding: var(--ddm-space-4);
+  border: 1px dashed var(--ddm-border);
+  border-radius: var(--ddm-radius);
+  color: var(--ddm-muted);
+  text-align: center;
+}
+
+.ddm__state p {
+  margin: 0 0 var(--ddm-space-2);
+}
+
+.ddm__detail {
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddm__district {
+    transition: none;
+  }
+}
