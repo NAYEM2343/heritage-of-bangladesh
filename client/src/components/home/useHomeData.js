@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  fetchDestinationDistricts,
   fetchDestinationDivisions,
   fetchHeritageCategories,
   fetchHeritageCatalogPage,
@@ -9,9 +8,24 @@ import { fetchDestinationsPreview } from '../../services/tourismService.js';
 
 const isAbort = (err, signal) => signal.aborted || err?.name === 'AbortError';
 
+function normalizeCategory(raw) {
+  if (!raw || raw.id == null || !raw.name) return null;
+  const parsedCount = Number(raw.published_count);
+  return {
+    id: Number(raw.id),
+    name: String(raw.name).trim(),
+    slug: typeof raw.slug === 'string' ? raw.slug.trim() : null,
+    description: typeof raw.description === 'string' && raw.description.trim()
+      ? raw.description.trim()
+      : null,
+    publishedCount: Number.isFinite(parsedCount) ? parsedCount : null,
+  };
+}
+
 /**
- * Loads live homepage archive, region, taxonomy, and destination totals
- * without duplicating API requests across sections.
+ * Coordinates the four live homepage API reads (heritage archive, divisions,
+ * heritage categories, and published destinations) with independent retry
+ * handlers and zero duplicate requests across sections.
  */
 export default function useHomeData() {
   const [heritage, setHeritage] = useState({
@@ -31,12 +45,20 @@ export default function useHomeData() {
   });
   const [divisionsAttempt, setDivisionsAttempt] = useState(0);
 
-  const [districtsTotal, setDistrictsTotal] = useState(null);
-  const [categoriesTotal, setCategoriesTotal] = useState(null);
-  const [destinationsPreview, setDestinationsPreview] = useState({
-    total: null,
+  const [categoriesState, setCategoriesState] = useState({
+    status: 'loading',
     items: [],
+    error: null,
   });
+  const [categoriesAttempt, setCategoriesAttempt] = useState(0);
+
+  const [destinationsState, setDestinationsState] = useState({
+    status: 'loading',
+    items: [],
+    total: null,
+    error: null,
+  });
+  const [destinationsAttempt, setDestinationsAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,7 +89,7 @@ export default function useHomeData() {
           records: [],
           pagination: { total: null, limit: 100, offset: heritageOffset },
           isComplete: false,
-          error: 'Archive entries are currently unavailable.',
+          error: 'Heritage archive records are currently unavailable.',
         });
       });
 
@@ -90,7 +112,7 @@ export default function useHomeData() {
         setDivisionsState({
           status: 'error',
           items: [],
-          error: 'Regional directory is currently unavailable.',
+          error: 'Regional division records are currently unavailable.',
         });
       });
 
@@ -101,45 +123,84 @@ export default function useHomeData() {
     const controller = new AbortController();
     const { signal } = controller;
 
-    fetchDestinationDistricts({ signal })
-      .then((list) => {
-        if (!signal.aborted && Array.isArray(list)) {
-          setDistrictsTotal(list.length);
-        }
-      })
-      .catch(() => {});
+    setCategoriesState((prev) => ({ ...prev, status: 'loading', error: null }));
 
     fetchHeritageCategories({ signal })
-      .then((cats) => {
-        if (!signal.aborted && Array.isArray(cats)) {
-          setCategoriesTotal(cats.length);
-        }
+      .then((rawCategories) => {
+        if (signal.aborted) return;
+        const items = rawCategories.map(normalizeCategory).filter(Boolean);
+        setCategoriesState({ status: 'ready', items, error: null });
       })
-      .catch(() => {});
-
-    fetchDestinationsPreview({ limit: 10, offset: 0, signal })
-      .then(({ destinations, total }) => {
-        if (!signal.aborted) {
-          setDestinationsPreview({ total, items: destinations });
-        }
-      })
-      .catch(() => {});
+      .catch((err) => {
+        if (isAbort(err, signal)) return;
+        setCategoriesState({
+          status: 'error',
+          items: [],
+          error: 'Heritage categories are currently unavailable.',
+        });
+      });
 
     return () => controller.abort();
-  }, []);
+  }, [categoriesAttempt]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    setDestinationsState((prev) => ({ ...prev, status: 'loading', error: null }));
+
+    fetchDestinationsPreview({ limit: 12, offset: 0, signal })
+      .then(({ destinations, total }) => {
+        if (signal.aborted) return;
+        setDestinationsState({
+          status: 'ready',
+          items: destinations,
+          total,
+          error: null,
+        });
+      })
+      .catch((err) => {
+        if (isAbort(err, signal)) return;
+        setDestinationsState({
+          status: 'error',
+          items: [],
+          total: null,
+          error: 'Destination previews are currently unavailable.',
+        });
+      });
+
+    return () => controller.abort();
+  }, [destinationsAttempt]);
+
+  const districtsTotal = useMemo(() => {
+    if (divisionsState.status !== 'ready' || divisionsState.items.length === 0) {
+      return null;
+    }
+    let sum = 0;
+    for (const div of divisionsState.items) {
+      if (div.districtCount === null || div.districtCount === undefined) {
+        return null;
+      }
+      sum += div.districtCount;
+    }
+    return sum;
+  }, [divisionsState]);
 
   const reloadHeritage = useCallback(() => setHeritageAttempt((n) => n + 1), []);
   const reloadDivisions = useCallback(() => setDivisionsAttempt((n) => n + 1), []);
+  const reloadCategories = useCallback(() => setCategoriesAttempt((n) => n + 1), []);
+  const reloadDestinations = useCallback(() => setDestinationsAttempt((n) => n + 1), []);
 
   return {
     heritage,
-    heritageOffset,
     setHeritageOffset,
     divisionsState,
     districtsTotal,
-    categoriesTotal,
-    destinationsPreview,
+    categoriesState,
+    destinationsState,
     reloadHeritage,
     reloadDivisions,
+    reloadCategories,
+    reloadDestinations,
   };
 }

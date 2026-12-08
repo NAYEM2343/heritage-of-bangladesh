@@ -1,14 +1,17 @@
+import { useCallback, useMemo, useState } from 'react';
 import useHomeData from '../components/home/useHomeData.js';
-import HeroFrontispiece from '../components/home/HeroFrontispiece.jsx';
-import Statement from '../components/home/Statement.jsx';
-import ArchiveIndex from '../components/home/ArchiveIndex.jsx';
-import PlateBand from '../components/home/PlateBand.jsx';
-import RegionsIndex from '../components/home/RegionsIndex.jsx';
-import BeginPaths from '../components/home/BeginPaths.jsx';
+import HeroSection from '../components/home/HeroSection.jsx';
+import HeritageArchiveSection from '../components/home/HeritageArchiveSection.jsx';
+import FeaturedMapSection from '../components/home/FeaturedMapSection.jsx';
+import RegionsSection from '../components/home/RegionsSection.jsx';
+import DestinationsSection from '../components/home/DestinationsSection.jsx';
+import CultureSection from '../components/home/CultureSection.jsx';
+import ExploreMoreSection from '../components/home/ExploreMoreSection.jsx';
 
 /**
- * Heritage of Bangladesh homepage framed as a printed atlas frontispiece
- * and table of contents.
+ * Heritage of Bangladesh — The Living Monograph homepage.
+ * Introduces the overall website across curated editorial sections backed by
+ * live heritage, geography, category, and destination APIs.
  */
 export default function HomePage() {
   const {
@@ -16,16 +19,39 @@ export default function HomePage() {
     setHeritageOffset,
     divisionsState,
     districtsTotal,
-    categoriesTotal,
-    destinationsPreview,
+    categoriesState,
+    destinationsState,
     reloadHeritage,
     reloadDivisions,
+    reloadCategories,
+    reloadDestinations,
   } = useHomeData();
+
+  const [failedHeroUrls, setFailedHeroUrls] = useState(() => new Set());
+
+  const handleHeroImageError = useCallback((url) => {
+    if (!url) return;
+    setFailedHeroUrls((prev) => {
+      if (prev.has(url)) return prev;
+      const next = new Set(prev);
+      next.add(url);
+      return next;
+    });
+  }, []);
+
+  const heroDestination = useMemo(() => {
+    if (destinationsState.status !== 'ready') return null;
+    return (
+      destinationsState.items.find(
+        (item) =>
+          item?.primaryImageUrl && !failedHeroUrls.has(item.primaryImageUrl)
+      ) ?? null
+    );
+  }, [destinationsState.status, destinationsState.items, failedHeroUrls]);
 
   return (
     <>
-      <HeroFrontispiece />
-      <Statement
+      <HeroSection
         divisionsCount={
           divisionsState.status === 'ready' ? divisionsState.items.length : null
         }
@@ -33,24 +59,39 @@ export default function HomePage() {
         heritageTotal={
           heritage.status === 'ready' ? heritage.pagination?.total : null
         }
-        categoriesTotal={categoriesTotal}
-        destinationsTotal={destinationsPreview.total}
+        categoriesTotal={
+          categoriesState.status === 'ready' ? categoriesState.items.length : null
+        }
+        destinationsTotal={destinationsState.total}
+        heroDestination={heroDestination}
+        onHeroImageError={handleHeroImageError}
       />
-      <ArchiveIndex
+      <HeritageArchiveSection
         heritage={heritage}
         onRetry={reloadHeritage}
         onPageChange={setHeritageOffset}
       />
-      <PlateBand
-        heritageRecords={heritage.records}
-        destinationRecords={destinationsPreview.items}
+      <FeaturedMapSection
+        districtsTotal={districtsTotal}
+        destinationsTotal={destinationsState.total}
       />
-      <RegionsIndex
+      <RegionsSection
         divisionsState={divisionsState}
         heritage={heritage}
         onRetry={reloadDivisions}
       />
-      <BeginPaths />
+      <DestinationsSection
+        destinationsState={destinationsState}
+        excludedId={heroDestination?.id ?? null}
+        onRetry={reloadDestinations}
+      />
+      <CultureSection
+        categoriesState={categoriesState}
+        heritage={heritage}
+        onRetryCategories={reloadCategories}
+        onRetryHeritage={reloadHeritage}
+      />
+      <ExploreMoreSection />
     </>
   );
 }

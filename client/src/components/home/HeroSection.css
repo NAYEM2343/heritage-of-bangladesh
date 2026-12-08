@@ -1,0 +1,120 @@
+.hb-home-hero {
+  background-color: var(--hb-bg-primary);
+  padding: var(--hb-space-8) 0 var(--hb-space-10);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hb-space-8);
+  align-items: center;
+}
+
+.hb-home-hero__eyebrow {
+  margin: 0 0 var(--hb-space-3);
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-home-hero__title {
+  margin: 0;
+  color: var(--hb-text-primary);
+}
+
+.hb-home-hero__lead {
+  margin: var(--hb-space-4) 0 0;
+}
+
+.hb-home-hero__scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2) var(--hb-space-5);
+  list-style: none;
+  margin: var(--hb-space-6) 0 0;
+  padding: var(--hb-space-4) 0 0;
+  border-top: 1px solid var(--hb-border-hairline);
+}
+
+.hb-home-hero__scope-item {
+  color: var(--hb-text-muted);
+}
+
+.hb-home-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+  margin-top: var(--hb-space-6);
+}
+
+.hb-home-hero__actions .hb-btn {
+  width: 100%;
+}
+
+.hb-home-hero__plate {
+  margin: 0;
+}
+
+.hb-home-hero__media {
+  overflow: hidden;
+  border-radius: var(--hb-radius-sharp);
+  background-color: var(--hb-bg-linen);
+}
+
+.hb-home-hero__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.hb-home-hero__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--hb-space-2) var(--hb-space-4);
+  margin-top: var(--hb-space-3);
+}
+
+.hb-home-hero__caption-title {
+  font-family: var(--hb-font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--hb-text-primary);
+}
+
+.hb-home-hero__caption-place {
+  color: var(--hb-text-muted);
+}
+
+@media (min-width: 640px) {
+  .hb-home-hero {
+    padding: var(--hb-space-10) 0 var(--hb-space-12);
+  }
+
+  .hb-home-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hb-home-hero__actions .hb-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-home-hero {
+    padding: var(--hb-space-12) 0 var(--hb-space-14);
+  }
+
+  .hb-home-hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--hb-space-12);
+  }
+
+  .hb-home-hero__grid--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

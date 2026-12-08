@@ -57,7 +57,13 @@ function normalizeDivision(raw) {
   const id = toNumberOrNull(raw?.id);
   const name = toTextOrNull(raw?.name);
   if (id === null || !name) return null;
-  return { id, name, slug: toTextOrNull(raw.slug) };
+  return {
+    id,
+    name,
+    slug: toTextOrNull(raw.slug),
+    description: toTextOrNull(raw.description),
+    districtCount: toNumberOrNull(raw.district_count),
+  };
 }
 
 function normalizeHeritageRecord(raw) {
@@ -72,8 +78,10 @@ function normalizeHeritageRecord(raw) {
     divisionId: toNumberOrNull(raw.division_id),
     divisionName: toTextOrNull(raw.division_name),
     divisionSlug: toTextOrNull(raw.division_slug),
+    categoryId: toNumberOrNull(raw.category_id),
     categoryName: toTextOrNull(raw.category_name),
     categorySlug: toTextOrNull(raw.category_slug),
+    specialtyTag: toTextOrNull(raw.specialty_tag),
     title,
     summary: toTextOrNull(raw.summary),
     details: toTextOrNull(raw.details),
