@@ -154,6 +154,10 @@
   border-bottom: 1px solid var(--dest-border-hairline);
 }
 
+.dest-panel__subtitle--spaced {
+  margin-top: var(--dest-space-6);
+}
+
 .dest-panel__subtitle:lang(bn) {
   font-family: var(--dest-font-bn-display);
   line-height: var(--dest-leading-bn-heading);

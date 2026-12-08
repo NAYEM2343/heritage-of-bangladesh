@@ -19,7 +19,7 @@ export default function DistrictInfoPanel({
   if (!district) {
     content = (
       <p className="dest-panel__empty">
-        Select a district to see its details and heritage records.
+        Select a district on the map to see its details, heritage records, and destinations.
       </p>
     );
   } else {
@@ -78,6 +78,12 @@ export default function DistrictInfoPanel({
         ) : null}
         <h3 className="dest-panel__subtitle">Heritage records</h3>
         {heritage}
+        <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
+          Tourism destinations
+        </h3>
+        <p className="dest-panel__state">
+          No tourism destinations with verified map coordinates are available for this district yet.
+        </p>
       </>
     );
   }

@@ -1,25 +1,13 @@
-.destinations-map-stage {
-  position: relative;
-  display: block;
+.destinations-map-panel {
   width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: var(--dest-space-8) var(--dest-space-6);
+  padding: var(--dest-space-6);
   box-sizing: border-box;
-  overflow-x: clip;
   background-color: var(--dest-bg-secondary);
-  color: var(--dest-text-primary);
-  border-bottom: 1px solid var(--dest-border-hairline);
+  border: 1px solid var(--dest-border-hairline);
 }
 
-.destinations-map-stage__inner {
-  width: 100%;
-  max-width: var(--dest-container-max);
-  margin-inline: auto;
-}
-
-@media (max-width: 48rem) {
-  .destinations-map-stage {
-    padding: var(--dest-space-6) var(--dest-space-4);
+@media (max-width: 40rem) {
+  .destinations-map-panel {
+    padding: var(--dest-space-4);
   }
 }
