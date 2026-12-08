@@ -67,6 +67,13 @@ function normalizeHeritageRecord(raw) {
   return {
     id,
     districtId: toNumberOrNull(raw.district_id),
+    districtName: toTextOrNull(raw.district_name),
+    districtSlug: toTextOrNull(raw.district_slug),
+    divisionId: toNumberOrNull(raw.division_id),
+    divisionName: toTextOrNull(raw.division_name),
+    divisionSlug: toTextOrNull(raw.division_slug),
+    categoryName: toTextOrNull(raw.category_name),
+    categorySlug: toTextOrNull(raw.category_slug),
     title,
     summary: toTextOrNull(raw.summary),
     details: toTextOrNull(raw.details),
@@ -257,4 +264,41 @@ export function filterHeritageByDistrict(records, districtId) {
   const targetId = toNumberOrNull(districtId);
   if (targetId === null || !Array.isArray(records)) return [];
   return records.filter((record) => record?.districtId === targetId);
+}
+
+/**
+ * Fetch a paginated slice of published heritage records with authoritative pagination metadata.
+ *
+ * @param {object} [options]
+ * @param {number} [options.limit]
+ * @param {number} [options.offset]
+ * @param {string} [options.sort]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ records: Array<object>, pagination: { total: number | null, limit: number, offset: number }, isComplete: boolean }>}
+ */
+export async function fetchHeritageCatalogPage({
+  limit = 100,
+  offset = 0,
+  sort = 'oldest',
+  signal,
+} = {}) {
+  const payload = await requestEndpoint(
+    `/api/heritage?sort=${encodeURIComponent(sort)}&limit=${limit}&offset=${offset}`,
+    'heritage archive',
+    Array.isArray,
+    { signal }
+  );
+
+  const records = payload.data.map(normalizeHeritageRecord).filter(Boolean);
+  const total = toNumberOrNull(payload.pagination?.total);
+  const pageLimit = toNumberOrNull(payload.pagination?.limit) ?? limit;
+  const pageOffset = toNumberOrNull(payload.pagination?.offset) ?? offset;
+  const isComplete =
+    pageOffset === 0 && total !== null && records.length === total;
+
+  return {
+    records,
+    pagination: { total, limit: pageLimit, offset: pageOffset },
+    isComplete,
+  };
 }

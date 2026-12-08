@@ -1,0 +1,98 @@
+.hb-regions-index {
+  box-sizing: border-box;
+  background-color: var(--hb-bg-secondary);
+  border-top: 1px solid var(--hb-border-hairline);
+  border-bottom: 1px solid var(--hb-border-hairline);
+  padding: var(--hb-space-12) 0;
+}
+
+.hb-regions-index__container {
+  box-sizing: border-box;
+  max-width: var(--hb-container-max);
+  margin: 0 auto;
+  padding: 0 var(--hb-margin-x);
+}
+
+.hb-regions-index__header {
+  padding-bottom: var(--hb-space-4);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-regions-index__title {
+  margin: 0;
+}
+
+.hb-regions-index__state {
+  margin: var(--hb-space-6) 0 0;
+  color: var(--hb-text-secondary);
+}
+
+.hb-regions-index__retry {
+  margin-top: var(--hb-space-3);
+  min-height: 44px;
+  padding: var(--hb-space-2) var(--hb-space-4);
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-eyebrow);
+  letter-spacing: var(--hb-tracking-button);
+  text-transform: uppercase;
+  color: var(--hb-text-inverse);
+  background-color: var(--hb-bg-brand);
+  border: 1px solid var(--hb-bg-brand);
+  border-radius: var(--hb-radius-sharp);
+  cursor: pointer;
+}
+
+.hb-regions-index__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hb-regions-index__item {
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-regions-index__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-4);
+  min-height: 52px;
+  padding: var(--hb-space-3) 0;
+  color: var(--hb-text-primary);
+  text-decoration: none;
+}
+
+.hb-regions-index__link:hover .hb-regions-index__name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.hb-regions-index__name {
+  font-family: var(--hb-font-display);
+  font-size: var(--hb-text-h3);
+  font-weight: 500;
+  line-height: var(--hb-leading-h3);
+  letter-spacing: var(--hb-tracking-h3);
+}
+
+.hb-regions-index__count {
+  color: var(--hb-text-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .hb-regions-index__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--hb-gutter);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-regions-index {
+    padding: var(--hb-space-14) 0;
+  }
+}

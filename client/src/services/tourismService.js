@@ -207,3 +207,26 @@ export async function fetchDestinationById(id, { signal } = {}) {
   }
   return normalized;
 }
+
+/**
+ * Fetch a small page of published destinations plus authoritative total count.
+ *
+ * @param {object} [options]
+ * @param {number} [options.limit]
+ * @param {number} [options.offset]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ destinations: Array<object>, total: number | null }>}
+ */
+export async function fetchDestinationsPreview({ limit = 10, offset = 0, signal } = {}) {
+  const payload = await requestEndpoint(
+    `/api/destinations?sort=name_asc&limit=${limit}&offset=${offset}`,
+    'destinations',
+    Array.isArray,
+    { signal }
+  );
+
+  return {
+    destinations: payload.data.map(normalizeDestination).filter(Boolean),
+    total: toNumberOrNull(payload.pagination?.total),
+  };
+}
