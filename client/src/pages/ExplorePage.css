@@ -16,7 +16,7 @@
 .hb-explore-page__results {
   box-sizing: border-box;
   background-color: var(--hb-bg-primary);
-  padding: var(--hb-space-8) var(--hb-margin-x) 0;
+  padding: var(--hb-space-8) var(--hb-margin-x) var(--hb-space-16);
 }
 
 .hb-explore-page__results-inner {

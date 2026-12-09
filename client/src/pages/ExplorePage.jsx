@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import ExploreIntro from '../components/explore/ExploreIntro.jsx';
 import ExploreSearchBar from '../components/explore/ExploreSearchBar.jsx';
 import ExploreCategoryFilter from '../components/explore/ExploreCategoryFilter.jsx';
@@ -6,17 +7,16 @@ import ExploreDivisionFilter from '../components/explore/ExploreDivisionFilter.j
 import ExploreResultsState from '../components/explore/ExploreResultsState.jsx';
 import ExploreHeritageCard from '../components/explore/ExploreHeritageCard.jsx';
 import ExploreHeritageGrid from '../components/explore/ExploreHeritageGrid.jsx';
-import RoutePlaceholder from '../components/ui/RoutePlaceholder.jsx';
 import {
+  fetchAllHeritageRecords,
   fetchDivisions,
   fetchHeritageCategories,
-  fetchPublicHeritageRecords,
   parsePositiveHeritageId,
 } from '../services/heritageService.js';
 import './ExplorePage.css';
 
 function formatRecordLocation(record) {
-  const parts = [record.district_name, record.division_name].filter(Boolean);
+  const parts = [record.districtName, record.divisionName].filter(Boolean);
   if (
     parts.length === 2 &&
     parts[0].trim().toLowerCase() === parts[1].trim().toLowerCase()
@@ -26,7 +26,17 @@ function formatRecordLocation(record) {
   return parts.join(', ') || undefined;
 }
 
-function mapFilterOptions(items) {
+function mapCategoryItems(items) {
+  return items
+    .filter((item) => item && item.id != null && item.name)
+    .map((item) => ({
+      value: String(item.id),
+      label: item.name,
+      slug: typeof item.slug === 'string' && item.slug.trim() ? item.slug.trim().toLowerCase() : null,
+    }));
+}
+
+function mapDivisionOptions(items) {
   return items
     .filter((item) => item && item.id != null && item.name)
     .map((item) => ({
@@ -35,22 +45,37 @@ function mapFilterOptions(items) {
     }));
 }
 
+function resolveCategoryParam(rawParam, categories) {
+  if (typeof rawParam !== 'string') return null;
+  const normalized = rawParam.trim().toLowerCase();
+  if (!normalized || normalized === 'all') return null;
+  return (
+    categories.find(
+      (cat) => (cat.slug && cat.slug === normalized) || cat.value === normalized
+    ) ?? null
+  );
+}
+
 export default function ExplorePage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [records, setRecords] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [divisions, setDivisions] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedDivision, setSelectedDivision] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [status, setStatus] = useState('loading');
   const [reloadCount, setReloadCount] = useState(0);
 
+  const rawCategoryParam = searchParams.get('category');
+
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
 
-    fetchPublicHeritageRecords({ signal: controller.signal })
-      .then(({ records: nextRecords }) => {
+    fetchAllHeritageRecords({ signal: controller.signal })
+      .then((nextRecords) => {
+        if (controller.signal.aborted) return;
         setRecords(nextRecords);
         setStatus('ready');
       })
@@ -62,16 +87,20 @@ export default function ExplorePage() {
 
     fetchHeritageCategories({ signal: controller.signal })
       .then((nextCategories) => {
-        setCategories(mapFilterOptions(nextCategories));
+        if (controller.signal.aborted) return;
+        setCategories(mapCategoryItems(nextCategories));
+        setCategoriesLoaded(true);
       })
       .catch((error) => {
         if (error?.name === 'AbortError') return;
         setCategories([]);
+        setCategoriesLoaded(false);
       });
 
     fetchDivisions({ signal: controller.signal })
       .then((nextDivisions) => {
-        setDivisions(mapFilterOptions(nextDivisions));
+        if (controller.signal.aborted) return;
+        setDivisions(mapDivisionOptions(nextDivisions));
       })
       .catch((error) => {
         if (error?.name === 'AbortError') return;
@@ -83,24 +112,82 @@ export default function ExplorePage() {
     };
   }, [reloadCount]);
 
+  const matchedCategory = useMemo(
+    () => resolveCategoryParam(rawCategoryParam, categories),
+    [rawCategoryParam, categories]
+  );
+
+  // Sync canonical category slug in URL when categories are loaded and ?category= is invalid or numeric.
+  useEffect(() => {
+    if (!categoriesLoaded || rawCategoryParam === null) return;
+    const next = new URLSearchParams(searchParams);
+    if (matchedCategory) {
+      const canonical = matchedCategory.slug || matchedCategory.value;
+      if (rawCategoryParam !== canonical) {
+        next.set('category', canonical);
+        setSearchParams(next, { replace: true, preventScrollReset: true });
+      }
+    } else if (categories.length > 0) {
+      next.delete('category');
+      setSearchParams(next, { replace: true, preventScrollReset: true });
+    }
+  }, [categoriesLoaded, rawCategoryParam, matchedCategory, categories.length, searchParams, setSearchParams]);
+
+  const selectedCategory = matchedCategory ? matchedCategory.value : 'all';
+
+  const handleCategoryChange = useCallback(
+    (nextValue) => {
+      const next = new URLSearchParams(searchParams);
+      if (!nextValue || nextValue === 'all') {
+        next.delete('category');
+      } else {
+        const match = categories.find((cat) => cat.value === nextValue);
+        next.set('category', match?.slug || nextValue);
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [categories, searchParams, setSearchParams]
+  );
+
   const filteredRecords = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
+    const pendingCategorySlug =
+      !categoriesLoaded && rawCategoryParam
+        ? rawCategoryParam.trim().toLowerCase()
+        : null;
 
     return records.filter((record) => {
-      if (
-        selectedCategory !== 'all' &&
-        String(record.category_id) !== selectedCategory
-      ) {
-        return false;
+      if (selectedCategory !== 'all') {
+        if (String(record.categoryId) !== selectedCategory) {
+          return false;
+        }
+      } else if (pendingCategorySlug && pendingCategorySlug !== 'all') {
+        const matchesPending =
+          record.categorySlug?.toLowerCase() === pendingCategorySlug ||
+          String(record.categoryId) === pendingCategorySlug;
+        if (!matchesPending) {
+          return false;
+        }
       }
+
       if (
         selectedDivision !== 'all' &&
-        String(record.division_id) !== selectedDivision
+        String(record.divisionId) !== selectedDivision
       ) {
         return false;
       }
       if (normalizedQuery) {
-        const searchableText = [record.title, record.summary, record.details]
+        const searchableText = [
+          record.title,
+          record.summary,
+          record.details,
+          record.specialtyTag,
+          record.districtName,
+          record.divisionName,
+          record.categoryName,
+        ]
           .filter(Boolean)
           .join(' ')
           .toLowerCase();
@@ -110,7 +197,14 @@ export default function ExplorePage() {
       }
       return true;
     });
-  }, [records, selectedCategory, selectedDivision, searchQuery]);
+  }, [
+    records,
+    selectedCategory,
+    categoriesLoaded,
+    rawCategoryParam,
+    selectedDivision,
+    searchQuery,
+  ]);
 
   const handleRetry = useCallback(() => {
     setReloadCount((count) => count + 1);
@@ -128,7 +222,7 @@ export default function ExplorePage() {
           <ExploreCategoryFilter
             categories={categories}
             value={selectedCategory}
-            onChange={setSelectedCategory}
+            onChange={handleCategoryChange}
           />
           <ExploreDivisionFilter
             divisions={divisions}
@@ -152,8 +246,8 @@ export default function ExplorePage() {
                       key={record.id ?? record.title}
                       title={record.title}
                       description={record.summary || record.details || undefined}
-                      image={record.primary_image_url || undefined}
-                      category={record.category_name || undefined}
+                      image={record.primaryImageUrl || undefined}
+                      category={record.categoryName || undefined}
                       location={formatRecordLocation(record)}
                       href={validId ? `/heritage/${validId}` : undefined}
                       headingLevel={2}
@@ -169,12 +263,6 @@ export default function ExplorePage() {
           )}
         </div>
       </section>
-      <RoutePlaceholder
-        eyebrow="ARCHIVE ROUTE · EXPLORE"
-        title="Explore Heritage"
-        banglaTitle="ঐতিহ্য অন্বেষণ"
-        routePath="/explore"
-      />
     </>
   );
 }

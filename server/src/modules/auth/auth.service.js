@@ -1,7 +1,7 @@
 
 const pool = require('../../config/db');
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const { signAuthToken } = require('../../utils/jwt');
 
 async function registerUser({ full_name, email, phone, password }) {
     const connection = await pool.getConnection();
@@ -106,15 +106,11 @@ async function loginUser({ email, password }) {
 
     const roleNames = roles.map(role => role.role_code);
 
-    const token = jwt.sign(
-        {
-            id: user.id,
-            email: user.email,
-            roles: roleNames
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '1d' }
-    );
+    const token = signAuthToken({
+        id: user.id,
+        email: user.email,
+        roles: roleNames
+    });
 
     return {
         user: {

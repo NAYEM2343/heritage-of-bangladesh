@@ -285,6 +285,21 @@ export default function DistrictInfoPanel({
                       </div>
                     ) : null}
                   </dl>
+                  {activeDestination.slug ? (
+                    <div className="dest-panel__selected-actions">
+                      <Link
+                        className="dest-panel__record-link dest-panel__dest-link"
+                        to={`/destinations/${activeDestination.slug}`}
+                      >
+                        <span>View destination</span>
+                        <span className="dest-sr-only">
+                          {' '}
+                          page for {activeDestination.name}
+                        </span>
+                        <ArrowRight aria-hidden="true" size={16} />
+                      </Link>
+                    </div>
+                  ) : null}
                   {destinationDetailState.status === 'loading' ? (
                     <p className="dest-panel__loading-note" role="status">
                       Loading full destination details…
@@ -308,6 +323,9 @@ export default function DistrictInfoPanel({
                 dest.primaryImageUrl && !failedImages.has(dest.primaryImageUrl)
                   ? dest.primaryImageUrl
                   : null;
+              const destinationUrl = dest.slug
+                ? `/destinations/${dest.slug}`
+                : null;
 
               return (
                 <li
@@ -328,7 +346,18 @@ export default function DistrictInfoPanel({
                       {dest.categoryName ? (
                         <span className="dest-panel__dest-category">{dest.categoryName}</span>
                       ) : null}
-                      <h4 className="dest-panel__record-title">{dest.name}</h4>
+                      <h4 className="dest-panel__record-title">
+                        {destinationUrl ? (
+                          <Link
+                            className="dest-panel__dest-title-link"
+                            to={destinationUrl}
+                          >
+                            {dest.name}
+                          </Link>
+                        ) : (
+                          dest.name
+                        )}
+                      </h4>
                       {dest.description ? (
                         <p className="dest-panel__record-summary">{dest.description}</p>
                       ) : null}
@@ -339,16 +368,31 @@ export default function DistrictInfoPanel({
                             {coordLabel}
                           </span>
                         ) : null}
-                        {onSelectDestination ? (
-                          <button
-                            type="button"
-                            className="dest-panel__pin-btn"
-                            aria-pressed={isSelected}
-                            onClick={() => onSelectDestination(dest)}
-                          >
-                            {isSelected ? 'Selected on map' : 'Inspect pin'}
-                          </button>
-                        ) : null}
+                        <div className="dest-panel__dest-actions">
+                          {destinationUrl ? (
+                            <Link
+                              className="dest-panel__record-link dest-panel__dest-link"
+                              to={destinationUrl}
+                            >
+                              <span>View destination</span>
+                              <span className="dest-sr-only">
+                                {' '}
+                                for {dest.name}
+                              </span>
+                              <ArrowRight aria-hidden="true" size={15} />
+                            </Link>
+                          ) : null}
+                          {onSelectDestination ? (
+                            <button
+                              type="button"
+                              className="dest-panel__pin-btn"
+                              aria-pressed={isSelected}
+                              onClick={() => onSelectDestination(dest)}
+                            >
+                              {isSelected ? 'Selected on map' : 'Inspect pin'}
+                            </button>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
                   </div>

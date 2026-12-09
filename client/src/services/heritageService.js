@@ -225,12 +225,20 @@ export async function fetchDestinationDivisions({ signal } = {}) {
 }
 
 async function fetchPaginatedHeritage(buildUrl, { signal } = {}) {
+  const MAX_PAGES = 50;
   const allRecords = [];
+  const seenIds = new Set();
   const limit = 100;
   let offset = 0;
   let authoritativeTotal = null;
+  let pageCount = 0;
 
   while (true) {
+    if (pageCount >= MAX_PAGES) {
+      throw new Error('Exceeded maximum heritage pagination depth');
+    }
+    pageCount += 1;
+
     const payload = await requestEndpoint(
       buildUrl(limit, offset),
       'heritage records',
@@ -238,26 +246,45 @@ async function fetchPaginatedHeritage(buildUrl, { signal } = {}) {
       { signal }
     );
 
-    const pageRecords = payload.data
-      .map(normalizeHeritageRecord)
-      .filter(Boolean);
-    allRecords.push(...pageRecords);
-
+    const rawRows = payload.data;
+    const returnedCount = rawRows.length;
     const total = toNumberOrNull(payload.pagination?.total);
-    if (total !== null) {
+    if (total !== null && total >= 0) {
       authoritativeTotal = total;
     }
-    const pageLimit = toNumberOrNull(payload.pagination?.limit) ?? limit;
-    const returnedCount = payload.data.length;
+    const rawLimit = toNumberOrNull(payload.pagination?.limit);
+    const pageLimit = rawLimit !== null && rawLimit > 0 ? rawLimit : limit;
 
-    if (returnedCount === 0) break;
-    if (total !== null) {
-      if (offset + returnedCount >= total) break;
-    } else if (returnedCount < pageLimit) {
+    if (returnedCount === 0) {
+      if (authoritativeTotal !== null && offset < authoritativeTotal) {
+        throw new Error('Incomplete paginated response from heritage API');
+      }
       break;
     }
 
+    let addedCount = 0;
+    const pageRecords = rawRows
+      .map(normalizeHeritageRecord)
+      .filter(Boolean);
+    for (const record of pageRecords) {
+      if (!seenIds.has(record.id)) {
+        seenIds.add(record.id);
+        allRecords.push(record);
+        addedCount += 1;
+      }
+    }
+
+    if (addedCount === 0) {
+      throw new Error('Pagination made no progress from heritage API');
+    }
+
     offset += returnedCount;
+
+    if (authoritativeTotal !== null) {
+      if (offset >= authoritativeTotal) break;
+    } else if (returnedCount < pageLimit) {
+      break;
+    }
   }
 
   return {

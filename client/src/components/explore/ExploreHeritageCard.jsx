@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import "./ExploreHeritageCard.css";
 
 /**
@@ -64,9 +65,15 @@ export default function ExploreHeritageCard({
 
         <Heading className="hb-explore-heritage-card__title">
           {href ? (
-            <a className="hb-explore-heritage-card__link" href={href}>
-              {title}
-            </a>
+            href.startsWith("/") ? (
+              <Link className="hb-explore-heritage-card__link" to={href}>
+                {title}
+              </Link>
+            ) : (
+              <a className="hb-explore-heritage-card__link" href={href}>
+                {title}
+              </a>
+            )
           ) : (
             title
           )}

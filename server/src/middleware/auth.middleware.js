@@ -1,5 +1,5 @@
 
-const jwt = require('jsonwebtoken');
+const { verifyAuthToken } = require('../utils/jwt');
 
 function authenticateToken(req, res, next) {
     const authHeader = req.headers.authorization;
@@ -12,22 +12,27 @@ function authenticateToken(req, res, next) {
     }
 
     const token = authHeader.split(' ')[1];
-
-    if (!process.env.JWT_SECRET) {
-        console.error('JWT_SECRET environment variable is not configured.');
-        return res.status(500).json({
+    if (!token) {
+        return res.status(401).json({
             success: false,
-            message: 'Authentication configuration error.'
+            message: 'Access denied. Authentication token required.'
         });
     }
 
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = verifyAuthToken(token);
 
         req.user = decoded;
 
         next();
     } catch (error) {
+        if (error.code === 'JWT_CONFIG_ERROR') {
+            console.error('JWT_SECRET environment variable is not configured.');
+            return res.status(500).json({
+                success: false,
+                message: 'Authentication configuration error.'
+            });
+        }
         return res.status(401).json({
             success: false,
             message: 'Invalid or expired authentication token.'

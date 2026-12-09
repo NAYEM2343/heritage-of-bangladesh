@@ -47,6 +47,9 @@ export default function DestinationsSection({
     body = (
       <div className="hb-dest-sec__grid">
         {previewItems.map((dest) => {
+          const targetUrl = dest.slug
+            ? `/destinations/${dest.slug}`
+            : '/destinations';
           const place = formatPlaceLabel(dest.districtName, dest.divisionName);
           const meta = [place, dest.categoryName].filter(Boolean).join(' · ');
           const hasImage =
@@ -56,9 +59,9 @@ export default function DestinationsSection({
             <article key={dest.id} className="hb-dest-sec__item">
               {hasImage ? (
                 <Link
-                  to="/destinations"
+                  to={targetUrl}
                   className="hb-dest-sec__media-link"
-                  aria-label={`Explore ${dest.name} on the Destinations atlas`}
+                  aria-label={`View ${dest.name}`}
                 >
                   <img
                     src={dest.primaryImageUrl}
@@ -81,7 +84,7 @@ export default function DestinationsSection({
                   <p className="hb-mono hb-dest-sec__meta">{meta}</p>
                 ) : null}
                 <h3 className="hb-h3 hb-dest-sec__name">
-                  <Link to="/destinations" className="hb-dest-sec__title-link">
+                  <Link to={targetUrl} className="hb-dest-sec__title-link">
                     {dest.name}
                   </Link>
                 </h3>

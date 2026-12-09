@@ -2,12 +2,12 @@
 const express = require('express');
 const authController = require('./auth.controller');
 const authenticateToken = require('../../middleware/auth.middleware');
-const authorizeRoles = require('../../middleware/role.middleware');
+const { loginLimiter, registerLimiter } = require('../../middleware/rateLimit.middleware');
 
 const router = express.Router();
 
-router.post('/register', authController.register);
-router.post('/login', authController.login);
+router.post('/register', registerLimiter, authController.register);
+router.post('/login', loginLimiter, authController.login);
 
 // Protected route
 router.get('/me', authenticateToken, (req, res) => {
@@ -17,7 +17,5 @@ router.get('/me', authenticateToken, (req, res) => {
         user: req.user
     });
 });
-
-
 
 module.exports = router;

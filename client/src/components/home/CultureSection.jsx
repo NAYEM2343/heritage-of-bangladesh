@@ -108,24 +108,29 @@ export default function CultureSection({
   } else {
     categoriesBody = (
       <ul className="hb-culture-sec__cats">
-        {categories.map((cat) => (
-          <li key={cat.id} className="hb-culture-sec__cat-item">
-            <Link to="/explore" className="hb-culture-sec__cat-link">
-              <div className="hb-culture-sec__cat-head">
-                <span className="hb-culture-sec__cat-name">{cat.name}</span>
-                {typeof cat.publishedCount === 'number' ? (
-                  <span className="hb-mono hb-culture-sec__cat-count">
-                    {cat.publishedCount}{' '}
-                    {cat.publishedCount === 1 ? 'record' : 'records'}
-                  </span>
+        {categories.map((cat) => {
+          const categoryTarget = `/explore?category=${encodeURIComponent(
+            cat.slug || String(cat.id)
+          )}`;
+          return (
+            <li key={cat.id} className="hb-culture-sec__cat-item">
+              <Link to={categoryTarget} className="hb-culture-sec__cat-link">
+                <div className="hb-culture-sec__cat-head">
+                  <span className="hb-culture-sec__cat-name">{cat.name}</span>
+                  {typeof cat.publishedCount === 'number' ? (
+                    <span className="hb-mono hb-culture-sec__cat-count">
+                      {cat.publishedCount}{' '}
+                      {cat.publishedCount === 1 ? 'record' : 'records'}
+                    </span>
+                  ) : null}
+                </div>
+                {cat.description ? (
+                  <p className="hb-culture-sec__cat-desc">{cat.description}</p>
                 ) : null}
-              </div>
-              {cat.description ? (
-                <p className="hb-culture-sec__cat-desc">{cat.description}</p>
-              ) : null}
-            </Link>
-          </li>
-        ))}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     );
   }

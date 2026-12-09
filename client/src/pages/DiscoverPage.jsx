@@ -44,7 +44,7 @@ export default function DiscoverPage() {
             }`
           : undefined,
       description: cat.description || undefined,
-      href: '/explore',
+      href: `/explore?category=${encodeURIComponent(cat.slug || String(cat.id))}`,
     }));
   }, [categoriesState.status, categoriesState.items]);
 
