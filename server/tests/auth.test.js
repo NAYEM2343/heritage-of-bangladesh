@@ -13,6 +13,7 @@ const {
     getJwtSecret,
     getAllowedCorsOrigins,
     parseCorsOrigins,
+    getTrustProxySetting,
 } = require('../src/config/env');
 const {
     JWT_ALGORITHM,
@@ -606,5 +607,39 @@ describe('Auth endpoint rate limiting', () => {
         const limitedBody = await limitedRes.json();
         assert.equal(limitedBody.success, false);
         assert.match(limitedBody.message, /too many registration attempts/i);
+    });
+});
+
+describe('Reverse proxy configuration validation', () => {
+    it('accepts only documented safe TRUST_PROXY values and falls back to false otherwise', () => {
+        const previousTrustProxy = process.env.TRUST_PROXY;
+        try {
+            delete process.env.TRUST_PROXY;
+            assert.equal(getTrustProxySetting(), false);
+
+            process.env.TRUST_PROXY = 'true';
+            assert.equal(getTrustProxySetting(), 1);
+
+            process.env.TRUST_PROXY = '2';
+            assert.equal(getTrustProxySetting(), 2);
+
+            process.env.TRUST_PROXY = 'loopback';
+            assert.equal(getTrustProxySetting(), 'loopback');
+
+            process.env.TRUST_PROXY = '99';
+            assert.equal(getTrustProxySetting(), false);
+
+            process.env.TRUST_PROXY = '*';
+            assert.equal(getTrustProxySetting(), false);
+
+            process.env.TRUST_PROXY = 'arbitrary-host';
+            assert.equal(getTrustProxySetting(), false);
+        } finally {
+            if (previousTrustProxy === undefined) {
+                delete process.env.TRUST_PROXY;
+            } else {
+                process.env.TRUST_PROXY = previousTrustProxy;
+            }
+        }
     });
 });

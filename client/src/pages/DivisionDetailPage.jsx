@@ -92,6 +92,7 @@ export default function DivisionDetailPage() {
         className="hb-division-page-state"
         aria-label="Division lookup error"
       >
+        <PageMeta title="Unable to Load Division" noIndex />
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
             <Link className="hb-division-hero__back" to="/discover">

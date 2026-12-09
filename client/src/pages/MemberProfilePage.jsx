@@ -86,6 +86,9 @@ export default function MemberProfilePage() {
       {status === 'not-found' && (
         <PageMeta title="Member Profile Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Member Profile" noIndex />
+      )}
       <div className="hb-member__container">
         <Link to="/community" className="hb-member__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />

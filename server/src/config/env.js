@@ -146,8 +146,16 @@ function validateEnv() {
     };
 }
 
+const ALLOWED_TRUST_PROXY_PRESETS = new Set([
+    'loopback',
+    'linklocal',
+    'uniquelocal',
+]);
+const MAX_TRUST_PROXY_HOPS = 5;
+
 /**
  * Resolve optional Express 'trust proxy' setting for reverse-proxy deployments.
+ * Accepts only safe, documented values (false/0, 1..5 hops, true->1 hop, or loopback/linklocal/uniquelocal).
  */
 function getTrustProxySetting() {
     const raw = process.env.TRUST_PROXY;
@@ -155,11 +163,24 @@ function getTrustProxySetting() {
         return false;
     }
     const normalized = raw.trim().toLowerCase();
-    if (normalized === 'true') return 1;
     if (normalized === 'false' || normalized === '0') return false;
-    const hops = Number(normalized);
-    if (Number.isInteger(hops) && hops > 0) return hops;
-    return raw.trim();
+    if (normalized === 'true') return 1;
+    if (/^[1-9]\d*$/.test(normalized)) {
+        const hops = Number(normalized);
+        if (hops <= MAX_TRUST_PROXY_HOPS) {
+            return hops;
+        }
+    }
+    if (ALLOWED_TRUST_PROXY_PRESETS.has(normalized)) {
+        return normalized;
+    }
+
+    if (process.env.NODE_ENV !== 'test') {
+        console.warn(
+            'Security notice: invalid TRUST_PROXY value ignored; expected integer 1-5, loopback, linklocal, uniquelocal, or false.'
+        );
+    }
+    return false;
 }
 
 module.exports = {

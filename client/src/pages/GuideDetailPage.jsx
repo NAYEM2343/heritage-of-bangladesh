@@ -79,6 +79,9 @@ export default function GuideDetailPage() {
       {status === 'not-found' && (
         <PageMeta title="Guide Profile Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Guide Profile" noIndex />
+      )}
       <div className="hb-guide-detail__container">
         <Link to="/guides" className="hb-guide-detail__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />

@@ -379,6 +379,9 @@ export default function CommunityPostDetailPage() {
       {status === 'not-found' && (
         <PageMeta title="Discussion Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Discussion" noIndex />
+      )}
       <div className="hb-post-detail__container">
         <Link to="/community" className="hb-post-detail__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />

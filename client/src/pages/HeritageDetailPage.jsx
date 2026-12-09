@@ -63,6 +63,9 @@ export default function HeritageDetailPage() {
       {status === 'not_found' && (
         <PageMeta title="Heritage Record Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Heritage Record" noIndex />
+      )}
       <div className="hb-heritage-detail__container">
         <nav className="hb-heritage-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-heritage-detail__back" to="/explore">

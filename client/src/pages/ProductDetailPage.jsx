@@ -149,6 +149,9 @@ export default function ProductDetailPage() {
       {status === 'not_found' && (
         <PageMeta title="Product Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Product" noIndex />
+      )}
       <div className="hb-product-detail__container">
         <nav className="hb-product-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-product-detail__back" to="/marketplace">

@@ -17,7 +17,7 @@ export default function MainLayout() {
 
   return (
     <div className="hb-main-layout">
-      <PageMeta {...routeMeta} />
+      <PageMeta {...routeMeta} isFallback />
       <SiteHeader />
 
       <main id="main-content" className="hb-main-layout__main" tabIndex={-1}>

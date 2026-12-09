@@ -245,3 +245,27 @@ From the repository root:
 - **Port `5000` or `5173` already in use:** Stop the conflicting local process or set a different `PORT` in `server/.env` (updating [client/vite.config.js](client/vite.config.js) proxy targets if `PORT` changes from `5000`).
 - **Frontend API requests fail or return `401`/`403` in development:** Verify the backend is running on `http://localhost:5000` and access the frontend via `http://localhost:5173` (or `http://127.0.0.1:5173`) so the Vite proxy and `SameSite=Lax` cookies share the browser origin.
 - **Avatar uploads (`POST /api/users/profile/avatar`):** Uploaded files are saved to and served from `server/src/uploads` via `/uploads/<filename>`. The directory is kept in Git via `server/src/uploads/.gitkeep` and created automatically at runtime via `ensureUploadsDir()` in [server/src/middleware/upload.middleware.js](server/src/middleware/upload.middleware.js), while uploaded user files inside `server/src/uploads/` remain gitignored.
+
+---
+
+## 11. Production Build & Deployment Readiness
+
+When preparing a production host:
+
+1. **Frontend static build (`client/dist/`):**
+   - Run `npm run build` (`vite build`) to output static production assets under `client/dist/`.
+   - Serve `client/dist/` through a reverse proxy or static web server (e.g., Nginx) with **SPA history fallback routing** so deep links and page refreshes resolve to `index.html`:
+     ```nginx
+     location / {
+       try_files $uri $uri/ /index.html;
+     }
+     ```
+2. **Reverse proxy routing for `/api` and `/uploads`:**
+   - Proxy both `/api/` and `/uploads/` traffic directly to the Express server (`http://127.0.0.1:5000`), forwarding `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto`.
+   - When Express sits behind a TLS-terminating proxy, set `TRUST_PROXY=1` (or `loopback` / up to `5` hops) in `server/.env` so `express-rate-limit` reads client IPs accurately from `X-Forwarded-For` without enabling permissive `trust proxy = true`.
+3. **Production backend secrets & startup:**
+   - Set `NODE_ENV=production`, a strong random `JWT_SECRET` (`>= 32` chars; optionally an explicit `CSRF_SECRET`), and explicit `CORS_ORIGIN` origins (`http://` / `https://`; wildcard `*` is rejected).
+   - Start the backend process via `NODE_ENV=production npm --prefix server start`.
+4. **Persistent file upload storage:**
+   - User avatars are written to `server/src/uploads` (`/uploads/<filename>`) and marketplace product photos to `server/src/uploads/products` (`/uploads/products/<filename>`).
+   - Mount `server/src/uploads` on durable, persistent disk storage across container rebuilds or server redeployments so uploaded user and product media are never lost.

@@ -32,7 +32,7 @@ export default function AdminLayout() {
 
   return (
     <div className="hb-admin-layout">
-      <PageMeta {...routeMeta} noIndex />
+      <PageMeta {...routeMeta} noIndex isFallback />
       <a className="hb-skip-link" href="#main-content">
         Skip to main content
       </a>

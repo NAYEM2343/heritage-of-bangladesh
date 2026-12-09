@@ -121,8 +121,12 @@ const EXACT_META = {
   },
 };
 
-export function resolveRouteMeta(pathname) {
-  if (!pathname) return EXACT_META['/'];
+export function resolveRouteMeta(rawPathname) {
+  const pathname =
+    typeof rawPathname === 'string' && rawPathname.length > 1
+      ? rawPathname.replace(/\/+$/, '')
+      : rawPathname || '/';
+
   if (Object.prototype.hasOwnProperty.call(EXACT_META, pathname)) {
     return EXACT_META[pathname];
   }

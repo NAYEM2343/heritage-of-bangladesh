@@ -70,6 +70,9 @@ export default function DestinationDetailPage() {
       {status === 'not_found' && (
         <PageMeta title="Destination Not Found" noIndex />
       )}
+      {status === 'error' && (
+        <PageMeta title="Unable to Load Destination" noIndex />
+      )}
       <div className="hb-destination-detail__container">
         <nav className="hb-destination-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-destination-detail__back" to="/destinations">
