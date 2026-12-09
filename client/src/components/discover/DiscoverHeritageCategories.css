@@ -142,6 +142,11 @@
 }
 
 /* Text */
+.hb-discover-heritage-categories__meta {
+  margin: 0;
+  color: var(--hb-discover-heritage-categories-accent);
+}
+
 .hb-discover-heritage-categories__bn {
   margin: 0;
   font-family: var(--hb-font-bn-display);

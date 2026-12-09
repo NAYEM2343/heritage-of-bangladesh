@@ -101,6 +101,17 @@
   color: var(--hb-text-primary);
 }
 
+.hb-site-footer__state {
+  margin: 0;
+  font-size: var(--hb-text-ui);
+  line-height: var(--hb-leading-ui);
+  color: var(--hb-text-secondary);
+}
+
+.hb-site-footer__state p {
+  margin: 0 0 var(--hb-space-2);
+}
+
 .hb-site-footer__colophon {
   margin-top: var(--hb-space-12);
   padding-top: var(--hb-space-6);

@@ -504,12 +504,8 @@ export const FOOTER_INFO = {
   brandTitle: 'HERITAGE OF BANGLADESH',
   brandSubtitle: 'বাংলাদেশের ঐতিহ্য',
   mission:
-    'A unified digital archive documenting regional culture, sixty-four historic districts, living crafts, and sustainable community travel across Bangladesh.',
-  projectDetails: [
-    { label: 'Scope', value: '8 Divisions · 64 Districts · 10 Categories' },
-    { label: 'Archive Status', value: '5 Seeded Records in Backend · API Integration Upcoming' },
-    { label: 'Repository', value: 'CSE346.6 ISD Lab · Heritage Platform' },
-  ],
+    'A unified digital archive documenting regional culture, districts, living crafts, and destinations across Bangladesh.',
+  repositoryLabel: 'CSE346.6 ISD Lab · Heritage Platform',
   colophonLeft: 'Archival Editorial Identity · Heritage of Bangladesh',
-  colophonRight: 'Sample Exhibition Preview · Verified Platform Scope',
+  colophonRight: 'Bangladesh Cultural & Geographic Archive',
 };

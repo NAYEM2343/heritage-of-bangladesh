@@ -1,12 +1,97 @@
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { DIVISIONS_DATA, FOOTER_INFO, NAVIGATION_LINKS } from '../../data/homepageData.js';
+import { FOOTER_INFO, NAVIGATION_LINKS } from '../../data/homepageData.js';
+import { fetchDestinationDivisions } from '../../services/heritageService.js';
 import './SiteFooter.css';
 
 /**
  * Editorial footer with 2px Sundarbans Deep top rule, 4-column layout (5/2/2/3),
- * React Router navigation links, division links, and colophon bar.
+ * React Router navigation links, API-driven division links, and colophon bar.
  */
 export default function SiteFooter() {
+  const [divisionsState, setDivisionsState] = useState({
+    status: 'loading',
+    items: [],
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchDestinationDivisions({ signal: controller.signal })
+      .then((items) => {
+        if (controller.signal.aborted) return;
+        setDivisionsState({
+          status: 'ready',
+          items: Array.isArray(items) ? items : [],
+        });
+      })
+      .catch((err) => {
+        if (controller.signal.aborted || err?.name === 'AbortError') return;
+        setDivisionsState({ status: 'error', items: [] });
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const districtsTotal = useMemo(() => {
+    if (divisionsState.status !== 'ready' || divisionsState.items.length === 0) {
+      return null;
+    }
+    let sum = 0;
+    for (const div of divisionsState.items) {
+      if (typeof div.districtCount !== 'number') return null;
+      sum += div.districtCount;
+    }
+    return sum;
+  }, [divisionsState]);
+
+  const divisionsHeading =
+    divisionsState.status === 'ready' && divisionsState.items.length > 0
+      ? `${divisionsState.items.length} Divisions`
+      : 'Divisions';
+
+  let divisionsContent;
+  if (divisionsState.status === 'loading') {
+    divisionsContent = (
+      <p className="hb-site-footer__state" role="status">
+        Loading divisions…
+      </p>
+    );
+  } else if (divisionsState.status === 'error' || divisionsState.items.length === 0) {
+    divisionsContent = (
+      <div className="hb-site-footer__state">
+        <p>Division directory is currently unavailable.</p>
+        <Link to="/discover" className="hb-site-footer__link">
+          Browse Discover
+        </Link>
+      </div>
+    );
+  } else {
+    divisionsContent = (
+      <ul className="hb-site-footer__list">
+        {divisionsState.items.map((division) => (
+          <li key={division.id}>
+            <Link
+              to={`/discover/${division.slug}`}
+              className="hb-site-footer__link"
+            >
+              {division.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  const coverageValue =
+    divisionsState.status === 'ready' && divisionsState.items.length > 0
+      ? districtsTotal !== null
+        ? `${divisionsState.items.length} Divisions · ${districtsTotal} Districts`
+        : `${divisionsState.items.length} Divisions`
+      : divisionsState.status === 'loading'
+        ? 'Loading coverage…'
+        : 'Divisions & Districts';
+
   return (
     <footer id="footer" className="hb-site-footer">
       <div className="hb-site-footer__container">
@@ -42,34 +127,39 @@ export default function SiteFooter() {
           </div>
 
           <div className="hb-site-footer__col">
-            <h2 className="hb-eyebrow hb-site-footer__heading">8 Divisions</h2>
-            <ul className="hb-site-footer__list">
-              {DIVISIONS_DATA.map((division) => (
-                <li key={division.id}>
-                  <Link
-                    to={`/discover/${division.id}`}
-                    className="hb-site-footer__link"
-                  >
-                    {division.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 className="hb-eyebrow hb-site-footer__heading">
+              {divisionsHeading}
+            </h2>
+            {divisionsContent}
           </div>
 
           <div className="hb-site-footer__col">
             <h2 className="hb-eyebrow hb-site-footer__heading">Archive Info</h2>
             <dl className="hb-site-footer__details">
-              {FOOTER_INFO.projectDetails.map((detail) => (
-                <div className="hb-site-footer__detail" key={detail.label}>
-                  <dt className="hb-mono hb-site-footer__detail-label">
-                    {detail.label}
-                  </dt>
-                  <dd className="hb-site-footer__detail-value">
-                    {detail.value}
-                  </dd>
-                </div>
-              ))}
+              <div className="hb-site-footer__detail">
+                <dt className="hb-mono hb-site-footer__detail-label">
+                  Coverage
+                </dt>
+                <dd className="hb-site-footer__detail-value">
+                  {coverageValue}
+                </dd>
+              </div>
+              <div className="hb-site-footer__detail">
+                <dt className="hb-mono hb-site-footer__detail-label">
+                  Directory
+                </dt>
+                <dd className="hb-site-footer__detail-value">
+                  Published heritage records &amp; destinations
+                </dd>
+              </div>
+              <div className="hb-site-footer__detail">
+                <dt className="hb-mono hb-site-footer__detail-label">
+                  Repository
+                </dt>
+                <dd className="hb-site-footer__detail-value">
+                  {FOOTER_INFO.repositoryLabel}
+                </dd>
+              </div>
             </dl>
           </div>
         </div>

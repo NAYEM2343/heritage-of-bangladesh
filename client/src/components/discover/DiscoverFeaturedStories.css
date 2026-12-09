@@ -66,6 +66,7 @@
 
 /* Story: an editorial entry set under a hairline rule, not a boxed card */
 .hb-discover-featured-stories__card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -73,6 +74,30 @@
   min-width: 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--hb-discover-featured-stories-rule);
+}
+
+.hb-discover-featured-stories__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hb-discover-featured-stories__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hb-discover-featured-stories__link:hover {
+  color: var(--hb-discover-featured-stories-accent);
+}
+
+.hb-discover-featured-stories__link:focus-visible {
+  outline: none;
+}
+
+.hb-discover-featured-stories__link:focus-visible::after {
+  outline: 2px solid var(--hb-discover-featured-stories-accent);
+  outline-offset: 2px;
 }
 
 /* Image area */

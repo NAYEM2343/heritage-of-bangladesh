@@ -134,6 +134,29 @@
   color: var(--hb-discover-regional-highlights-text);
 }
 
+.hb-discover-regional-highlights__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hb-discover-regional-highlights__link:hover {
+  color: var(--hb-discover-regional-highlights-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hb-discover-regional-highlights__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--hb-discover-regional-highlights-accent);
+}
+
 .hb-discover-regional-highlights__bn {
   display: flex;
   align-items: center;

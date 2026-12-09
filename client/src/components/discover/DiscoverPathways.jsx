@@ -1,52 +1,48 @@
-import { useId } from "react";
-import "./DiscoverPathways.css";
+import { useId } from 'react';
+import { Link } from 'react-router';
+import './DiscoverPathways.css';
 
-// Default pathways are plain content: none of them has an href, so nothing
-// navigates until you pass confirmed routes through the `pathways` prop.
 const DEFAULT_PATHWAYS = [
   {
-    id: "place",
-    bn: "স্থান",
-    title: "Explore by place",
+    id: 'place',
+    bn: 'স্থান',
+    title: 'Explore by place',
     description:
-      "Begin with a district and look at the heritage that has grown around it.",
+      'Open the sixty-four district atlas to examine local geography, destinations, and regional heritage.',
+    href: '/destinations',
   },
   {
-    id: "tradition",
-    bn: "ঐতিহ্য",
-    title: "Explore by tradition",
+    id: 'tradition',
+    bn: 'ঐতিহ্য',
+    title: 'Explore by tradition',
     description:
-      "Follow the crafts, music, and festivals handed down through generations.",
+      'Filter published records across architecture, crafts, folk music, foodways, and landmarks.',
+    href: '/explore',
   },
   {
-    id: "story",
-    bn: "গল্প",
-    title: "Explore by story",
+    id: 'region',
+    bn: 'অঞ্চল',
+    title: 'Explore by region',
     description:
-      "Read the history behind a single site, object, or custom.",
+      'Browse Bangladesh across its eight administrative divisions and constituent districts.',
+    href: '#discover-regions',
   },
 ];
 
 /**
  * Discovery pathways for the Discover page.
- *
- * pathways:     array of { id?, title, description?, bn?, href? }
- *               (items without a title are skipped; a link is rendered only
- *               when `href` is provided)
- * heading:      section heading (default "Choose a way in")
- * headingLevel: 2 to 5 (default 2); pathway titles use the next level down
- *
- * Requires React 18+ (uses useId).
  */
 export default function DiscoverPathways({
   pathways = DEFAULT_PATHWAYS,
-  heading = "Choose a way in",
+  heading = 'Choose a way in',
   headingLevel = 2,
 }) {
   const headingId = `hb-discover-pathways-heading-${useId()}`;
 
   const items = Array.isArray(pathways)
-    ? pathways.filter((item) => item && typeof item.title === "string" && item.title.trim())
+    ? pathways.filter(
+        (item) => item && typeof item.title === 'string' && item.title.trim()
+      )
     : [];
   if (items.length === 0) return null;
 
@@ -63,13 +59,18 @@ export default function DiscoverPathways({
 
         <ul className="hb-discover-pathways__list" role="list">
           {items.map((item, index) => {
-            const linked = typeof item.href === "string" && item.href.trim() !== "";
+            const href = typeof item.href === 'string' ? item.href.trim() : '';
+            const linked = href !== '';
+            const isInternalRoute = linked && href.startsWith('/');
 
             return (
-              <li className="hb-discover-pathways__item" key={item.id ?? `${item.title}-${index}`}>
+              <li
+                className="hb-discover-pathways__item"
+                key={item.id ?? `${item.title}-${index}`}
+              >
                 <article
                   className={`hb-discover-pathways__card${
-                    linked ? " hb-discover-pathways__card--linked" : ""
+                    linked ? ' hb-discover-pathways__card--linked' : ''
                   }`}
                 >
                   {item.bn && (
@@ -79,8 +80,12 @@ export default function DiscoverPathways({
                   )}
 
                   <ItemHeading className="hb-discover-pathways__title">
-                    {linked ? (
-                      <a className="hb-discover-pathways__link" href={item.href}>
+                    {isInternalRoute ? (
+                      <Link className="hb-discover-pathways__link" to={href}>
+                        {item.title}
+                      </Link>
+                    ) : linked ? (
+                      <a className="hb-discover-pathways__link" href={href}>
                         {item.title}
                       </a>
                     ) : (
