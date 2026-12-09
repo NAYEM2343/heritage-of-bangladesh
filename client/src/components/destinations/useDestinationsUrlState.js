@@ -119,7 +119,7 @@ export default function useDestinationsUrlState({
     }
 
     if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
+      setSearchParams(next, { replace: true, preventScrollReset: true });
     }
   }, [
     coreStatus,
@@ -140,7 +140,7 @@ export default function useDestinationsUrlState({
       }
       next.delete('district');
       if (next.toString() !== searchParams.toString()) {
-        setSearchParams(next, { replace: false });
+        setSearchParams(next, { replace: false, preventScrollReset: true });
       }
     },
     [searchParams, setSearchParams]
@@ -171,7 +171,7 @@ export default function useDestinationsUrlState({
       next.set('district', matchedDistrict.slug);
 
       if (next.toString() !== searchParams.toString()) {
-        setSearchParams(next, { replace: false });
+        setSearchParams(next, { replace: false, preventScrollReset: true });
       }
     },
     [districts, divisions, searchParams, setSearchParams]
@@ -182,7 +182,7 @@ export default function useDestinationsUrlState({
     next.delete('division');
     next.delete('district');
     if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: false });
+      setSearchParams(next, { replace: false, preventScrollReset: true });
     }
   }, [searchParams, setSearchParams]);
 
@@ -195,10 +195,42 @@ export default function useDestinationsUrlState({
         next.delete('view');
       }
       if (next.toString() !== searchParams.toString()) {
-        setSearchParams(next, { replace: false });
+        setSearchParams(next, { replace: false, preventScrollReset: true });
       }
     },
     [searchParams, setSearchParams]
+  );
+
+  const openMapAtDistrict = useCallback(
+    (districtInput) => {
+      if (!districtInput) return;
+      const matchedDistrict =
+        districts.find((d) => d.id === districtInput.id) ??
+        (districtInput.slug
+          ? districts.find(
+              (d) => normalizeSlug(d.slug) === normalizeSlug(districtInput.slug)
+            )
+          : null);
+
+      const next = new URLSearchParams(searchParams);
+      next.set('view', 'map');
+
+      if (matchedDistrict?.slug) {
+        const matchedDivision =
+          divisions.find((div) => div.id === matchedDistrict.divisionId) ?? null;
+        if (matchedDivision?.slug) {
+          next.set('division', matchedDivision.slug);
+        } else {
+          next.delete('division');
+        }
+        next.set('district', matchedDistrict.slug);
+      }
+
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [districts, divisions, searchParams, setSearchParams]
   );
 
   return {
@@ -209,5 +241,6 @@ export default function useDestinationsUrlState({
     selectDistrict,
     clearGeoSelection,
     setViewMode,
+    openMapAtDistrict,
   };
 }

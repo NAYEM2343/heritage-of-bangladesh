@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import DestinationsHero from '../components/destinations/DestinationsHero';
+import DestinationsViewBar from '../components/destinations/DestinationsViewBar';
 import DestinationsDistrictMap from '../components/destinations/DestinationsDistrictMap';
 import DestinationsWorkspace from '../components/destinations/DestinationsWorkspace';
 import DistrictInfoPanel from '../components/destinations/DistrictInfoPanel';
+import DestinationsIndexView from '../components/destinations/DestinationsIndexView';
 import useDestinationsData from '../components/destinations/useDestinationsData';
 import useDestinationsUrlState from '../components/destinations/useDestinationsUrlState';
 import useDistrictDestinations from '../components/destinations/useDistrictDestinations';
@@ -13,20 +15,25 @@ import './DestinationsPage.css';
 export default function DestinationsPage() {
   const {
     status: coreStatus,
+    error: coreError,
     districts,
     divisions,
     heritage,
     destinations,
+    reloadCore,
     reloadHeritage,
     reloadDestinations,
   } = useDestinationsData();
 
   const {
+    view,
     selectedDivision,
     selectedDistrict,
     selectDivision,
     selectDistrict,
     clearGeoSelection,
+    setViewMode,
+    openMapAtDistrict,
   } = useDestinationsUrlState({ divisions, districts, coreStatus });
 
   const [pendingMapRecord, setPendingMapRecord] = useState(null);
@@ -123,6 +130,15 @@ export default function DestinationsPage() {
     clearGeoSelection();
   }, [clearGeoSelection]);
 
+  const handleOpenOnMap = useCallback(
+    (districtInput) => {
+      setSelectedDestinationId(null);
+      setPendingMapRecord(null);
+      openMapAtDistrict(districtInput);
+    },
+    [openMapAtDistrict]
+  );
+
   const handleDestinationSelect = useCallback((destination) => {
     setSelectedDestinationId(destination?.id ?? null);
   }, []);
@@ -131,42 +147,85 @@ export default function DestinationsPage() {
     setSelectedDestinationId(null);
   }, []);
 
+  const divisionDistrictIds = useMemo(
+    () =>
+      selectedDivision && !selectedDistrict
+        ? divisionDistricts.map((d) => d.id)
+        : null,
+    [selectedDivision, selectedDistrict, divisionDistricts]
+  );
+
+  const totalCount =
+    destinations.status === 'ready'
+      ? destinations.total ?? destinations.items.length
+      : null;
+
   return (
     <>
       <DestinationsHero />
-      <DestinationsWorkspace>
-        <section className="destinations-map-panel" aria-label="Bangladesh district map">
-          <DestinationsDistrictMap
-            selectedDistrictId={selectedId}
-            onDistrictSelect={handleMapDistrictSelect}
-            destinations={destinationsState.items}
-            selectedDestinationId={selectedDestinationId}
-            onDestinationSelect={handleDestinationSelect}
-          />
-        </section>
-        <DistrictInfoPanel
-          district={activeDistrict}
+
+      <DestinationsViewBar
+        view={view}
+        onChangeView={setViewMode}
+        selectedDivision={selectedDivision}
+        selectedDistrict={selectedDistrict}
+        onClearGeo={handleClearSelection}
+        totalDestinations={totalCount}
+        destinationsStatus={destinations.status}
+      />
+
+      {view === 'index' ? (
+        <DestinationsIndexView
+          destinations={destinations}
           divisions={divisions}
+          districts={districts}
+          coreStatus={coreStatus}
+          coreError={coreError}
           selectedDivision={selectedDivision}
-          divisionDistricts={divisionDistricts}
-          divisionDestinationsCount={divisionDestinationsCount}
-          divisionHeritageCount={divisionHeritageCount}
+          selectedDistrict={selectedDistrict}
           onSelectDivision={handlePanelSelectDivision}
           onSelectDistrict={handlePanelSelectDistrict}
-          onClearSelection={handleClearSelection}
-          records={records}
-          heritageStatus={heritage.status}
-          heritageError={heritage.error}
-          onRetryHeritage={reloadHeritage}
-          destinationsState={destinationsState}
-          destinationDetailState={destinationDetailState}
-          selectedDestinationId={selectedDestinationId}
-          onSelectDestination={handleDestinationSelect}
-          onClearDestinationSelect={handleClearDestinationSelect}
+          onClearGeo={handleClearSelection}
+          onOpenOnMap={handleOpenOnMap}
+          onRetryCore={reloadCore}
           onRetryDestinations={reloadDestinations}
-          onRetryDestinationDetail={reloadDestinationDetail}
         />
-      </DestinationsWorkspace>
+      ) : (
+        <DestinationsWorkspace>
+          <section className="destinations-map-panel" aria-label="Bangladesh district map">
+            <DestinationsDistrictMap
+              selectedDistrictId={selectedId}
+              zoomDistrictIds={divisionDistrictIds}
+              onDistrictSelect={handleMapDistrictSelect}
+              destinations={destinationsState.items}
+              selectedDestinationId={selectedDestinationId}
+              onDestinationSelect={handleDestinationSelect}
+            />
+          </section>
+          <DistrictInfoPanel
+            district={activeDistrict}
+            divisions={divisions}
+            selectedDivision={selectedDivision}
+            divisionDistricts={divisionDistricts}
+            divisionDestinationsCount={divisionDestinationsCount}
+            divisionHeritageCount={divisionHeritageCount}
+            onSelectDivision={handlePanelSelectDivision}
+            onSelectDistrict={handlePanelSelectDistrict}
+            onClearSelection={handleClearSelection}
+            records={records}
+            heritageStatus={heritage.status}
+            heritageError={heritage.error}
+            onRetryHeritage={reloadHeritage}
+            destinationsState={destinationsState}
+            destinationDetailState={destinationDetailState}
+            selectedDestinationId={selectedDestinationId}
+            onSelectDestination={handleDestinationSelect}
+            onClearDestinationSelect={handleClearDestinationSelect}
+            onRetryDestinations={reloadDestinations}
+            onRetryDestinationDetail={reloadDestinationDetail}
+          />
+        </DestinationsWorkspace>
+      )}
     </>
   );
 }
