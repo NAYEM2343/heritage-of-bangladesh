@@ -1,0 +1,96 @@
+.hb-division-heritage {
+  background-color: var(--hb-bg-secondary);
+  padding: var(--hb-space-12) 0;
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-heritage__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-division-heritage__item {
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-heritage__item:last-child {
+  border-bottom: none;
+}
+
+.hb-division-heritage__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hb-space-5);
+  padding: var(--hb-space-6) 0;
+}
+
+.hb-division-heritage__media {
+  overflow: hidden;
+  border-radius: var(--hb-radius-sharp);
+  background-color: var(--hb-bg-linen);
+}
+
+.hb-division-heritage__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hb-division-heritage__meta {
+  margin: 0 0 var(--hb-space-2);
+  color: var(--hb-text-muted);
+}
+
+.hb-division-heritage__title {
+  margin: 0;
+}
+
+.hb-division-heritage__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hb-text-primary);
+  text-decoration: none;
+}
+
+.hb-division-heritage__link:hover {
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-division-heritage__summary {
+  margin: var(--hb-space-2) 0 0;
+  max-width: 62ch;
+  color: var(--hb-text-secondary);
+  line-height: var(--hb-leading-body);
+}
+
+.hb-division-heritage__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: 44px;
+  margin-top: var(--hb-space-3);
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+  font-weight: 600;
+  color: var(--hb-accent-terracotta);
+  text-decoration: none;
+}
+
+.hb-division-heritage__cta:hover {
+  color: var(--hb-accent-terracotta-hover);
+}
+
+@media (min-width: 768px) {
+  .hb-division-heritage {
+    padding: var(--hb-space-14) 0;
+  }
+
+  .hb-division-heritage__entry--with-media {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--hb-space-8);
+    align-items: start;
+  }
+}

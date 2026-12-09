@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import HeritageDetailContent from '../components/heritage/HeritageDetailContent.jsx';
+import RelatedDestinations from '../components/heritage/RelatedDestinations.jsx';
 import Button from '../components/ui/Button.jsx';
 import {
   fetchPublicHeritageRecordById,
@@ -127,7 +128,10 @@ export default function HeritageDetailPage() {
         )}
 
         {status === 'ready' && record && (
-          <HeritageDetailContent record={record} />
+          <>
+            <HeritageDetailContent record={record} />
+            <RelatedDestinations destinations={record.linked_destinations} />
+          </>
         )}
       </div>
     </section>

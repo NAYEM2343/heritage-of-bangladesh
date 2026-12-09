@@ -147,7 +147,13 @@ export async function fetchPublicHeritageRecordById(id, { signal } = {}) {
     { signal }
   );
 
-  return payload.data;
+  const record = payload.data;
+  return {
+    ...record,
+    linked_destinations: Array.isArray(record.linked_destinations)
+      ? record.linked_destinations.filter((item) => item && typeof item === 'object')
+      : [],
+  };
 }
 
 /**
@@ -218,22 +224,15 @@ export async function fetchDestinationDivisions({ signal } = {}) {
   return payload.data.map(normalizeDivision).filter(Boolean);
 }
 
-/**
- * Fetch all published heritage records across pages from GET /api/heritage
- * using pagination metadata so records beyond the first page are not omitted.
- *
- * @param {object} [options]
- * @param {AbortSignal} [options.signal]
- * @returns {Promise<Array<object>>}
- */
-export async function fetchAllHeritageRecords({ signal } = {}) {
+async function fetchPaginatedHeritage(buildUrl, { signal } = {}) {
   const allRecords = [];
   const limit = 100;
   let offset = 0;
+  let authoritativeTotal = null;
 
   while (true) {
     const payload = await requestEndpoint(
-      `/api/heritage?limit=${limit}&offset=${offset}`,
+      buildUrl(limit, offset),
       'heritage records',
       Array.isArray,
       { signal }
@@ -245,6 +244,9 @@ export async function fetchAllHeritageRecords({ signal } = {}) {
     allRecords.push(...pageRecords);
 
     const total = toNumberOrNull(payload.pagination?.total);
+    if (total !== null) {
+      authoritativeTotal = total;
+    }
     const pageLimit = toNumberOrNull(payload.pagination?.limit) ?? limit;
     const returnedCount = payload.data.length;
 
@@ -258,7 +260,77 @@ export async function fetchAllHeritageRecords({ signal } = {}) {
     offset += returnedCount;
   }
 
-  return allRecords;
+  return {
+    records: allRecords,
+    total: authoritativeTotal ?? allRecords.length,
+  };
+}
+
+/**
+ * Fetch all published heritage records across pages from GET /api/heritage
+ * using pagination metadata so records beyond the first page are not omitted.
+ *
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<Array<object>>}
+ */
+export async function fetchAllHeritageRecords({ signal } = {}) {
+  const { records } = await fetchPaginatedHeritage(
+    (limit, offset) => `/api/heritage?limit=${limit}&offset=${offset}`,
+    { signal }
+  );
+  return records;
+}
+
+/**
+ * Fetch all published heritage records belonging to a specific division.
+ *
+ * @param {string | number} divisionId
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ records: Array<object>, total: number }>}
+ */
+export async function fetchHeritageByDivision(divisionId, { signal } = {}) {
+  const validDivisionId = parsePositiveHeritageId(divisionId);
+  if (!validDivisionId) {
+    const error = new Error('Invalid division ID');
+    error.status = 400;
+    throw error;
+  }
+
+  return fetchPaginatedHeritage(
+    (limit, offset) =>
+      `/api/heritage?division_id=${validDivisionId}&sort=oldest&limit=${limit}&offset=${offset}`,
+    { signal }
+  );
+}
+
+/**
+ * Fetch districts belonging to a specific division from GET /api/districts?division_id=...
+ *
+ * @param {string | number} divisionId
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ districts: Array<object>, total: number }>}
+ */
+export async function fetchDistrictsByDivision(divisionId, { signal } = {}) {
+  const validDivisionId = parsePositiveHeritageId(divisionId);
+  if (!validDivisionId) {
+    const error = new Error('Invalid division ID');
+    error.status = 400;
+    throw error;
+  }
+
+  const payload = await requestEndpoint(
+    `/api/districts?division_id=${validDivisionId}&limit=100&offset=0`,
+    'districts',
+    Array.isArray,
+    { signal }
+  );
+
+  const districts = payload.data.map(normalizeDistrict).filter(Boolean);
+  const total = toNumberOrNull(payload.pagination?.total) ?? districts.length;
+  return { districts, total };
 }
 
 /**

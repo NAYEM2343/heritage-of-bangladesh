@@ -1,0 +1,70 @@
+.hb-division-districts {
+  background-color: var(--hb-bg-primary);
+  padding: var(--hb-space-12) 0;
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-districts__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-division-districts__item {
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-districts__row {
+  padding: var(--hb-space-4) 0;
+}
+
+.hb-division-districts__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-1);
+}
+
+.hb-division-districts__name {
+  font-family: var(--hb-font-display);
+  font-size: var(--hb-text-h3);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--hb-text-primary);
+}
+
+.hb-division-districts__count {
+  color: var(--hb-text-muted);
+}
+
+.hb-division-districts__overview {
+  margin: var(--hb-space-2) 0 0;
+  color: var(--hb-text-secondary);
+  line-height: var(--hb-leading-body);
+}
+
+@media (min-width: 768px) {
+  .hb-division-districts {
+    padding: var(--hb-space-14) 0;
+  }
+
+  .hb-division-districts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--hb-space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-division-districts__header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--hb-space-4);
+  }
+
+  .hb-division-districts__count {
+    flex-shrink: 0;
+    text-align: right;
+  }
+}

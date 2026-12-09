@@ -205,6 +205,16 @@ function buildListFilters({ district_id, category_id, division_id, q, status }, 
   };
 }
 
+async function attachHeritageImages(record, id) {
+  const [imgRows] = await pool.query(
+    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
+    [id]
+  );
+  record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;
+  record.images = imgRows;
+  return record;
+}
+
 // READ single – public, only Published (no internal created_by/timestamps)
 async function getPublishedById(id) {
   const [rows] = await pool.query(
@@ -221,13 +231,27 @@ async function getPublishedById(id) {
     [id]
   );
   if (!rows.length) return null;
-  const record = rows[0];
-  const [imgRows] = await pool.query(
-    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
+  const record = await attachHeritageImages(rows[0], id);
+
+  const [linkedDestinations] = await pool.query(
+    `SELECT td.id, td.name, td.slug,
+            d.name AS district_name,
+            dc.name AS category_name,
+            (SELECT di.image_url
+             FROM destination_images di
+             WHERE di.destination_id = td.id
+             ORDER BY di.is_primary DESC, di.id ASC
+             LIMIT 1) AS primary_image_url
+     FROM destination_heritage_links dhl
+     INNER JOIN tourist_destinations td ON td.id = dhl.destination_id
+     INNER JOIN districts d ON d.id = td.district_id
+     INNER JOIN destination_categories dc ON dc.id = td.category_id
+     WHERE dhl.heritage_record_id = ? AND td.status = "PUBLISHED"
+     ORDER BY td.name ASC, td.id ASC`,
     [id]
   );
-  record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;
-  record.images = imgRows;
+  record.linked_destinations = linkedDestinations;
+
   return record;
 }
 
@@ -246,14 +270,7 @@ async function getAnyById(id) {
     [id]
   );
   if (!rows.length) return null;
-  const record = rows[0];
-  const [imgRows] = await pool.query(
-    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
-    [id]
-  );
-  record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;
-  record.images = imgRows;
-  return record;
+  return attachHeritageImages(rows[0], id);
 }
 
 // LIST – public, only Published, pagination, sorting, search & filters

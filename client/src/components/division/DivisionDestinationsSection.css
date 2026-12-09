@@ -1,0 +1,125 @@
+.hb-division-destinations {
+  background-color: var(--hb-bg-primary);
+  padding: var(--hb-space-12) 0 var(--hb-space-16);
+}
+
+.hb-division-destinations__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hb-space-8);
+}
+
+.hb-division-destinations__card {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--hb-space-6);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-destinations__media-link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--hb-radius-sharp);
+  background-color: var(--hb-bg-linen);
+  margin-bottom: var(--hb-space-4);
+}
+
+.hb-division-destinations__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--hb-duration-editorial) var(--hb-ease-standard);
+}
+
+.hb-division-destinations__media-link:hover .hb-division-destinations__img {
+  transform: scale(1.02);
+}
+
+.hb-division-destinations__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.hb-division-destinations__meta {
+  margin: 0 0 var(--hb-space-1);
+  color: var(--hb-text-muted);
+}
+
+.hb-division-destinations__title {
+  margin: 0;
+}
+
+.hb-division-destinations__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hb-text-primary);
+  text-decoration: none;
+}
+
+.hb-division-destinations__link:hover {
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-division-destinations__desc {
+  margin: var(--hb-space-2) 0 0;
+  color: var(--hb-text-secondary);
+  line-height: var(--hb-leading-body);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hb-division-destinations__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: var(--hb-space-2);
+  align-self: flex-start;
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+  font-weight: 600;
+  color: var(--hb-accent-terracotta);
+  text-decoration: none;
+}
+
+.hb-division-destinations__cta:hover {
+  color: var(--hb-accent-terracotta-hover);
+}
+
+.hb-division-destinations__more {
+  margin-top: var(--hb-space-8);
+}
+
+@media (min-width: 768px) {
+  .hb-division-destinations {
+    padding: var(--hb-space-14) 0 var(--hb-space-16);
+  }
+
+  .hb-division-destinations__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hb-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-division-destinations__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--hb-space-10) var(--hb-space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-division-destinations__img {
+    transition: none;
+  }
+
+  .hb-division-destinations__media-link:hover .hb-division-destinations__img {
+    transform: none;
+  }
+}

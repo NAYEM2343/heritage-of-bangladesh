@@ -207,8 +207,9 @@
 .dest-panel__clear-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--dest-space-1);
-  padding: var(--dest-space-1) var(--dest-space-2);
+  padding: var(--dest-space-2) var(--dest-space-3);
   font-family: var(--dest-font-mono);
   font-size: var(--dest-text-eyebrow);
   letter-spacing: var(--dest-tracking-eyebrow);
@@ -491,6 +492,75 @@
 
 .dest-panel__record-link:hover svg {
   transform: translateX(3px);
+}
+
+.dest-panel__geo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dest-space-2);
+  margin-bottom: var(--dest-space-4);
+}
+
+.dest-panel__division--inline {
+  margin-bottom: 0;
+}
+
+.dest-panel__division--btn {
+  margin-bottom: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--dest-duration-fast) var(--dest-ease-standard),
+    border-color var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-panel__division--btn:hover {
+  background-color: var(--dest-bg-secondary);
+  border-color: var(--dest-accent-terracotta);
+}
+
+.dest-panel__division-meta {
+  margin: 0 0 var(--dest-space-5);
+  font-family: var(--dest-font-mono);
+  font-size: var(--dest-text-mono);
+  letter-spacing: var(--dest-tracking-mono);
+  color: var(--dest-text-muted);
+}
+
+.dest-panel__district-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dest-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dest-panel__district-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--dest-space-2) var(--dest-space-3);
+  font-family: var(--dest-font-body);
+  font-size: var(--dest-text-ui);
+  color: var(--dest-text-primary);
+  background-color: var(--dest-bg-primary);
+  border: 1px solid var(--dest-border-hairline);
+  cursor: pointer;
+  transition:
+    background-color var(--dest-duration-fast) var(--dest-ease-standard),
+    border-color var(--dest-duration-fast) var(--dest-ease-standard),
+    color var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-panel__district-chip:hover {
+  background-color: var(--dest-bg-secondary);
+  border-color: var(--dest-accent-terracotta);
+  color: var(--dest-accent-terracotta);
 }
 
 .dest-panel :is(a, button, input, select, textarea, [tabindex]):focus-visible {

@@ -133,6 +133,35 @@ async function list(req, res) {
   }
 }
 
+function parseDestinationSlug(val) {
+  if (typeof val !== 'string') return null;
+  const trimmed = val.trim().toLowerCase();
+  if (!trimmed || trimmed.length > 180 || !/^[a-z0-9-]+$/.test(trimmed)) {
+    return null;
+  }
+  return trimmed;
+}
+
+/**
+ * GET /api/destinations/slug/:slug
+ */
+async function getBySlug(req, res) {
+  try {
+    const slug = parseDestinationSlug(req.params.slug);
+    if (!slug) {
+      return res.status(404).json({ success: false, message: 'Destination not found' });
+    }
+    const destination = await destinationService.getPublishedDestinationBySlug(slug);
+    if (!destination) {
+      return res.status(404).json({ success: false, message: 'Destination not found' });
+    }
+    return res.status(200).json({ success: true, data: destination });
+  } catch (err) {
+    console.error('Get destination by slug error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
 /**
  * GET /api/destinations/:id
  */
@@ -156,5 +185,6 @@ async function getById(req, res) {
 module.exports = {
   listCategories,
   list,
+  getBySlug,
   getById,
 };

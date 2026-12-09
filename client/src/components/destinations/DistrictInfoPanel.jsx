@@ -24,6 +24,14 @@ function formatLocationType(type) {
  */
 export default function DistrictInfoPanel({
   district,
+  divisions = [],
+  selectedDivision = null,
+  divisionDistricts = [],
+  divisionDestinationsCount = null,
+  divisionHeritageCount = null,
+  onSelectDivision,
+  onSelectDistrict,
+  onClearSelection,
   records,
   heritageStatus,
   heritageError,
@@ -54,11 +62,106 @@ export default function DistrictInfoPanel({
 
   let content;
 
-  if (!district) {
+  if (!district && selectedDivision) {
+    const scopeParts = [
+      `${divisionDistricts.length} ${divisionDistricts.length === 1 ? 'district' : 'districts'}`,
+    ];
+    if (typeof divisionDestinationsCount === 'number') {
+      scopeParts.push(
+        `${divisionDestinationsCount} ${
+          divisionDestinationsCount === 1 ? 'destination' : 'destinations'
+        }`
+      );
+    }
+    if (typeof divisionHeritageCount === 'number') {
+      scopeParts.push(
+        `${divisionHeritageCount} ${
+          divisionHeritageCount === 1 ? 'heritage record' : 'heritage records'
+        }`
+      );
+    }
+
     content = (
-      <p className="dest-panel__empty">
-        Select a district on the map to see its details, heritage records, and destinations.
-      </p>
+      <>
+        <div className="dest-panel__geo-bar">
+          <span className="dest-panel__division dest-panel__division--inline">
+            Division Filter
+          </span>
+          {onClearSelection ? (
+            <button
+              type="button"
+              className="dest-panel__clear-btn"
+              onClick={onClearSelection}
+            >
+              <X aria-hidden="true" size={14} />
+              Clear selection
+            </button>
+          ) : null}
+        </div>
+
+        <h2 id="dest-panel-title" className="dest-panel__title">
+          {selectedDivision.name} Division
+        </h2>
+
+        <p className="dest-panel__division-meta">{scopeParts.join(' · ')}</p>
+
+        {selectedDivision.description ? (
+          <p className="dest-panel__overview">{selectedDivision.description}</p>
+        ) : (
+          <p className="dest-panel__state">
+            Select a district on the map or choose one below to inspect its destinations and heritage records.
+          </p>
+        )}
+
+        {divisionDistricts.length > 0 ? (
+          <section className="dest-panel__section" aria-label={`Districts in ${selectedDivision.name}`}>
+            <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced dest-panel__subtitle--brand">
+              Districts in {selectedDivision.name} ({divisionDistricts.length})
+            </h3>
+            <ul className="dest-panel__district-list">
+              {divisionDistricts.map((dist) => (
+                <li key={dist.id}>
+                  <button
+                    type="button"
+                    className="dest-panel__district-chip"
+                    onClick={() => onSelectDistrict?.(dist)}
+                  >
+                    {dist.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </>
+    );
+  } else if (!district) {
+    content = (
+      <>
+        <p className="dest-panel__empty">
+          Select a district on the map to see its details, heritage records, and destinations.
+        </p>
+        {divisions.length > 0 && onSelectDivision ? (
+          <section className="dest-panel__section" aria-label="Browse by division">
+            <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
+              Browse by division
+            </h3>
+            <ul className="dest-panel__district-list">
+              {divisions.map((division) => (
+                <li key={division.id}>
+                  <button
+                    type="button"
+                    className="dest-panel__district-chip"
+                    onClick={() => onSelectDivision(division)}
+                  >
+                    {division.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </>
     );
   } else {
     const destinationsList = destinationsState.items || [];
@@ -306,10 +409,39 @@ export default function DistrictInfoPanel({
 
     content = (
       <>
+        {(selectedDivision || onClearSelection) ? (
+          <div className="dest-panel__geo-bar">
+            {selectedDivision && onSelectDivision ? (
+              <button
+                type="button"
+                className="dest-panel__division dest-panel__division--btn"
+                onClick={() => onSelectDivision(selectedDivision)}
+              >
+                {selectedDivision.name} Division
+              </button>
+            ) : district.divisionName ? (
+              <span className="dest-panel__division dest-panel__division--inline">
+                {district.divisionName} Division
+              </span>
+            ) : <span />}
+
+            {onClearSelection ? (
+              <button
+                type="button"
+                className="dest-panel__clear-btn"
+                onClick={onClearSelection}
+              >
+                <X aria-hidden="true" size={14} />
+                Clear selection
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+
         <h2 id="dest-panel-title" className="dest-panel__title">
           {district.name}
         </h2>
-        {district.divisionName ? (
+        {!selectedDivision && !onClearSelection && district.divisionName ? (
           <p className="dest-panel__division">{district.divisionName} Division</p>
         ) : null}
         {district.overview ? (

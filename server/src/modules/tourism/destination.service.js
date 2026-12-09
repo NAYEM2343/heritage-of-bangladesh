@@ -152,9 +152,12 @@ async function listPublishedDestinations({
 }
 
 /**
- * Get a single published tourist destination by ID with images and location/category details.
+ * Shared loader for a single published destination matched by ID or slug,
+ * including images, locations, and explicitly linked published heritage records.
  */
-async function getPublishedDestinationById(id) {
+async function getPublishedDestination(lookupField, value) {
+  const column = lookupField === 'slug' ? 'td.slug' : 'td.id';
+
   const [rows] = await pool.query(
     `SELECT td.id, td.district_id, td.category_id, td.name, td.slug, td.description,
             td.best_season, td.entry_info, td.status,
@@ -165,9 +168,9 @@ async function getPublishedDestinationById(id) {
      INNER JOIN districts d ON d.id = td.district_id
      INNER JOIN divisions dv ON dv.id = d.division_id
      INNER JOIN destination_categories dc ON dc.id = td.category_id
-     WHERE td.id = ? AND td.status = "PUBLISHED"
+     WHERE ${column} = ? AND td.status = "PUBLISHED"
      LIMIT 1`,
-    [id]
+    [value]
   );
 
   if (!rows.length) return null;
@@ -178,17 +181,50 @@ async function getPublishedDestinationById(id) {
      FROM destination_images
      WHERE destination_id = ?
      ORDER BY is_primary DESC, id ASC`,
-    [id]
+    [destination.id]
   );
   destination.primary_image_url = images.length ? images[0].image_url : null;
   destination.images = images;
   await attachLocations([destination]);
+
+  const [linkedHeritage] = await pool.query(
+    `SELECT hr.id, hr.title, hr.summary,
+            d.name AS district_name,
+            hc.name AS category_name,
+            hr.specialty_tag
+     FROM destination_heritage_links dhl
+     INNER JOIN heritage_records hr ON hr.id = dhl.heritage_record_id
+     INNER JOIN districts d ON d.id = hr.district_id
+     INNER JOIN heritage_categories hc ON hc.id = hr.category_id
+     WHERE dhl.destination_id = ? AND hr.status = "Published"
+     ORDER BY hr.id ASC`,
+    [destination.id]
+  );
+  destination.linked_heritage_records = linkedHeritage;
+
   return destination;
+}
+
+/**
+ * Get a single published tourist destination by ID with images, locations,
+ * and explicitly linked heritage records.
+ */
+async function getPublishedDestinationById(id) {
+  return getPublishedDestination('id', id);
+}
+
+/**
+ * Get a single published tourist destination by slug with images, locations,
+ * and explicitly linked heritage records.
+ */
+async function getPublishedDestinationBySlug(slug) {
+  return getPublishedDestination('slug', slug);
 }
 
 module.exports = {
   listCategories,
   listPublishedDestinations,
   getPublishedDestinationById,
+  getPublishedDestinationBySlug,
   SORT_OPTIONS,
 };

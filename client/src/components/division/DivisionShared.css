@@ -1,0 +1,104 @@
+.hb-division-container {
+  width: 100%;
+  max-width: var(--hb-container-max);
+  margin: 0 auto;
+  padding-inline: var(--hb-margin-x);
+  box-sizing: border-box;
+}
+
+.hb-division-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+  padding-bottom: var(--hb-space-5);
+  margin-bottom: var(--hb-space-6);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-sec-head__copy {
+  max-width: 44rem;
+}
+
+.hb-division-sec-head__eyebrow {
+  margin: 0 0 var(--hb-space-2);
+}
+
+.hb-division-sec-head__title {
+  margin: 0;
+}
+
+.hb-division-sec-head__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: 44px;
+  align-self: flex-start;
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--hb-tracking-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hb-bg-brand);
+  border-bottom: 1px solid var(--hb-border-hairline);
+  transition:
+    color var(--hb-duration-fast) var(--hb-ease-standard),
+    border-color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-division-sec-head__action:hover {
+  color: var(--hb-accent-terracotta);
+  border-bottom-color: var(--hb-accent-terracotta);
+}
+
+.hb-division-state {
+  padding: var(--hb-space-6) 0;
+  color: var(--hb-text-secondary);
+  line-height: var(--hb-leading-body);
+}
+
+.hb-division-state p {
+  margin: 0 0 var(--hb-space-4);
+}
+
+.hb-division-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--hb-space-2) var(--hb-space-5);
+  border: 1px solid var(--hb-bg-brand);
+  border-radius: var(--hb-radius-sharp);
+  background: transparent;
+  color: var(--hb-text-primary);
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--hb-tracking-button);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hb-division-retry:hover {
+  background-color: var(--hb-bg-secondary);
+}
+
+@media (min-width: 768px) {
+  .hb-division-sec-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--hb-space-8);
+  }
+
+  .hb-division-sec-head__action {
+    flex-shrink: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-division-sec-head__action {
+    transition: none;
+  }
+}

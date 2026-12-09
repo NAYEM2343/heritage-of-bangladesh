@@ -55,6 +55,21 @@ export function parsePositiveDestinationId(value) {
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
 
+/**
+ * Validate and normalize a destination URL slug.
+ *
+ * @param {string | undefined | null} value
+ * @returns {string | null}
+ */
+export function parseDestinationSlug(value) {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim().toLowerCase();
+  if (!trimmed || trimmed.length > 180 || !/^[a-z0-9-]+$/.test(trimmed)) {
+    return null;
+  }
+  return trimmed;
+}
+
 function normalizeLocation(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const id = toNumberOrNull(raw.id);
@@ -86,6 +101,21 @@ function normalizeImage(raw) {
   };
 }
 
+function normalizeLinkedHeritageRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = toNumberOrNull(raw.id);
+  const title = toTextOrNull(raw.title);
+  if (id === null || !title) return null;
+  return {
+    id,
+    title,
+    summary: toTextOrNull(raw.summary),
+    districtName: toTextOrNull(raw.district_name),
+    categoryName: toTextOrNull(raw.category_name),
+    specialtyTag: toTextOrNull(raw.specialty_tag),
+  };
+}
+
 function normalizeDestination(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const id = toNumberOrNull(raw.id);
@@ -103,6 +133,10 @@ function normalizeDestination(raw) {
 
   const images = Array.isArray(raw.images)
     ? raw.images.map(normalizeImage).filter(Boolean)
+    : [];
+
+  const linkedHeritageRecords = Array.isArray(raw.linked_heritage_records)
+    ? raw.linked_heritage_records.map(normalizeLinkedHeritageRecord).filter(Boolean)
     : [];
 
   return {
@@ -125,9 +159,92 @@ function normalizeDestination(raw) {
     primaryImageUrl: toTextOrNull(raw.primary_image_url) ?? images[0]?.imageUrl ?? null,
     images,
     locations,
+    linkedHeritageRecords,
     latitude: hasVerifiedCoordinates ? latitude : null,
     longitude: hasVerifiedCoordinates ? longitude : null,
   };
+}
+
+async function fetchPaginatedDestinations(buildUrl, { signal } = {}) {
+  const MAX_PAGES = 50;
+  const allDestinations = [];
+  const seenIds = new Set();
+  const limit = 100;
+  let offset = 0;
+  let authoritativeTotal = null;
+  let pageCount = 0;
+
+  while (true) {
+    if (pageCount >= MAX_PAGES) {
+      throw new Error('Exceeded maximum destination pagination depth');
+    }
+    pageCount += 1;
+
+    const payload = await requestEndpoint(
+      buildUrl(limit, offset),
+      'destinations',
+      Array.isArray,
+      { signal }
+    );
+
+    const rawRows = payload.data;
+    const returnedCount = rawRows.length;
+    const total = toNumberOrNull(payload.pagination?.total);
+    if (total !== null && total >= 0) {
+      authoritativeTotal = total;
+    }
+    const rawLimit = toNumberOrNull(payload.pagination?.limit);
+    const pageLimit = rawLimit !== null && rawLimit > 0 ? rawLimit : limit;
+
+    if (returnedCount === 0) {
+      if (authoritativeTotal !== null && offset < authoritativeTotal) {
+        throw new Error('Incomplete paginated response from destinations API');
+      }
+      break;
+    }
+
+    let addedCount = 0;
+    const pageRows = rawRows.map(normalizeDestination).filter(Boolean);
+    for (const row of pageRows) {
+      if (!seenIds.has(row.id)) {
+        seenIds.add(row.id);
+        allDestinations.push(row);
+        addedCount += 1;
+      }
+    }
+
+    if (addedCount === 0) {
+      throw new Error('Pagination made no progress from destinations API');
+    }
+
+    offset += returnedCount;
+
+    if (authoritativeTotal !== null) {
+      if (offset >= authoritativeTotal) break;
+    } else if (returnedCount < pageLimit) {
+      break;
+    }
+  }
+
+  return {
+    destinations: allDestinations,
+    total: authoritativeTotal ?? allDestinations.length,
+  };
+}
+
+/**
+ * Fetch all published tourism destinations across all pages (limit=100 per page).
+ *
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ destinations: Array<object>, total: number }>}
+ */
+export async function fetchAllPublishedDestinations({ signal } = {}) {
+  return fetchPaginatedDestinations(
+    (limit, offset) =>
+      `/api/destinations?sort=name_asc&limit=${limit}&offset=${offset}`,
+    { signal }
+  );
 }
 
 /**
@@ -146,40 +263,55 @@ export async function fetchDestinationsByDistrict(districtId, { signal } = {}) {
     throw error;
   }
 
-  const allDestinations = [];
-  const limit = 100;
-  let offset = 0;
-
-  while (true) {
-    const payload = await requestEndpoint(
+  const { destinations } = await fetchPaginatedDestinations(
+    (limit, offset) =>
       `/api/destinations?district_id=${validDistrictId}&sort=name_asc&limit=${limit}&offset=${offset}`,
-      'destinations',
-      Array.isArray,
-      { signal }
-    );
-
-    const pageRows = payload.data.map(normalizeDestination).filter(Boolean);
-    allDestinations.push(...pageRows);
-
-    const total = toNumberOrNull(payload.pagination?.total);
-    const pageLimit = toNumberOrNull(payload.pagination?.limit) ?? limit;
-    const returnedCount = payload.data.length;
-
-    if (returnedCount === 0) break;
-    if (total !== null) {
-      if (offset + returnedCount >= total) break;
-    } else if (returnedCount < pageLimit) {
-      break;
-    }
-
-    offset += returnedCount;
-  }
-
-  return allDestinations;
+    { signal }
+  );
+  return destinations;
 }
 
 /**
- * Fetch a single published tourism destination by ID with full images and locations.
+ * Fetch all published tourism destinations for a single division across pages.
+ *
+ * @param {string | number} divisionId
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<{ destinations: Array<object>, total: number }>}
+ */
+export async function fetchDestinationsByDivision(divisionId, { signal } = {}) {
+  const validDivisionId = parsePositiveDestinationId(divisionId);
+  if (!validDivisionId) {
+    const error = new Error('Invalid division ID');
+    error.status = 400;
+    throw error;
+  }
+
+  return fetchPaginatedDestinations(
+    (limit, offset) =>
+      `/api/destinations?division_id=${validDivisionId}&sort=name_asc&limit=${limit}&offset=${offset}`,
+    { signal }
+  );
+}
+
+async function fetchDestinationDetail(path, { signal } = {}) {
+  const payload = await requestEndpoint(
+    path,
+    'destination detail',
+    (data) => Boolean(data && typeof data === 'object' && !Array.isArray(data)),
+    { signal }
+  );
+
+  const normalized = normalizeDestination(payload.data);
+  if (!normalized) {
+    throw new Error('Unexpected destination record format');
+  }
+  return normalized;
+}
+
+/**
+ * Fetch a single published tourism destination by ID with full images,
+ * locations, and explicitly linked heritage records.
  *
  * @param {string | number} id
  * @param {object} [options]
@@ -194,18 +326,30 @@ export async function fetchDestinationById(id, { signal } = {}) {
     throw error;
   }
 
-  const payload = await requestEndpoint(
-    `/api/destinations/${validId}`,
-    'destination detail',
-    (data) => Boolean(data && typeof data === 'object' && !Array.isArray(data)),
+  return fetchDestinationDetail(`/api/destinations/${validId}`, { signal });
+}
+
+/**
+ * Fetch a single published tourism destination by slug with full images,
+ * locations, and explicitly linked heritage records.
+ *
+ * @param {string} slug
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @returns {Promise<object>}
+ */
+export async function fetchDestinationBySlug(slug, { signal } = {}) {
+  const validSlug = parseDestinationSlug(slug);
+  if (!validSlug) {
+    const error = new Error('Invalid destination slug');
+    error.status = 400;
+    throw error;
+  }
+
+  return fetchDestinationDetail(
+    `/api/destinations/slug/${encodeURIComponent(validSlug)}`,
     { signal }
   );
-
-  const normalized = normalizeDestination(payload.data);
-  if (!normalized) {
-    throw new Error('Unexpected destination record format');
-  }
-  return normalized;
 }
 
 /**

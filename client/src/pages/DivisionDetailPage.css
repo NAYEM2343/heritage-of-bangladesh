@@ -1,0 +1,107 @@
+.hb-division-hero,
+.hb-division-page-state {
+  background-color: var(--hb-bg-secondary);
+  color: var(--hb-text-primary);
+  padding: var(--hb-space-8) 0 var(--hb-space-12);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-page-state {
+  background-color: var(--hb-bg-primary);
+  padding-bottom: var(--hb-space-16);
+}
+
+.hb-division-hero__nav {
+  margin-bottom: var(--hb-space-6);
+}
+
+.hb-division-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: 44px;
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+  font-weight: 500;
+  color: var(--hb-text-secondary);
+  text-decoration: none;
+  transition: color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-division-hero__back:hover {
+  color: var(--hb-text-primary);
+}
+
+.hb-division-hero__eyebrow {
+  margin: 0 0 var(--hb-space-2);
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-division-hero__title {
+  margin: 0;
+  color: var(--hb-text-primary);
+}
+
+.hb-division-hero__desc {
+  margin: var(--hb-space-4) 0 0;
+}
+
+.hb-division-hero__note {
+  margin: var(--hb-space-4) 0 0;
+  max-width: var(--hb-prose-max);
+  color: var(--hb-text-secondary);
+  line-height: var(--hb-leading-body);
+}
+
+.hb-division-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2) var(--hb-space-6);
+  list-style: none;
+  margin: var(--hb-space-6) 0 0;
+  padding: var(--hb-space-4) 0 0;
+  border-top: 1px solid var(--hb-border-hairline);
+}
+
+.hb-division-hero__stat {
+  color: var(--hb-text-muted);
+}
+
+.hb-division-state-box {
+  max-width: 46rem;
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  padding: var(--hb-space-6);
+}
+
+.hb-division-state-box__eyebrow {
+  margin: 0 0 var(--hb-space-3);
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-division-state-box__title {
+  margin: 0 0 var(--hb-space-3);
+}
+
+.hb-division-state-box__message {
+  margin: 0 0 var(--hb-space-6);
+}
+
+.hb-division-state-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-3);
+}
+
+@media (min-width: 768px) {
+  .hb-division-hero {
+    padding: var(--hb-space-10) 0 var(--hb-space-14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-division-hero__back {
+    transition: none;
+  }
+}

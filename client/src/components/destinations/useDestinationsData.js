@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  fetchAllHeritageRecords,
   fetchDestinationDistricts,
   fetchDestinationDivisions,
-  fetchAllHeritageRecords,
 } from '../../services/heritageService';
+import { fetchAllPublishedDestinations } from '../../services/tourismService';
 
 const isAbort = (err, signal) => signal.aborted || err?.name === 'AbortError';
 
 /**
- * Two independent loaders:
+ * Independent loaders for the Destinations experience:
  * - core: districts + divisions (retry with reloadCore)
  * - heritage: published heritage records (retry with reloadHeritage)
- * Each has its own attempt counter, effect, AbortController and state, so
- * retrying one never touches the other. A request that is aborted or
- * superseded can no longer update state.
+ * - destinations: complete published destinations catalog (retry with reloadDestinations)
+ * Each loader maintains its own attempt counter, AbortController, and state.
  */
 export default function useDestinationsData() {
   const [core, setCore] = useState({
@@ -27,8 +27,16 @@ export default function useDestinationsData() {
     records: [],
     error: null,
   });
+  const [destinations, setDestinations] = useState({
+    status: 'loading',
+    items: [],
+    total: null,
+    error: null,
+  });
+
   const [coreAttempt, setCoreAttempt] = useState(0);
   const [heritageAttempt, setHeritageAttempt] = useState(0);
+  const [destinationsAttempt, setDestinationsAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -80,8 +88,40 @@ export default function useDestinationsData() {
     return () => controller.abort();
   }, [heritageAttempt]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    setDestinations((s) => ({ ...s, status: 'loading', error: null }));
+
+    fetchAllPublishedDestinations({ signal })
+      .then(({ destinations: items, total }) => {
+        if (signal.aborted) return;
+        setDestinations({ status: 'ready', items, total, error: null });
+      })
+      .catch((err) => {
+        if (isAbort(err, signal)) return;
+        setDestinations({
+          status: 'error',
+          items: [],
+          total: null,
+          error: err?.message || 'Tourism destinations could not be loaded.',
+        });
+      });
+
+    return () => controller.abort();
+  }, [destinationsAttempt]);
+
   const reloadCore = useCallback(() => setCoreAttempt((n) => n + 1), []);
   const reloadHeritage = useCallback(() => setHeritageAttempt((n) => n + 1), []);
+  const reloadDestinations = useCallback(() => setDestinationsAttempt((n) => n + 1), []);
 
-  return { ...core, heritage, reloadCore, reloadHeritage };
+  return {
+    ...core,
+    heritage,
+    destinations,
+    reloadCore,
+    reloadHeritage,
+    reloadDestinations,
+  };
 }
