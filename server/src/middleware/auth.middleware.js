@@ -1,17 +1,28 @@
 
 const { verifyAuthToken } = require('../utils/jwt');
+const { AUTH_COOKIE_NAME, parseCookies } = require('../utils/cookies');
 
-function authenticateToken(req, res, next) {
+function extractToken(req) {
     const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({
-            success: false,
-            message: 'Access denied. Authentication token required.'
-        });
+    if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {
+        const bearerToken = authHeader.slice(7).trim();
+        if (bearerToken) {
+            return bearerToken;
+        }
     }
 
-    const token = authHeader.split(' ')[1];
+    const cookies = parseCookies(req);
+    const cookieToken = cookies[AUTH_COOKIE_NAME];
+    if (typeof cookieToken === 'string' && cookieToken.trim() !== '') {
+        return cookieToken.trim();
+    }
+
+    return null;
+}
+
+function authenticateToken(req, res, next) {
+    const token = extractToken(req);
+
     if (!token) {
         return res.status(401).json({
             success: false,

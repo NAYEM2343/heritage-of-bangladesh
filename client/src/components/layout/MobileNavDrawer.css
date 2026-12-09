@@ -115,6 +115,38 @@
 .hb-mobile-drawer__footer {
   padding-top: var(--hb-space-4);
   border-top: 1px solid var(--hb-border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+}
+
+.hb-mobile-drawer__auth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2);
+}
+
+.hb-mobile-drawer__auth-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--hb-space-2) var(--hb-space-4);
+  border: 1px solid var(--hb-accent-gold);
+  border-radius: var(--hb-radius-sharp);
+  background-color: transparent;
+  color: var(--hb-text-inverse);
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+  letter-spacing: var(--hb-tracking-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hb-mobile-drawer__auth-btn:hover {
+  background-color: var(--hb-bg-brand-hover);
 }
 
 .hb-mobile-drawer__note {

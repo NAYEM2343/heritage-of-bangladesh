@@ -1,4 +1,5 @@
 const path = require('path');
+const crypto = require('crypto');
 const dotenv = require('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
@@ -23,6 +24,20 @@ function getJwtSecret() {
         throw err;
     }
     return raw;
+}
+
+/**
+ * Derive a domain-separated HMAC key for signed CSRF tokens without modifying JWT_SECRET.
+ */
+function getCsrfSecret() {
+    const rawCsrf = process.env.CSRF_SECRET;
+    if (typeof rawCsrf === 'string' && rawCsrf.trim() !== '') {
+        return rawCsrf;
+    }
+    return crypto
+        .createHmac('sha256', getJwtSecret())
+        .update('hb-csrf-signing-key-v1')
+        .digest();
 }
 
 /**
@@ -134,6 +149,7 @@ function validateEnv() {
 module.exports = {
     DEFAULT_DEV_CORS_ORIGINS,
     getJwtSecret,
+    getCsrfSecret,
     parseCorsOrigins,
     getAllowedCorsOrigins,
     validateEnv,

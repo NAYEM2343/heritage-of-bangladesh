@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { Link, NavLink } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { useAuth } from '../../hooks/useAuth.js';
 import './MobileNavDrawer.css';
 
 const FOCUSABLE_SELECTOR =
@@ -18,6 +19,21 @@ export default function MobileNavDrawer({
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
   const wasOpenRef = useRef(false);
+  const navigate = useNavigate();
+  const { isLoading, isAuthenticated, hasRole, logout } = useAuth();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  async function handleMobileLogout() {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      onClose();
+      navigate('/login', { replace: true });
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }
 
   useEffect(() => {
     if (isOpen) {
@@ -128,6 +144,55 @@ export default function MobileNavDrawer({
       </nav>
 
       <div className="hb-mobile-drawer__footer">
+        {!isLoading && (
+          <div className="hb-mobile-drawer__auth">
+            {isAuthenticated ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="hb-mobile-drawer__auth-btn"
+                  onClick={onClose}
+                >
+                  Profile
+                </Link>
+                {hasRole('ADMIN') && (
+                  <Link
+                    to="/admin"
+                    className="hb-mobile-drawer__auth-btn"
+                    onClick={onClose}
+                  >
+                    Admin
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="hb-mobile-drawer__auth-btn"
+                  onClick={handleMobileLogout}
+                  disabled={isLoggingOut}
+                >
+                  {isLoggingOut ? 'Signing out…' : 'Sign out'}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="hb-mobile-drawer__auth-btn"
+                  onClick={onClose}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  to="/register"
+                  className="hb-mobile-drawer__auth-btn"
+                  onClick={onClose}
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
+        )}
         <span className="hb-mono hb-mobile-drawer__note">
           8 DIVISIONS · 64 DISTRICTS · HERITAGE ARCHIVE
         </span>

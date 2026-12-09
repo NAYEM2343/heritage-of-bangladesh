@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { NAVIGATION_LINKS } from '../../data/homepageData.js';
+import { useAuth } from '../../hooks/useAuth.js';
 import MobileNavDrawer from './MobileNavDrawer.jsx';
 import './SiteHeader.css';
 
@@ -12,6 +13,7 @@ export default function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const { isLoading, isAuthenticated, hasRole } = useAuth();
 
   const handleCloseDrawer = useCallback(() => {
     setIsDrawerOpen(false);
@@ -80,6 +82,24 @@ export default function SiteHeader() {
                 Atlas
               </span>
             </Link>
+
+            {!isLoading &&
+              (isAuthenticated ? (
+                <>
+                  {hasRole('ADMIN') && (
+                    <Link to="/admin" className="hb-site-header__auth-link">
+                      Admin
+                    </Link>
+                  )}
+                  <Link to="/profile" className="hb-site-header__auth-link">
+                    Profile
+                  </Link>
+                </>
+              ) : (
+                <Link to="/login" className="hb-site-header__auth-link">
+                  Sign in
+                </Link>
+              ))}
 
             <button
               ref={menuButtonRef}

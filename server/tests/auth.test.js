@@ -1,12 +1,13 @@
 process.env.NODE_ENV = 'test';
 
-const { describe, it, before, after } = require('node:test');
+const { describe, it, before, after, mock } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const jwt = require('jsonwebtoken');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const {
     validateEnv,
     getJwtSecret,
@@ -18,10 +19,55 @@ const {
     signAuthToken,
     verifyAuthToken,
 } = require('../src/utils/jwt');
+const {
+    AUTH_COOKIE_NAME,
+    CSRF_COOKIE_NAME,
+} = require('../src/utils/cookies');
+const { generateSignedCsrfToken } = require('../src/middleware/csrf.middleware');
 const authorizeRoles = require('../src/middleware/role.middleware');
 
 let server;
 let baseUrl;
+
+function getSetCookies(res) {
+    if (typeof res.headers.getSetCookie === 'function') {
+        return res.headers.getSetCookie();
+    }
+    const raw = res.headers.get('set-cookie');
+    return raw ? [raw] : [];
+}
+
+function findCookieHeader(setCookies, name) {
+    return setCookies.find((entry) => entry.startsWith(`${name}=`)) || null;
+}
+
+function extractCookieValue(cookieHeader, name) {
+    if (!cookieHeader) return null;
+    const prefix = `${name}=`;
+    const firstSegment = cookieHeader.split(';')[0];
+    if (!firstSegment.startsWith(prefix)) return null;
+    return decodeURIComponent(firstSegment.slice(prefix.length));
+}
+
+async function fetchCsrfPair() {
+    const res = await fetch(`${baseUrl}/api/auth/csrf-token`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.success, true);
+    assert.ok(typeof body.csrfToken === 'string' && body.csrfToken.includes('.'));
+
+    const setCookies = getSetCookies(res);
+    const csrfCookie = findCookieHeader(setCookies, CSRF_COOKIE_NAME);
+    assert.ok(csrfCookie, 'Expected hb_csrf_token Set-Cookie header');
+    assert.match(csrfCookie, /HttpOnly/i);
+    assert.equal(extractCookieValue(csrfCookie, CSRF_COOKIE_NAME), body.csrfToken);
+
+    return {
+        csrfToken: body.csrfToken,
+        csrfCookiePair: `${CSRF_COOKIE_NAME}=${encodeURIComponent(body.csrfToken)}`,
+        csrfCookieHeader: csrfCookie,
+    };
+}
 
 before(async () => {
     server = http.createServer(app);
@@ -191,13 +237,34 @@ describe('Authentication and RBAC protection', () => {
             roles: ['REGISTERED_USER'],
         });
 
-        const meRes = await fetch(`${baseUrl}/api/auth/me`, {
-            headers: { Authorization: `Bearer ${userToken}` },
-        });
-        assert.equal(meRes.status, 200);
-        const meBody = await meRes.json();
-        assert.equal(meBody.success, true);
-        assert.equal(meBody.user.id, 999);
+        mock.method(authService, 'getAuthenticatedUser', async (userId) => ({
+            id: userId,
+            full_name: 'Traveler Test',
+            email: 'traveler@example.com',
+            phone: null,
+            account_status: 'ACTIVE',
+            created_at: '2026-01-01T00:00:00.000Z',
+            bio: null,
+            avatar_url: null,
+            home_district_id: null,
+            home_district_name: null,
+            home_division_name: null,
+            visited_districts_count: 0,
+            roles: ['REGISTERED_USER'],
+        }));
+
+        try {
+            const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+                headers: { Authorization: `Bearer ${userToken}` },
+            });
+            assert.equal(meRes.status, 200);
+            const meBody = await meRes.json();
+            assert.equal(meBody.success, true);
+            assert.equal(meBody.user.id, 999);
+            assert.deepEqual(meBody.user.roles, ['REGISTERED_USER']);
+        } finally {
+            mock.restoreAll();
+        }
 
         const adminRoutes = [
             { method: 'GET', path: '/api/admin/overview' },
@@ -245,12 +312,244 @@ describe('Authentication and RBAC protection', () => {
     });
 });
 
-describe('Auth endpoint rate limiting', () => {
-    it('returns 429 after exceeding login rate limit without limiting public routes', async () => {
-        for (let i = 0; i < 10; i += 1) {
+describe('Cookie sessions and signed CSRF protection', () => {
+    it('sets an HttpOnly auth cookie on login without exposing JWT in body, authenticates /me, and clears on logout', async () => {
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+        const issuedJwt = signAuthToken({
+            id: 999,
+            email: 'cookie-user@example.com',
+            roles: ['REGISTERED_USER'],
+        });
+
+        mock.method(authService, 'loginUser', async () => ({
+            user: {
+                id: 999,
+                full_name: 'Cookie User',
+                email: 'cookie-user@example.com',
+                roles: ['REGISTERED_USER'],
+            },
+            token: issuedJwt,
+        }));
+        mock.method(authService, 'getAuthenticatedUser', async (userId) => ({
+            id: userId,
+            full_name: 'Cookie User',
+            email: 'cookie-user@example.com',
+            phone: null,
+            account_status: 'ACTIVE',
+            created_at: '2026-01-01T00:00:00.000Z',
+            bio: null,
+            avatar_url: null,
+            home_district_id: null,
+            home_district_name: null,
+            home_division_name: null,
+            visited_districts_count: 2,
+            roles: ['REGISTERED_USER'],
+        }));
+
+        try {
+            // 1. Login succeeds and sets HttpOnly cookie without JSON token
+            const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: csrfCookiePair,
+                    'X-CSRF-Token': csrfToken,
+                },
+                body: JSON.stringify({
+                    email: 'cookie-user@example.com',
+                    password: 'password123',
+                }),
+            });
+            assert.equal(loginRes.status, 200);
+            const loginBody = await loginRes.json();
+            assert.equal(loginBody.success, true);
+            assert.equal(loginBody.token, undefined);
+            assert.equal(loginBody.user.email, 'cookie-user@example.com');
+
+            const authCookieHeader = findCookieHeader(getSetCookies(loginRes), AUTH_COOKIE_NAME);
+            assert.ok(authCookieHeader, 'Expected hb_auth_token Set-Cookie header');
+            assert.match(authCookieHeader, /HttpOnly/i);
+            assert.match(authCookieHeader, /SameSite=Lax/i);
+            const authCookieVal = extractCookieValue(authCookieHeader, AUTH_COOKIE_NAME);
+            assert.equal(authCookieVal, issuedJwt);
+
+            const authCookiePair = `${AUTH_COOKIE_NAME}=${encodeURIComponent(authCookieVal)}`;
+
+            // 2. /api/auth/me works using only the HttpOnly cookie
+            const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+                headers: { Cookie: authCookiePair },
+            });
+            assert.equal(meRes.status, 200);
+            const meBody = await meRes.json();
+            assert.equal(meBody.success, true);
+            assert.equal(meBody.user.id, 999);
+            assert.equal(meBody.user.visited_districts_count, 2);
+
+            // 3. Logout clears hb_auth_token cookie when valid CSRF is provided
+            const logoutRes = await fetch(`${baseUrl}/api/auth/logout`, {
+                method: 'POST',
+                headers: {
+                    Cookie: `${authCookiePair}; ${csrfCookiePair}`,
+                    'X-CSRF-Token': csrfToken,
+                },
+            });
+            assert.equal(logoutRes.status, 200);
+            const clearHeader = findCookieHeader(getSetCookies(logoutRes), AUTH_COOKIE_NAME);
+            assert.ok(clearHeader, 'Expected hb_auth_token clear Set-Cookie header');
+            assert.equal(extractCookieValue(clearHeader, AUTH_COOKIE_NAME), '');
+        } finally {
+            mock.restoreAll();
+        }
+    });
+
+    it('does not establish a session cookie when login fails', async () => {
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+        mock.method(authService, 'loginUser', async () => {
+            const err = new Error('Invalid email or password');
+            err.statusCode = 401;
+            throw err;
+        });
+
+        try {
             const res = await fetch(`${baseUrl}/api/auth/login`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: csrfCookiePair,
+                    'X-CSRF-Token': csrfToken,
+                },
+                body: JSON.stringify({
+                    email: 'wrong@example.com',
+                    password: 'wrongpassword',
+                }),
+            });
+            assert.equal(res.status, 401);
+            assert.equal(findCookieHeader(getSetCookies(res), AUTH_COOKIE_NAME), null);
+        } finally {
+            mock.restoreAll();
+        }
+    });
+
+    it('rejects missing, invalid, and unsigned double-submit CSRF tokens on protected mutations', async () => {
+        const userToken = signAuthToken({
+            id: 999,
+            email: 'traveler@example.com',
+            roles: ['REGISTERED_USER'],
+        });
+        const authCookiePair = `${AUTH_COOKIE_NAME}=${encodeURIComponent(userToken)}`;
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+
+        // Missing CSRF on login, register, logout
+        const loginNoCsrf = await fetch(`${baseUrl}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: 'a@b.com', password: 'password123' }),
+        });
+        assert.equal(loginNoCsrf.status, 403);
+
+        const regNoCsrf = await fetch(`${baseUrl}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ full_name: 'A', email: 'a@b.com', password: 'password123' }),
+        });
+        assert.equal(regNoCsrf.status, 403);
+
+        const logoutNoCsrf = await fetch(`${baseUrl}/api/auth/logout`, {
+            method: 'POST',
+            headers: { Cookie: authCookiePair },
+        });
+        assert.equal(logoutNoCsrf.status, 403);
+
+        // Unsigned equality-only double-submit cookie on cookie-authenticated mutation must be rejected
+        const unsignedRes = await fetch(`${baseUrl}/api/visited`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: `${authCookiePair}; ${CSRF_COOKIE_NAME}=unsigned-fake-token`,
+                'X-CSRF-Token': 'unsigned-fake-token',
+            },
+            body: JSON.stringify({}),
+        });
+        assert.equal(unsignedRes.status, 403);
+
+        // Tampered header mismatch must be rejected
+        const mismatchRes = await fetch(`${baseUrl}/api/visited`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: `${authCookiePair}; ${csrfCookiePair}`,
+                'X-CSRF-Token': generateSignedCsrfToken(),
+            },
+            body: JSON.stringify({}),
+        });
+        assert.equal(mismatchRes.status, 403);
+
+        // Valid signed CSRF permits cookie-authenticated request past CSRF & auth middleware (reaches 400 validation)
+        const validCsrfRes = await fetch(`${baseUrl}/api/visited`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: `${authCookiePair}; ${csrfCookiePair}`,
+                'X-CSRF-Token': csrfToken,
+            },
+            body: JSON.stringify({}),
+        });
+        assert.equal(validCsrfRes.status, 400);
+    });
+
+    it('never assigns ADMIN role during registration even if role is supplied in payload', async () => {
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+        let capturedPayload = null;
+        mock.method(authService, 'registerUser', async (payload) => {
+            capturedPayload = payload;
+            return {
+                id: 500,
+                full_name: payload.full_name,
+                email: payload.email,
+                role: 'REGISTERED_USER',
+            };
+        });
+
+        try {
+            const res = await fetch(`${baseUrl}/api/auth/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: csrfCookiePair,
+                    'X-CSRF-Token': csrfToken,
+                },
+                body: JSON.stringify({
+                    full_name: 'Regular User',
+                    email: 'regular@example.com',
+                    password: 'password123',
+                    role: 'ADMIN',
+                    roles: ['ADMIN'],
+                }),
+            });
+            assert.equal(res.status, 201);
+            const body = await res.json();
+            assert.equal(body.user.role, 'REGISTERED_USER');
+            assert.equal(capturedPayload.role, undefined);
+            assert.equal(capturedPayload.roles, undefined);
+        } finally {
+            mock.restoreAll();
+        }
+    });
+});
+
+describe('Auth endpoint rate limiting', () => {
+    it('returns 429 after exceeding login rate limit without limiting public routes', async () => {
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+
+        // 3 /api/auth/login calls already executed in cookie/CSRF tests above -> 7 remain before 429 (limit: 10)
+        for (let i = 0; i < 7; i += 1) {
+            const res = await fetch(`${baseUrl}/api/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: csrfCookiePair,
+                    'X-CSRF-Token': csrfToken,
+                },
                 body: JSON.stringify({}),
             });
             assert.equal(res.status, 400);
@@ -258,7 +557,11 @@ describe('Auth endpoint rate limiting', () => {
 
         const limitedRes = await fetch(`${baseUrl}/api/auth/login`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: csrfCookiePair,
+                'X-CSRF-Token': csrfToken,
+            },
             body: JSON.stringify({}),
         });
         assert.equal(limitedRes.status, 429);
@@ -274,10 +577,17 @@ describe('Auth endpoint rate limiting', () => {
     });
 
     it('returns 429 after exceeding registration rate limit', async () => {
-        for (let i = 0; i < 5; i += 1) {
+        const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
+
+        // 2 /api/auth/register calls already executed in cookie/CSRF tests above -> 3 remain before 429 (limit: 5)
+        for (let i = 0; i < 3; i += 1) {
             const res = await fetch(`${baseUrl}/api/auth/register`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: csrfCookiePair,
+                    'X-CSRF-Token': csrfToken,
+                },
                 body: JSON.stringify({}),
             });
             assert.equal(res.status, 400);
@@ -285,7 +595,11 @@ describe('Auth endpoint rate limiting', () => {
 
         const limitedRes = await fetch(`${baseUrl}/api/auth/register`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: csrfCookiePair,
+                'X-CSRF-Token': csrfToken,
+            },
             body: JSON.stringify({}),
         });
         assert.equal(limitedRes.status, 429);

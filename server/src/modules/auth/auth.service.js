@@ -123,7 +123,73 @@ async function loginUser({ email, password }) {
     };
 }
 
+async function getAuthenticatedUser(userId) {
+    const [users] = await pool.query(
+        `SELECT
+            u.id,
+            u.full_name,
+            u.email,
+            u.phone,
+            u.account_status,
+            u.created_at,
+            up.bio,
+            up.avatar_url,
+            up.home_district_id,
+            d.name AS home_district_name,
+            dv.name AS home_division_name
+         FROM users u
+         LEFT JOIN user_profiles up ON up.user_id = u.id
+         LEFT JOIN districts d ON d.id = up.home_district_id
+         LEFT JOIN divisions dv ON dv.id = d.division_id
+         WHERE u.id = ?
+         LIMIT 1`,
+        [userId]
+    );
+
+    if (users.length === 0) {
+        return null;
+    }
+
+    const user = users[0];
+    if (user.account_status !== 'ACTIVE') {
+        const error = new Error('Your account is not active');
+        error.statusCode = 403;
+        throw error;
+    }
+
+    const [roles] = await pool.query(
+        `SELECT r.role_code
+         FROM roles r
+         INNER JOIN user_roles ur ON ur.role_id = r.id
+         WHERE ur.user_id = ?
+         ORDER BY r.id ASC`,
+        [userId]
+    );
+
+    const [visitedRows] = await pool.query(
+        'SELECT COUNT(*) AS visited_count FROM visited_districts WHERE user_id = ?',
+        [userId]
+    );
+
+    return {
+        id: user.id,
+        full_name: user.full_name,
+        email: user.email,
+        phone: user.phone,
+        account_status: user.account_status,
+        created_at: user.created_at,
+        bio: user.bio,
+        avatar_url: user.avatar_url,
+        home_district_id: user.home_district_id,
+        home_district_name: user.home_district_name,
+        home_division_name: user.home_division_name,
+        visited_districts_count: Number(visitedRows[0]?.visited_count || 0),
+        roles: roles.map((role) => role.role_code),
+    };
+}
+
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getAuthenticatedUser
 };

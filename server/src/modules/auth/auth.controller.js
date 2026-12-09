@@ -1,6 +1,30 @@
 const authService = require('./auth.service');
+const {
+    AUTH_COOKIE_NAME,
+    CSRF_COOKIE_NAME,
+    getAuthCookieOptions,
+    getClearAuthCookieOptions,
+    getCsrfCookieOptions,
+} = require('../../utils/cookies');
+const { generateSignedCsrfToken } = require('../../middleware/csrf.middleware');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getCsrfToken(req, res) {
+    try {
+        const csrfToken = generateSignedCsrfToken();
+        res.cookie(CSRF_COOKIE_NAME, csrfToken, getCsrfCookieOptions());
+        return res.status(200).json({
+            success: true,
+            csrfToken,
+        });
+    } catch (error) {
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: 'Security configuration error.',
+        });
+    }
+}
 
 async function register(req, res) {
     try {
@@ -94,10 +118,12 @@ async function login(req, res) {
             password
         });
 
+        res.cookie(AUTH_COOKIE_NAME, result.token, getAuthCookieOptions());
+
         return res.status(200).json({
             success: true,
             message: 'Login successful',
-            ...result
+            user: result.user
         });
     } catch (error) {
         return res.status(error.statusCode || 500).json({
@@ -109,7 +135,49 @@ async function login(req, res) {
     }
 }
 
+function logout(req, res) {
+    res.clearCookie(AUTH_COOKIE_NAME, getClearAuthCookieOptions());
+    return res.status(200).json({
+        success: true,
+        message: 'Logout successful'
+    });
+}
+
+async function getMe(req, res) {
+    try {
+        const user = await authService.getAuthenticatedUser(req.user.id);
+        if (!user) {
+            res.clearCookie(AUTH_COOKIE_NAME, getClearAuthCookieOptions());
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid or expired authentication session.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Authentication verified successfully',
+            user
+        });
+    } catch (error) {
+        if (error.statusCode === 403) {
+            res.clearCookie(AUTH_COOKIE_NAME, getClearAuthCookieOptions());
+            return res.status(403).json({
+                success: false,
+                message: error.message
+            });
+        }
+        return res.status(500).json({
+            success: false,
+            message: 'Failed to verify authentication session'
+        });
+    }
+}
+
 module.exports = {
+    getCsrfToken,
     register,
-    login
+    login,
+    logout,
+    getMe
 };

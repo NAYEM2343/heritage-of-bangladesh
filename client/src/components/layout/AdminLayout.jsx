@@ -1,16 +1,31 @@
-import { Link, useLocation, useOutlet } from 'react-router';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate, useOutlet } from 'react-router';
 import { AnimatePresence } from 'motion/react';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { ArrowLeft, LogOut, Shield } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth.js';
 import PageTransition from '../ui/PageTransition.jsx';
 import './AdminLayout.css';
 
 /**
- * Separate placeholder layout for /admin, isolated from the public MainLayout.
- * Does not implement authentication or real admin operations yet.
+ * Isolated administrative layout for /admin, protected by ProtectedRoute (ADMIN).
  */
 export default function AdminLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const outlet = useOutlet();
+  const { isAuthenticated, logout } = useAuth();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      navigate('/login', { replace: true });
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }
 
   return (
     <div className="hb-admin-layout">
@@ -23,14 +38,27 @@ export default function AdminLayout() {
           <div className="hb-admin-layout__brand">
             <Shield size={18} aria-hidden="true" />
             <span className="hb-admin-layout__wordmark">
-              HERITAGE ARCHIVE · ADMIN PREVIEW
+              HERITAGE ARCHIVE · ADMIN WORKSPACE
             </span>
           </div>
 
-          <Link to="/" className="hb-admin-layout__exit">
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>Public Site</span>
-          </Link>
+          <div className="hb-admin-layout__actions">
+            {isAuthenticated && (
+              <button
+                type="button"
+                className="hb-admin-layout__logout"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+              >
+                <LogOut size={16} aria-hidden="true" />
+                <span>{isLoggingOut ? 'Signing out…' : 'Sign out'}</span>
+              </button>
+            )}
+            <Link to="/" className="hb-admin-layout__exit">
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Public Site</span>
+            </Link>
+          </div>
         </div>
       </header>
 

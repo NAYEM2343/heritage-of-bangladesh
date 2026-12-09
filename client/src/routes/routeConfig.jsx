@@ -14,7 +14,10 @@ import MarketplacePage from '../pages/MarketplacePage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import CommunityPage from '../pages/CommunityPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
-import AdminPreviewPage from '../pages/AdminPreviewPage.jsx';
+import LoginPage from '../pages/LoginPage.jsx';
+import RegisterPage from '../pages/RegisterPage.jsx';
+import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
+import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
 function RootShell() {
@@ -45,14 +48,23 @@ export const router = createBrowserRouter([
           { path: 'marketplace', element: <MarketplacePage /> },
           { path: 'marketplace/:productSlug', element: <ProductDetailPage /> },
           { path: 'community', element: <CommunityPage /> },
-          { path: 'profile', element: <ProfilePage /> },
+          { path: 'login', element: <LoginPage /> },
+          { path: 'register', element: <RegisterPage /> },
+          {
+            element: <ProtectedRoute />,
+            children: [{ path: 'profile', element: <ProfilePage /> }],
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },
       {
         path: '/admin',
-        element: <AdminLayout />,
-        children: [{ index: true, element: <AdminPreviewPage /> }],
+        element: (
+          <ProtectedRoute requiredRole="ADMIN">
+            <AdminLayout />
+          </ProtectedRoute>
+        ),
+        children: [{ index: true, element: <AdminDashboardPage /> }],
       },
     ],
   },
