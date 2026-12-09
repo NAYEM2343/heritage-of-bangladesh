@@ -147,6 +147,11 @@ export default function ProfilePage() {
             >
               {isRefreshing ? 'Refreshing…' : 'Refresh Profile'}
             </Button>
+            {hasRole('SELLER') && (
+              <Button variant="secondary" to="/marketplace/seller">
+                Open Seller Dashboard
+              </Button>
+            )}
             {hasRole('ADMIN') && (
               <Button variant="primary" to="/admin">
                 Open Admin Workspace

@@ -305,6 +305,11 @@ export default function SellerApplicationPage() {
               </div>
 
               <div className="hb-seller-apply__actions">
+                {application.status === 'APPROVED' && (
+                  <Button variant="brand" to="/marketplace/seller">
+                    Open Seller Dashboard
+                  </Button>
+                )}
                 <Button variant="secondary" to="/marketplace">
                   Browse Marketplace
                 </Button>

@@ -39,6 +39,9 @@
 
 .hb-marketplace__seller-cta {
   margin-top: var(--hb-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-3);
 }
 
 .hb-marketplace__controls {

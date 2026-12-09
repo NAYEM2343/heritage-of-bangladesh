@@ -9,6 +9,7 @@
     "build": "npm --prefix client run build",
     "test": "npm --prefix server test",
     "db:migrate": "npm --prefix server run db:migrate",
+    "seed:categories": "npm --prefix server run seed:categories --",
     "seed:heritage": "npm --prefix server run seed:heritage",
     "seed:admin": "npm --prefix server run seed:admin"
   }

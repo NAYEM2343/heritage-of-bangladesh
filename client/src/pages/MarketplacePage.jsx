@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import {
   PRODUCT_SORT_OPTIONS,
   fetchProductCategories,
@@ -96,6 +97,7 @@ function ProductCard({ product }) {
 }
 
 export default function MarketplacePage() {
+  const { hasRole } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const urlQuery = searchParams.get('q') || '';
@@ -248,8 +250,13 @@ export default function MarketplacePage() {
             Bangladesh’s 64 districts.
           </p>
           <div className="hb-marketplace__seller-cta">
+            {hasRole('SELLER') && (
+              <Button variant="brand" to="/marketplace/seller">
+                Seller Dashboard
+              </Button>
+            )}
             <Button variant="secondary" to="/marketplace/sell">
-              Become a Verified Seller
+              {hasRole('SELLER') ? 'Seller Status' : 'Become a Verified Seller'}
             </Button>
           </div>
         </header>

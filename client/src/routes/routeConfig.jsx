@@ -15,6 +15,8 @@ import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import CommunityPage from '../pages/CommunityPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
 import SellerApplicationPage from '../pages/SellerApplicationPage.jsx';
+import SellerDashboardPage from '../pages/SellerDashboardPage.jsx';
+import SellerProductFormPage from '../pages/SellerProductFormPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
@@ -52,6 +54,20 @@ export const router = createBrowserRouter([
             element: <ProtectedRoute />,
             children: [
               { path: 'marketplace/sell', element: <SellerApplicationPage /> },
+            ],
+          },
+          {
+            element: <ProtectedRoute requiredRole="SELLER" />,
+            children: [
+              { path: 'marketplace/seller', element: <SellerDashboardPage /> },
+              {
+                path: 'marketplace/seller/products/new',
+                element: <SellerProductFormPage />,
+              },
+              {
+                path: 'marketplace/seller/products/:id/edit',
+                element: <SellerProductFormPage />,
+              },
             ],
           },
           { path: 'marketplace/:productSlug', element: <ProductDetailPage /> },

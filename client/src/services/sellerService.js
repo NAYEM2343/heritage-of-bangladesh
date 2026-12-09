@@ -46,3 +46,103 @@ export async function fetchDistrictOptions({ signal } = {}) {
       divisionName: d.division_name || null,
     }));
 }
+
+export async function fetchSellerProductsDashboard({ signal } = {}) {
+  const payload = await apiRequest('/api/sellers/me/products', {
+    method: 'GET',
+    signal,
+  });
+  return payload?.data || { seller: null, counts: { total: 0, published: 0, unpublished: 0 }, products: [] };
+}
+
+export async function fetchSellerProductById(id, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function createSellerProduct(productData, { signal } = {}) {
+  const payload = await apiRequest('/api/sellers/me/products', {
+    method: 'POST',
+    body: productData,
+    signal,
+  });
+  return payload;
+}
+
+export async function updateSellerProduct(id, productData, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}`,
+    {
+      method: 'PUT',
+      body: productData,
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function publishSellerProduct(id, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}/publish`,
+    {
+      method: 'PATCH',
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function unpublishSellerProduct(id, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}/unpublish`,
+    {
+      method: 'PATCH',
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function uploadSellerProductImages(id, files, { signal } = {}) {
+  const formData = new FormData();
+  for (const file of files) {
+    formData.append('images', file);
+  }
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}/images`,
+    {
+      method: 'POST',
+      body: formData,
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function setSellerProductPrimaryImage(id, imageId, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}/images/${encodeURIComponent(imageId)}/primary`,
+    {
+      method: 'PATCH',
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function deleteSellerProductImage(id, imageId, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/products/${encodeURIComponent(id)}/images/${encodeURIComponent(imageId)}`,
+    {
+      method: 'DELETE',
+      signal,
+    }
+  );
+  return payload;
+}
