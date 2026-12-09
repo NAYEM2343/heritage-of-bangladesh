@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { ArrowLeft, Package } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ThumbnailImage from '../components/ui/ThumbnailImage.jsx';
 import {
   cancelMyOrder,
   fetchOrderById,
@@ -200,19 +201,11 @@ export default function OrderDetailPage() {
                     {items.map((item) => (
                       <li key={item.id} className="hb-order-detail__item">
                         <div className="hb-order-detail__thumb">
-                          {item.primary_image_url ? (
-                            <img
-                              src={item.primary_image_url}
-                              alt={item.product_title_snapshot}
-                              loading="lazy"
-                            />
-                          ) : (
-                            <Package
-                              size={20}
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                          )}
+                          <ThumbnailImage
+                            src={item.primary_image_url}
+                            alt={item.product_title_snapshot}
+                            iconSize={20}
+                          />
                         </div>
 
                         <div className="hb-order-detail__item-info">

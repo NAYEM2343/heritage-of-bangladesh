@@ -169,7 +169,11 @@ async function getById(req, res) {
     if (!postId) {
       return res.status(400).json({ success: false, message: 'Invalid post id parameter' });
     }
-    const post = await postService.getApprovedPostById(postId);
+    const post = await postService.getApprovedPostById(
+      postId,
+      undefined,
+      req.user?.id || null
+    );
     if (!post) {
       return res.status(404).json({ success: false, message: 'Post not found' });
     }
@@ -440,6 +444,116 @@ async function removeComment(req, res) {
 }
 
 /**
+ * PUT /api/community/posts/:id/comments/:commentId
+ */
+async function updateComment(req, res) {
+  try {
+    const postId = parsePositiveInt(req.params.id);
+    if (!postId) {
+      return res.status(400).json({ success: false, message: 'Invalid post id parameter' });
+    }
+    const commentId = parsePositiveInt(req.params.commentId);
+    if (!commentId) {
+      return res.status(400).json({ success: false, message: 'Invalid commentId parameter' });
+    }
+
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+    const { comment_text } = body;
+    if (typeof comment_text !== 'string' || !comment_text.trim()) {
+      return res.status(400).json({ success: false, message: 'comment_text is required' });
+    }
+    const cleanComment = comment_text.trim();
+    if (cleanComment.length > 2000) {
+      return res.status(400).json({ success: false, message: 'comment_text must not exceed 2000 characters' });
+    }
+
+    const updated = await postService.updateComment(postId, commentId, req.user.id, cleanComment);
+    return res.status(200).json({
+      success: true,
+      message: 'Comment updated successfully',
+      data: updated,
+    });
+  } catch (err) {
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
+    }
+    console.error('Update comment error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * GET /api/community/authors/:id
+ */
+async function getPublicAuthor(req, res) {
+  try {
+    const authorId = parsePositiveInt(req.params.id);
+    if (!authorId) {
+      return res.status(400).json({ success: false, message: 'Invalid author id parameter' });
+    }
+
+    const author = await postService.getPublicAuthorProfile(authorId);
+    if (!author) {
+      return res.status(404).json({ success: false, message: 'Author profile not found' });
+    }
+
+    return res.status(200).json({ success: true, data: author });
+  } catch (err) {
+    console.error('Get public author error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * POST /api/community/reports
+ */
+async function reportContent(req, res) {
+  try {
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+    const { target_type, target_id, reason } = body;
+
+    if (typeof target_type !== 'string') {
+      return res.status(400).json({ success: false, message: 'target_type must be POST or COMMENT' });
+    }
+    const normalizedType = target_type.trim().toUpperCase();
+    if (normalizedType !== 'POST' && normalizedType !== 'COMMENT') {
+      return res.status(400).json({ success: false, message: 'target_type must be POST or COMMENT' });
+    }
+
+    const parsedTargetId = parsePositiveInt(target_id);
+    if (!parsedTargetId) {
+      return res.status(400).json({ success: false, message: 'Valid positive integer target_id is required' });
+    }
+
+    if (typeof reason !== 'string' || !reason.trim()) {
+      return res.status(400).json({ success: false, message: 'reason is required' });
+    }
+    const cleanReason = reason.trim();
+    if (cleanReason.length < 5 || cleanReason.length > 255) {
+      return res.status(400).json({ success: false, message: 'reason must be between 5 and 255 characters' });
+    }
+
+    const created = await postService.createContentReport(req.user.id, {
+      target_type: normalizedType,
+      target_id: parsedTargetId,
+      reason: cleanReason,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: 'Content report submitted for moderation review',
+      data: created,
+    });
+  } catch (err) {
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
+    }
+    console.error('Report content error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
  * POST /api/community/posts/:id/like
  */
 async function like(req, res) {
@@ -450,7 +564,7 @@ async function like(req, res) {
     }
 
     const result = await postService.likePost(postId, req.user.id);
-    return res.status(201).json({
+    return res.status(200).json({
       success: true,
       message: 'Post liked',
       data: result,
@@ -497,7 +611,10 @@ module.exports = {
   remove,
   listComments,
   addComment,
+  updateComment,
   removeComment,
+  getPublicAuthor,
+  reportContent,
   like,
   unlike,
 };

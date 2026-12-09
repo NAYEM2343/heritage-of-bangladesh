@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ThumbnailImage from '../components/ui/ThumbnailImage.jsx';
 import {
   fetchProductCategories,
   parsePositiveProductId,
@@ -670,10 +671,11 @@ export default function SellerProductFormPage() {
                     {product.images.map((img) => (
                       <div key={img.id} className="hb-seller-image-tile">
                         <div className="hb-seller-image-tile__frame">
-                          <img
+                          <ThumbnailImage
                             src={img.image_url}
                             alt={product.title}
                             className="hb-seller-image-tile__img"
+                            iconSize={24}
                           />
                         </div>
                         <div className="hb-seller-image-tile__actions">

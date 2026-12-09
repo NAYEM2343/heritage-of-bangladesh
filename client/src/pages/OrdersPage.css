@@ -168,43 +168,6 @@
   color: var(--hb-text-primary);
 }
 
-.hb-order-status-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px var(--hb-space-2);
-  border: 1px solid var(--hb-border-hairline);
-  border-radius: var(--hb-radius-sharp);
-  font-family: var(--hb-font-mono);
-  font-size: var(--hb-text-micro);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background-color: var(--hb-bg-secondary);
-  color: var(--hb-text-primary);
-}
-
-.hb-order-status-badge--pending {
-  border-color: var(--hb-accent-gold);
-}
-
-.hb-order-status-badge--confirmed,
-.hb-order-status-badge--processing,
-.hb-order-status-badge--shipped {
-  border-color: var(--hb-accent-emerald);
-  color: var(--hb-accent-emerald);
-}
-
-.hb-order-status-badge--delivered {
-  background-color: rgba(29, 107, 79, 0.1);
-  border-color: var(--hb-accent-emerald);
-  color: var(--hb-accent-emerald);
-}
-
-.hb-order-status-badge--cancelled {
-  background-color: rgba(153, 51, 43, 0.08);
-  border-color: rgba(153, 51, 43, 0.35);
-  color: var(--hb-status-critical);
-}
-
 .hb-order-card__meta {
   display: flex;
   flex-wrap: wrap;

@@ -5,6 +5,7 @@ const adminController = require('./admin.controller');
 const heritageController = require('../heritage/heritage.controller');
 const sellerController = require('../marketplace/seller.controller');
 const orderManagementController = require('../marketplace/orderManagement.controller');
+const guideApplicationController = require('../tourism/guideApplication.controller');
 
 const router = express.Router();
 
@@ -25,11 +26,18 @@ router.patch('/heritage/:id/status', heritageController.updateStatus);
 router.get('/community/posts', adminController.listCommunityPosts);
 router.get('/community/posts/:id', adminController.getCommunityPostById);
 router.patch('/community/posts/:id/moderate', adminController.moderateCommunityPost);
+router.get('/community/reports', adminController.listCommunityReports);
+router.patch('/community/reports/:id/review', adminController.reviewCommunityReport);
 
 // Seller registration verification
 router.get('/sellers/applications', sellerController.listApplicationsAdmin);
 router.get('/sellers/applications/:id', sellerController.getApplicationByIdAdmin);
 router.patch('/sellers/applications/:id/review', sellerController.reviewApplicationAdmin);
+
+// Guide verification
+router.get('/guides/applications', guideApplicationController.listApplicationsAdmin);
+router.get('/guides/applications/:id', guideApplicationController.getApplicationByIdAdmin);
+router.patch('/guides/applications/:id/review', guideApplicationController.reviewApplicationAdmin);
 
 // Order management
 router.get('/orders', orderManagementController.listAdminOrders);

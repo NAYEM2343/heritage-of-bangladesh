@@ -10,6 +10,9 @@ import DivisionDetailPage from '../pages/DivisionDetailPage.jsx';
 import DestinationsPage from '../pages/DestinationsPage.jsx';
 import DestinationDetailPage from '../pages/DestinationDetailPage.jsx';
 import GuidesPage from '../pages/GuidesPage.jsx';
+import GuideDetailPage from '../pages/GuideDetailPage.jsx';
+import GuideApplicationPage from '../pages/GuideApplicationPage.jsx';
+import GuideProfilePage from '../pages/GuideProfilePage.jsx';
 import MarketplacePage from '../pages/MarketplacePage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import CartPage from '../pages/CartPage.jsx';
@@ -17,6 +20,8 @@ import CheckoutPage from '../pages/CheckoutPage.jsx';
 import OrdersPage from '../pages/OrdersPage.jsx';
 import OrderDetailPage from '../pages/OrderDetailPage.jsx';
 import CommunityPage from '../pages/CommunityPage.jsx';
+import CommunityPostDetailPage from '../pages/CommunityPostDetailPage.jsx';
+import MemberProfilePage from '../pages/MemberProfilePage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
 import SellerApplicationPage from '../pages/SellerApplicationPage.jsx';
 import SellerDashboardPage from '../pages/SellerDashboardPage.jsx';
@@ -29,6 +34,8 @@ import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
 import AdminSellersPage from '../pages/AdminSellersPage.jsx';
 import AdminOrdersPage from '../pages/AdminOrdersPage.jsx';
 import AdminOrderDetailPage from '../pages/AdminOrderDetailPage.jsx';
+import AdminGuidesPage from '../pages/AdminGuidesPage.jsx';
+import AdminCommunityPage from '../pages/AdminCommunityPage.jsx';
 import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
@@ -57,6 +64,19 @@ export const router = createBrowserRouter([
           { path: 'destinations', element: <DestinationsPage /> },
           { path: 'destinations/:slug', element: <DestinationDetailPage /> },
           { path: 'guides', element: <GuidesPage /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              { path: 'guides/apply', element: <GuideApplicationPage /> },
+            ],
+          },
+          {
+            element: <ProtectedRoute requiredRole="GUIDE" />,
+            children: [
+              { path: 'guides/me', element: <GuideProfilePage /> },
+            ],
+          },
+          { path: 'guides/:id', element: <GuideDetailPage /> },
           { path: 'marketplace', element: <MarketplacePage /> },
           {
             element: <ProtectedRoute />,
@@ -85,6 +105,8 @@ export const router = createBrowserRouter([
           },
           { path: 'marketplace/:productSlug', element: <ProductDetailPage /> },
           { path: 'community', element: <CommunityPage /> },
+          { path: 'community/members/:id', element: <MemberProfilePage /> },
+          { path: 'community/:id', element: <CommunityPostDetailPage /> },
           { path: 'login', element: <LoginPage /> },
           { path: 'register', element: <RegisterPage /> },
           {
@@ -112,6 +134,8 @@ export const router = createBrowserRouter([
           { path: 'sellers', element: <AdminSellersPage /> },
           { path: 'orders', element: <AdminOrdersPage /> },
           { path: 'orders/:id', element: <AdminOrderDetailPage /> },
+          { path: 'guides', element: <AdminGuidesPage /> },
+          { path: 'community', element: <AdminCommunityPage /> },
         ],
       },
     ],

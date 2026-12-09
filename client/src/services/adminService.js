@@ -124,3 +124,136 @@ export async function updateAdminOrderStatus(orderId, status) {
   );
   return payload?.data || null;
 }
+
+export async function fetchAdminGuideApplications({
+  status = 'PENDING',
+  q = '',
+  limit = 20,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (status) params.set('status', status);
+  if (q && q.trim()) params.set('q', q.trim());
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(
+    `/api/admin/guides/applications?${params.toString()}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+
+  return {
+    applications: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function reviewAdminGuideApplication(
+  id,
+  { decision, notes },
+  { signal } = {}
+) {
+  const body = { decision };
+  if (notes && notes.trim()) {
+    body.notes = notes.trim();
+  }
+
+  const payload = await apiRequest(
+    `/api/admin/guides/applications/${encodeURIComponent(id)}/review`,
+    {
+      method: 'PATCH',
+      body,
+      signal,
+    }
+  );
+  return payload;
+}
+
+export async function fetchAdminCommunityPosts({
+  moderation_status = 'ALL',
+  q = '',
+  sort = 'newest',
+  limit = 20,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (moderation_status && moderation_status !== 'ALL') {
+    params.set('moderation_status', moderation_status);
+  }
+  if (q && q.trim()) params.set('q', q.trim());
+  if (sort) params.set('sort', sort);
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(
+    `/api/admin/community/posts?${params.toString()}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+
+  return {
+    posts: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function moderateAdminCommunityPost(postId, moderation_status) {
+  const payload = await apiRequest(
+    `/api/admin/community/posts/${encodeURIComponent(postId)}/moderate`,
+    {
+      method: 'PATCH',
+      body: { moderation_status },
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function fetchAdminCommunityReports({
+  status = 'OPEN',
+  target_type = 'ALL',
+  limit = 20,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (status) params.set('status', status);
+  if (target_type && target_type !== 'ALL') {
+    params.set('target_type', target_type);
+  }
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(
+    `/api/admin/community/reports?${params.toString()}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+
+  return {
+    reports: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function reviewAdminCommunityReport(
+  reportId,
+  { decision, remove_target = false }
+) {
+  const payload = await apiRequest(
+    `/api/admin/community/reports/${encodeURIComponent(reportId)}/review`,
+    {
+      method: 'PATCH',
+      body: { decision, remove_target: Boolean(remove_target) },
+    }
+  );
+  return payload?.data || null;
+}

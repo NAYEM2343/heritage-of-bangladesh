@@ -183,9 +183,140 @@ async function moderateCommunityPost(req, res) {
   }
 }
 
+/**
+ * GET /api/admin/community/reports
+ */
+async function listCommunityReports(req, res) {
+  try {
+    const { status, target_type, limit, offset } = req.query;
+
+    let normalizedStatus;
+    if (
+      status !== undefined &&
+      status !== '' &&
+      String(status).trim().toUpperCase() !== 'ALL'
+    ) {
+      normalizedStatus = adminService.normalizeReportStatus(status);
+      if (!normalizedStatus) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid status; allowed: ${adminService.VALID_REPORT_STATUSES.join(', ')}, ALL`,
+        });
+      }
+    }
+
+    let normalizedTargetType;
+    if (
+      target_type !== undefined &&
+      target_type !== '' &&
+      String(target_type).trim().toUpperCase() !== 'ALL'
+    ) {
+      const upperType = String(target_type).trim().toUpperCase();
+      if (upperType !== 'POST' && upperType !== 'COMMENT') {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid target_type; allowed: POST, COMMENT, ALL',
+        });
+      }
+      normalizedTargetType = upperType;
+    }
+
+    let lim = 20;
+    if (limit !== undefined && limit !== '') {
+      lim = parsePositiveInt(limit);
+      if (lim === null || lim > 100) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid limit; must be an integer between 1 and 100',
+        });
+      }
+    }
+
+    let off = 0;
+    if (offset !== undefined && offset !== '') {
+      off = parseNonNegativeInt(offset);
+      if (off === null) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid offset; must be a non-negative integer',
+        });
+      }
+    }
+
+    const { reports, total } = await adminService.listCommunityReports({
+      status: normalizedStatus,
+      target_type: normalizedTargetType,
+      limit: lim,
+      offset: off,
+      reviewerUserId: req.user.id,
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: reports,
+      pagination: { total, limit: lim, offset: off },
+    });
+  } catch (err) {
+    console.error('Admin list community reports error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+/**
+ * PATCH /api/admin/community/reports/:id/review
+ */
+async function reviewCommunityReport(req, res) {
+  try {
+    const reportId = parsePositiveInt(req.params.id);
+    if (!reportId) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid report id parameter',
+      });
+    }
+
+    const body =
+      req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+        ? req.body
+        : {};
+    const decision = body.decision !== undefined ? body.decision : body.status;
+
+    if (typeof decision !== 'string' || !decision.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: `decision is required; allowed: ${adminService.REPORT_DECISIONS.join(', ')}`,
+      });
+    }
+
+    const removeTarget = body.remove_target === true;
+
+    const updated = await adminService.reviewCommunityReport(
+      reportId,
+      req.user.id,
+      { decision, remove_target: removeTarget }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: `Report ${updated.status.toLowerCase()}`,
+      data: updated,
+    });
+  } catch (err) {
+    if (err.statusCode) {
+      return res
+        .status(err.statusCode)
+        .json({ success: false, message: err.message });
+    }
+    console.error('Admin review community report error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
 module.exports = {
   getOverview,
   listCommunityPosts,
   getCommunityPostById,
   moderateCommunityPost,
+  listCommunityReports,
+  reviewCommunityReport,
 };

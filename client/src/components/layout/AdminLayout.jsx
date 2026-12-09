@@ -52,6 +52,12 @@ export default function AdminLayout() {
             <Link to="/admin/orders" className="hb-admin-layout__exit">
               <span>Orders</span>
             </Link>
+            <Link to="/admin/guides" className="hb-admin-layout__exit">
+              <span>Guide Review</span>
+            </Link>
+            <Link to="/admin/community" className="hb-admin-layout__exit">
+              <span>Community</span>
+            </Link>
             {isAuthenticated && (
               <button
                 type="button"

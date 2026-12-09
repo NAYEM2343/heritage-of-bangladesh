@@ -302,6 +302,10 @@ export default function ProductDetailPage() {
                   <Button type="button" variant="secondary" disabled>
                     Currently Out of Stock
                   </Button>
+                ) : isAuthLoading ? (
+                  <Button type="button" variant="brand" disabled>
+                    Checking session…
+                  </Button>
                 ) : isAuthenticated ? (
                   <form
                     className="hb-product-detail__cart-form"
@@ -345,7 +349,6 @@ export default function ProductDetailPage() {
                       variant="brand"
                       to="/login"
                       state={{ from: returnTo }}
-                      disabled={isAuthLoading}
                     >
                       Sign in to Add to Cart
                     </Button>

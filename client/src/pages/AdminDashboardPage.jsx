@@ -60,6 +60,13 @@ export default function AdminDashboardPage() {
           {!isLoading && errorMessage && (
             <div className="hb-admin-status hb-admin-status--error" role="alert">
               <p className="hb-prose">{errorMessage}</p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => loadOverview()}
+              >
+                Retry
+              </Button>
             </div>
           )}
 
@@ -129,6 +136,30 @@ export default function AdminDashboardPage() {
                   {overview.pending_orders_count ?? 0} pending orders
                 </p>
               </div>
+
+              <div className="hb-admin-stat">
+                <span className="hb-mono hb-admin-stat__label">
+                  Guide Applications
+                </span>
+                <p className="hb-admin-stat__value">
+                  {overview.pending_guide_applications_count ?? 0}
+                </p>
+                <p className="hb-admin-stat__detail">
+                  pending review · {overview.approved_guides_count ?? 0} verified
+                </p>
+              </div>
+
+              <div className="hb-admin-stat">
+                <span className="hb-mono hb-admin-stat__label">
+                  Community Moderation
+                </span>
+                <p className="hb-admin-stat__value">
+                  {overview.open_reports_count ?? 0}
+                </p>
+                <p className="hb-admin-stat__detail">
+                  open content reports · {overview.community_posts_count ?? 0} posts
+                </p>
+              </div>
             </div>
           )}
 
@@ -138,6 +169,12 @@ export default function AdminDashboardPage() {
             </Button>
             <Button variant="secondary" to="/admin/orders">
               Manage Orders
+            </Button>
+            <Button variant="secondary" to="/admin/guides">
+              Review Guide Applications
+            </Button>
+            <Button variant="secondary" to="/admin/community">
+              Moderate Community
             </Button>
             <Button
               type="button"

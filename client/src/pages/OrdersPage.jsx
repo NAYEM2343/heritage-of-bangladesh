@@ -2,44 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
-import { fetchOrders } from '../services/orderService.js';
+import {
+  ORDER_STATUS_FILTERS,
+  fetchOrders,
+  formatOrderDate,
+  getOrderStatusBadgeClass,
+} from '../services/orderService.js';
 import { formatProductPrice } from '../services/productService.js';
 import './OrdersPage.css';
 
 const PAGE_SIZE = 10;
-
-const STATUS_FILTERS = [
-  { value: 'ALL', label: 'All Orders' },
-  { value: 'PENDING', label: 'Pending' },
-  { value: 'CONFIRMED', label: 'Confirmed' },
-  { value: 'PROCESSING', label: 'Processing' },
-  { value: 'SHIPPED', label: 'Shipped' },
-  { value: 'DELIVERED', label: 'Delivered' },
-  { value: 'CANCELLED', label: 'Cancelled' },
-];
-
-function formatOrderDate(value) {
-  if (!value) return 'Date unavailable';
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return 'Date unavailable';
-  return parsed.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
-
-function getStatusBadgeClass(status) {
-  const normalized = String(status || '').toLowerCase();
-  if (
-    ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'].includes(
-      normalized
-    )
-  ) {
-    return `hb-order-status-badge hb-order-status-badge--${normalized}`;
-  }
-  return 'hb-order-status-badge';
-}
 
 export default function OrdersPage() {
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -121,7 +93,7 @@ export default function OrdersPage() {
             role="group"
             aria-label="Filter orders by status"
           >
-            {STATUS_FILTERS.map((option) => (
+            {ORDER_STATUS_FILTERS.map((option) => (
               <button
                 key={option.value}
                 type="button"
@@ -206,7 +178,7 @@ export default function OrdersPage() {
                     <div className="hb-order-card__main">
                       <div className="hb-order-card__top">
                         <p className="hb-order-card__number">{order.order_number}</p>
-                        <span className={getStatusBadgeClass(order.order_status)}>
+                        <span className={getOrderStatusBadgeClass(order.order_status)}>
                           {order.order_status}
                         </span>
                       </div>

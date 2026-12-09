@@ -1,0 +1,207 @@
+.hb-admin-guides {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-6);
+}
+
+.hb-admin-guides__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-2);
+}
+
+.hb-admin-guides__eyebrow {
+  margin: 0;
+  color: var(--hb-accent-terracotta);
+}
+
+.hb-admin-guides__title {
+  margin: 0;
+}
+
+.hb-admin-guides__subtitle {
+  margin: 0;
+  color: var(--hb-text-secondary);
+}
+
+.hb-admin-guides__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-4);
+  padding: var(--hb-space-5);
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-admin-guides__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2);
+}
+
+.hb-admin-guides__tab {
+  min-height: 2.5rem;
+  padding: 0.4rem var(--hb-space-4);
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+  letter-spacing: var(--hb-tracking-mono);
+  text-transform: uppercase;
+  background-color: var(--hb-bg-primary);
+  color: var(--hb-text-primary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  cursor: pointer;
+}
+
+.hb-admin-guides__tab--active {
+  background-color: var(--hb-bg-brand);
+  border-color: var(--hb-bg-brand);
+  color: var(--hb-text-inverse);
+}
+
+.hb-admin-guides__search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2);
+}
+
+.hb-admin-guides__input {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem var(--hb-space-3);
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+  color: var(--hb-text-primary);
+  background-color: var(--hb-bg-primary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  flex: 1 1 14rem;
+}
+
+.hb-admin-guides__alert {
+  padding: var(--hb-space-4);
+  border-radius: var(--hb-radius-sharp);
+  border: 1px solid var(--hb-border-hairline);
+}
+
+.hb-admin-guides__alert--error {
+  border-color: var(--hb-status-critical);
+  background-color: rgba(153, 51, 43, 0.08);
+  color: var(--hb-status-critical);
+}
+
+.hb-admin-guides__alert--success {
+  border-color: var(--hb-status-verified);
+  background-color: rgba(46, 107, 78, 0.08);
+  color: var(--hb-status-verified);
+}
+
+.hb-admin-guides__state {
+  padding: var(--hb-space-6);
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-admin-guides__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-5);
+}
+
+.hb-admin-guide-card {
+  box-sizing: border-box;
+  padding: var(--hb-space-5);
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-admin-guide-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--hb-space-3);
+  margin-bottom: var(--hb-space-4);
+}
+
+.hb-admin-guide-card__name {
+  margin: 0 0 0.25rem 0;
+}
+
+.hb-admin-guide-card__badge {
+  padding: 0.25rem 0.6rem;
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+  text-transform: uppercase;
+  border-radius: var(--hb-radius-sharp);
+  border: 1px solid currentColor;
+}
+
+.hb-admin-guide-card__badge--pending {
+  color: var(--hb-status-caution);
+}
+
+.hb-admin-guide-card__badge--approved {
+  color: var(--hb-status-verified);
+}
+
+.hb-admin-guide-card__badge--rejected {
+  color: var(--hb-status-critical);
+}
+
+.hb-admin-guide-card__meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hb-space-3);
+  padding: var(--hb-space-4) 0;
+  border-top: 1px solid var(--hb-border-hairline);
+  border-bottom: 1px solid var(--hb-border-hairline);
+}
+
+.hb-admin-guide-card__label {
+  display: block;
+  color: var(--hb-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.hb-admin-guide-card__value {
+  margin: 0;
+  font-size: var(--hb-text-ui);
+}
+
+.hb-admin-guide-card__bio {
+  margin: var(--hb-space-4) 0;
+  line-height: var(--hb-leading-body);
+  white-space: pre-line;
+}
+
+.hb-admin-guide-card__review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+  margin-top: var(--hb-space-4);
+}
+
+.hb-admin-guide-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-3);
+}
+
+.hb-admin-guides__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hb-space-4);
+}
+
+@media (min-width: 640px) {
+  .hb-admin-guide-card__meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

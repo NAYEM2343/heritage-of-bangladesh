@@ -51,4 +51,20 @@ function authenticateToken(req, res, next) {
     }
 }
 
+function optionalAuthenticateToken(req, _res, next) {
+    const token = extractToken(req);
+    if (!token) {
+        return next();
+    }
+
+    try {
+        req.user = verifyAuthToken(token);
+    } catch {
+        // Public endpoint fallback: ignore invalid/expired token and treat request as anonymous
+    }
+    return next();
+}
+
+authenticateToken.optionalAuthenticateToken = optionalAuthenticateToken;
+
 module.exports = authenticateToken;

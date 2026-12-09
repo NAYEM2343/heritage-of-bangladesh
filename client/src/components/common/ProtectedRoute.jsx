@@ -1,4 +1,5 @@
-import { Navigate, Outlet, useLocation } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../hooks/useAuth.js';
 import Button from '../ui/Button.jsx';
 import '../ui/RoutePlaceholder.css';
@@ -13,6 +14,33 @@ export function isSafeInternalPath(candidate) {
 export function ProtectedRoute({ requiredRole, children }) {
   const { isLoading, isAuthenticated, hasRole, user } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+  const hasRedirectedRef = useRef(false);
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (isAuthenticated) {
+      hasRedirectedRef.current = false;
+      return;
+    }
+
+    if (hasRedirectedRef.current || location.pathname === '/login') {
+      return;
+    }
+
+    hasRedirectedRef.current = true;
+    const requestedPath = `${location.pathname}${location.search}${location.hash}`;
+    const safeFrom = isSafeInternalPath(requestedPath) ? requestedPath : '/';
+    navigate('/login', { replace: true, state: { from: safeFrom } });
+  }, [
+    isLoading,
+    isAuthenticated,
+    location.pathname,
+    location.search,
+    location.hash,
+    navigate,
+  ]);
 
   if (isLoading) {
     return (
@@ -31,9 +59,7 @@ export function ProtectedRoute({ requiredRole, children }) {
   }
 
   if (!isAuthenticated) {
-    const requestedPath = `${location.pathname}${location.search}${location.hash}`;
-    const safeFrom = isSafeInternalPath(requestedPath) ? requestedPath : '/';
-    return <Navigate to="/login" replace state={{ from: safeFrom }} />;
+    return null;
   }
 
   if (requiredRole && !hasRole(requiredRole)) {

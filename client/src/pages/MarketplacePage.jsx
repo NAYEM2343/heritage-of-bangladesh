@@ -118,6 +118,10 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
             <Button type="button" variant="secondary" disabled>
               Out of stock
             </Button>
+          ) : isAuthLoading ? (
+            <Button type="button" variant="brand" disabled>
+              Checking session…
+            </Button>
           ) : isAuthenticated ? (
             <Button
               type="button"
@@ -132,7 +136,6 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
               variant="brand"
               to="/login"
               state={{ from: returnTo }}
-              disabled={isAuthLoading}
             >
               Sign in to Add
             </Button>

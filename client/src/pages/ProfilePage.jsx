@@ -153,6 +153,23 @@ export default function ProfilePage() {
             <Button variant="secondary" to="/orders">
               My Orders
             </Button>
+            <Button variant="secondary" to="/community">
+              Community Discussions
+            </Button>
+            {user?.id && (
+              <Button variant="secondary" to={`/community/members/${user.id}`}>
+                Public Member Profile
+              </Button>
+            )}
+            {hasRole('GUIDE') ? (
+              <Button variant="secondary" to="/guides/me">
+                Manage Guide Profile
+              </Button>
+            ) : (
+              <Button variant="secondary" to="/guides/apply">
+                Guide Application
+              </Button>
+            )}
             {hasRole('SELLER') && (
               <Button variant="secondary" to="/marketplace/seller">
                 Open Seller Dashboard

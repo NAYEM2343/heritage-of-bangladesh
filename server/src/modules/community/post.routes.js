@@ -6,7 +6,11 @@ const router = express.Router();
 
 // Public post & comment read endpoints (APPROVED posts only)
 router.get('/', postController.list);
-router.get('/:id', postController.getById);
+router.get(
+  '/:id',
+  authenticateToken.optionalAuthenticateToken,
+  postController.getById
+);
 router.get('/:id/comments', postController.listComments);
 
 // Authenticated post CRUD (owner-scoped for updates/deletes)
@@ -16,6 +20,7 @@ router.delete('/:id', authenticateToken, postController.remove);
 
 // Authenticated comments
 router.post('/:id/comments', authenticateToken, postController.addComment);
+router.put('/:id/comments/:commentId', authenticateToken, postController.updateComment);
 router.delete('/:id/comments/:commentId', authenticateToken, postController.removeComment);
 
 // Authenticated likes

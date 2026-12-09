@@ -106,8 +106,12 @@ app.use('/api/sellers', sellerRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 
-// Community routes (posts, comments, likes)
+// Community routes (posts, comments, likes, public author profiles, content reports)
+const authenticateToken = require('./middleware/auth.middleware');
+const communityPostController = require('./modules/community/post.controller');
 const communityPostRoutes = require('./modules/community/post.routes');
+app.get('/api/community/authors/:id', communityPostController.getPublicAuthor);
+app.post('/api/community/reports', authenticateToken, communityPostController.reportContent);
 app.use('/api/community/posts', communityPostRoutes);
 
 // Admin routes (overview, heritage management, community moderation)

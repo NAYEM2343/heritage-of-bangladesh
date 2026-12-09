@@ -118,6 +118,10 @@ export default function CheckoutPage() {
     setIsSubmitting(true);
     try {
       const createdOrder = await placeOrder(payload);
+      if (!createdOrder?.id) {
+        setSubmitError('Order was submitted, but order details could not be opened automatically.');
+        return;
+      }
       setCart(null);
       navigate(`/orders/${createdOrder.id}`, {
         replace: true,

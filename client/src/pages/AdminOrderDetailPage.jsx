@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, Package } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ThumbnailImage from '../components/ui/ThumbnailImage.jsx';
 import {
   fetchAdminOrderById,
   updateAdminOrderStatus,
 } from '../services/adminService.js';
 import {
+  FULFILLMENT_ACTION_LABELS,
   FULFILLMENT_TRANSITIONS,
   formatOrderTimestamp,
   getOrderStatusBadgeClass,
@@ -16,13 +18,6 @@ import {
   parsePositiveProductId,
 } from '../services/productService.js';
 import './AdminOrderDetailPage.css';
-
-const ACTION_LABELS = {
-  CONFIRMED: 'Confirm Order',
-  PROCESSING: 'Start Processing',
-  SHIPPED: 'Mark as Shipped',
-  DELIVERED: 'Mark as Delivered',
-};
 
 export default function AdminOrderDetailPage() {
   const { id } = useParams();
@@ -75,6 +70,9 @@ export default function AdminOrderDetailPage() {
     if (!order || isUpdating) return;
     setIsUpdating(true);
     setActionAlert({ type: '', message: '' });
+    if (nextStatus !== 'CANCELLED') {
+      setConfirmCancel(false);
+    }
 
     try {
       const updated = await updateAdminOrderStatus(order.id, nextStatus);
@@ -214,19 +212,11 @@ export default function AdminOrderDetailPage() {
                   {items.map((item) => (
                     <li key={item.id} className="hb-admin-order-detail__item">
                       <div className="hb-admin-order-detail__thumb">
-                        {item.primary_image_url ? (
-                          <img
-                            src={item.primary_image_url}
-                            alt={item.product_title_snapshot}
-                            loading="lazy"
-                          />
-                        ) : (
-                          <Package
-                            size={20}
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                        )}
+                        <ThumbnailImage
+                          src={item.primary_image_url}
+                          alt={item.product_title_snapshot}
+                          iconSize={20}
+                        />
                       </div>
                       <div className="hb-admin-order-detail__item-info">
                         <h3 className="hb-admin-order-detail__item-title">
@@ -341,7 +331,7 @@ export default function AdminOrderDetailPage() {
                             >
                               {isUpdating
                                 ? 'Updating…'
-                                : ACTION_LABELS[nextStatus] || nextStatus}
+                                : FULFILLMENT_ACTION_LABELS[nextStatus] || nextStatus}
                             </Button>
                           ))}
                         </div>

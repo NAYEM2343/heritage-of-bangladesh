@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, Package, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ThumbnailImage from '../components/ui/ThumbnailImage.jsx';
 import {
   clearCart,
   fetchCart,
@@ -250,15 +251,12 @@ export default function CartPage() {
                       role="listitem"
                     >
                       <div className="hb-cart-item__thumb">
-                        {item.primary_image_url ? (
-                          <img
-                            src={item.primary_image_url}
-                            alt={item.title}
-                            className="hb-cart-item__img"
-                          />
-                        ) : (
-                          <Package size={24} aria-hidden="true" />
-                        )}
+                        <ThumbnailImage
+                          src={item.primary_image_url}
+                          alt={item.title}
+                          className="hb-cart-item__img"
+                          iconSize={24}
+                        />
                       </div>
 
                       <div className="hb-cart-item__info">

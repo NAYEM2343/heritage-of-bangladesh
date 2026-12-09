@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, Package, Plus } from 'lucide-react';
+import { ArrowLeft, Plus } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ThumbnailImage from '../components/ui/ThumbnailImage.jsx';
 import { formatProductPrice } from '../services/productService.js';
 import {
   fetchSellerProductsDashboard,
@@ -220,15 +221,12 @@ export default function SellerDashboardPage() {
                       role="listitem"
                     >
                       <div className="hb-seller-product-row__thumb">
-                        {product.primary_image_url ? (
-                          <img
-                            src={product.primary_image_url}
-                            alt={product.title}
-                            className="hb-seller-product-row__img"
-                          />
-                        ) : (
-                          <Package size={24} aria-hidden="true" />
-                        )}
+                        <ThumbnailImage
+                          src={product.primary_image_url}
+                          alt={product.title}
+                          className="hb-seller-product-row__img"
+                          iconSize={24}
+                        />
                       </div>
 
                       <div className="hb-seller-product-row__info">

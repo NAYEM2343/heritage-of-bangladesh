@@ -64,6 +64,7 @@ export default function AdminOrdersPage() {
   }, [statusFilter, appliedQuery, appliedSellerId, offset, reloadCount]);
 
   const handleStatusChange = useCallback((nextStatus) => {
+    setFilterError('');
     setStatusFilter(nextStatus);
     setOffset(0);
   }, []);

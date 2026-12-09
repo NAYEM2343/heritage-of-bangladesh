@@ -68,6 +68,13 @@ export const FULFILLMENT_TRANSITIONS = Object.freeze({
   REFUNDED: [],
 });
 
+export const FULFILLMENT_ACTION_LABELS = Object.freeze({
+  CONFIRMED: 'Confirm Order',
+  PROCESSING: 'Start Processing',
+  SHIPPED: 'Mark as Shipped',
+  DELIVERED: 'Mark as Delivered',
+});
+
 export function formatOrderDate(value) {
   if (!value) return 'Date unavailable';
   const parsed = new Date(value);
