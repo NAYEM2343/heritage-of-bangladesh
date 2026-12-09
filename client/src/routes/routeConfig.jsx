@@ -14,9 +14,11 @@ import MarketplacePage from '../pages/MarketplacePage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import CommunityPage from '../pages/CommunityPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
+import SellerApplicationPage from '../pages/SellerApplicationPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
+import AdminSellersPage from '../pages/AdminSellersPage.jsx';
 import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
@@ -46,6 +48,12 @@ export const router = createBrowserRouter([
           { path: 'destinations/:slug', element: <DestinationDetailPage /> },
           { path: 'guides', element: <GuidesPage /> },
           { path: 'marketplace', element: <MarketplacePage /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              { path: 'marketplace/sell', element: <SellerApplicationPage /> },
+            ],
+          },
           { path: 'marketplace/:productSlug', element: <ProductDetailPage /> },
           { path: 'community', element: <CommunityPage /> },
           { path: 'login', element: <LoginPage /> },
@@ -64,7 +72,10 @@ export const router = createBrowserRouter([
             <AdminLayout />
           </ProtectedRoute>
         ),
-        children: [{ index: true, element: <AdminDashboardPage /> }],
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'sellers', element: <AdminSellersPage /> },
+        ],
       },
     ],
   },

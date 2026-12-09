@@ -247,6 +247,11 @@ export default function MarketplacePage() {
             traditional specialties offered by verified sellers across
             Bangladesh’s 64 districts.
           </p>
+          <div className="hb-marketplace__seller-cta">
+            <Button variant="secondary" to="/marketplace/sell">
+              Become a Verified Seller
+            </Button>
+          </div>
         </header>
 
         <div className="hb-marketplace__controls">

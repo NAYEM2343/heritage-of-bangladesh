@@ -96,9 +96,11 @@ const guideRoutes = require('./modules/tourism/guide.routes');
 app.use('/api/destinations', destinationRoutes);
 app.use('/api/guides', guideRoutes);
 
-// Marketplace routes (public products)
+// Marketplace routes (public products & authenticated seller applications)
 const productRoutes = require('./modules/marketplace/product.routes');
+const sellerRoutes = require('./modules/marketplace/seller.routes');
 app.use('/api/products', productRoutes);
+app.use('/api/sellers', sellerRoutes);
 
 // Community routes (posts, comments, likes)
 const communityPostRoutes = require('./modules/community/post.routes');

@@ -37,6 +37,10 @@
   color: var(--hb-text-secondary);
 }
 
+.hb-marketplace__seller-cta {
+  margin-top: var(--hb-space-4);
+}
+
 .hb-marketplace__controls {
   display: flex;
   flex-direction: column;

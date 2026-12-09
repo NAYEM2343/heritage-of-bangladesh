@@ -36,6 +36,17 @@ async function getPlatformOverview() {
      FROM community_posts`
   );
 
+  const [sellerRows] = await pool.query(
+    `SELECT COUNT(*) AS total_sellers,
+            COALESCE(SUM(is_approved = 1), 0) AS approved_sellers_count
+     FROM sellers`
+  );
+
+  const [sellerVerifRows] = await pool.query(
+    `SELECT COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
+     FROM seller_verification`
+  );
+
   return {
     users_count: Number(userRows[0].total),
     districts_count: Number(districtRows[0].total),
@@ -47,6 +58,8 @@ async function getPlatformOverview() {
     approved_community_posts_count: Number(postRows[0].approved_count),
     pending_community_posts_count: Number(postRows[0].pending_count),
     rejected_community_posts_count: Number(postRows[0].rejected_count),
+    approved_sellers_count: Number(sellerRows[0].approved_sellers_count),
+    pending_seller_applications_count: Number(sellerVerifRows[0].pending_count),
   };
 }
 

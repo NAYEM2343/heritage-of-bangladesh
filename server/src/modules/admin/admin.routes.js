@@ -3,6 +3,7 @@ const authenticateToken = require('../../middleware/auth.middleware');
 const authorizeRoles = require('../../middleware/role.middleware');
 const adminController = require('./admin.controller');
 const heritageController = require('../heritage/heritage.controller');
+const sellerController = require('../marketplace/seller.controller');
 
 const router = express.Router();
 
@@ -23,5 +24,10 @@ router.patch('/heritage/:id/status', heritageController.updateStatus);
 router.get('/community/posts', adminController.listCommunityPosts);
 router.get('/community/posts/:id', adminController.getCommunityPostById);
 router.patch('/community/posts/:id/moderate', adminController.moderateCommunityPost);
+
+// Seller registration verification
+router.get('/sellers/applications', sellerController.listApplicationsAdmin);
+router.get('/sellers/applications/:id', sellerController.getApplicationByIdAdmin);
+router.patch('/sellers/applications/:id/review', sellerController.reviewApplicationAdmin);
 
 module.exports = router;

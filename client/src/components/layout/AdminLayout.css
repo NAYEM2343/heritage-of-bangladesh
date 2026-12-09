@@ -17,11 +17,12 @@
   max-width: var(--hb-container-max);
   min-height: var(--hb-nav-height);
   margin: 0 auto;
-  padding: 0 var(--hb-margin-x);
+  padding: var(--hb-space-2) var(--hb-margin-x);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hb-space-4);
+  gap: var(--hb-space-3);
 }
 
 .hb-admin-layout__brand {
@@ -41,6 +42,7 @@
 
 .hb-admin-layout__actions {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--hb-space-2);
 }

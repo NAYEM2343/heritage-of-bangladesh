@@ -1,0 +1,413 @@
+import { useCallback, useEffect, useState } from 'react';
+import Button from '../components/ui/Button.jsx';
+import {
+  fetchAdminSellerApplications,
+  reviewAdminSellerApplication,
+} from '../services/adminService.js';
+import './AdminSellersPage.css';
+
+const STATUS_TABS = ['PENDING', 'APPROVED', 'REJECTED', 'ALL'];
+
+function formatDateTime(value) {
+  if (!value) return '—';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+export default function AdminSellersPage() {
+  const [statusFilter, setStatusFilter] = useState('PENDING');
+  const [searchInput, setSearchInput] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [applications, setApplications] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [status, setStatus] = useState('loading');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [reviewNotes, setReviewNotes] = useState('');
+  const [actionStatus, setActionStatus] = useState({ type: '', message: '' });
+  const [isSubmittingDecision, setIsSubmittingDecision] = useState(false);
+  const [reloadCount, setReloadCount] = useState(0);
+
+  const loadApplications = useCallback(
+    (signal) => {
+      setStatus('loading');
+      setErrorMessage('');
+
+      fetchAdminSellerApplications({
+        status: statusFilter,
+        q: searchQuery,
+        limit: 50,
+        offset: 0,
+        signal,
+      })
+        .then((res) => {
+          if (signal?.aborted) return;
+          const items = res.applications || [];
+          setApplications(items);
+          setSelectedId((prev) =>
+            items.some((item) => item.id === prev) ? prev : items[0]?.id ?? null
+          );
+          setStatus('ready');
+        })
+        .catch((error) => {
+          if (signal?.aborted || error?.name === 'AbortError') return;
+          setApplications([]);
+          setSelectedId(null);
+          setErrorMessage(
+            error?.message || 'Unable to load seller applications.'
+          );
+          setStatus('error');
+        });
+    },
+    [statusFilter, searchQuery]
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadApplications(controller.signal);
+    return () => controller.abort();
+  }, [loadApplications, reloadCount]);
+
+  const selectedApplication =
+    applications.find((item) => item.id === selectedId) || null;
+
+  function handleSearchSubmit(event) {
+    event.preventDefault();
+    setSearchQuery(searchInput.trim());
+  }
+
+  async function handleDecision(decision) {
+    if (!selectedApplication || isSubmittingDecision) return;
+
+    setIsSubmittingDecision(true);
+    setActionStatus({ type: '', message: '' });
+
+    try {
+      const result = await reviewAdminSellerApplication(
+        selectedApplication.id,
+        { decision, notes: reviewNotes }
+      );
+      setReviewNotes('');
+      setActionStatus({
+        type: 'success',
+        message:
+          result?.message ||
+          `Application ${decision.toLowerCase()} successfully.`,
+      });
+      setReloadCount((c) => c + 1);
+    } catch (error) {
+      setActionStatus({
+        type: 'error',
+        message: error?.message || 'Failed to record verification decision.',
+      });
+    } finally {
+      setIsSubmittingDecision(false);
+    }
+  }
+
+  return (
+    <section
+      className="hb-admin-sellers"
+      aria-labelledby="admin-sellers-heading"
+    >
+      <div className="hb-admin-sellers__container">
+        <header className="hb-admin-sellers__header">
+          <p className="hb-eyebrow hb-admin-sellers__eyebrow">
+            Marketplace Administration · Role: ADMIN
+          </p>
+          <h1 id="admin-sellers-heading" className="hb-h1 hb-admin-sellers__title">
+            Seller Verification Review
+          </h1>
+          <p className="hb-prose hb-admin-sellers__subtitle">
+            Inspect marketplace seller applications, verify business
+            registration references, and record transactional approval or
+            rejection decisions.
+          </p>
+        </header>
+
+        <div className="hb-admin-sellers__toolbar">
+          <div
+            className="hb-admin-sellers__tabs"
+            role="group"
+            aria-label="Filter applications by status"
+          >
+            {STATUS_TABS.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                className={`hb-admin-sellers__tab${
+                  statusFilter === tab ? ' hb-admin-sellers__tab--active' : ''
+                }`}
+                onClick={() => {
+                  setActionStatus({ type: '', message: '' });
+                  setStatusFilter(tab);
+                }}
+                aria-pressed={statusFilter === tab}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          <form
+            className="hb-admin-sellers__search"
+            onSubmit={handleSearchSubmit}
+          >
+            <label htmlFor="admin-seller-search" className="hb-sr-only">
+              Search seller applications
+            </label>
+            <input
+              id="admin-seller-search"
+              type="search"
+              className="hb-admin-sellers__search-input"
+              placeholder="Search by shop name, applicant, or registration ref…"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+            />
+            <Button type="submit" variant="brand">
+              Search
+            </Button>
+            {searchQuery && (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  setSearchInput('');
+                  setSearchQuery('');
+                }}
+              >
+                Clear
+              </Button>
+            )}
+          </form>
+        </div>
+
+        {actionStatus.message && (
+          <div
+            className={`hb-admin-sellers__feedback hb-admin-sellers__feedback--${actionStatus.type}`}
+            role={actionStatus.type === 'error' ? 'alert' : 'status'}
+          >
+            {actionStatus.message}
+          </div>
+        )}
+
+        {status === 'loading' && (
+          <div className="hb-admin-sellers__state" role="status">
+            Loading seller verification applications…
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="hb-admin-sellers__state" role="alert">
+            <p className="hb-prose">{errorMessage}</p>
+            <Button
+              type="button"
+              variant="brand"
+              onClick={() => setReloadCount((c) => c + 1)}
+            >
+              Retry
+            </Button>
+          </div>
+        )}
+
+        {status === 'ready' && applications.length === 0 && (
+          <div className="hb-admin-sellers__state" role="status">
+            <h2 className="hb-h2">No seller applications found</h2>
+            <p className="hb-prose">
+              There are currently no {statusFilter === 'ALL' ? '' : `${statusFilter} `}
+              seller verification applications matching this view.
+            </p>
+          </div>
+        )}
+
+        {status === 'ready' && applications.length > 0 && (
+          <div className="hb-admin-sellers__grid">
+            <div
+              className="hb-admin-sellers__list"
+              role="list"
+              aria-label="Seller verification applications"
+            >
+              {applications.map((item) => {
+                const isSelected = item.id === selectedApplication?.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`hb-admin-seller-item${
+                      isSelected ? ' hb-admin-seller-item--selected' : ''
+                    }`}
+                    onClick={() => {
+                      setSelectedId(item.id);
+                      setReviewNotes('');
+                      setActionStatus({ type: '', message: '' });
+                    }}
+                  >
+                    <div className="hb-admin-seller-item__top">
+                      <h2 className="hb-h3 hb-admin-seller-item__shop">
+                        {item.shop_name}
+                      </h2>
+                      <span className="hb-mono">{item.status}</span>
+                    </div>
+                    <p className="hb-admin-seller-item__meta">
+                      Applicant: {item.applicant_name || 'Unknown'} ·{' '}
+                      {item.origin_district_name}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedApplication && (
+              <div className="hb-admin-sellers__detail">
+                <p className="hb-eyebrow hb-admin-sellers__eyebrow">
+                  Application #{selectedApplication.id} ·{' '}
+                  {selectedApplication.status}
+                </p>
+                <h2 className="hb-h2 hb-admin-sellers__title">
+                  {selectedApplication.shop_name}
+                </h2>
+
+                <div className="hb-admin-sellers__detail-meta">
+                  <div className="hb-admin-sellers__meta-box">
+                    <span className="hb-mono hb-admin-sellers__meta-label">
+                      Applicant Name
+                    </span>
+                    <p className="hb-admin-sellers__meta-value">
+                      {selectedApplication.applicant_name || 'Unavailable'}
+                    </p>
+                  </div>
+
+                  <div className="hb-admin-sellers__meta-box">
+                    <span className="hb-mono hb-admin-sellers__meta-label">
+                      Origin District
+                    </span>
+                    <p className="hb-admin-sellers__meta-value">
+                      {[
+                        selectedApplication.origin_district_name,
+                        selectedApplication.origin_division_name,
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
+                    </p>
+                  </div>
+
+                  <div className="hb-admin-sellers__meta-box">
+                    <span className="hb-mono hb-admin-sellers__meta-label">
+                      Business Registration Ref
+                    </span>
+                    <p className="hb-admin-sellers__meta-value">
+                      {selectedApplication.business_registration_ref}
+                    </p>
+                  </div>
+
+                  <div className="hb-admin-sellers__meta-box">
+                    <span className="hb-mono hb-admin-sellers__meta-label">
+                      Submitted
+                    </span>
+                    <p className="hb-admin-sellers__meta-value">
+                      {formatDateTime(selectedApplication.submitted_at)}
+                    </p>
+                  </div>
+
+                  {selectedApplication.description && (
+                    <div className="hb-admin-sellers__meta-box">
+                      <span className="hb-mono hb-admin-sellers__meta-label">
+                        Shop Description
+                      </span>
+                      <p className="hb-admin-sellers__meta-value">
+                        {selectedApplication.description}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedApplication.notes && (
+                    <div className="hb-admin-sellers__meta-box">
+                      <span className="hb-mono hb-admin-sellers__meta-label">
+                        Notes
+                      </span>
+                      <p className="hb-admin-sellers__meta-value">
+                        {selectedApplication.notes}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedApplication.reviewed_at && (
+                    <div className="hb-admin-sellers__meta-box">
+                      <span className="hb-mono hb-admin-sellers__meta-label">
+                        Reviewed
+                      </span>
+                      <p className="hb-admin-sellers__meta-value">
+                        {formatDateTime(selectedApplication.reviewed_at)}
+                        {selectedApplication.reviewer_name
+                          ? ` by ${selectedApplication.reviewer_name}`
+                          : ''}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {selectedApplication.status === 'PENDING' && (
+                  <>
+                    {selectedApplication.is_self_application ? (
+                      <div
+                        className="hb-admin-sellers__feedback hb-admin-sellers__feedback--error"
+                        role="status"
+                      >
+                        Self-review blocked: administrators cannot approve or
+                        reject their own seller application.
+                      </div>
+                    ) : (
+                      <>
+                        <label
+                          htmlFor="admin-review-notes"
+                          className="hb-admin-sellers__notes-label"
+                        >
+                          Decision notes (optional)
+                        </label>
+                        <textarea
+                          id="admin-review-notes"
+                          className="hb-admin-sellers__notes-input"
+                          maxLength={1000}
+                          placeholder="Add approval confirmation or rejection reason…"
+                          value={reviewNotes}
+                          onChange={(e) => setReviewNotes(e.target.value)}
+                          disabled={isSubmittingDecision}
+                        />
+                        <div className="hb-admin-sellers__actions">
+                          <Button
+                            type="button"
+                            variant="brand"
+                            onClick={() => handleDecision('APPROVED')}
+                            disabled={isSubmittingDecision}
+                          >
+                            {isSubmittingDecision
+                              ? 'Recording…'
+                              : 'Approve & Grant SELLER Role'}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            onClick={() => handleDecision('REJECTED')}
+                            disabled={isSubmittingDecision}
+                          >
+                            Reject Application
+                          </Button>
+                        </div>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
