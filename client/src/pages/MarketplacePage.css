@@ -302,6 +302,30 @@
   color: var(--hb-status-critical);
 }
 
+.hb-product-card__actions {
+  margin-top: var(--hb-space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.hb-product-card__feedback {
+  margin: var(--hb-space-2) 0 0 0;
+  font-size: var(--hb-text-small);
+  color: var(--hb-status-verified);
+}
+
+.hb-product-card__cart-link {
+  color: var(--hb-text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.hb-product-card__error {
+  margin: var(--hb-space-2) 0 0 0;
+  font-size: var(--hb-text-small);
+  color: var(--hb-status-critical);
+}
+
 .hb-marketplace__pagination {
   margin-top: var(--hb-space-8);
   padding-top: var(--hb-space-6);

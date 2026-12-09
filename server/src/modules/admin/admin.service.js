@@ -47,6 +47,12 @@ async function getPlatformOverview() {
      FROM seller_verification`
   );
 
+  const [orderRows] = await pool.query(
+    `SELECT COUNT(*) AS total,
+            COALESCE(SUM(order_status = 'PENDING'), 0) AS pending_count
+     FROM orders`
+  );
+
   return {
     users_count: Number(userRows[0].total),
     districts_count: Number(districtRows[0].total),
@@ -60,6 +66,8 @@ async function getPlatformOverview() {
     rejected_community_posts_count: Number(postRows[0].rejected_count),
     approved_sellers_count: Number(sellerRows[0].approved_sellers_count),
     pending_seller_applications_count: Number(sellerVerifRows[0].pending_count),
+    orders_count: Number(orderRows[0].total),
+    pending_orders_count: Number(orderRows[0].pending_count),
   };
 }
 

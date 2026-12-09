@@ -66,3 +66,61 @@ export async function reviewAdminSellerApplication(
   );
   return payload;
 }
+
+export async function fetchAdminOrders({
+  order_status,
+  seller_id,
+  q = '',
+  limit = 10,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (order_status && order_status !== 'ALL') {
+    params.set('order_status', order_status);
+  }
+  if (
+    seller_id !== undefined &&
+    seller_id !== null &&
+    String(seller_id).trim() !== ''
+  ) {
+    params.set('seller_id', String(seller_id).trim());
+  }
+  if (typeof q === 'string' && q.trim()) {
+    params.set('q', q.trim());
+  }
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(`/api/admin/orders?${params.toString()}`, {
+    method: 'GET',
+    signal,
+  });
+
+  return {
+    orders: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchAdminOrderById(orderId, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/admin/orders/${encodeURIComponent(orderId)}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function updateAdminOrderStatus(orderId, status) {
+  const payload = await apiRequest(
+    `/api/admin/orders/${encodeURIComponent(orderId)}/status`,
+    {
+      method: 'PATCH',
+      body: { status },
+    }
+  );
+  return payload?.data || null;
+}

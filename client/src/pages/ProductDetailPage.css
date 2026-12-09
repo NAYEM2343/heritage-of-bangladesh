@@ -189,6 +189,84 @@
   color: var(--hb-status-critical);
 }
 
+.hb-product-detail__purchase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+  padding: var(--hb-space-4) var(--hb-space-5);
+  background-color: var(--hb-bg-surface);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-product-detail__cart-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hb-space-4);
+}
+
+.hb-product-detail__qty-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-1);
+}
+
+.hb-product-detail__qty-label {
+  color: var(--hb-text-secondary);
+}
+
+.hb-product-detail__qty-input {
+  box-sizing: border-box;
+  width: 5.5rem;
+  min-height: 44px;
+  padding: var(--hb-space-2) var(--hb-space-3);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  background-color: var(--hb-bg-primary);
+  color: var(--hb-text-primary);
+  font-family: var(--hb-font-body);
+  font-size: var(--hb-text-ui);
+}
+
+.hb-product-detail__signin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hb-space-3);
+}
+
+.hb-product-detail__signin-hint {
+  margin: 0;
+  font-size: var(--hb-text-small);
+  color: var(--hb-text-secondary);
+}
+
+.hb-product-detail__cart-alert {
+  padding: var(--hb-space-3) var(--hb-space-4);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  font-size: var(--hb-text-small);
+}
+
+.hb-product-detail__cart-alert--success {
+  background-color: rgba(29, 107, 79, 0.1);
+  border-color: var(--hb-accent-emerald);
+  color: var(--hb-accent-emerald);
+}
+
+.hb-product-detail__cart-alert--error {
+  background-color: rgba(153, 51, 43, 0.08);
+  border-color: rgba(153, 51, 43, 0.35);
+  color: var(--hb-status-critical);
+}
+
+.hb-product-detail__cart-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .hb-product-detail__description {
   margin: 0;
   white-space: pre-line;

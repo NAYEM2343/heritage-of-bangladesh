@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { ArrowLeft, Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import { useAuth } from '../hooks/useAuth.js';
+import { addCartItem } from '../services/cartService.js';
 import {
   fetchProductBySlug,
   formatProductPrice,
@@ -11,7 +13,10 @@ import './ProductDetailPage.css';
 
 export default function ProductDetailPage() {
   const { productSlug } = useParams();
+  const location = useLocation();
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const validSlug = parseProductSlug(productSlug);
+  const returnTo = `${location.pathname}${location.search}`;
 
   const [product, setProduct] = useState(null);
   const [status, setStatus] = useState(validSlug ? 'loading' : 'not_found');
@@ -19,6 +24,10 @@ export default function ProductDetailPage() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [failedImages, setFailedImages] = useState({});
   const [reloadCount, setReloadCount] = useState(0);
+  const [quantity, setQuantity] = useState('1');
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [cartFeedback, setCartFeedback] = useState('');
+  const [cartError, setCartError] = useState('');
 
   useEffect(() => {
     if (!validSlug) {
@@ -32,6 +41,9 @@ export default function ProductDetailPage() {
     setErrorMessage('');
     setActiveImageIndex(0);
     setFailedImages({});
+    setQuantity('1');
+    setCartFeedback('');
+    setCartError('');
 
     fetchProductBySlug(validSlug, { signal: controller.signal })
       .then((detail) => {
@@ -66,6 +78,49 @@ export default function ProductDetailPage() {
     Boolean(activeImage?.imageUrl) && !failedImages[activeImage.imageUrl];
 
   const priceLabel = product ? formatProductPrice(product.price) : null;
+  const isOutOfStock =
+    product?.stockQuantity !== null &&
+    product?.stockQuantity !== undefined &&
+    product.stockQuantity <= 0;
+
+  async function handleAddToCart(event) {
+    event.preventDefault();
+    if (!product || isAddingToCart || isOutOfStock) return;
+
+    const parsedQty = Number(quantity);
+    if (!Number.isInteger(parsedQty) || parsedQty < 1) {
+      setCartError('Please enter a valid whole-number quantity of at least 1.');
+      setCartFeedback('');
+      return;
+    }
+
+    if (
+      product.stockQuantity !== null &&
+      product.stockQuantity !== undefined &&
+      parsedQty > product.stockQuantity
+    ) {
+      setCartError(`Only ${product.stockQuantity} available in stock.`);
+      setCartFeedback('');
+      return;
+    }
+
+    setIsAddingToCart(true);
+    setCartError('');
+    setCartFeedback('');
+
+    try {
+      await addCartItem(product.id, parsedQty);
+      setCartFeedback(
+        parsedQty === 1
+          ? 'Added 1 item to your shopping cart.'
+          : `Added ${parsedQty} items to your shopping cart.`
+      );
+    } catch (error) {
+      setCartError(error?.message || 'Unable to add item to cart.');
+    } finally {
+      setIsAddingToCart(false);
+    }
+  }
 
   const locationParts = product
     ? [product.districtName, product.divisionName].filter(Boolean)
@@ -241,6 +296,86 @@ export default function ProductDetailPage() {
                   )}
                 </div>
               )}
+
+              <div className="hb-product-detail__purchase">
+                {isOutOfStock ? (
+                  <Button type="button" variant="secondary" disabled>
+                    Currently Out of Stock
+                  </Button>
+                ) : isAuthenticated ? (
+                  <form
+                    className="hb-product-detail__cart-form"
+                    onSubmit={handleAddToCart}
+                    noValidate
+                  >
+                    <div className="hb-product-detail__qty-field">
+                      <label
+                        htmlFor="product-detail-qty"
+                        className="hb-mono hb-product-detail__qty-label"
+                      >
+                        Quantity
+                      </label>
+                      <input
+                        id="product-detail-qty"
+                        type="number"
+                        min={1}
+                        max={
+                          product.stockQuantity > 0
+                            ? product.stockQuantity
+                            : undefined
+                        }
+                        step={1}
+                        value={quantity}
+                        onChange={(event) => setQuantity(event.target.value)}
+                        disabled={isAddingToCart}
+                        className="hb-product-detail__qty-input"
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      variant="brand"
+                      disabled={isAddingToCart}
+                    >
+                      {isAddingToCart ? 'Adding to Cart…' : 'Add to Cart'}
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="hb-product-detail__signin-row">
+                    <Button
+                      variant="brand"
+                      to="/login"
+                      state={{ from: returnTo }}
+                      disabled={isAuthLoading}
+                    >
+                      Sign in to Add to Cart
+                    </Button>
+                    <p className="hb-product-detail__signin-hint">
+                      Sign in with your account to add this item to your shopping cart.
+                    </p>
+                  </div>
+                )}
+
+                {cartFeedback && (
+                  <div
+                    className="hb-product-detail__cart-alert hb-product-detail__cart-alert--success"
+                    role="status"
+                  >
+                    <span>{cartFeedback}</span>{' '}
+                    <Link to="/cart" className="hb-product-detail__cart-link">
+                      Go to Shopping Cart
+                    </Link>
+                  </div>
+                )}
+
+                {cartError && (
+                  <div
+                    className="hb-product-detail__cart-alert hb-product-detail__cart-alert--error"
+                    role="alert"
+                  >
+                    {cartError}
+                  </div>
+                )}
+              </div>
 
               {product.description && (
                 <p className="hb-prose hb-product-detail__description">

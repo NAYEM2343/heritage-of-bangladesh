@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { addCartItem } from '../services/cartService.js';
 import {
   PRODUCT_SORT_OPTIONS,
   fetchProductCategories,
@@ -14,10 +15,15 @@ import './MarketplacePage.css';
 
 const PAGE_SIZE = 12;
 
-function ProductCard({ product }) {
+function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const [cartFeedback, setCartFeedback] = useState('');
+  const [cartError, setCartError] = useState('');
   const priceLabel = formatProductPrice(product.price);
   const showImage = Boolean(product.primaryImageUrl) && !imgFailed;
+  const isOutOfStock =
+    product.stockQuantity !== null && product.stockQuantity <= 0;
   const originParts = [product.districtName, product.divisionName].filter(
     Boolean
   );
@@ -26,6 +32,21 @@ function ProductCard({ product }) {
     originParts[0].toLowerCase() === originParts[1].toLowerCase()
       ? originParts[0]
       : originParts.join(', ');
+
+  async function handleAddToCart() {
+    if (isAdding || isOutOfStock) return;
+    setIsAdding(true);
+    setCartFeedback('');
+    setCartError('');
+    try {
+      await addCartItem(product.id, 1);
+      setCartFeedback('Added to cart.');
+    } catch (error) {
+      setCartError(error?.message || 'Unable to add item to cart.');
+    } finally {
+      setIsAdding(false);
+    }
+  }
 
   return (
     <article className="hb-product-card">
@@ -91,13 +112,56 @@ function ProductCard({ product }) {
             </span>
           )}
         </div>
+
+        <div className="hb-product-card__actions">
+          {isOutOfStock ? (
+            <Button type="button" variant="secondary" disabled>
+              Out of stock
+            </Button>
+          ) : isAuthenticated ? (
+            <Button
+              type="button"
+              variant="brand"
+              disabled={isAdding}
+              onClick={handleAddToCart}
+            >
+              {isAdding ? 'Adding…' : 'Add to Cart'}
+            </Button>
+          ) : (
+            <Button
+              variant="brand"
+              to="/login"
+              state={{ from: returnTo }}
+              disabled={isAuthLoading}
+            >
+              Sign in to Add
+            </Button>
+          )}
+        </div>
+
+        {cartFeedback && (
+          <p className="hb-product-card__feedback" role="status">
+            <span>{cartFeedback}</span>{' '}
+            <Link to="/cart" className="hb-product-card__cart-link">
+              View Cart
+            </Link>
+          </p>
+        )}
+
+        {cartError && (
+          <p className="hb-product-card__error" role="alert">
+            {cartError}
+          </p>
+        )}
       </div>
     </article>
   );
 }
 
 export default function MarketplacePage() {
-  const { hasRole } = useAuth();
+  const { isAuthenticated, isLoading: isAuthLoading, hasRole } = useAuth();
+  const location = useLocation();
+  const returnTo = `${location.pathname}${location.search}`;
   const [searchParams, setSearchParams] = useSearchParams();
 
   const urlQuery = searchParams.get('q') || '';
@@ -250,6 +314,16 @@ export default function MarketplacePage() {
             Bangladesh’s 64 districts.
           </p>
           <div className="hb-marketplace__seller-cta">
+            {isAuthenticated && (
+              <>
+                <Button variant="primary" to="/cart">
+                  Shopping Cart
+                </Button>
+                <Button variant="secondary" to="/orders">
+                  My Orders
+                </Button>
+              </>
+            )}
             {hasRole('SELLER') && (
               <Button variant="brand" to="/marketplace/seller">
                 Seller Dashboard
@@ -436,7 +510,13 @@ export default function MarketplacePage() {
           <>
             <div className="hb-marketplace__grid">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isAuthenticated={isAuthenticated}
+                  isAuthLoading={isAuthLoading}
+                  returnTo={returnTo}
+                />
               ))}
             </div>
 

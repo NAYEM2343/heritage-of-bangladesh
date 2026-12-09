@@ -154,6 +154,9 @@ export default function SellerDashboardPage() {
                   <Plus size={16} aria-hidden="true" />
                   <span>Add New Product</span>
                 </Button>
+                <Button variant="primary" to="/marketplace/seller/orders">
+                  Manage Orders
+                </Button>
                 <Button variant="secondary" to="/marketplace/sell">
                   Verification Status
                 </Button>

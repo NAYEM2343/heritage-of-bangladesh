@@ -12,15 +12,23 @@ import DestinationDetailPage from '../pages/DestinationDetailPage.jsx';
 import GuidesPage from '../pages/GuidesPage.jsx';
 import MarketplacePage from '../pages/MarketplacePage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
+import CartPage from '../pages/CartPage.jsx';
+import CheckoutPage from '../pages/CheckoutPage.jsx';
+import OrdersPage from '../pages/OrdersPage.jsx';
+import OrderDetailPage from '../pages/OrderDetailPage.jsx';
 import CommunityPage from '../pages/CommunityPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
 import SellerApplicationPage from '../pages/SellerApplicationPage.jsx';
 import SellerDashboardPage from '../pages/SellerDashboardPage.jsx';
 import SellerProductFormPage from '../pages/SellerProductFormPage.jsx';
+import SellerOrdersPage from '../pages/SellerOrdersPage.jsx';
+import SellerOrderDetailPage from '../pages/SellerOrderDetailPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
 import AdminSellersPage from '../pages/AdminSellersPage.jsx';
+import AdminOrdersPage from '../pages/AdminOrdersPage.jsx';
+import AdminOrderDetailPage from '../pages/AdminOrderDetailPage.jsx';
 import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
@@ -68,6 +76,11 @@ export const router = createBrowserRouter([
                 path: 'marketplace/seller/products/:id/edit',
                 element: <SellerProductFormPage />,
               },
+              { path: 'marketplace/seller/orders', element: <SellerOrdersPage /> },
+              {
+                path: 'marketplace/seller/orders/:id',
+                element: <SellerOrderDetailPage />,
+              },
             ],
           },
           { path: 'marketplace/:productSlug', element: <ProductDetailPage /> },
@@ -76,7 +89,13 @@ export const router = createBrowserRouter([
           { path: 'register', element: <RegisterPage /> },
           {
             element: <ProtectedRoute />,
-            children: [{ path: 'profile', element: <ProfilePage /> }],
+            children: [
+              { path: 'profile', element: <ProfilePage /> },
+              { path: 'cart', element: <CartPage /> },
+              { path: 'checkout', element: <CheckoutPage /> },
+              { path: 'orders', element: <OrdersPage /> },
+              { path: 'orders/:id', element: <OrderDetailPage /> },
+            ],
           },
           { path: '*', element: <NotFoundPage /> },
         ],
@@ -91,6 +110,8 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <AdminDashboardPage /> },
           { path: 'sellers', element: <AdminSellersPage /> },
+          { path: 'orders', element: <AdminOrdersPage /> },
+          { path: 'orders/:id', element: <AdminOrderDetailPage /> },
         ],
       },
     ],

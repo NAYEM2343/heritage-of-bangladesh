@@ -117,12 +117,27 @@ export default function AdminDashboardPage() {
                   pending review · {overview.approved_sellers_count ?? 0} approved
                 </p>
               </div>
+
+              <div className="hb-admin-stat">
+                <span className="hb-mono hb-admin-stat__label">
+                  Marketplace Orders
+                </span>
+                <p className="hb-admin-stat__value">
+                  {overview.orders_count ?? 0}
+                </p>
+                <p className="hb-admin-stat__detail">
+                  {overview.pending_orders_count ?? 0} pending orders
+                </p>
+              </div>
             </div>
           )}
 
           <div className="hb-admin-actions">
             <Button variant="brand" to="/admin/sellers">
               Review Seller Applications
+            </Button>
+            <Button variant="secondary" to="/admin/orders">
+              Manage Orders
             </Button>
             <Button
               type="button"

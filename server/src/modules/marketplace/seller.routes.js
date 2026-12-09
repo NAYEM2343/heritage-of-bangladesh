@@ -1,9 +1,11 @@
 const express = require('express');
 const authenticateToken = require('../../middleware/auth.middleware');
 const authorizeRoles = require('../../middleware/role.middleware');
+const requireApprovedSeller = require('../../middleware/seller.middleware');
 const { productUpload } = require('../../middleware/upload.middleware');
 const sellerController = require('./seller.controller');
 const sellerProductController = require('./sellerProduct.controller');
+const orderManagementController = require('./orderManagement.controller');
 
 const router = express.Router();
 
@@ -11,11 +13,11 @@ const router = express.Router();
 router.get('/me/application', authenticateToken, sellerController.getMyApplication);
 router.post('/apply', authenticateToken, sellerController.apply);
 
-// Approved, active SELLER product management endpoints
+// Approved, active SELLER product and order management endpoints
 const sellerGuard = [
   authenticateToken,
   authorizeRoles('SELLER'),
-  sellerProductController.requireApprovedSeller,
+  requireApprovedSeller,
 ];
 
 router.get('/me/products', ...sellerGuard, sellerProductController.listMyProducts);
@@ -48,6 +50,15 @@ router.delete(
   '/me/products/:id/images/:imageId',
   ...sellerGuard,
   sellerProductController.deleteImage
+);
+
+// Seller order management
+router.get('/me/orders', ...sellerGuard, orderManagementController.listSellerOrders);
+router.get('/me/orders/:id', ...sellerGuard, orderManagementController.getSellerOrderById);
+router.patch(
+  '/me/orders/:id/status',
+  ...sellerGuard,
+  orderManagementController.updateSellerOrderStatus
 );
 
 module.exports = router;

@@ -146,3 +146,52 @@ export async function deleteSellerProductImage(id, imageId, { signal } = {}) {
   );
   return payload;
 }
+
+export async function fetchSellerOrders({
+  order_status,
+  limit = 10,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (order_status && order_status !== 'ALL') {
+    params.set('order_status', order_status);
+  }
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(
+    `/api/sellers/me/orders?${params.toString()}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+
+  return {
+    orders: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchSellerOrderById(orderId, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/sellers/me/orders/${encodeURIComponent(orderId)}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function updateSellerOrderStatus(orderId, status) {
+  const payload = await apiRequest(
+    `/api/sellers/me/orders/${encodeURIComponent(orderId)}/status`,
+    {
+      method: 'PATCH',
+      body: { status },
+    }
+  );
+  return payload?.data || null;
+}
