@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, MapPin, ShieldCheck, User } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import { fetchGuideById } from '../services/guideService.js';
 import {
   formatProductPrice,
@@ -68,6 +69,16 @@ export default function GuideDetailPage() {
 
   return (
     <section className="hb-guide-detail" aria-label="Travel guide profile">
+      {status === 'success' && guide && (
+        <PageMeta
+          title={`${guide.guide_name || 'Local Guide'} — Travel Guide`}
+          description={guide.bio ? guide.bio.slice(0, 155) : undefined}
+          ogType="profile"
+        />
+      )}
+      {status === 'not-found' && (
+        <PageMeta title="Guide Profile Not Found" noIndex />
+      )}
       <div className="hb-guide-detail__container">
         <Link to="/guides" className="hb-guide-detail__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />

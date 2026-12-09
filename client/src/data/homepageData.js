@@ -8,13 +8,22 @@
  * sample frontend previews until live API integration.
  */
 
-export const NAVIGATION_LINKS = [
-  { id: 'explore', label: 'Explore', to: '/explore' },
-  { id: 'discover', label: 'Discover', to: '/discover' },
+export const PRIMARY_NAVIGATION_LINKS = [
+  { id: 'home', label: 'Home', to: '/', end: true },
   { id: 'destinations', label: 'Destinations', to: '/destinations' },
+  { id: 'archive', label: 'Archive', to: '/explore' },
+  { id: 'discover', label: 'Discover', to: '/discover' },
+];
+
+export const SECONDARY_NAVIGATION_LINKS = [
+  { id: 'guides', label: 'Guides', to: '/guides' },
   { id: 'marketplace', label: 'Marketplace', to: '/marketplace' },
   { id: 'community', label: 'Community', to: '/community' },
-  { id: 'guides', label: 'Guides', to: '/guides' },
+];
+
+export const NAVIGATION_LINKS = [
+  ...PRIMARY_NAVIGATION_LINKS,
+  ...SECONDARY_NAVIGATION_LINKS,
 ];
 
 export const HERO_DATA = {

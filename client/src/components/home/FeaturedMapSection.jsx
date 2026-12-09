@@ -1,7 +1,11 @@
+import { Suspense, lazy } from 'react';
 import Button from '../ui/Button.jsx';
-import DestinationsDistrictMap from '../destinations/DestinationsDistrictMap.jsx';
 import './HomeShared.css';
 import './FeaturedMapSection.css';
+
+const DestinationsDistrictMap = lazy(
+  () => import('../destinations/DestinationsDistrictMap.jsx')
+);
 
 /**
  * Explore Bangladesh — Featured Map Section.
@@ -57,7 +61,15 @@ export default function FeaturedMapSection({
         </div>
 
         <div className="hb-featured-map__preview" inert>
-          <DestinationsDistrictMap />
+          <Suspense
+            fallback={
+              <div className="hb-featured-map__loading" role="status">
+                Loading regional atlas preview…
+              </div>
+            }
+          >
+            <DestinationsDistrictMap />
+          </Suspense>
         </div>
       </div>
     </section>

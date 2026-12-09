@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import DestinationDetailContent from '../components/tourism/DestinationDetailContent.jsx';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import {
   fetchDestinationBySlug,
   parseDestinationSlug,
@@ -55,6 +56,20 @@ export default function DestinationDetailPage() {
       className="hb-destination-detail"
       aria-label="Destination detail"
     >
+      {status === 'ready' && destination && (
+        <PageMeta
+          title={destination.name}
+          description={
+            destination.description
+              ? destination.description.slice(0, 155)
+              : undefined
+          }
+          ogType="article"
+        />
+      )}
+      {status === 'not_found' && (
+        <PageMeta title="Destination Not Found" noIndex />
+      )}
       <div className="hb-destination-detail__container">
         <nav className="hb-destination-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-destination-detail__back" to="/destinations">

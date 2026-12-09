@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import useDivisionDetailData from '../components/division/useDivisionDetailData.js';
 import DivisionDistrictsSection from '../components/division/DivisionDistrictsSection.jsx';
 import DivisionHeritageSection from '../components/division/DivisionHeritageSection.jsx';
@@ -54,6 +55,7 @@ export default function DivisionDetailPage() {
         className="hb-division-page-state"
         aria-label="Division not found"
       >
+        <PageMeta title="Division Not Found" noIndex />
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
             <Link className="hb-division-hero__back" to="/discover">
@@ -158,6 +160,10 @@ export default function DivisionDetailPage() {
 
   return (
     <>
+      <PageMeta
+        title={`${division.name} Division`}
+        description={division.description || undefined}
+      />
       <header className="hb-division-hero">
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">

@@ -2,7 +2,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const { getAllowedCorsOrigins } = require('./config/env');
+const { getAllowedCorsOrigins, getTrustProxySetting } = require('./config/env');
 const { protectCookieMutations } = require('./middleware/csrf.middleware');
 const { UPLOADS_DIR, ensureUploadsDir } = require('./middleware/upload.middleware');
 const notFoundHandler = require('./middleware/notFound.middleware');
@@ -11,6 +11,10 @@ const errorHandler = require('./middleware/error.middleware');
 const app = express();
 
 app.disable('x-powered-by');
+const trustProxySetting = getTrustProxySetting();
+if (trustProxySetting !== false) {
+    app.set('trust proxy', trustProxySetting);
+}
 
 // Security headers
 app.use(

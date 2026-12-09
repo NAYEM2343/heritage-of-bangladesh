@@ -4,6 +4,8 @@ import { AnimatePresence } from 'motion/react';
 import { ArrowLeft, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import PageTransition from '../ui/PageTransition.jsx';
+import PageMeta from '../common/PageMeta.jsx';
+import { resolveRouteMeta } from '../../utils/routeMeta.js';
 import './AdminLayout.css';
 
 /**
@@ -13,6 +15,7 @@ export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const outlet = useOutlet();
+  const routeMeta = resolveRouteMeta(location.pathname);
   const { isAuthenticated, logout } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -29,6 +32,7 @@ export default function AdminLayout() {
 
   return (
     <div className="hb-admin-layout">
+      <PageMeta {...routeMeta} noIndex />
       <a className="hb-skip-link" href="#main-content">
         Skip to main content
       </a>

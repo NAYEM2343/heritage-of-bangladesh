@@ -126,6 +126,7 @@ export default function MobileNavDrawer({
             <li className="hb-mobile-drawer__item" key={link.id}>
               <NavLink
                 to={link.to}
+                end={Boolean(link.end)}
                 className={({ isActive }) =>
                   `hb-mobile-drawer__link${
                     isActive ? ' hb-mobile-drawer__link--active' : ''

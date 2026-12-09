@@ -213,7 +213,9 @@ export default function CommunityPage() {
                 <Button
                   variant="secondary"
                   to="/login"
-                  state={{ from: location }}
+                  state={{
+                    from: `${location.pathname}${location.search}${location.hash}`,
+                  }}
                 >
                   Sign in to Start a Discussion
                 </Button>

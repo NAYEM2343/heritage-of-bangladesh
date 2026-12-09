@@ -8,11 +8,15 @@ import './AuthPages.css';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function resolveReturnTarget(fromState) {
-  if (!isSafeInternalPath(fromState)) return '/profile';
-  if (fromState.startsWith('/login') || fromState.startsWith('/register')) {
+  let candidate = fromState;
+  if (candidate && typeof candidate === 'object' && typeof candidate.pathname === 'string') {
+    candidate = `${candidate.pathname}${candidate.search || ''}${candidate.hash || ''}`;
+  }
+  if (!isSafeInternalPath(candidate)) return '/profile';
+  if (candidate.startsWith('/login') || candidate.startsWith('/register')) {
     return '/profile';
   }
-  return fromState;
+  return candidate;
 }
 
 export default function RegisterPage() {

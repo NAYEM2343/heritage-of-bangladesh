@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import HeritageDetailContent from '../components/heritage/HeritageDetailContent.jsx';
 import RelatedDestinations from '../components/heritage/RelatedDestinations.jsx';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import {
   fetchPublicHeritageRecordById,
   parsePositiveHeritageId,
@@ -52,6 +53,16 @@ export default function HeritageDetailPage() {
 
   return (
     <section className="hb-heritage-detail" aria-label="Heritage record detail">
+      {status === 'ready' && record && (
+        <PageMeta
+          title={record.title}
+          description={record.summary || undefined}
+          ogType="article"
+        />
+      )}
+      {status === 'not_found' && (
+        <PageMeta title="Heritage Record Not Found" noIndex />
+      )}
       <div className="hb-heritage-detail__container">
         <nav className="hb-heritage-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-heritage-detail__back" to="/explore">

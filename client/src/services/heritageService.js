@@ -207,21 +207,61 @@ export async function fetchDestinationDistricts({ signal } = {}) {
   return payload.data.map(normalizeDistrict).filter(Boolean);
 }
 
+let cachedDivisionsPromise = null;
+let cachedDivisionsData = null;
+
 /**
  * Fetch all divisions from GET /api/divisions and normalize fields for Destinations.
+ * Deduplicates concurrent and repeated reads cleanly while allowing retries on failure.
  *
  * @param {object} [options]
  * @param {AbortSignal} [options.signal]
  * @returns {Promise<Array<object>>}
  */
 export async function fetchDestinationDivisions({ signal } = {}) {
-  const payload = await requestEndpoint(
-    '/api/divisions',
-    'divisions',
-    Array.isArray,
-    { signal }
-  );
-  return payload.data.map(normalizeDivision).filter(Boolean);
+  if (cachedDivisionsData) {
+    return cachedDivisionsData;
+  }
+
+  if (!cachedDivisionsPromise) {
+    cachedDivisionsPromise = requestEndpoint(
+      '/api/divisions',
+      'divisions',
+      Array.isArray
+    )
+      .then((payload) => {
+        const normalized = payload.data.map(normalizeDivision).filter(Boolean);
+        cachedDivisionsData = normalized;
+        return normalized;
+      })
+      .catch((error) => {
+        cachedDivisionsPromise = null;
+        throw error;
+      });
+  }
+
+  if (!signal) {
+    return cachedDivisionsPromise;
+  }
+
+  if (signal.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
+
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(new DOMException('Aborted', 'AbortError'));
+    signal.addEventListener('abort', onAbort, { once: true });
+    cachedDivisionsPromise.then(
+      (data) => {
+        signal.removeEventListener('abort', onAbort);
+        resolve(data);
+      },
+      (err) => {
+        signal.removeEventListener('abort', onAbort);
+        reject(err);
+      }
+    );
+  });
 }
 
 async function fetchPaginatedHeritage(buildUrl, { signal } = {}) {

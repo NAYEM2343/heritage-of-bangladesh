@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, MapPin, ShieldCheck, User } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import {
   fetchCommunityPosts,
   fetchPublicAuthorProfile,
@@ -75,6 +76,16 @@ export default function MemberProfilePage() {
 
   return (
     <section className="hb-member" aria-label="Community member profile">
+      {status === 'success' && author && (
+        <PageMeta
+          title={`${author.full_name} — Community Member`}
+          description={author.bio ? author.bio.slice(0, 155) : undefined}
+          ogType="profile"
+        />
+      )}
+      {status === 'not-found' && (
+        <PageMeta title="Member Profile Not Found" noIndex />
+      )}
       <div className="hb-member__container">
         <Link to="/community" className="hb-member__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />

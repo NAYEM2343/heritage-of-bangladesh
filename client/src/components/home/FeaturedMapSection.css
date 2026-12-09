@@ -66,6 +66,20 @@
   display: none;
 }
 
+.hb-featured-map__loading {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hb-border-dark);
+  border-radius: var(--hb-radius-sharp);
+  background-color: var(--hb-bg-brand-hover);
+  color: var(--hb-text-inverse-muted);
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+}
+
 @media (min-width: 640px) {
   .hb-featured-map__actions .hb-btn {
     width: auto;

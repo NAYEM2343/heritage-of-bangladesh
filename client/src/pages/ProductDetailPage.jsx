@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { ArrowLeft, Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { addCartItem } from '../services/cartService.js';
 import {
@@ -136,6 +137,18 @@ export default function ProductDetailPage() {
       className="hb-product-detail"
       aria-label="Marketplace product detail"
     >
+      {status === 'ready' && product && (
+        <PageMeta
+          title={product.title}
+          description={
+            product.description ? product.description.slice(0, 155) : undefined
+          }
+          ogType="product"
+        />
+      )}
+      {status === 'not_found' && (
+        <PageMeta title="Product Not Found" noIndex />
+      )}
       <div className="hb-product-detail__container">
         <nav className="hb-product-detail__nav" aria-label="Breadcrumb">
           <Link className="hb-product-detail__back" to="/marketplace">

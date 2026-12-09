@@ -146,11 +146,28 @@ function validateEnv() {
     };
 }
 
+/**
+ * Resolve optional Express 'trust proxy' setting for reverse-proxy deployments.
+ */
+function getTrustProxySetting() {
+    const raw = process.env.TRUST_PROXY;
+    if (typeof raw !== 'string' || raw.trim() === '') {
+        return false;
+    }
+    const normalized = raw.trim().toLowerCase();
+    if (normalized === 'true') return 1;
+    if (normalized === 'false' || normalized === '0') return false;
+    const hops = Number(normalized);
+    if (Number.isInteger(hops) && hops > 0) return hops;
+    return raw.trim();
+}
+
 module.exports = {
     DEFAULT_DEV_CORS_ORIGINS,
     getJwtSecret,
     getCsrfSecret,
     parseCorsOrigins,
     getAllowedCorsOrigins,
+    getTrustProxySetting,
     validateEnv,
 };

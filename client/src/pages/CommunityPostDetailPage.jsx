@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Flag, Heart, User } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import PageMeta from '../components/common/PageMeta.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import {
   addPostComment,
@@ -368,6 +369,16 @@ export default function CommunityPostDetailPage() {
 
   return (
     <section className="hb-post-detail" aria-label="Community discussion detail">
+      {status === 'success' && post && (
+        <PageMeta
+          title={post.title}
+          description={post.content ? post.content.slice(0, 155) : undefined}
+          ogType="article"
+        />
+      )}
+      {status === 'not-found' && (
+        <PageMeta title="Discussion Not Found" noIndex />
+      )}
       <div className="hb-post-detail__container">
         <Link to="/community" className="hb-post-detail__back">
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -536,7 +547,9 @@ export default function CommunityPostDetailPage() {
                   <Button
                     variant="secondary"
                     to="/login"
-                    state={{ from: location }}
+                    state={{
+                      from: `${location.pathname}${location.search}${location.hash}`,
+                    }}
                   >
                     <Heart size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>Sign in to Like ({post.like_count ?? 0})</span>
@@ -856,7 +869,9 @@ export default function CommunityPostDetailPage() {
                 <Button
                   variant="secondary"
                   to="/login"
-                  state={{ from: location }}
+                  state={{
+                    from: `${location.pathname}${location.search}${location.hash}`,
+                  }}
                 >
                   Sign in to Comment
                 </Button>

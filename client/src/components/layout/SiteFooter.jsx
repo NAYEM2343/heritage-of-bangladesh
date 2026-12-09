@@ -111,11 +111,6 @@ export default function SiteFooter() {
           <div className="hb-site-footer__col">
             <h2 className="hb-eyebrow hb-site-footer__heading">Navigation</h2>
             <ul className="hb-site-footer__list">
-              <li>
-                <Link to="/" className="hb-site-footer__link">
-                  Home
-                </Link>
-              </li>
               {NAVIGATION_LINKS.map((link) => (
                 <li key={link.id}>
                   <Link to={link.to} className="hb-site-footer__link">
