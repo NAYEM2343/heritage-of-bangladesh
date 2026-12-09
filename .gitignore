@@ -9,6 +9,9 @@ node_modules/
 # Uploads
 uploads/
 **/uploads/
+!server/src/uploads/
+server/src/uploads/*
+!server/src/uploads/.gitkeep
 
 # Build output
 dist/

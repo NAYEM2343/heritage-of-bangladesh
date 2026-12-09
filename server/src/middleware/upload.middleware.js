@@ -1,10 +1,24 @@
+const fs = require('fs');
 const multer = require('multer');
 const path = require('path');
 const crypto = require('crypto');
 
+const UPLOADS_DIR = path.resolve(__dirname, '../uploads');
+
+function ensureUploadsDir(targetDir = UPLOADS_DIR) {
+    fs.mkdirSync(targetDir, { recursive: true });
+    return targetDir;
+}
+
+ensureUploadsDir();
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, '../uploads'));
+        try {
+            cb(null, ensureUploadsDir());
+        } catch (error) {
+            cb(error);
+        }
     },
 
     filename: (req, file, cb) => {
@@ -40,5 +54,8 @@ const upload = multer({
         fileSize: 5 * 1024 * 1024
     }
 });
+
+upload.UPLOADS_DIR = UPLOADS_DIR;
+upload.ensureUploadsDir = ensureUploadsDir;
 
 module.exports = upload;

@@ -185,6 +185,35 @@ async function list(req, res) {
   }
 }
 
+function parseProductSlug(val) {
+  if (typeof val !== 'string') return null;
+  const trimmed = val.trim().toLowerCase();
+  if (!trimmed || trimmed.length > 180 || !/^[a-z0-9-]+$/.test(trimmed)) {
+    return null;
+  }
+  return trimmed;
+}
+
+/**
+ * GET /api/products/slug/:slug
+ */
+async function getBySlug(req, res) {
+  try {
+    const slug = parseProductSlug(req.params.slug);
+    if (!slug) {
+      return res.status(404).json({ success: false, message: 'Product not found' });
+    }
+    const product = await productService.getPublishedProductBySlug(slug);
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Product not found' });
+    }
+    return res.status(200).json({ success: true, data: product });
+  } catch (err) {
+    console.error('Get product by slug error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
 /**
  * GET /api/products/:id
  */
@@ -208,5 +237,6 @@ async function getById(req, res) {
 module.exports = {
   listCategories,
   list,
+  getBySlug,
   getById,
 };

@@ -2,183 +2,246 @@
 
 > *"Discover, explore, experience, and preserve the heritage of Bangladesh."*
 
----
-
-## 📋 Project & Course Metadata
-
-* **Project Title:** Heritage of Bangladesh — A Unified Digital Heritage Platform
-* **Course:** ISD LAB
-* **Course Code:** CSE346.6
-* **Submitted By:** MD nayem Sheikh
-* **Student ID:** 2024100000146
-* **Group Name:** NAYSHE
+Heritage of Bangladesh is a full-stack web platform organizing Bangladesh's regional heritage, division and district explorer, interactive district map, tourist destinations, local guides, regional marketplace, and community travel journal across all 8 divisions and 64 districts.
 
 ---
 
-## 📖 Executive Summary
+## 1. Project Overview & Architecture
 
-**Heritage of Bangladesh** is a centralized digital platform designed to explore regional heritage, discover travel destinations, and support local commerce across all 64 districts of Bangladesh. By unifying scattered cultural knowledge, interactive geographical mapping, trusted local guide services, an artisan marketplace, and community-driven travel journaling into one ecosystem, the platform bridges the gap between cultural preservation and sustainable tourism.
-
----
-
-## 🎯 Problem Statement & Proposed Solution
-
-### Section A: Problems We Want to Solve
-1. **Scattered Regional Heritage Information:** Cultural, historical, and agricultural data is fragmented across disconnected sources.
-2. **Lack of Organized 64-District Data:** There is no single, structured repository categorizing heritage specifics for every district.
-3. **Limited Exposure for Lesser-Known Destinations:** Hidden gems and rural heritage sites remain undiscovered by mainstream travelers.
-4. **Low Digital Reach for Local Artisans:** Traditional craftspeople and regional producers lack accessible online channels to reach broader markets.
-5. **Difficulty Finding Reliable Local Guides:** Travelers struggle to connect with verified, knowledgeable local guides.
-6. **Fragmented Heritage Commerce and Tourism:** Planning a trip, hiring a guide, and purchasing authentic regional products require navigating separate, uncoordinated platforms.
-
-### Section B: Our Proposed Solution
-1. **Centralized 64-District Digital Platform:** A unified, structured database documenting the complete heritage profile of all 64 districts.
-2. **Interactive Geographical Exploration Map:** Visual, division- and district-level mapping to explore landmarks and nearby attractions.
-3. **Integrated Local Guide Booking:** Seamless discovery and booking of verified local tour guides.
-4. **Online Regional Product Marketplace:** Direct e-commerce access to authentic regional goods and artisan crafts.
-5. **Community-Driven Travel Journals:** A social space for travelers to share stories, photos, reviews, and track their journey across Bangladesh.
+- **Frontend (`client/`):** React 19 + React Router 8 single-page application bundled with Vite 8. Uses `fetch` with cookie credentials (`credentials: 'include'`), in-memory CSRF token handling, and Vite's dev proxy for `/api` and `/uploads`.
+- **Backend (`server/`):** Node.js + Express 5 REST API with MySQL (`mysql2/promise`), `HS256` JWT authentication stored in `HttpOnly` cookies (with Bearer token header compatibility), HMAC-SHA256 signed double-submit CSRF protection, `helmet`, allowlisted `cors`, `express-rate-limit`, and `multer` file uploads.
+- **Database (`database/`):** MySQL 8.0+ (`InnoDB`, `utf8mb4_unicode_ci`) canonical 51-table schema initialized from `database/baseline/01_canonical_schema.sql` (`47` tables) plus `database/migrations/001_destination_metadata_links.sql` (`3` destination metadata tables + `schema_migrations`).
 
 ---
 
-## 🧩 Proposed Website Features & Functionalities
+## 2. Prerequisites
 
-Core modules driving the **Heritage of Bangladesh** ecosystem:
-
-| Module | Features | Purpose |
-| :--- | :--- | :--- |
-| **1. Heritage Information** | • 64 districts<br>• History & geography<br>• Agriculture & food (fruits, flowers, vegetables, traditional foods)<br>• Culture & landmarks (including music) | Preserve regional heritage. |
-| **2. Search and Exploration** | • Global search<br>• District & category filters | Fast information retrieval. |
-| **3. Interactive Map** | • Division & district map<br>• Location markers<br>• Nearby attractions | Geographical exploration. |
-| **4. Travel and Tourism** | • Destination details<br>• Trip planner<br>• Local guide booking | Streamline travel planning. |
-| **5. Local Marketplace** | • Regional products<br>• Seller profiles & management<br>• Cart & orders | Support local commerce. |
-| **6. Community & Journal** | • Travel posts<br>• Photos & reviews<br>• District tagging<br>• Visited tracking (*My Bangladesh Journey*) | Encourage knowledge sharing. |
+- **Node.js & npm:** Modern Node.js LTS (`v20+` / `v22+` recommended; uses native `node:test` runner and global `fetch`/`FormData`; no `engines` constraint is pinned in `package.json`) with `npm`.
+- **MySQL:** MySQL `8.0+` supporting `InnoDB`, `utf8mb4_unicode_ci`, JSON columns, and `CHECK` constraints.
+- **Git:** For cloning and version control.
 
 ---
 
-## 🔐 User Roles & System Access
+## 3. Repository Structure
 
-System permissions are defined across four distinct operational and access levels:
-
-### A. Without Login — Guest User
-* Browse district information, history, food, and culture.
-* Search heritage databases and view interactive maps.
-* Discover travel destinations and regional marketplace products.
-* **Limitations:** Cannot save items/itineraries, publish posts/reviews, book guides, or purchase products.
-
-### B. Registered User — Login Required
-* Access a personalized user dashboard.
-* Save custom trip itineraries and favorite destinations.
-* Publish travel posts, photos, and reviews (and track visited districts).
-* Book local guides and purchase regional products from the marketplace.
-
-### C. Payment & Transactions
-* Integrated checkout workflow for both local guide bookings and marketplace orders.
-* Multi-gateway payment support including **bKash**, **Nagad**, and **Card** payments.
-* Comprehensive transaction and order history tracking.
-
-### D. Admin Panel
-* Manage and update 64-district heritage records.
-* Verify local guides and regional marketplace sellers.
-* Monitor bookings, orders, and payment transactions.
-* Moderate registered users and community-submitted posts/reviews.
-
----
-
-## 🗺️ Overall Website Navigation & System Workflow
-
-The platform operates around the central **Heritage of Bangladesh** hub, connecting six core functional branches:
-
-```
-                         ┌───────────────────────────────────────┐
-                         │         HERITAGE OF BANGLADESH        │
-                         │            (Central Hub)              │
-                         └───────────────────┬───────────────────┘
-                                             │
-       ┌─────────────────────┬───────────────┼───────────────┬─────────────────────┐
-       ▼                     ▼               ▼               ▼                     ▼
-┌──────────────┐      ┌──────────────┐ ┌───────────┐ ┌──────────────┐      ┌──────────────┐
-│ 1. Heritage  │      │ 2. Explore   │ │ 3. Travel │ │  4. Local    │      │ 5. Community │
-│ Information  │      │    & Map     │ │ & Tourism │ │ Marketplace  │      │              │
-└──────┬───────┘      └──────┬───────┘ └─────┬─────┘ └──────┬───────┘      └──────┬───────┘
-       │                     │               │              │                     │
-       ├─► 64 Districts      ├─► Search &    ├─► Destination├─► Regional          ├─► Travel Posts
-       ├─► Fruits, Flowers,  │   Category    │   Discovery  │   Products          ├─► Photos &
-       │   Vegetables        │   Filter      ├─► Trip       ├─► Seller            │   Reviews
-       ├─► Traditional Foods ├─► District    │   Planner    │   Management        └─► My Bangladesh
-       ├─► Culture & Music   │   Filter &    └─► Local Guide└─► Cart & Orders         Journey
-       └─► History &         │   Results         Booking
-           Landmarks         ├─► Division &
-                             │   District Map
-                             └─► Heritage &
-                                 Tourist Locations
-
-                                             │
-                                             ▼
-                             ┌───────────────────────────────┐
-                             │ 6. User & Admin Management    │
-                             └───────────────┬───────────────┘
-                                             │
-                                             ├─► Registration & Login
-                                             ├─► User Dashboard
-                                             ├─► Admin Dashboard
-                                             └─► Payment Management
+```text
+heritage-of-bangladesh/
+├── package.json                     # Root convenience scripts (delegates via npm --prefix)
+├── README.md                        # Developer setup and operations guide
+├── client/                          # React + Vite frontend
+│   ├── .env.example                 # Notes Vite built-in env behavior (no VITE_* vars required)
+│   ├── package.json                 # Frontend scripts: dev, build, preview
+│   ├── vite.config.js               # Dev server on :5173 + proxy (/api, /uploads -> :5000)
+│   ├── public/
+│   │   ├── geo/                     # District GeoJSON boundaries & mapping JSON
+│   │   └── images/destinations/     # 164 destination images served publicly
+│   └── src/                         # Pages, routes, auth context, services, UI components
+├── server/                          # Express 5 REST API
+│   ├── .env.example                 # Safe backend environment template
+│   ├── package.json                 # Backend scripts: start, dev, db:migrate, seed:*, test
+│   ├── src/
+│   │   ├── app.js                   # Express app, Helmet, CORS, CSRF middleware, /uploads, routes
+│   │   ├── server.js                # Startup env validation & HTTP listener (default port 5000)
+│   │   ├── config/                  # MySQL pool (db.js) & env/security validators (env.js)
+│   │   ├── middleware/              # Auth, RBAC, CSRF, rate limiters, Multer upload, error handlers
+│   │   ├── modules/                 # auth, users, districts, heritage, tourism, marketplace, community, visited, admin
+│   │   ├── scripts/                 # runMigrations.js, seedAdmin.js, seedDemoHeritage.js, importDestinations.js
+│   │   └── uploads/                 # Runtime avatar upload directory (.gitkeep tracked; uploads ignored)
+│   └── tests/                       # Backend automated tests (`node --test`)
+└── database/
+    ├── baseline/
+    │   └── 01_canonical_schema.sql  # Canonical 47-table pre-migration MySQL DDL (schema only)
+    ├── migrations/
+    │   └── 001_destination_metadata_links.sql  # Adds destination_sources, destination_image_attributions, destination_heritage_links
+    ├── schema/                      # Legacy pre-refactor SQL DDL (NOT compatible with canonical live schema)
+    └── seed/                        # Legacy SQL seeds (incompatible) + destinations_dataset.json
 ```
 
-### Detailed Module Breakdown in Workflow
-1. **Heritage Information:**
-   * 64 Districts
-   * Fruits, Flowers, Vegetables
-   * Traditional Foods
-   * Culture & Music
-   * History & Landmarks
-2. **Explore & Map:**
-   * Search & Category Filter
-   * District Filter & Results
-   * Division & District Map
-   * Heritage & Tourist Locations
-3. **Travel & Tourism:**
-   * Destination Discovery
-   * Trip Planner
-   * Local Guide Booking
-4. **Local Marketplace:**
-   * Regional Products
-   * Seller Management
-   * Cart & Orders
-5. **Community:**
-   * Travel Posts
-   * Photos & Reviews
-   * My Bangladesh Journey (Visited District Tracking)
-6. **User & Admin Management:**
-   * Registration & Login
-   * User Dashboard
-   * Admin Dashboard
-   * Payment Management
+---
+
+## 4. Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/NAYEM2343/heritage-of-bangladesh.git
+cd heritage-of-bangladesh
+```
+
+### 2. Install dependencies
+
+Root `package.json` holds delegation scripts only; install dependencies in each subproject:
+
+```bash
+npm --prefix server install
+npm --prefix client install
+```
+
+### 3. Configure environment files
+
+Copy the backend environment template to `server/.env` and fill in your local MySQL credentials and a strong `JWT_SECRET`:
+
+```bash
+cp server/.env.example server/.env
+```
+
+*(On Windows PowerShell, use `Copy-Item server\.env.example server\.env`.)*
+
+Required keys in `server/.env`:
+- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (and optional `DB_PORT`, default `3306`)
+- `JWT_SECRET` (startup validates presence via `validateEnv()`)
+
+Optional keys in `server/.env`:
+- `PORT` (default `5000`)
+- `NODE_ENV` (`development` by default; `production` enables `Secure` cookies and disables dev CORS defaults)
+- `CORS_ORIGIN` (or `CORS_ORIGINS`; comma-separated allowed origins; defaults to `http://localhost:5173,http://127.0.0.1:5173` outside production)
+- `CSRF_SECRET` (if unset, derived via HMAC-SHA256 from `JWT_SECRET`)
+- `AUTH_LOGIN_RATE_LIMIT_MAX` (default `10`), `AUTH_REGISTER_RATE_LIMIT_MAX` (default `5`)
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` (used only by `npm run seed:admin`)
+
+Frontend environment: see [client/.env.example](client/.env.example). No custom `VITE_*` variables are currently required.
 
 ---
 
-## 🛠️ Technology Stack, Expected Outcomes & Impact
+## 5. Database Initialization
 
-### Section A: Technology Stack
-Architectural foundation powering the platform:
+> **WARNING — Existing Populated Databases:**
+> **NEVER** run `database/baseline/01_canonical_schema.sql` against an existing populated `heritage_of_bangladesh` database unless you are intentionally setting up an empty schema. Always point `DB_NAME` to a fresh, empty database for clean initialization.
+>
+> Also note that the legacy SQL files in `database/schema/` and `database/seed/*.sql` target an outdated 17-table design and **are not compatible** with the canonical 51-table schema or the current backend.
 
-| Layer | Technology | Responsibility |
-| :--- | :--- | :--- |
-| **Frontend** | React.js | Interactive User Interface (UI) |
-| **Backend** | Node.js + Express | API routing & server-side business logic |
-| **Database** | MySQL | Relational data storage for 64 districts, users, orders & bookings |
-| **API Comm.** | REST API | Seamless frontend-backend system integration |
-| **Auth** | JWT (JSON Web Tokens) | Secure user authentication & role-based access control |
-| **Maps** | Leaflet.js | Interactive geographical rendering & location markers |
-| **Payments** | Gateway API | Secure transaction processing (bKash, Nagad, Cards) |
-| **Code** | Git / GitHub | Version control & collaborative development |
+### Initializing a fresh database
 
-### Section B: Expected Outcomes
-* **Unified 64-District Digital Database:** A structured, comprehensive, and searchable archive of Bangladesh's regional identity.
-* **Integrated Tourism & Guide System:** End-to-end travel planning paired with verified local guiding services.
-* **Active Regional Marketplace:** A thriving digital storefront connecting regional artisans directly with buyers.
-* **Community-Driven Heritage Journal:** An engaged network of travelers documenting and sharing authentic local experiences.
+1. **Create an empty MySQL database** matching `DB_NAME` in `server/.env`:
 
-### Section C: Real-World Impact
-* **For Users (Travelers & Learners):** Effortless trip planning, reliable local guidance, and enriched cultural discovery.
-* **For Locals (Artisans & Guides):** Sustainable economic growth, wider market reach, and livelihood empowerment.
-* **For Culture & Society:** Long-term digital preservation and celebration of Bangladesh's diverse regional heritage for future generations.
+   ```sql
+   CREATE DATABASE heritage_of_bangladesh
+     CHARACTER SET utf8mb4
+     COLLATE utf8mb4_unicode_ci;
+   ```
+
+2. **Import the canonical 47-table baseline schema:**
+
+   ```bash
+   mysql -h 127.0.0.1 -P 3306 -u <your_mysql_user> -p heritage_of_bangladesh < database/baseline/01_canonical_schema.sql
+   ```
+
+   This creates the **47 pre-migration domain tables** (`InnoDB`, `utf8mb4_unicode_ci`, zero seed rows).
+
+3. **Run pending migrations** (creates `schema_migrations` and applies `001_destination_metadata_links.sql`, adding `destination_sources`, `destination_image_attributions`, and `destination_heritage_links` for a total of **51 tables**):
+
+   ```bash
+   npm run db:migrate
+   ```
+
+   *(Equivalent to `npm --prefix server run db:migrate`.)*
+
+### Existing populated database behavior
+
+If your database already has all 51 tables and `schema_migrations` already records `001_destination_metadata_links.sql`, `npm run db:migrate` safely skips previously recorded migrations.
+
+---
+
+## 6. Reference Data, Demo Data & Administrator Setup
+
+### Current repository setup limitation (fresh databases)
+
+While `01_canonical_schema.sql` + `npm run db:migrate` reproduce the full **51-table structure**, the repository **does not yet include canonical SQL or Node seed scripts** for core lookup tables (`roles`, `divisions`, `districts`, `heritage_categories`, `destination_categories`, `product_categories`, `payment_methods`).
+
+Because the legacy files under `database/seed/*.sql` use old column/table names (`division_name`, `district_name`, `heritage_items`, `users.name/role`), the following scripts **require canonical lookup data to already exist** in the target database before running:
+
+### `npm run seed:admin` (optional)
+
+Runs `server/src/scripts/seedAdmin.js`. Safely creates an `ADMIN` user (or promotes an existing user by email without altering their password) inside a transaction.
+- **Prerequisites:**
+  - `roles` table must contain `role_code = 'ADMIN'`.
+  - Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (minimum 8 characters when creating a new account) and optionally `ADMIN_NAME` in `server/.env` or process environment.
+- **Command:**
+
+  ```bash
+  npm run seed:admin
+  ```
+
+### `npm run seed:heritage` (optional demo data)
+
+Runs `server/src/scripts/seedDemoHeritage.js`. Idempotently inserts 5 sample `heritage_records` and `heritage_images` rows.
+- **Prerequisites:** `districts` must contain slugs `bagerhat`, `dhaka`, `narayanganj`, `bogura`, `kushtia`, and `heritage_categories` must contain slugs `landmarks`, `history`, `arts-and-crafts`, `traditional-food`, `folk-music`.
+- **Known media limitation:** `seedDemoHeritage.js` writes `/images/heritage/*.jpg` image paths, but `client/public/images/heritage/` does not currently exist in the repository.
+- **Command:**
+
+  ```bash
+  npm run seed:heritage
+  ```
+
+### Destination dataset import (optional, no npm script)
+
+`server/src/scripts/importDestinations.js` imports `database/seed/destinations_dataset.json` into `destination_categories`, `tourist_destinations`, `geographical_locations`, `destination_sources`, `destination_images`, `destination_image_attributions`, and `destination_heritage_links` (verifying that image files exist under `client/public/`).
+- **Prerequisites:** Migration `001_destination_metadata_links.sql` must be applied, `districts` IDs referenced by the dataset must exist, and any referenced `heritage_record_id` values must already exist in `heritage_records`.
+- **Command:**
+
+  ```bash
+  node server/src/scripts/importDestinations.js
+  ```
+
+*(Note: User registration via `/api/auth/register` also requires `role_code = 'REGISTERED_USER'` in the `roles` table.)*
+
+---
+
+## 7. Running the Application
+
+Run the backend and frontend development servers in **two separate terminals** from the repository root:
+
+- **Terminal 1 — Backend API (`nodemon src/server.js`, default `http://localhost:5000`):**
+
+  ```bash
+  npm run dev:server
+  ```
+
+- **Terminal 2 — Frontend UI (`vite`, default `http://localhost:5173`):**
+
+  ```bash
+  npm run dev:client
+  ```
+
+In development, Vite listens on `http://localhost:5173` and proxies `/api/*` and `/uploads/*` requests to `http://localhost:5000` (configured in [client/vite.config.js](client/vite.config.js)).
+
+---
+
+## 8. Build and Tests
+
+From the repository root:
+
+- **Frontend production build** (runs `vite build` in `client/`):
+
+  ```bash
+  npm run build
+  ```
+
+- **Backend automated test suite** (runs `node --test tests/*.test.js` in `server/`):
+
+  ```bash
+  npm test
+  ```
+
+  Verifies environment/CORS config validation, `HS256` JWT signing and verification, Helmet security headers, `401`/`403` RBAC protection, `HttpOnly` cookie auth sessions, signed CSRF protection, and auth rate limits.
+
+---
+
+## 9. Environment and Security Notes
+
+- **Never commit `.env` files:** `.env` and `.env.*` (except `!.env.example`) are ignored in [.gitignore](.gitignore).
+- **JWT secret:** Use a strong random `JWT_SECRET` of **at least 32 characters** in production; startup logs a warning in non-test mode if `JWT_SECRET` is shorter.
+- **CORS configuration:** In production (`NODE_ENV=production`), `CORS_ORIGIN` (or `CORS_ORIGINS`) **must** list explicit `http://` or `https://` origins. Wildcard `*` entries are rejected, and cross-origin requests are denied by default if `CORS_ORIGIN` is unset.
+- **CSRF fallback:** If `CSRF_SECRET` is not configured, the backend derives a domain-separated HMAC-SHA256 signing key from `JWT_SECRET` automatically; setting an explicit `CSRF_SECRET` in production allows independent key rotation.
+- **Frontend variables:** Never place backend secrets, database credentials, or signing keys in `client/.env` or `VITE_*` variables, as Vite bundles client environment values into browser-readable assets.
+
+---
+
+## 10. Troubleshooting
+
+- **Startup fails with `JWT_SECRET environment variable is not configured`:** Ensure `server/.env` exists (copied from `server/.env.example`) and sets a non-empty `JWT_SECRET`.
+- **MySQL connection fails (`GET /api/health/db` returns `500`):** Confirm MySQL 8 is running on `DB_HOST:DB_PORT`, `DB_NAME` exists, and `DB_USER`/`DB_PASSWORD` in `server/.env` are valid.
+- **Registration or `seed:admin` fails (`Default user role not found` / `ADMIN role not found`):** Ensure the `roles` table is populated with `REGISTERED_USER` and `ADMIN` role codes (see Section 6 limitation).
+- **Port `5000` or `5173` already in use:** Stop the conflicting local process or set a different `PORT` in `server/.env` (updating [client/vite.config.js](client/vite.config.js) proxy targets if `PORT` changes from `5000`).
+- **Frontend API requests fail or return `401`/`403` in development:** Verify the backend is running on `http://localhost:5000` and access the frontend via `http://localhost:5173` (or `http://127.0.0.1:5173`) so the Vite proxy and `SameSite=Lax` cookies share the browser origin.
+- **Avatar uploads (`POST /api/users/profile/avatar`):** Uploaded files are saved to and served from `server/src/uploads` via `/uploads/<filename>`. The directory is kept in Git via `server/src/uploads/.gitkeep` and created automatically at runtime via `ensureUploadsDir()` in [server/src/middleware/upload.middleware.js](server/src/middleware/upload.middleware.js), while uploaded user files inside `server/src/uploads/` remain gitignored.

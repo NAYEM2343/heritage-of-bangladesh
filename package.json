@@ -1,0 +1,15 @@
+{
+  "name": "heritage-of-bangladesh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heritage of Bangladesh — A Unified Digital Heritage Platform",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "seed:heritage": "npm --prefix server run seed:heritage",
+    "seed:admin": "npm --prefix server run seed:admin"
+  }
+}

@@ -2,9 +2,9 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const path = require('path');
 const { getAllowedCorsOrigins } = require('./config/env');
 const { protectCookieMutations } = require('./middleware/csrf.middleware');
+const { UPLOADS_DIR, ensureUploadsDir } = require('./middleware/upload.middleware');
 const notFoundHandler = require('./middleware/notFound.middleware');
 const errorHandler = require('./middleware/error.middleware');
 
@@ -39,8 +39,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/api', protectCookieMutations);
 
-// Serve uploaded images
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// Serve uploaded images from the shared uploads directory
+ensureUploadsDir();
+app.use('/uploads', express.static(UPLOADS_DIR));
 
 // API home
 app.get('/', (req, res) => {

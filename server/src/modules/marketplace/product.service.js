@@ -118,26 +118,25 @@ async function listPublishedProducts({
   return { products: rows, total };
 }
 
-/**
- * Get a single published product by ID from an approved, active seller,
- * including all associated product images.
- */
-async function getPublishedProductById(id) {
+async function fetchPublishedProductDetail(whereSql, param) {
   const [rows] = await pool.query(
     `SELECT p.id, p.seller_id, p.category_id, p.district_id, p.title, p.slug,
             p.description, p.price, p.stock_quantity, p.is_published,
-            s.shop_name, s.description AS seller_description, s.origin_district_id AS seller_origin_district_id,
+            s.shop_name, s.description AS seller_description,
+            s.origin_district_id AS seller_origin_district_id,
+            sd.name AS seller_origin_district_name,
             pc.name AS category_name, pc.slug AS category_slug,
             d.name AS district_name, d.slug AS district_slug,
             dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug
      FROM products p
      INNER JOIN sellers s ON s.id = p.seller_id
+     LEFT JOIN districts sd ON sd.id = s.origin_district_id
      INNER JOIN product_categories pc ON pc.id = p.category_id
      INNER JOIN districts d ON d.id = p.district_id
      INNER JOIN divisions dv ON dv.id = d.division_id
-     WHERE p.id = ? AND p.is_published = 1 AND s.is_approved = 1 AND s.is_active = 1
+     WHERE ${whereSql} AND p.is_published = 1 AND s.is_approved = 1 AND s.is_active = 1
      LIMIT 1`,
-    [id]
+    [param]
   );
 
   if (!rows.length) return null;
@@ -148,16 +147,33 @@ async function getPublishedProductById(id) {
      FROM product_images
      WHERE product_id = ?
      ORDER BY is_primary DESC, id ASC`,
-    [id]
+    [product.id]
   );
   product.primary_image_url = images.length ? images[0].image_url : null;
   product.images = images;
   return product;
 }
 
+/**
+ * Get a single published product by ID from an approved, active seller,
+ * including all associated product images.
+ */
+async function getPublishedProductById(id) {
+  return fetchPublishedProductDetail('p.id = ?', id);
+}
+
+/**
+ * Get a single published product by slug from an approved, active seller,
+ * including all associated product images.
+ */
+async function getPublishedProductBySlug(slug) {
+  return fetchPublishedProductDetail('p.slug = ?', slug);
+}
+
 module.exports = {
   listCategories,
   listPublishedProducts,
   getPublishedProductById,
+  getPublishedProductBySlug,
   SORT_OPTIONS,
 };
