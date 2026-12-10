@@ -3,9 +3,9 @@
   "parts": [
     {
       "part_number": 1,
-      "label": "BD-HER-DHA-06.md",
-      "sha256": "<COMPUTE_AFTER_CONTENT_FINALIZED>",
-      "bytes": <COMPUTE_AFTER_CONTENT_FINALIZED>
+      "label": "part-01.md",
+      "sha256": "0c1924e497a61a0964cbb41d2536ea6e6a6f0169a345c1979f611fb5291679ea",
+      "bytes": 75462
     }
   ]
 }

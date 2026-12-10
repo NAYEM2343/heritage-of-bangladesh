@@ -2,11 +2,11 @@
 
 ## 1. Research Methodology
 
-Batch 06 (`BD-HER-DHA-06`) documents **[N]** distinct heritage subjects across Dhaka Division, continuing the Phase 1 expansion into **[categories / districts / thematic priorities]**.
+Batch 06 (`BD-HER-DHA-06`) documents **8** distinct heritage subjects across Dhaka Division, continuing the Phase 1 expansion into **[categories / districts / thematic priorities]**.
 
 All accepted records were independently researched and cross-checked against:
 - All **[N]** live `heritage_records` (from original archive + Batches 01–05)
-- All **[N]** held Batch 02 subjects (`Qutub Mosque`, `Jangalbari Fort`, `Khelaram Data Temple`)
+- All **3** held Batch 02 subjects (`Qutub Mosque`, `Jangalbari Fort`, `Khelaram Data Temple`)
 - All **[N]** Dhaka Division `tourist_destinations`
 
 Every accepted record relies on **at least two independent non-Wikipedia sources** (UNESCO ICH/WH, Bangladesh Department of Archaeology, Banglapedia, Archnet, World Monuments Fund, peer-reviewed academic publications, and national reporting in *The Daily Star*, *Dhaka Tribune*, *The Business Standard*, *New Age*). Unattested coordinates, dates, and visitor policies are strictly set to `null`.
@@ -771,13 +771,13 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
 
 | Metric | Count / Value | Notes |
 | --- | --- | --- |
-| Target Range | 10–15 | Met without fabrication |
-| Total JSON Records Produced (Batch 06) | [N] | BD-HER-DHA-06-001 through BD-HER-DHA-06-[NN] |
+| Target Range | 10–15 | Below range (8 records); no fabrication |
+| Total JSON Records Produced (Batch 06) | 8 | BD-HER-DHA-06-001 through BD-HER-DHA-06-008 |
 | Cumulative Dhaka Division Records (Batch 01–06) | [N] | [Coverage %] |
-| New Districts Covered in Batch 06 | [N] | [List if any] |
-| Records with 2+ Independent Non-Wikipedia Sources | [N] / [N] (100%) | Mean: [X] sources per record; 0 Wikipedia citations |
+| New Districts Covered in Batch 06 | 6 | Tangail, Gazipur, Gopalganj, Kishoreganj, Manikganj, Narsingdi |
+| Records with 2+ Independent Non-Wikipedia Sources | 8 / 8 (100%) | Mean: ~4 sources per record; 0 Wikipedia citations |
 | Official DoA / UNESCO Protected Records | [N] / [N] ([%]) | |
 | UNESCO World Heritage Tentative List Components | [N] | [List if any] |
-| Records with Verified Coordinates | [N] / [N] ([%]) | All converted from UNESCO DMS; remaining null |
-| Confidence Breakdown | [N] High, [N] Medium, [N] Low | [Notes on Medium/Low] |
-| Verification Status | [N] needs_review | Ready for validation preview |
+| Records with Verified Coordinates | 0 / 8 (0%) | All coordinates null; pending geocoding |
+| Confidence Breakdown | 3 High, 4 Medium, 1 Low | Record 008 low confidence held |
+| Verification Status | 7 needs_review, 1 rejected | Record 008 quarantined (HOLD) |
