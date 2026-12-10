@@ -1,0 +1,11 @@
+{
+  "batch_id": "BD-HER-DHA-01",
+  "parts": [
+    {
+      "part_number": 1,
+      "label": "heritage_dhaka_part01.json",
+      "sha256": "dd8e04f3bb2b8b0b3f6c10d3ff607d9f3bcf23060ecaaf9b9561497a74bdc498",
+      "bytes": 72841
+    }
+  ]
+}
