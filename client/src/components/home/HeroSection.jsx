@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, animate } from 'motion/react';
 import Button from '../ui/Button.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import './HomeShared.css';
@@ -12,30 +14,56 @@ function buildScopeItems({
 }) {
   const items = [];
   if (typeof divisionsCount === 'number' && divisionsCount > 0) {
-    items.push(`${divisionsCount} Divisions`);
+    items.push({ id: 'divisions', value: divisionsCount, label: 'Divisions' });
   }
   if (typeof districtsTotal === 'number' && districtsTotal > 0) {
-    items.push(`${districtsTotal} Districts`);
+    items.push({ id: 'districts', value: districtsTotal, label: 'Districts' });
   }
   if (typeof heritageTotal === 'number') {
-    items.push(
-      `${heritageTotal} ${heritageTotal === 1 ? 'Archive Entry' : 'Archive Entries'}`
-    );
+    items.push({
+      id: 'heritage',
+      value: heritageTotal,
+      label: heritageTotal === 1 ? 'Archive Entry' : 'Archive Entries',
+    });
   }
   if (typeof categoriesTotal === 'number' && categoriesTotal > 0) {
-    items.push(`${categoriesTotal} Categories`);
+    items.push({ id: 'categories', value: categoriesTotal, label: 'Categories' });
   }
   if (typeof destinationsTotal === 'number' && destinationsTotal > 0) {
-    items.push(`${destinationsTotal} Destinations`);
+    items.push({ id: 'destinations', value: destinationsTotal, label: 'Destinations' });
   }
   return items;
 }
 
-/**
- * Hero — The Living Monograph.
- * Introduces the overall platform with live scope figures and one restrained
- * real photograph when available, reserving the interactive map for /destinations.
- */
+/** Counts up from 0 to `value` once it scrolls into view. */
+function AnimatedNumber({ value }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return undefined;
+    const controls = animate(0, value, {
+      duration: 1.1,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setDisplay(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [isInView, value]);
+
+  return <span ref={ref}>{display}</span>;
+}
+
+const copyVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+
 export default function HeroSection({
   divisionsCount,
   districtsTotal,
@@ -59,48 +87,69 @@ export default function HeroSection({
   const hasVisual = Boolean(heroDestination?.primaryImageUrl);
 
   return (
-    <section
-      className="hb-home-hero"
-      aria-labelledby="home-hero-heading"
-    >
+    <section className="hb-home-hero" aria-labelledby="home-hero-heading">
+      <div className="hb-home-hero__glow" aria-hidden="true" />
       <div
         className={`hb-home-container hb-home-hero__grid${
           hasVisual ? '' : ' hb-home-hero__grid--solo'
         }`}
       >
-        <div className="hb-home-hero__copy">
-          <p className="hb-eyebrow hb-home-hero__eyebrow">Heritage of Bangladesh</p>
-          <h1 id="home-hero-heading" className="hb-display hb-home-hero__title">
+        <motion.div
+          className="hb-home-hero__copy"
+          variants={copyVariants}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
+            Heritage of Bangladesh
+          </motion.p>
+          <motion.h1
+            variants={itemVariants}
+            id="home-hero-heading"
+            className="hb-display hb-home-hero__title"
+          >
             The Living Monograph
-          </h1>
-          <p className="hb-lead hb-prose hb-home-hero__lead">
+          </motion.h1>
+          <motion.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
             A public cultural and geographic record uniting Bangladesh’s historic
             monuments, regional traditions, living crafts, and mapped field
             destinations across every division.
-          </p>
+          </motion.p>
 
           {scopeItems.length > 0 ? (
-            <ul className="hb-home-hero__scope" aria-label="Archive scope">
-              {scopeItems.map((label) => (
-                <li key={label} className="hb-mono hb-home-hero__scope-item">
-                  {label}
+            <motion.ul
+              variants={itemVariants}
+              className="hb-home-hero__scope"
+              aria-label="Archive scope"
+            >
+              {scopeItems.map((item) => (
+                <li key={item.id} className="hb-mono hb-home-hero__scope-item">
+                  <span className="hb-home-hero__scope-value">
+                    <AnimatedNumber value={item.value} />
+                  </span>{' '}
+                  {item.label}
                 </li>
               ))}
-            </ul>
+            </motion.ul>
           ) : null}
 
-          <div className="hb-home-hero__actions">
+          <motion.div variants={itemVariants} className="hb-home-hero__actions">
             <Button variant="brand" to="/explore">
               Explore Heritage
             </Button>
             <Button variant="secondary" to="/discover">
               Discover Bangladesh
             </Button>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {hasVisual ? (
-          <figure className="hb-home-hero__plate">
+          <motion.figure
+            className="hb-home-hero__plate"
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+          >
             <div className="hb-home-hero__media">
               <img
                 src={heroDestination.primaryImageUrl}
@@ -129,7 +178,7 @@ export default function HeroSection({
                 </span>
               ) : null}
             </figcaption>
-          </figure>
+          </motion.figure>
         ) : null}
       </div>
     </section>

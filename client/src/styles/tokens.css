@@ -24,6 +24,14 @@
   --hb-accent-terracotta-hover: #8a3a22; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
   --hb-accent-gold: #b08d4c;             /* Hairlines on light; 5.1:1 accent on dark */
   --hb-accent-gold-tint: #dfd1b4;
+  /* --- Futuristic Glow Accents --- */
+--hb-accent-glow-emerald: #2ee6a8;
+--hb-accent-glow-emerald-soft: rgba(46, 230, 168, 0.35);
+--hb-accent-glow-gold: #ffd27a;
+--hb-glow-gradient:
+  radial-gradient(circle at 20% 20%, rgba(46, 230, 168, 0.35), transparent 60%),
+  radial-gradient(circle at 80% 30%, rgba(176, 141, 76, 0.30), transparent 55%),
+  radial-gradient(circle at 50% 90%, rgba(20, 51, 42, 0.55), transparent 60%);
 
   /* --- Borders & Dividers --- */
   --hb-border-hairline: #d5ccb9;
