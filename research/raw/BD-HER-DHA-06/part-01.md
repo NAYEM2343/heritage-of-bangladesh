@@ -39,7 +39,7 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
 
 1. `BD-HER-DHA-06-001` — **[Title]** (`[District]`, `[category]`)
 2. `BD-HER-DHA-06-002` — **Bhawal National Park and Sal Forest Ecosystem** (`Gazipur`, `[category]`)
-3. `BD-HER-DHA-06-003` — **[Title]** (`[District]`, `[category]`)
+3. `BD-HER-DHA-06-003` — **Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj** (`Gopalganj`, `[category]`)
 4. `BD-HER-DHA-06-004` — **[Title]** (`[District]`, `[category]`)
 5. `BD-HER-DHA-06-005` — **[Title]** (`[District]`, `[category]`)
 6. `BD-HER-DHA-06-006` — **[Title]** (`[District]`, `[category]`)
@@ -252,6 +252,88 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
       "Bhawal National Park",
       "ভাওয়াল জাতীয় উদ্যান",
       "ভাউয়াল জাতীয় উদ্যান"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-003",
+    "record_type": "heritage",
+    "title": "Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj",
+    "alternative_names": [
+      "Floating Garden Agricultural Practices of Gopalganj",
+      "Baira Cultivation of Gopalganj",
+      "Dhap Cultivation of Gopalganj"
+    ],
+    "local_name": "ভাসমান ধাপ চাষ / বাইড়া চাষ",
+    "slug_suggestion": "traditional-floating-garden-agriculture-baira-dhap-gopalganj",
+    "division": "Dhaka",
+    "district": "Gopalganj",
+    "category_suggestion": "agriculture",
+    "historical_period": "Pre-Modern / Colonial Period to Present (practiced for roughly two centuries; FAO GIAHS designated 2015)",
+    "establishment_date": null,
+    "summary": "Traditional Floating Garden Agriculture (locally referred to as dhap or baira cultivation) is a centuries-old soilless wetland farming system practiced across seasonally submerged beels in Gopalganj District (including Tungipara, Kotalipara, Muksudpur, and Gopalganj Sadar). Designated by FAO in 2015 as part of Bangladesh's Globally Important Agricultural Heritage System (GIAHS), it builds buoyant beds from water hyacinth to grow vegetables and seedlings during monsoon flooding.",
+    "historical_background": "Evolving over roughly two centuries across the deeply flooded south-central wetlands of Bangladesh, floating garden cultivation is documented by IUCN Bangladesh (2005), FAO's GIAHS programme (2015), peer-reviewed field studies (Irfanullah et al., 2011/2014), and Bangladesh Sangbad Sangstha (2022) as an established traditional practice in Gopalganj District alongside neighboring Pirojpur and Barishal districts. According to FAO/DAE GIAHS documentation, farmers originally built floating platforms from local aman, aus, and boro paddy stubble before water hyacinth (Eichhornia crassipes, locally kochuripana) became widespread in the late 1960s and replaced straw as the primary buoyant matrix alongside aquatic weeds such as dulalilata, tepapana, duckweed (khudipana), and kantashaola. In Gopalganj specifically, IUCN Bangladesh (2005) documents traditional baira concentration in Tungipara Upazila and community-based extension across 11 villages of Chanda Beel and Baghair Beel (Beel Chanda, Betgram, Barampalta, Daria, Goalgram, Nanikhir, Patkelbari, Rahuthor, Singa, Kolabari, and Ramnagar), while BSS (October 2022) highlights century-old water-hyacinth floating beds in Mitradanga village (Tungipara) and DAE-supported adoption across all five upazilas of Gopalganj. In December 2015, FAO designated the 2,500-hectare system spanning Gopalganj, Pirojpur, and Barishal as a Globally Important Agricultural Heritage System (GIAHS).",
+    "architectural_description": "Floating platforms (dhap or baira) are constructed by layering water hyacinth and aquatic plant residues—often stabilized with bamboo poles—into buoyant organic rafts (documented in FAO/DAE technical specifications at roughly 10–60 m long by 1.25–4.0 m wide, though peer-reviewed fieldwork by Irfanullah notes that Gopalganj's beel platforms are typically shorter than Barishal's canal beds and are moored near homesteads). Unlike modern synthetic hydroponics or simple floating seed trays, seeds are germinated inside hand-formed organic seed balls (locally called 'tema') crafted from peat soil, aquatic weeds, and coconut coir before transplanting onto the decomposing organic mat, and decomposed post-monsoon bed residues are spread onto drying beel soils as organic fertilizer for winter crops.",
+    "archaeological_significance": null,
+    "cultural_significance": "Traditional floating garden cultivation embodies intergenerational wetland ecological knowledge transmitted across Gopalganj's farming households, enabling landless and flood-bound families to produce chemical-free summer vegetables (okra, ribbed gourd, Indian spinach, brinjal, cucumber, amaranth, wax gourd, bitter gourd) and spices with minimal synthetic fertilizer or pesticide inputs while removing invasive water hyacinth and improving women's livelihood participation.",
+    "associated_people": [],
+    "associated_events": [
+      "Late 1960s transition from paddy-stubble floating platforms to water-hyacinth organic beds",
+      "2005 IUCN Bangladesh Sustainable Environment Management Programme (SEMP) baira documentation and village extension across Chanda Beel and Baghair Beel in Gopalganj",
+      "2015 FAO designation of Bangladesh's Floating Garden Agricultural Practices (Gopalganj, Pirojpur, and Barishal) as a Globally Important Agricultural Heritage System (GIAHS)"
+    ],
+    "current_condition": "Actively practiced and supported by Department of Agricultural Extension (DAE) projects across Gopalganj's five upazilas (1,800 participating farmers reported by DAE Gopalganj in October 2022), though peer-reviewed fieldwork notes climate-variability pressures and limited institutional credit and training access.",
+    "conservation_status": "Part of the FAO-designated Globally Important Agricultural Heritage System (GIAHS, 2015: 'Floating Garden Agricultural Practices, Bangladesh', 2,500 ha across Gopalganj, Pirojpur, and Barishal) and promoted by the Department of Agricultural Extension (DAE), Government of Bangladesh.",
+    "visitor_information": null,
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [
+      "Getty Images #1480632124 (Royalty-free/rights-managed stock photo of floating agriculture in Gopalganj; verify license before reuse): https://www.gettyimages.com/detail/photo/floating-agricultural-area-in-gopalganj-bangladesh-royalty-free-image/1480632124"
+    ],
+    "sources": [
+      {
+        "title": "Floating Garden Agricultural Practices, Bangladesh (GIAHS Profile & Technical Monograph)",
+        "organization": "Food and Agriculture Organization of the United Nations (FAO) / Ministry of Agriculture & Department of Agricultural Extension, Bangladesh",
+        "url": "https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/en",
+        "publication_date": null,
+        "supports": "Official FAO GIAHS designation explicitly naming Gopalganj (with Pirojpur and Barisal), 2,500 ha GIAHS area, ~10x productivity estimate over land-based cultivation, summer crop diversity, minimal fertilizer/pesticide input, invasive water-hyacinth utilization, and women's/landless livelihood impact (paired with the underlying FAO/DAE submission at https://openknowledge.fao.org/server/api/core/bitstreams/f50e9acd-5878-4594-a745-e7702add568f/content detailing pre-late-1960s paddy stubble beds, aquatic weeds, bed dimensions, and 'tema' seed-ball germination)."
+      },
+      {
+        "title": "Baira: the Floating Gardens for Sustainable Livelihood",
+        "organization": "IUCN — The World Conservation Union (Bangladesh Country Office / SEMP)",
+        "url": "https://portals.iucn.org/library/efiles/documents/2005-090.pdf",
+        "publication_date": "2005",
+        "supports": "Regional terminology variants ('baira', 'gathua', 'geto', 'daap', 'gatoni'), traditional practice in Gopalganj (specifically Tungipara Upazila) alongside Barisal and Pirojpur, post-flood decomposition as organic fertilizer for winter rabi crops, and SEMP extension across 11 villages of Chanda Beel and Baghair Beel in Gopalganj."
+      },
+      {
+        "title": "Floating gardening in Bangladesh: Already affected by climate variability?",
+        "organization": "ResearchGate (H. Md. Irfanullah et al. — field study across Sadar, Muksudpur, and Kotalipara upazilas of Gopalganj)",
+        "url": "https://www.researchgate.net/publication/261713985_Floating_gardening_in_Bangladesh_Already_affected_by_climate_variability",
+        "publication_date": "2014-04-21",
+        "supports": "Comparative Gopalganj-specific field verification across Sadar, Muksudpur, and Kotalipara upazilas: shorter beel-based platforms moored near homesteads (contrasted with longer canal beds in Barishal), post-monsoon mixing of decomposed residue into dried beel soils rather than Barishal-style 'kandi' mound farming, multi-generational family transmission, and supplementary livelihood role."
+      },
+      {
+        "title": "গোপালগঞ্জে ভাসমান কৃষির আধুনিক প্রযুক্তিতে খাদ্য নিরাপত্তার সম্ভাবনা",
+        "organization": "Bangladesh Sangbad Sangstha (BSS)",
+        "url": "https://www.bssnews.net/bangla/national/63297",
+        "publication_date": "2022-10-23",
+        "supports": "Gopalganj-specific reporting: 229 beels and wetlands, 8-month annual submergence, century-old traditional water-hyacinth floating vegetable beds in Mitradanga village (Tungipara), and 1,800 farmers across all five upazilas of Gopalganj participating in DAE-supported floating vegetable and spice cultivation."
+      }
+    ],
+    "confidence": "high",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "FAO's 2015 GIAHS designation ('Floating Garden Agricultural Practices, Bangladesh', 2,500 ha) is an FAO agricultural heritage recognition—not a UNESCO World Heritage or UNESCO ICH inscription—and spans three districts across two divisions (Gopalganj in Dhaka Division; Pirojpur and Barishal in Barishal Division); this record documents the Gopalganj component only.",
+      "Terminology varies regionally across south-central Bangladesh: IUCN (2005) records 'baira', 'daap' ('dhap'), 'gathua', 'geto', and 'gatoni', while Irfanullah et al. note structural differences between Gopalganj's shorter homestead-moored beel platforms and Barishal's longer canal beds (with 'kandi' mound cultivation practiced in Barishal rather than Gopalganj).",
+      "Exact current total hectares under floating cultivation solely within Gopalganj District are not isolated in FAO's tri-district 2,500 ha figure; single-point coordinates are kept null because the practice is distributed across multiple Gopalganj upazilas and beels."
+    ],
+    "duplicate_search_terms": [
+      "Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj",
+      "Floating Garden Agriculture Gopalganj",
+      "Baira Cultivation Gopalganj",
+      "Dhap Cultivation Gopalganj",
+      "ভাসমান ধাপ চাষ",
+      "বাইড়া চাষ"
     ]
   }
 ]
