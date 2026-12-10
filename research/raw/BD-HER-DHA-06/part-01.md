@@ -40,11 +40,11 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
 1. `BD-HER-DHA-06-001` — **[Title]** (`[District]`, `[category]`)
 2. `BD-HER-DHA-06-002` — **Bhawal National Park and Sal Forest Ecosystem** (`Gazipur`, `[category]`)
 3. `BD-HER-DHA-06-003` — **Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj** (`Gopalganj`, `[category]`)
-4. `BD-HER-DHA-06-004` — **[Title]** (`[District]`, `[category]`)
-5. `BD-HER-DHA-06-005` — **[Title]** (`[District]`, `[category]`)
-6. `BD-HER-DHA-06-006` — **[Title]** (`[District]`, `[category]`)
-7. `BD-HER-DHA-06-007` — **[Title]** (`[District]`, `[category]`)
-8. `BD-HER-DHA-06-008` — **[Title]** (`[District]`, `[category]`)
+4. `BD-HER-DHA-06-004` — **Chanda Beel Wetland** (`Gopalganj`, `[category]`)
+5. `BD-HER-DHA-06-005` — **Sholakia Eidgah** (`Kishoreganj`, `[category]`)
+6. `BD-HER-DHA-06-006` — **Austagram Artisanal Cheese** (`Kishoreganj`, `[category]`)
+7. `BD-HER-DHA-06-007` — **Hazari Gur of Jhitka** (`Manikganj`, `[category]`)
+8. `BD-HER-DHA-06-008` — **Ashrafpur Copperplates Archaeological Locality** (`Narsingdi`, `[category]`)
 9. `BD-HER-DHA-06-009` — **[Title]** (`[District]`, `[category]`)
 10. `BD-HER-DHA-06-010` — **[Title]** (`[District]`, `[category]`)
 11. `BD-HER-DHA-06-011` — **[Title]** (`[District]`, `[category]`)
@@ -334,6 +334,390 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
       "Dhap Cultivation Gopalganj",
       "ভাসমান ধাপ চাষ",
       "বাইড়া চাষ"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-004",
+    "record_type": "heritage",
+    "title": "Chanda Beel Wetland",
+    "alternative_names": [
+      "Chanda Beel",
+      "Chandar Beel"
+    ],
+    "local_name": "চান্দা বিল",
+    "slug_suggestion": "chanda-beel-wetland-gopalganj",
+    "division": "Dhaka",
+    "district": "Gopalganj",
+    "category_suggestion": "geography",
+    "historical_period": "Holocene alluvial peat-basin wetland (documented in national conservation programmes since late 20th century)",
+    "establishment_date": null,
+    "summary": "Chanda Beel in Gopalganj District is a nationally significant freshwater floodplain and peat-basin wetland within the Madhumati floodplain, distinct from the floating garden agricultural practice documented in record BD-HER-DHA-06-003. Supporting over 100 fish and aquatic species, 150 aquatic plants, and over 50 bird species, it sustains peat-coal fuel harvesting, deep-water paddy, aquatic foraging, and privately conserved bhita refuges.",
+    "historical_background": "Classified in Banglapedia's 'Gopalganj-Khulna Beel' entry as one of the two major peat-basin wetlands of the region alongside Baghia Beel (not identical to Baghia Beel), Chanda Beel occupies a low-lying alluvial depression in Gopalganj District underlain by thick peat deposits covered by clay. Bangladesh Sangbad Sangstha (BSS, September 2022) locates Beel Chanda across six mouzas in Muksudpur Upazila surrounded by 27 villages. Documented by IUCN Bangladesh (December 2005) under the Sustainable Environment Management Programme (SEMP) of the Ministry of Environment and Forest and UNDP across four intervention sites (Beel Chanda, Betgram, Kadambari, and Chowarbari), Chanda Beel is recognized as a wetland of national significance providing habitat for nearly half of Bangladesh's indigenous freshwater fish species. Peer-reviewed satellite research published in Elsevier's Next Research (March 2026) continues to examine wetland land-cover changes and community livelihoods in Chanda Beel, Gopalganj.",
+    "architectural_description": "A seasonal freshwater peat-basin floodplain wetland alternating between monsoon open-water inundation and dry-season agricultural depressions, punctuated by subsurface peat-coal layers and privately owned uncultivated raised land mounds ('bhita') supporting native flora and fauna.",
+    "archaeological_significance": null,
+    "cultural_significance": "Sustains deep-rooted rural wetland livelihoods across 27 surrounding villages in Gopalganj—including roughly 1,000 low-lying households relying on smokeless-stove peat-coal extraction, sustainable harvesting from privately protected 'bhita' biodiversity mounds, deep-water shali paddy cultivation, algae harvesting for fish feed, and gathering of water chestnuts, lotus flowers, and wetland greens (hichna and kolmi shak).",
+    "associated_people": [],
+    "associated_events": [
+      "Inclusion in the Ministry of Environment and Forest / UNDP Sustainable Environment Management Programme (SEMP)",
+      "December 2005 publication of IUCN Bangladesh's baseline monograph 'Fish and Wildlife of the Chanda Beel Area'",
+      "March 2026 peer-reviewed study in Next Research (Elsevier) analyzing wetland change and livelihoods in Chanda Beel, Gopalganj"
+    ],
+    "current_condition": "Pressured by heavy human dependence on fisheries, winter waterfowl hunting and trapping, wetland cultivation encroaching on breeding habitats, and lack of dedicated institutional wetland management arrangements (IUCN 2005).",
+    "conservation_status": "Documented wetland of national biodiversity significance studied under SEMP and IUCN Bangladesh; no formal National Park or Ramsar statutory designation is attested in the cited sources.",
+    "visitor_information": null,
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Fish and Wildlife of the Chanda Beel Area",
+        "organization": "IUCN — The World Conservation Union (Bangladesh Country Office / SEMP)",
+        "url": "https://portals.iucn.org/library/sites/library/files/documents/2005-086-En.pdf",
+        "publication_date": "2005-12",
+        "supports": "Primary institutional biodiversity survey establishing Madhumati floodplain location in Gopalganj, wetland of national significance hosting nearly half of Bangladesh's indigenous freshwater fish species (>100 fish and aquatic animal species, 150 aquatic plants, >50 bird species), four SEMP study sites (Beel Chanda, Betgram, Kadambari, Chowarbari), privately owned uncultivated 'bhita' biodiversity refuges, and threats from resource depletion, winter waterfowl hunting/trapping, wetland cultivation, and absent institutional wetland management."
+      },
+      {
+        "title": "Gopalganj-Khulna Beel",
+        "organization": "Banglapedia (Asiatic Society of Bangladesh)",
+        "url": "https://en.banglapedia.org/index.php?title=Gopalganj-Khulna_Beel",
+        "publication_date": "2021-06-18",
+        "supports": "Scholarly physiographic classification distinguishing Chanda Beel and Baghia Beel as the two major peat-basin wetlands of the Gopalganj–Khulna beel system with thick peat deposits overlain by clay."
+      },
+      {
+        "title": "জীব বৈচিত্রে সমৃদ্ধ গোপালগঞ্জের চান্দা বিলের রয়েছে অপার সম্ভাবনা",
+        "organization": "Bangladesh Sangbad Sangstha (BSS)",
+        "url": "https://www.bssnews.net/bangla/national/57622",
+        "publication_date": "2022-09-10",
+        "supports": "News reporting verifying Bengali name 'চান্দা বিল', Muksudpur Upazila (Gopalganj) location across 6 mouzas surrounded by 27 villages, ~1,000 families harvesting peat coal for smokeless stoves, and local livelihoods based on algae fish feed, water chestnuts, lotus flowers, hichna and kolmi greens, and flood-tolerant shali paddy."
+      },
+      {
+        "title": "Wetland Change and its Impacts on Livelihood using Machine Learning Algorithms in Chanda Beel, Gopalganj, Bangladesh",
+        "organization": "Next Research, Vol. 8, 101556, Elsevier (via ResearchGate)",
+        "url": "https://www.researchgate.net/publication/401537683_Wetland_Change_and_its_Impacts_on_Livelihood_using_Machine_Learning_Algorithms_in_Chanda_Beel_Gopalganj_Bangladesh",
+        "publication_date": "2026-03",
+        "supports": "Peer-reviewed 2026 confirmation (DOI: 10.1016/j.nexres.2026.101556) of Chanda Beel in Gopalganj as an active subject of wetland land-cover change and livelihood research."
+      }
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "Administrative extent within Gopalganj spans Muksudpur Upazila (6 mouzas per BSS 2022) and adjacent Gopalganj peat-basin zones; seasonal inundation boundaries shift dynamically between monsoon and dry seasons, so single-point coordinates and fixed hectare totals are left null.",
+      "Baghia Beel (also spelled Baghair Beel in IUCN 2005) is a distinct major beel within the same Gopalganj–Khulna peat basin system rather than an alternate name for Chanda Beel.",
+      "Species counts (>100 fish/aquatic species, 150 aquatic plants, >50 bird species) derive from IUCN's December 2005 survey and require updated contemporary biological inventory."
+    ],
+    "duplicate_search_terms": [
+      "Chanda Beel Wetland",
+      "Chanda Beel",
+      "Chandar Beel",
+      "চান্দা বিল"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-005",
+    "record_type": "heritage",
+    "title": "Sholakia Eidgah",
+    "alternative_names": [
+      "Sholakia Eidgah Maidan",
+      "Sowa Lakhia Eidgah"
+    ],
+    "local_name": "শোলাকিয়া ঈদগাহ ময়দান",
+    "slug_suggestion": "sholakia-eidgah-kishoreganj",
+    "division": "Dhaka",
+    "district": "Kishoreganj",
+    "category_suggestion": "culture",
+    "historical_period": "British Colonial Period to Present (congregational tradition traced to 1828; waqf endowment 1950)",
+    "establishment_date": null,
+    "summary": "Sholakia Eidgah in Kishoreganj Sadar is Bangladesh's largest historic open-air Eid congregation ground, whose congregational tradition is traced to 1828 and which hosted its 199th annual Eid-ul-Fitr assembly in March 2026. Endowed as waqf land in 1950 by Dewan Mannan Dad Khan, its 265 prayer rows draw hundreds of thousands of worshippers nationwide.",
+    "historical_background": "Located in Kishoreganj Sadar, Sholakia Eidgah is documented in national reporting and Kishoreganj local history literature as hosting annual Eid congregations traced back to 1828, marking its 198th Eid-ul-Fitr jamaat in March 2025 and its 199th Eid-ul-Fitr and Eid-ul-Azha assemblies in March and May 2026. According to Kishoreganj tradition literature cited by Prothom Alo (March 2025), including M. A. Latif's book on Kishoreganj's history and heritage, Dewan Haibat Khan (described as a sixth-generation descendant of Isa Khan) established the Eidgah after founding the Haibatnagar zamindari, with religious preacher Syed Ahmad (R.) leading the first prayer—accounts preserved as regional historical tradition rather than contemporary 1828 inscriptions. In 1950, Haibatnagar descendant Dewan Mannan Dad Khan formally endowed waqf land for the venue (cited as 4.35 acres in BSS March 2026 and as 3.5 acres subsequently expanded in Prothom Alo March 2025). On 16 August 2026, government authorities launched a Tk 17 crore development project for the ground ahead of its 200th congregation (BSS).",
+    "architectural_description": "A walled open-air congregational ground organized into 265 parallel prayer rows accommodating roughly 125,000 worshippers inside the main perimeter, equipped with boundary walls, entrance gates, an adjacent pond, and six security observation towers. The August 2026 development project adds upgraded boundary walls, entrance gates, ablution facilities (ozukhana), pond beautification, and neem tree plantations.",
+    "archaeological_significance": null,
+    "cultural_significance": "Represents nearly two centuries of unbroken Bengali Islamic congregational heritage in Kishoreganj, sustained by multi-generational family pilgrimages from across Bangladesh, the customary blank gunshot signal announcing the start of prayers, and dedicated 'Sholakia Special' Bangladesh Railway trains running from Mymensingh and Bhairab.",
+    "associated_people": [
+      "Dewan Haibat Khan (credited in Kishoreganj historical tradition with establishing the Eidgah)",
+      "Syed Ahmad (R.) (credited in Kishoreganj historical tradition with leading the first Eid prayer)",
+      "Dewan Mannan Dad Khan (endowed waqf land for the Eidgah in 1950)"
+    ],
+    "associated_events": [
+      "1828 traditional commencement of annual Eid congregations at Sholakia",
+      "1950 waqf land endowment by Dewan Mannan Dad Khan",
+      "31 March 2025 198th annual Eid-ul-Fitr congregation",
+      "21 March 2026 199th annual Eid-ul-Fitr congregation (~6–7 lakh worshippers estimated in press reporting)",
+      "16 August 2026 launch of a Tk 17 crore government development project ahead of the 200th congregation"
+    ],
+    "current_condition": "Actively maintained and heavily utilized public religious heritage ground undergoing a Tk 17 crore government infrastructure and beautification upgrade initiated on 16 August 2026.",
+    "conservation_status": "Endowed waqf civic-religious ground administered by the Sholakia Eidgah Management Committee (chaired by the Kishoreganj Deputy Commissioner with the Sadar Upazila Nirbahi Officer as Member Secretary).",
+    "visitor_information": "Located in Kishoreganj Sadar; during Eid congregations, attendees are permitted only caps, prayer mats, and mobile phones (umbrellas and flammable items prohibited) under multi-tier security, supported by two special Eid morning trains from Mymensingh and Bhairab.",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Historic Sholakia ready for Eid congregation with four-tier security",
+        "organization": "Bangladesh Sangbad Sangstha (BSS)",
+        "url": "https://www.bssnews.net/news/370386",
+        "publication_date": "2026-03-20",
+        "supports": "News reporting verifying the 199th Eid-ul-Fitr congregation (March 2026), 1950 endowment of 4.35 acres by Dewan Mannan Dad Khan, capacity of ~125,000 worshippers across 265 rows, Management Committee governance (Sadar UNO as Member Secretary), and security/entry rules (supplemented on the separate 16 August 2026 Tk 17 crore development project launch by BSS at https://www.bssnews.net/bangla/news-flash/333181)."
+      },
+      {
+        "title": "Sholakia Eidgah blends history with devotion as lakhs attend congregation",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/sholakia-eidgah-blends-history-devotion-lakhs-attend-congregation-4133381",
+        "publication_date": "2026-03-21",
+        "supports": "News reporting on the 21 March 2026 199th congregation (~6–7 lakh estimated attendees), multi-generational devotee accounts, six observation towers, 50+ CCTV cameras, and the 1828 origin tradition (~1.5 lakh devotees) recorded in Kishoreganj history and tradition literature."
+      },
+      {
+        "title": "যেভাবে ইতিহাস হলো শোলাকিয়া",
+        "organization": "Prothom Alo",
+        "url": "https://www.prothomalo.com/bangladesh/district/48hmk2sgih",
+        "publication_date": "2025-03-30",
+        "supports": "News reporting verifying Bengali name 'শোলাকিয়া ঈদগাহ ময়দান', 1828 first jamaat tradition, oral/local history attribution to Dewan Haibat Khan and Syed Ahmad (R.), Dewan Mannan Dad Khan's 1950 waqf (3.5 acres later expanded), competing 'sha lakh' vs. 'sowa lakh' etymologies citing M. A. Latif's book, gunshot start custom, DC chairmanship, and two special Eid trains."
+      }
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "The 1828 founding year and attribution to Dewan Haibat Khan and preacher Syed Ahmad (R.) derive from regional historical literature and oral tradition rather than a surviving 1828 foundation inscription.",
+      "The 1950 waqf endowment area by Dewan Mannan Dad Khan is cited as 4.35 acres in BSS (20 March 2026) versus 3.5 acres subsequently expanded in Prothom Alo (30 March 2025).",
+      "Two competing regional etymologies explain the name 'Sholakia': an early congregation of 'sowa lakh' (125,000–150,000) devotees versus a Mughal-era pargana revenue figure of 'sha lakh' (one crore taka)."
+    ],
+    "duplicate_search_terms": [
+      "Sholakia Eidgah",
+      "Sholakia Eidgah Maidan",
+      "Sowa Lakhia Eidgah",
+      "শোলাকিয়া ঈদগাহ ময়দান"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-006",
+    "record_type": "heritage",
+    "title": "Austagram Artisanal Cheese",
+    "alternative_names": [
+      "Austagram Cheese",
+      "Austagram Paneer"
+    ],
+    "local_name": "অষ্টগ্রামের পনির",
+    "slug_suggestion": "austagram-artisanal-cheese-kishoreganj",
+    "division": "Dhaka",
+    "district": "Kishoreganj",
+    "category_suggestion": "traditional-food",
+    "historical_period": "Pre-Modern / Mughal-Era Oral Tradition to Present (GI certified April–May 2025)",
+    "establishment_date": null,
+    "summary": "Austagram Artisanal Cheese (locally called paneer) is a salty, soft white fresh cheese handcrafted by hereditary families in the haor wetlands of Austagram Upazila, Kishoreganj District, using sun-dried cattle abomasum as a natural coagulant. Scientifically characterized in the International Dairy Journal (2025) and awarded Bangladesh Geographical Indication (GI) certification in 2025, it reflects centuries of haor dairy heritage.",
+    "historical_background": "Centered in villages including Dattapara and Karbalahati within Moddhya Austagram of Austagram Upazila, Kishoreganj District, Austagram's cheesemaking lineage developed alongside seasonal haor cattle and buffalo grazing meadows. Local oral tradition reported in Prothom Alo (2021) and The Business Standard (2023) traces the craft back roughly 300 years to the Mughal era, with producers recalling ancestors supplying Dhaka's Nawabs (while BSS July 2025 notes local lore attributing early creation to Mughal officer Delwar Khan's son Panir Khan and commercial development to Dattapara's Dutta families). Although many Austagram makers later migrated to Dhaka, Chattogram, and Sylhet, home-based family production persists in Austagram (at least 10 regular families per Prothom Alo 2021; ~25 listed cheesemakers per Upazila Livestock Officer Mohammad Abdul Awal Bhuiyan in The Business Standard 2023). In 2025, Bangladesh Agricultural University dairy scientists published a peer-reviewed characterization of Austagram cheese in the International Dairy Journal (Vol. 166, DOI: 10.1016/j.idairyj.2025.106226) to support appellation-of-origin protection, and on World Intellectual Property Day 2025 (30 April / 1 May 2025, reported by BSS) Kishoreganj Deputy Commissioner Fauzia Khan formally received Bangladesh's official Geographical Indication (GI) certificate for Austagram cheese ('অষ্টগ্রামের পনির').",
+    "architectural_description": "An apple-shaped, white, soft, salted fresh cheese (~1 kg per piece) prepared by salting and sun-drying cattle abomasum for 7–15 days, soaking it in fresh water for ~20 hours to produce natural rennet-rich sour water, adding it to strained fresh cow or buffalo milk (~10 kg cow milk and ~50 g salt per 1 kg cheese; higher yield of ~7 kg per maund from 6.5%-fat buffalo milk vs. ~4 kg per maund from 3%-fat cow milk), resting ~30 minutes to curdle, and cutting, mashing, and squeezing the curds into bamboo baskets.",
+    "archaeological_significance": null,
+    "cultural_significance": "Celebrated across Bangladesh as a defining culinary symbol of Kishoreganj's haor region—prized in Dhaka, Sylhet, and national state residences (Bangabhaban and Ganabhaban per Prothom Alo)—Austagram cheese preserves a distinctive rennet-coagulated South Asian cheesemaking tradition.",
+    "associated_people": [],
+    "associated_events": [
+      "30 April / 1 May 2025 official presentation of Bangladesh Geographical Indication (GI) certificate for Austagram cheese on World Intellectual Property Day",
+      "2025 peer-reviewed characterization of artisanal Bangladeshi Austagram cheese published in International Dairy Journal (Vol. 166)"
+    ],
+    "current_condition": "Active home-based cottage dairy craft benefiting from growing online and regional demand, yet constrained by seven-month monsoon submergence, rising cattle-feed costs, shrinking buffalo pastures, and distant courier logistics.",
+    "conservation_status": "Officially registered Geographical Indication (GI) product of Bangladesh (awarded on World Intellectual Property Day, 30 April 2025, by the Department of Patents, Designs and Trademarks under the Ministry of Industries; certificate received by Kishoreganj Deputy Commissioner).",
+    "visitor_information": null,
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Characterization of artisanal Bangladeshi Austagram cheese: physicochemical, colour, textural, sensorial, and functional properties",
+        "organization": "International Dairy Journal, Vol. 166, 106226, Elsevier (indexed via CABI Digital Library; authors Tasrova Sultana et al., Bangladesh Agricultural University)",
+        "url": "https://www.cabidigitallibrary.org/doi/full/10.5555/20250200267",
+        "publication_date": "2025-05-06",
+        "supports": "Peer-reviewed scientific characterization (DOI: 10.1016/j.idairyj.2025.106226) of artisanal Bangladeshi Austagram cheese by Bangladesh Agricultural University dairy scientists supporting formal appellation-of-origin recognition."
+      },
+      {
+        "title": "জিআই সনদ পেল কিশোরগঞ্জের সুস্বাদু রাতাবোরো ধান ও অষ্টগ্রামের পনিরসহ ২৪টি পণ্য",
+        "organization": "Bangladesh Sangbad Sangstha (BSS)",
+        "url": "https://www.bssnews.net/bangla/news/195457",
+        "publication_date": "2025-05-01",
+        "supports": "News reporting of official Bangladesh Geographical Indication (GI) certification of Austagram's cheese ('অষ্টগ্রামের পনির'), with the certificate accepted by Kishoreganj Deputy Commissioner Fauzia Khan on World Intellectual Property Day 2025 at the Foreign Service Academy in Dhaka (supplemented by BSS 26 July 2025 report https://www.bssnews.net/bangla/news/219080 confirming 30 April 2025 DPDT award ceremony and oral origin lore)."
+      },
+      {
+        "title": "অষ্টগ্রামের পনির",
+        "organization": "Prothom Alo",
+        "url": "https://www.prothomalo.com/lifestyle/recipe/%E0%A6%85%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A6%A8%E0%A6%BF%E0%A6%B0",
+        "publication_date": "2021-01-20",
+        "supports": "News reporting verifying Bengali name 'অষ্টগ্রামের পনির', Dattapara and Karbalahati (Moddhya Austagram) localities, ~300-year Mughal-era oral tradition, >=10 regularly active families, 10 kg milk per 1 kg cheese, bamboo-basket draining, migration of makers to Dhaka, Chattogram, and Sylhet, and supply to Bangabhaban and Ganabhaban."
+      },
+      {
+        "title": "Austagram's unique cheese",
+        "organization": "The Business Standard",
+        "url": "https://www.tbsnews.net/feature/austagrams-unique-cheese",
+        "publication_date": "2019-10-28",
+        "supports": "News reporting on Moddhya Austagram village siting, soft salty white cheese locally called paneer, exact abomasum rennet preparation (salted sun-dried cattle abomasum for 7–15 days, soaked ~20 hours), ~10 kg cow milk and ~50 g salt per 1 kg apple-shaped piece, ~30-minute curdling, and Austagram Boro Bazar milk sourcing (supplemented by The Business Standard's 29 July 2023 feature https://www.tbsnews.net/features/panorama/austagram-cheese-how-industry-growing-slowly-steadily-673198 on ~25 listed cheesemakers, 6.5% buffalo vs. 3% cow fat yields, and seven-month flood pressures)."
+      }
+    ],
+    "confidence": "high",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "Origins attributed to the Mughal era (~300–400 years ago), historical supply to Dhaka's Nawabs, and local lore naming Panir Khan rely on oral tradition rather than verified Mughal primary archives."
+    ],
+    "duplicate_search_terms": [
+      "Austagram Artisanal Cheese",
+      "Austagram Cheese",
+      "Austagram Paneer",
+      "অষ্টগ্রামের পনির"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-007",
+    "record_type": "heritage",
+    "title": "Hazari Gur of Jhitka",
+    "alternative_names": [
+      "Hazari Gur",
+      "Hajari Gur"
+    ],
+    "local_name": "হাজারী গুড়",
+    "slug_suggestion": "hazari-gur-of-jhitka-manikganj",
+    "division": "Dhaka",
+    "district": "Manikganj",
+    "category_suggestion": "traditional-food",
+    "historical_period": "Early 19th Century CE to Present (nearly 200-year tradition; GI certified June 2026)",
+    "establishment_date": null,
+    "summary": "Hazari Gur is an aromatic, pale, crumbly winter date-palm jaggery crafted for nearly two centuries by specialized tappers (gachhis) in Jhitka and Gopinathpur of Harirampur Upazila, Manikganj District. Awarded Bangladesh Geographical Indication (GI) certification in June 2026 (effective 20 February 2024 per DPDT certificate), it requires 10 to 12 kilograms of pre-dawn sap per kilogram of jaggery.",
+    "historical_background": "Rooted specifically in Jhitka (Shikdarpara / Gachhipara) and Gopinathpur Uttar Para of Harirampur Upazila, Manikganj District, Hazari Gur represents a nearly 200-year winter culinary tradition enshrined in Manikganj's district branding slogans reported by Prothom Alo and BSS. Local oral traditions diverge on its eponymous founder—BSS (2022) records both skilled tapper Minhaj Uddin Hazari and an alternative folklore account crediting tapper Hazari Pramanik blessed by a visiting dervish roughly 200 years ago—while popular folklore also claims Queen Elizabeth praised the jaggery during British rule. In January 2024, Manikganj Deputy Commissioner Rehana Akter affirmed that traditional Hazari Gur is produced only in Harirampur and announced a 500,000 date-palm plantation drive alongside a planned 'Hazari Gurpalli'. In June 2026, Bonik Barta reported that the Department of Patents, Designs and Trademarks (DPDT) under the Ministry of Industries issued the Geographical Indication (GI) registration certificate for Manikganj's Hazari Gur in the name of the Deputy Commissioner of Manikganj (effective from 20 February 2024).",
+    "architectural_description": "A pale off-white, aromatic solid date-palm jaggery so finely textured that it crumbles easily into powder when pressed by hand and stamped with a Hazari seal. Crafted during cool winter mornings (15–20°C) by tapping date palms in the afternoon, collecting clear overnight sap before sunrise, boiling 10–12 kg of sap per 1 kg of gur in a metal tafal or clay jala over a mud hearth (bain / baying) fueled by straw, stubble, and kashban reeds, and vigorously beating the reduced syrup with a bamboo stick (narani) for 10–15 minutes before molding.",
+    "archaeological_significance": null,
+    "cultural_significance": "Serves as Manikganj District's foremost intangible culinary heritage—central to Bengali winter pitha and payesh traditions—while illustrating acute preservation challenges from brick-kiln felling of date palms and counterfeit stamped jaggery.",
+    "associated_people": [
+      "Hazari Pramanik (credited as eponymous tapper in local oral tradition)",
+      "Minhaj Uddin Hazari (credited as eponymous tapper in an alternative account reported by BSS)"
+    ],
+    "associated_events": [
+      "January 2024 Manikganj district administration 500,000 date-palm plantation drive and Hazari Gurpalli initiative",
+      "June 2026 issuance of Geographical Indication (GI) registration certificate for Manikganj's Hazari Gur (effective 20 February 2024 per DPDT)"
+    ],
+    "current_condition": "Endangered living craft: Prothom Alo (January 2024) reported that active hereditary Hazari families declined from over 100 historically to roughly 20–25 families amid brick-kiln palm felling, fuel and tapper shortages, and counterfeit imitations.",
+    "conservation_status": "Officially certified Geographical Indication (GI) product of Bangladesh (DPDT certificate issued in the name of the Deputy Commissioner of Manikganj, reported June 2026); supported by Manikganj district administration palm reforestation and artisan training drives.",
+    "visitor_information": null,
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "জিআই সনদ পেল মানিকগঞ্জের হাজারী গুড় (Manikganj's Hazari gur wins GI status)",
+        "organization": "Bonik Barta",
+        "url": "https://bonikbarta.com/bangladesh/hF0lFzmyfwqmU4a5",
+        "publication_date": "2026-06-16",
+        "supports": "News reporting verifying June 2026 issuance of the DPDT Geographical Indication (GI) registration certificate for Manikganj's Hazari Gur (effective 20 February 2024, registered to the Deputy Commissioner of Manikganj), Jhitka (Harirampur Upazila) origin, and ~200-year tradition (English edition at https://en.bonikbarta.com/bangladesh/IlWO3QAcozMGKXiD)."
+      },
+      {
+        "title": "মনভোলানো হাজারী গুড়ের খোঁজে",
+        "organization": "Prothom Alo",
+        "url": "https://www.prothomalo.com/bangladesh/district/mx60arv73b",
+        "publication_date": "2024-01-26",
+        "supports": "News reporting verifying Bengali name 'হাজারী গুড়', Jhitka Shikdarpara (Gachhipara) and Gopinathpur Uttar Para in Harirampur Upazila (Manikganj), pre-dawn sap collection, baying hearth, tafal boiling (20–25 min), bamboo narani beating (10–15 min), off-white crumbly texture, Hazari seal, 10–12 kg sap per 1 kg gur (Tk 1,800/kg), decline from >100 to 20–25 families, DC Rehana Akter's 500,000 palm-tree drive and Hazari Gurpalli initiative, and oral traditions regarding Hazari Pramanik, a dervish, and Queen Elizabeth."
+      },
+      {
+        "title": "বিলীন হতে চলেছে মানিকগঞ্জের হাজারী গুড়ের ঐতিহ্য",
+        "organization": "Bangladesh Sangbad Sangstha (BSS)",
+        "url": "https://www.bssnews.net/bangla/national/30761",
+        "publication_date": "2022-02-16",
+        "supports": "News reporting verifying Jhitka (Manikganj) origin, ~200-year tradition, 15–20°C optimal temperature, clay jala / tin tafal over bain hearth fueled by straw, stubble, and kashban reeds, brick-kiln date-palm felling, tapper shortage, counterfeit stamped jaggery threats, and alternative founder accounts (Minhaj Uddin Hazari vs. Hazari Pramanik)."
+      }
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "Local oral accounts differ on the eponymous founder (Minhaj Uddin Hazari vs. Hazari Pramanik), and both the visiting-dervish miracle story and the claim that Queen Elizabeth tasted Hazari Gur during British rule are unverified oral traditions.",
+      "Exact founding year is not established by primary records; sources describe the tradition as roughly 200 years old."
+    ],
+    "duplicate_search_terms": [
+      "Hazari Gur of Jhitka",
+      "Hazari Gur",
+      "Hajari Gur",
+      "হাজারী গুড়"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-008",
+    "record_type": "heritage",
+    "title": "Ashrafpur Copperplates Archaeological Locality",
+    "alternative_names": [
+      "Ashrafpur Copperplates Discovery Site",
+      "Ashrafpur Grants of Devakhadga"
+    ],
+    "local_name": "আশরাফপুর তাম্রশাসন",
+    "slug_suggestion": "ashrafpur-copperplates-archaeological-locality-narsingdi",
+    "division": "Dhaka",
+    "district": "Narsingdi",
+    "category_suggestion": "history",
+    "historical_period": "Early Medieval — Khadga Dynasty (7th century CE; reign of Devakhadga c. 658–673 CE)",
+    "establishment_date": null,
+    "summary": "Ashrafpur is the early medieval archaeological find-spot of two 7th-century CE Sanskrit copperplate grants issued by Khadga Dynasty ruler Devakhadga, unearthed in 1884 or 1885 and preserved today in the Indian Museum, Kolkata (with an early facsimile/records in the Asiatic Society). While widely linked to Narsingdi District, conflicting institutional upazila and district citations warrant holding this locality record for primary archive verification.",
+    "historical_background": "Published by Ganga Mohan Laskar in the Memoirs of the Asiatic Society of Bengal (1906, following his 1904 communication in the Society's Proceedings), the two Sanskrit copperplate charters of Khadga Dynasty King Devakhadga (r. c. 658–673 CE) reconstruct the early medieval dynastic sequence of Khadgodyama, Jatakhadga, Devakhadga, Rajabhata, and Balabhata across Vanga and Samatata, and record land grants by Devakhadga and his son Rajabhata to four Buddhist viharas and viharikas under preceptor Sanghamitra. Per Benoychandra Sen's 'Some Historical Aspects of the Inscriptions of Bengal' (summarizing Laskar 1906), the two plates were discovered in 1884 or 1885 at 'Ashrafpur, in the Police Station of Raipura in the Dacca district, about 30 miles north-east of Dacca town', and are now preserved in the Indian Museum, Kolkata (distinct from the original find-spot locality). Banglapedia's 'Khadga Dynasty' article notes that villages granted inside one of the plates (Talapataka and Dattakataka) are identified with Talpara and Datgaon in Raipura Upazila, Narsingdi, while the plates were issued from the royal camp of Jayakarmantavasaka (Badkamta in Cumilla).",
+    "architectural_description": null,
+    "archaeological_significance": "Primary epigraphic source for 7th-century CE Khadga Dynasty chronology, non-imperial local royal titles, monastic land tenure ('krsyamanaka' tillers), and Shaiva-Buddhist religious syncretism in eastern Bengal; artefacts are held in the Indian Museum, Kolkata rather than in situ.",
+    "cultural_significance": "Establishes literate 7th-century statecraft and Buddhist institutional patronage in eastern Bengal, though the exact modern district and upazila boundaries of the find-spot require primary cadastral verification.",
+    "associated_people": [
+      "Khadgodyama (founder of the Khadga Dynasty)",
+      "Jatakhadga (c. 640–658 CE)",
+      "Devakhadga (c. 658–673 CE; issuer of the Ashrafpur copperplate grants)",
+      "Rajabhata (c. 673–690 CE; son of Devakhadga)",
+      "Balabhata (c. 690–705 CE)",
+      "Udirnakhadga (named in the second Ashrafpur grant)",
+      "Sanghamitra (revered preceptor in charge of the endowed Buddhist viharas)",
+      "Ganga Mohan Laskar (epigraphist who edited the plates for the Asiatic Society of Bengal)"
+    ],
+    "associated_events": [
+      "c. 671 CE (13th regnal year of Devakhadga) issuance of the Ashrafpur copperplate grants from Jayakarmantavasaka",
+      "1884 or 1885 archaeological discovery of the two copperplates at Ashrafpur",
+      "1904–1906 Asiatic Society of Bengal decipherment and publication by Ganga Mohan Laskar"
+    ],
+    "current_condition": "Rural locality; the original copperplate artefacts are preserved in the Indian Museum, Kolkata rather than on site.",
+    "conservation_status": "Artefacts preserved in the Indian Museum, Kolkata (per Banglapedia 'Inscriptions' and Benoychandra Sen); no statutory Department of Archaeology protected-monument status is verified for the rural find-spot.",
+    "visitor_information": null,
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Khadga Dynasty & Inscriptions",
+        "organization": "Banglapedia (Asiatic Society of Bangladesh)",
+        "url": "https://en.banglapedia.org/index.php/Khadga_Dynasty",
+        "publication_date": "2021-06-18",
+        "supports": "Scholarly summary of the two Ashrafpur copperplates of Devakhadga (r. c. 658–673 CE, 13th regnal year c. 671 CE), Khadga dynastic sequence, land grants to four viharas and viharikas under Sanghamitra, identification of granted villages Talapataka and Dattakataka with Talpara and Datgaon in Raipura Upazila (Narsingdi), issuance from Jayakarmantavasaka (Badkamta, Cumilla), and preservation in the Indian Museum of Kolkata (corroborated at https://en.banglapedia.org/index.php/Inscriptions)."
+      },
+      {
+        "title": "Some Historical Aspects of the Inscriptions of Bengal",
+        "organization": "University of Calcutta (Author: Benoychandra Sen; digitized via Internet Archive)",
+        "url": "https://ia801506.us.archive.org/33/items/in.ernet.dli.2015.135609/2015.135609.Some-Historical-Aspects-Of-The-Inscription-Of-Bengal_text.pdf",
+        "publication_date": null,
+        "supports": "Academic summary citing Ganga Mohan Laskar (1906, Memoirs of the Asiatic Society of Bengal, Vol. 1, pp. 85–91): discovery in 1884 or 1885 at 'Ashrafpur, in the Police Station of Raipura in the Dacca district, about 30 miles north-east of Dacca town' and custody in the Indian Museum, Kolkata."
+      },
+      {
+        "title": "Proceedings of the Asiatic Society of Bengal (1904)",
+        "organization": "Asiatic Society of Bengal (digitized via Wikimedia Commons)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Proceedings_of_the_Asiatic_Society_of_Bengal_%28IA_proceedingsofasi1904asia%29.pdf",
+        "publication_date": "1904",
+        "supports": "Primary institutional notice of Ganga Mohan Laskar's communication on the Ashrafpur Plates of Devakhadga noting their discovery in 1884 or 1885 in the Dacca district."
+      },
+      {
+        "title": "Journal of the Asiatic Society of Bangladesh (Humanities), Vol. 62, No. 2 (December 2017)",
+        "organization": "Asiatic Society of Bangladesh",
+        "url": "https://asiaticsociety.org.bd/wp-content/uploads/2022/05/Humanities_Dec_2017.pdf",
+        "publication_date": "2017-12",
+        "supports": "Institutional publication demonstrating a direct conflicting district attribution claiming the two Devakhadga copperplates were 'found at Ashrafpur village in Comilla'—necessitating verification_status 'rejected' (hold) until Laskar (1906) pp. 85–91 and museum accession logs reconcile the exact find-spot."
+      }
+    ],
+    "confidence": "low",
+    "verification_status": "rejected",
+    "uncertainties": [
+      "HELD / REJECTED FROM IMMEDIATE IMPORT DUE TO CONFLICTING INSTITUTIONAL DISTRICT ATTRIBUTIONS: While 1904–1906 colonial records (Laskar, Memoirs of the Asiatic Society of Bengal) record the find-spot as 'Ashrafpur, in the Police Station of Raipura in the Dacca district' (modern Narsingdi region, where villages named in the grant—Talpara and Datgaon—lie in Raipura Upazila, and another Ashrafpur lies in neighboring Shibpur Upazila), a December 2017 article in the Journal of the Asiatic Society of Bangladesh (Humanities) explicitly states the plates were 'found at Ashrafpur village in Comilla'.",
+      "The original find-spot locality (Ashrafpur) must be kept strictly distinct from the current museum repository of the copperplates (Indian Museum, Kolkata).",
+      "Discovery year is cited as '1884 or 1885' in early Asiatic Society publications; exact cadastral mouza, modern upazila (Raipura vs. Shibpur, Narsingdi), and reconciliation of the 2017 JASB Comilla claim require direct inspection of Laskar (1906) pp. 85–91 before this locality record can be accepted."
+    ],
+    "duplicate_search_terms": [
+      "Ashrafpur Copperplates Archaeological Locality",
+      "Ashrafpur Copperplates",
+      "Ashrafpur Grants of Devakhadga",
+      "আশরাফপুর তাম্রশাসন"
     ]
   }
 ]
