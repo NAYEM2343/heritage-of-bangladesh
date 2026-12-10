@@ -1,7 +1,7 @@
 # Research Heritage Import Preview & Validation Report
 
 - **Batch ID:** `BD-HER-DHA-05`
-- **Generated At:** 2026-12-10T07:34:52.330Z
+- **Generated At:** 2026-12-10T13:21:51.751Z
 - **Preview Approval Hash:** `9b996158d93cd9dd860db3691b2e21c8cf96c967e08f279ff9901f99f83568ad`
 - **Database Mode:** Live heritage_records schema & duplicate check verified (read-only)
 

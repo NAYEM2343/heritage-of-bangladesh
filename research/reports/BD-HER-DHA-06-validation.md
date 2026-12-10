@@ -1,9 +1,9 @@
 # Research Heritage Import Preview & Validation Report
 
 - **Batch ID:** `BD-HER-DHA-06`
-- **Generated At:** 2026-12-10T12:36:33.066Z
-- **Preview Approval Hash:** `91dddd47db3c5b8a382ceb0a4ff79685d4dcec284d61e339a6d5110d77d4c515`
-- **Database Mode:** Offline preview (live DB not queried)
+- **Generated At:** 2026-12-10T13:20:28.498Z
+- **Preview Approval Hash:** `a3dd8449a21805580caca0ff10f47da174ddf0ddc699c9bc22776cdf7614aa2c`
+- **Database Mode:** Live heritage_records schema & duplicate check verified (read-only)
 
 ## Accounting (Zero-Silent-Drop Check)
 | Classification | Count |
@@ -30,11 +30,17 @@
 | `BD-HER-DHA-06-006` | Austagram Artisanal Cheese | Kishoreganj | `traditional-food` | `Draft` | 4 | None |
 | `BD-HER-DHA-06-007` | Hazari Gur of Jhitka | Manikganj | `traditional-food` | `Draft` | 3 | None |
 
+## Proposed Destination Relationships (Pending Explicit Approval)
+
+| Research ID | Heritage Title | Destination ID | Destination Name | District | Already Linked |
+|---|---|---:|---|---|---|
+| `BD-HER-DHA-06-002` | Bhawal National Park and Sal Forest Ecosystem | 16 | Bhawal National Park | Gazipur | NO (insert) |
+
 ## Excluded Records (Retained in Raw Research Unchanged)
 
 - `BD-HER-DHA-06-008` (Ashrafpur Copperplates Archaeological Locality, Narsingdi): Explicitly excluded by approved batch scope filter.
 
 ## Explicit Approval Command (Run Only After Reviewing This Preview)
 ```powershell
-node server/src/scripts/importResearchHeritage.js --batch BD-HER-DHA-06 --approve --preview-hash 91dddd47db3c5b8a382ceb0a4ff79685d4dcec284d61e339a6d5110d77d4c515
+node server/src/scripts/importResearchHeritage.js --batch BD-HER-DHA-06 --approve --preview-hash a3dd8449a21805580caca0ff10f47da174ddf0ddc699c9bc22776cdf7614aa2c
 ```

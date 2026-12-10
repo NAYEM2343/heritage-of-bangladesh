@@ -109,8 +109,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 13,
+        "category_id": 10,
         "title": "Mohera Zamindar Bari",
         "summary": "Mohera Zamindar Bari is a late 19th-century colonial zamindar mansion complex in Mohera, Mirzapur Upazila, Tangail District, featuring named lodges including Anand Lodge, Maharaja Lodge, and Kalicharan Lodge alongside landscaped ponds. After the house had become abandoned, the Bangladesh Police established a Zonal Police Training School there in 1972 and upgraded it to the Police Training Centre (PTC), Tangail in 1990.",
         "details": "Situated in Mohera under Mirzapur Upazila in Tangail District—16 km from Mirzapur upazila sadar and about 100 km from Dhaka per the Bangladesh Police Headquarters source—Mohera Zamindar Bari is listed on the official Tangail District administration portal (`tangail.gov.bd`) and Mirzapur Upazila portal (`mirzapur.tangail.gov.bd`) as a prominent colonial-era architectural complex. According to Bangladesh Police Headquarters (`police.portal.gov.bd`) and Tangail District (`tangail.gov.bd`) institutional records, the Police Training Centre began operating at the abandoned Mohera Zamindar House in 1972 as the Zonal Police Training School (ZPTS) and was upgraded to Police Training Centre (PTC), Tangail in 1990. Local oral and institutional accounts differ on the estate's late 19th-century founders and family lineage (see uncertainties), and the Mirzapur Upazila portal records a local oral account stating that remaining zamindar family members were killed during the 1971 Liberation War prior to post-Independence state repurposing.\n\nArchitectural Description: As documented in bdnews24.com's March 2026 photographic report, The Daily Star's heritage coverage, and the Mirzapur Upazila administration portal (`mirzapur.tangail.gov.bd`), the brick and chun-surki masonry complex is set within landscaped grounds and gardens containing named residential lodges—including Anand Lodge, Maharaja Lodge, and Kalicharan Lodge (the latter functioning as a museum displaying Liberation War history, period weapons, and zamindari items)—alongside historic administrative outbuildings (kachari, nayeb, and gomstha quarters), an entrance pond named Bishakha Sagar in front, and Pasra Pond.\n\nCultural Significance: Mohera Zamindar Bari is one of Tangail District's best-known surviving colonial zamindari complexes, preserving public historical memory of 19th-century feudal estate life and 1971 Liberation War history while functioning concurrently as the Police Training Centre, Tangail and a public heritage destination.\n\nConservation Status: Currently used as the Police Training Centre, Tangail (per Bangladesh Police Headquarters and Tangail District portals); formal statutory protection by the Department of Archaeology is not confirmed in the verified sources.",
@@ -210,7 +210,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -221,7 +221,9 @@
       },
       "warnings": [],
       "category_slug": "geography",
-      "approved_destination_ids": [],
+      "approved_destination_ids": [
+        16
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-06-002",
         "record_type": "heritage",
@@ -323,8 +325,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 3,
+        "category_id": 2,
         "title": "Bhawal National Park and Sal Forest Ecosystem",
         "summary": "Bhawal National Park spans 5,022 hectares across Gazipur Sadar and Sreepur upazilas in Gazipur District, protecting remnant tropical moist deciduous Sal (Shorea robusta) forest on the southern Madhupur Tract. Officially established in 1982 under the Bangladesh Forest Department, it faces habitat degradation, encroachment, and urban waste-disposal pressures.",
         "details": "Situated in Gazipur District on the southern red-clay terrace of the Madhupur Tract (Banglapedia), Bhawal National Park was initiated through Forest Department development starting in 1974 and formally established as a National Park in 1982 (Bangladesh Forest Department; The Daily Star, 2008). According to Bangladesh Forest Department primary records, the park encompasses 5,022 hectares (5,022.2 hectares in the 2024 Forest Department SUFAL Red List summary) across Gazipur Sadar and Sreepur upazilas under the Dhaka Wildlife Management and Nature Conservation Division, and is covered under a 2015–2025 Forest Department Management Plan. Peer-reviewed ecological research by Kabir and Ahmed (2005) and forest-management research in Asian Social Science (2008) document that historical Sal-dominated woodlands in the area once supported larger wildlife populations and dense undergrowth, whereas decades of deforestation, coppice regeneration, private land enclaves inside the boundary, and adjacent development have altered forest structure. On 26 November 2025, the Bangladesh Forest Department held a Validation Workshop for its second revised Feasibility Study on Biodiversity Conservation and Ecotourism Development in Bhawal National Park, and on 5 May 2026 the High Court issued an injunction halting a Gazipur City Corporation waste disposal project after boundary wall demolition and Gazari (Sal) tree felling.\n\nCultural Significance: Bhawal National Park is a major remnant of central Bangladesh's Sal (Shorea robusta) forest ecosystem on the Madhupur Tract and a prominent public nature-recreation and conservation landscape in Gazipur District, distinct from the historic Bhawal Rajbari estate in Joydebpur and from Madhupur National Park in Tangail.\n\nCurrent Condition: Degraded and pressured by historical deforestation, secondary coppice composition, private land enclaves inside park boundaries, past land transfer (584 hectares noted in 2008 reporting), and an attempted April–May 2026 waste-disposal excavation that damaged boundary masonry and felled Gazari trees prior to a High Court halt.\n\nConservation Status: Statutory National Park established in 1982 and administered by the Bangladesh Forest Department (Dhaka Wildlife Management and Nature Conservation Division) under a 2015–2025 Management Plan.",
@@ -426,7 +428,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -521,8 +523,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 4,
+        "category_id": 3,
         "title": "Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj",
         "summary": "Traditional Floating Garden Agriculture (locally referred to as dhap or baira cultivation) is a centuries-old soilless wetland farming system practiced across seasonally submerged beels in Gopalganj District (including Tungipara, Kotalipara, Muksudpur, and Gopalganj Sadar). Designated by FAO in 2015 as part of Bangladesh's Globally Important Agricultural Heritage System (GIAHS), it builds buoyant beds from water hyacinth to grow vegetables and seedlings during monsoon flooding.",
         "details": "Evolving over roughly two centuries across the deeply flooded south-central wetlands of Bangladesh, floating garden cultivation is documented by IUCN Bangladesh (2005), FAO's GIAHS programme (2015), peer-reviewed field studies (Irfanullah et al., 2011/2014), and Bangladesh Sangbad Sangstha (2022) as an established traditional practice in Gopalganj District alongside neighboring Pirojpur and Barishal districts. According to FAO/DAE GIAHS documentation, farmers originally built floating platforms from local aman, aus, and boro paddy stubble before water hyacinth (Eichhornia crassipes, locally kochuripana) became widespread in the late 1960s and replaced straw as the primary buoyant matrix alongside aquatic weeds such as dulalilata, tepapana, duckweed (khudipana), and kantashaola. In Gopalganj specifically, IUCN Bangladesh (2005) documents traditional baira concentration in Tungipara Upazila and community-based extension across 11 villages of Chanda Beel and Baghair Beel (Beel Chanda, Betgram, Barampalta, Daria, Goalgram, Nanikhir, Patkelbari, Rahuthor, Singa, Kolabari, and Ramnagar), while BSS (October 2022) highlights century-old water-hyacinth floating beds in Mitradanga village (Tungipara) and DAE-supported adoption across all five upazilas of Gopalganj. In December 2015, FAO designated the 2,500-hectare system spanning Gopalganj, Pirojpur, and Barishal as a Globally Important Agricultural Heritage System (GIAHS).\n\nArchitectural Description: Floating platforms (dhap or baira) are constructed by layering water hyacinth and aquatic plant residues—often stabilized with bamboo poles—into buoyant organic rafts (documented in FAO/DAE technical specifications at roughly 10–60 m long by 1.25–4.0 m wide, though peer-reviewed fieldwork by Irfanullah notes that Gopalganj's beel platforms are typically shorter than Barishal's canal beds and are moored near homesteads). Unlike modern synthetic hydroponics or simple floating seed trays, seeds are germinated inside hand-formed organic seed balls (locally called 'tema') crafted from peat soil, aquatic weeds, and coconut coir before transplanting onto the decomposing organic mat, and decomposed post-monsoon bed residues are spread onto drying beel soils as organic fertilizer for winter crops.\n\nCultural Significance: Traditional floating garden cultivation embodies intergenerational wetland ecological knowledge transmitted across Gopalganj's farming households, enabling landless and flood-bound families to produce chemical-free summer vegetables (okra, ribbed gourd, Indian spinach, brinjal, cucumber, amaranth, wax gourd, bitter gourd) and spices with minimal synthetic fertilizer or pesticide inputs while removing invasive water hyacinth and improving women's livelihood participation.\n\nCurrent Condition: Actively practiced and supported by Department of Agricultural Extension (DAE) projects across Gopalganj's five upazilas (1,800 participating farmers reported by DAE Gopalganj in October 2022), though peer-reviewed fieldwork notes climate-variability pressures and limited institutional credit and training access.\n\nConservation Status: Part of the FAO-designated Globally Important Agricultural Heritage System (GIAHS, 2015: 'Floating Garden Agricultural Practices, Bangladesh', 2,500 ha across Gopalganj, Pirojpur, and Barishal) and promoted by the Department of Agricultural Extension (DAE), Government of Bangladesh.",
@@ -606,7 +608,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -696,8 +698,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 4,
+        "category_id": 2,
         "title": "Chanda Beel Wetland",
         "summary": "Chanda Beel in Gopalganj District is a nationally significant freshwater floodplain and peat-basin wetland within the Madhumati floodplain, distinct from the floating garden agricultural practice documented in record BD-HER-DHA-06-003. Supporting over 100 fish and aquatic species, 150 aquatic plants, and over 50 bird species, it sustains peat-coal fuel harvesting, deep-water paddy, aquatic foraging, and privately conserved bhita refuges.",
         "details": "Classified in Banglapedia's 'Gopalganj-Khulna Beel' entry as one of the two major peat-basin wetlands of the region alongside Baghia Beel (not identical to Baghia Beel), Chanda Beel occupies a low-lying alluvial depression in Gopalganj District underlain by thick peat deposits covered by clay. Bangladesh Sangbad Sangstha (BSS, September 2022) locates Beel Chanda across six mouzas in Muksudpur Upazila surrounded by 27 villages. Documented by IUCN Bangladesh (December 2005) under the Sustainable Environment Management Programme (SEMP) of the Ministry of Environment and Forest and UNDP across four intervention sites (Beel Chanda, Betgram, Kadambari, and Chowarbari), Chanda Beel is recognized as a wetland of national significance providing habitat for nearly half of Bangladesh's indigenous freshwater fish species. Peer-reviewed satellite research published in Elsevier's Next Research (March 2026) continues to examine wetland land-cover changes and community livelihoods in Chanda Beel, Gopalganj.\n\nArchitectural Description: A seasonal freshwater peat-basin floodplain wetland alternating between monsoon open-water inundation and dry-season agricultural depressions, punctuated by subsurface peat-coal layers and privately owned uncultivated raised land mounds ('bhita') supporting native flora and fauna.\n\nCultural Significance: Sustains deep-rooted rural wetland livelihoods across 27 surrounding villages in Gopalganj—including roughly 1,000 low-lying households relying on smokeless-stove peat-coal extraction, sustainable harvesting from privately protected 'bhita' biodiversity mounds, deep-water shali paddy cultivation, algae harvesting for fish feed, and gathering of water chestnuts, lotus flowers, and wetland greens (hichna and kolmi shak).\n\nCurrent Condition: Pressured by heavy human dependence on fisheries, winter waterfowl hunting and trapping, wetland cultivation encroaching on breeding habitats, and lack of dedicated institutional wetland management arrangements (IUCN 2005).\n\nConservation Status: Documented wetland of national biodiversity significance studied under SEMP and IUCN Bangladesh; no formal National Park or Ramsar statutory designation is attested in the cited sources.",
@@ -776,7 +778,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -865,8 +867,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 5,
+        "category_id": 7,
         "title": "Sholakia Eidgah",
         "summary": "Sholakia Eidgah in Kishoreganj Sadar is Bangladesh's largest historic open-air Eid congregation ground, whose congregational tradition is traced to 1828 and which hosted its 199th annual Eid-ul-Fitr assembly in March 2026. Endowed as waqf land in 1950 by Dewan Mannan Dad Khan, its 265 prayer rows draw hundreds of thousands of worshippers nationwide.",
         "details": "Located in Kishoreganj Sadar, Sholakia Eidgah is documented in national reporting and Kishoreganj local history literature as hosting annual Eid congregations traced back to 1828, marking its 198th Eid-ul-Fitr jamaat in March 2025 and its 199th Eid-ul-Fitr and Eid-ul-Azha assemblies in March and May 2026. According to Kishoreganj tradition literature cited by Prothom Alo (March 2025), including M. A. Latif's book on Kishoreganj's history and heritage, Dewan Haibat Khan (described as a sixth-generation descendant of Isa Khan) established the Eidgah after founding the Haibatnagar zamindari, with religious preacher Syed Ahmad (R.) leading the first prayer—accounts preserved as regional historical tradition rather than contemporary 1828 inscriptions. In 1950, Haibatnagar descendant Dewan Mannan Dad Khan formally endowed waqf land for the venue (cited as 4.35 acres in BSS March 2026 and as 3.5 acres subsequently expanded in Prothom Alo March 2025). On 16 August 2026, government authorities launched a Tk 17 crore development project for the ground ahead of its 200th congregation (BSS).\n\nArchitectural Description: A walled open-air congregational ground organized into 265 parallel prayer rows accommodating roughly 125,000 worshippers inside the main perimeter, equipped with boundary walls, entrance gates, an adjacent pond, and six security observation towers. The August 2026 development project adds upgraded boundary walls, entrance gates, ablution facilities (ozukhana), pond beautification, and neem tree plantations.\n\nCultural Significance: Represents nearly two centuries of unbroken Bengali Islamic congregational heritage in Kishoreganj, sustained by multi-generational family pilgrimages from across Bangladesh, the customary blank gunshot signal announcing the start of prayers, and dedicated 'Sholakia Special' Bangladesh Railway trains running from Mymensingh and Bhairab.\n\nCurrent Condition: Actively maintained and heavily utilized public religious heritage ground undergoing a Tk 17 crore government infrastructure and beautification upgrade initiated on 16 August 2026.\n\nConservation Status: Endowed waqf civic-religious ground administered by the Sholakia Eidgah Management Committee (chaired by the Kishoreganj Deputy Commissioner with the Sadar Upazila Nirbahi Officer as Member Secretary).",
@@ -944,7 +946,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -1031,8 +1033,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 5,
+        "category_id": 6,
         "title": "Austagram Artisanal Cheese",
         "summary": "Austagram Artisanal Cheese (locally called paneer) is a salty, soft white fresh cheese handcrafted by hereditary families in the haor wetlands of Austagram Upazila, Kishoreganj District, using sun-dried cattle abomasum as a natural coagulant. Scientifically characterized in the International Dairy Journal (2025) and awarded Bangladesh Geographical Indication (GI) certification in 2025, it reflects centuries of haor dairy heritage.",
         "details": "Centered in villages including Dattapara and Karbalahati within Moddhya Austagram of Austagram Upazila, Kishoreganj District, Austagram's cheesemaking lineage developed alongside seasonal haor cattle and buffalo grazing meadows. Local oral tradition reported in Prothom Alo (2021) and The Business Standard (2023) traces the craft back roughly 300 years to the Mughal era, with producers recalling ancestors supplying Dhaka's Nawabs (while BSS July 2025 notes local lore attributing early creation to Mughal officer Delwar Khan's son Panir Khan and commercial development to Dattapara's Dutta families). Although many Austagram makers later migrated to Dhaka, Chattogram, and Sylhet, home-based family production persists in Austagram (at least 10 regular families per Prothom Alo 2021; ~25 listed cheesemakers per Upazila Livestock Officer Mohammad Abdul Awal Bhuiyan in The Business Standard 2023). In 2025, Bangladesh Agricultural University dairy scientists published a peer-reviewed characterization of Austagram cheese in the International Dairy Journal (Vol. 166, DOI: 10.1016/j.idairyj.2025.106226) to support appellation-of-origin protection, and on World Intellectual Property Day 2025 (30 April / 1 May 2025, reported by BSS) Kishoreganj Deputy Commissioner Fauzia Khan formally received Bangladesh's official Geographical Indication (GI) certificate for Austagram cheese ('অষ্টগ্রামের পনির').\n\nArchitectural Description: An apple-shaped, white, soft, salted fresh cheese (~1 kg per piece) prepared by salting and sun-drying cattle abomasum for 7–15 days, soaking it in fresh water for ~20 hours to produce natural rennet-rich sour water, adding it to strained fresh cow or buffalo milk (~10 kg cow milk and ~50 g salt per 1 kg cheese; higher yield of ~7 kg per maund from 6.5%-fat buffalo milk vs. ~4 kg per maund from 3%-fat cow milk), resting ~30 minutes to curdle, and cutting, mashing, and squeezing the curds into bamboo baskets.\n\nCultural Significance: Celebrated across Bangladesh as a defining culinary symbol of Kishoreganj's haor region—prized in Dhaka, Sylhet, and national state residences (Bangabhaban and Ganabhaban per Prothom Alo)—Austagram cheese preserves a distinctive rennet-coagulated South Asian cheesemaking tradition.\n\nCurrent Condition: Active home-based cottage dairy craft benefiting from growing online and regional demand, yet constrained by seven-month monsoon submergence, rising cattle-feed costs, shrinking buffalo pastures, and distant courier logistics.\n\nConservation Status: Officially registered Geographical Indication (GI) product of Bangladesh (awarded on World Intellectual Property Day, 30 April 2025, by the Department of Patents, Designs and Trademarks under the Ministry of Industries; certificate received by Kishoreganj Deputy Commissioner).",
@@ -1108,7 +1110,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     },
     {
@@ -1192,8 +1194,8 @@
         ]
       },
       "db_row": {
-        "district_id": null,
-        "category_id": null,
+        "district_id": 7,
+        "category_id": 6,
         "title": "Hazari Gur of Jhitka",
         "summary": "Hazari Gur is an aromatic, pale, crumbly winter date-palm jaggery crafted for nearly two centuries by specialized tappers (gachhis) in Jhitka and Gopinathpur of Harirampur Upazila, Manikganj District. Awarded Bangladesh Geographical Indication (GI) certification in June 2026 (effective 20 February 2024 per DPDT certificate), it requires 10 to 12 kilograms of pre-dawn sap per kilogram of jaggery.",
         "details": "Rooted specifically in Jhitka (Shikdarpara / Gachhipara) and Gopinathpur Uttar Para of Harirampur Upazila, Manikganj District, Hazari Gur represents a nearly 200-year winter culinary tradition enshrined in Manikganj's district branding slogans reported by Prothom Alo and BSS. Local oral traditions diverge on its eponymous founder—BSS (2022) records both skilled tapper Minhaj Uddin Hazari and an alternative folklore account crediting tapper Hazari Pramanik blessed by a visiting dervish roughly 200 years ago—while popular folklore also claims Queen Elizabeth praised the jaggery during British rule. In January 2024, Manikganj Deputy Commissioner Rehana Akter affirmed that traditional Hazari Gur is produced only in Harirampur and announced a 500,000 date-palm plantation drive alongside a planned 'Hazari Gurpalli'. In June 2026, Bonik Barta reported that the Department of Patents, Designs and Trademarks (DPDT) under the Ministry of Industries issued the Geographical Indication (GI) registration certificate for Manikganj's Hazari Gur in the name of the Deputy Commissioner of Manikganj (effective from 20 February 2024).\n\nArchitectural Description: A pale off-white, aromatic solid date-palm jaggery so finely textured that it crumbles easily into powder when pressed by hand and stamped with a Hazari seal. Crafted during cool winter mornings (15–20°C) by tapping date palms in the afternoon, collecting clear overnight sap before sunrise, boiling 10–12 kg of sap per 1 kg of gur in a metal tafal or clay jala over a mud hearth (bain / baying) fueled by straw, stubble, and kashban reeds, and vigorously beating the reduced syrup with a bamboo stick (narani) for 10–15 minutes before molding.\n\nCultural Significance: Serves as Manikganj District's foremost intangible culinary heritage—central to Bengali winter pitha and payesh traditions—while illustrating acute preservation challenges from brick-kiln felling of date palms and counterfeit stamped jaggery.\n\nCurrent Condition: Endangered living craft: Prothom Alo (January 2024) reported that active hereditary Hazari families declined from over 100 historically to roughly 20–25 families amid brick-kiln palm felling, fuel and tapper shortages, and counterfeit imitations.\n\nConservation Status: Officially certified Geographical Indication (GI) product of Bangladesh (DPDT certificate issued in the name of the Deputy Commissioner of Manikganj, reported June 2026); supported by Manikganj district administration palm reforestation and artisan training drives.",
@@ -1266,7 +1268,7 @@
           }
         },
         "status": "Draft",
-        "created_by": null
+        "created_by": 12
       }
     }
   ]
