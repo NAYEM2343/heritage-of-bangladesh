@@ -35,20 +35,20 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
 
 ---
 
-## 3. Recommended Accepted List (`[N]` Distinct Records)
+## 3. Recommended Accepted List (7 Accepted · 1 HOLD)
 
-1. `BD-HER-DHA-06-001` — **[Title]** (`[District]`, `[category]`)
-2. `BD-HER-DHA-06-002` — **Bhawal National Park and Sal Forest Ecosystem** (`Gazipur`, `[category]`)
-3. `BD-HER-DHA-06-003` — **Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj** (`Gopalganj`, `[category]`)
-4. `BD-HER-DHA-06-004` — **Chanda Beel Wetland** (`Gopalganj`, `[category]`)
-5. `BD-HER-DHA-06-005` — **Sholakia Eidgah** (`Kishoreganj`, `[category]`)
-6. `BD-HER-DHA-06-006` — **Austagram Artisanal Cheese** (`Kishoreganj`, `[category]`)
-7. `BD-HER-DHA-06-007` — **Hazari Gur of Jhitka** (`Manikganj`, `[category]`)
-8. `BD-HER-DHA-06-008` — **Ashrafpur Copperplates Archaeological Locality** (`Narsingdi`, `[category]`)
-9. `BD-HER-DHA-06-009` — **[Title]** (`[District]`, `[category]`)
-10. `BD-HER-DHA-06-010` — **[Title]** (`[District]`, `[category]`)
-11. `BD-HER-DHA-06-011` — **[Title]** (`[District]`, `[category]`)
-12. `BD-HER-DHA-06-012` — **[Title]** (`[District]`, `[category]`)
+1. `BD-HER-DHA-06-001` — **Mohera Zamindar Bari** (`Tangail`, `landmarks`)
+2. `BD-HER-DHA-06-002` — **Bhawal National Park and Sal Forest Ecosystem** (`Gazipur`, `geography`)
+3. `BD-HER-DHA-06-003` — **Traditional Floating Garden Agriculture (Baira/Dhap) of Gopalganj** (`Gopalganj`, `agriculture`)
+4. `BD-HER-DHA-06-004` — **Chanda Beel Wetland** (`Gopalganj`, `geography`)
+5. `BD-HER-DHA-06-005` — **Sholakia Eidgah** (`Kishoreganj`, `culture`)
+6. `BD-HER-DHA-06-006` — **Austagram Artisanal Cheese** (`Kishoreganj`, `traditional-food`)
+7. `BD-HER-DHA-06-007` — **Hazari Gur of Jhitka** (`Manikganj`, `traditional-food`)
+8. `BD-HER-DHA-06-008` — **Ashrafpur Copperplates Archaeological Locality** (`Narsingdi`, `history`) — HOLD (verification_status: rejected, confidence: low; pending primary archive verification)
+9. `BD-HER-DHA-06-009` — **[Title]** (`[District]`, `[category]`) — future pending slot
+10. `BD-HER-DHA-06-010` — **[Title]** (`[District]`, `[category]`) — future pending slot
+11. `BD-HER-DHA-06-011` — **[Title]** (`[District]`, `[category]`) — future pending slot
+12. `BD-HER-DHA-06-012` — **[Title]** (`[District]`, `[category]`) — future pending slot
 
 ---
 
