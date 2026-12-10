@@ -79,6 +79,89 @@ function parseJsonBlock({ rawText, partNumber, blockIndex, extractedRecords, mal
   }
 }
 
+function scanBalancedJson(text, startIndex) {
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = startIndex; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === '[' || ch === '{') {
+      depth += 1;
+    } else if (ch === ']' || ch === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        return { balanced: true, endIndex: i };
+      }
+    }
+  }
+
+  return { balanced: false, endIndex: text.length - 1 };
+}
+
+function isLikelyJsonStart(text, index) {
+  if (index > 0 && !/[\n\r \t]/.test(text[index - 1])) {
+    return false;
+  }
+  const ch = text[index];
+  if (ch !== '[' && ch !== '{') {
+    return false;
+  }
+  const expectedNext = ch === '[' ? '{' : '"';
+  for (let j = index + 1; j < text.length; j += 1) {
+    if (!/\s/.test(text[j])) {
+      return text[j] === expectedNext;
+    }
+  }
+  return false;
+}
+
+function extractEmbeddedJsonBlocks({ text, partNumber, extractedRecords, malformedBlocks }) {
+  let blockIndex = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (!isLikelyJsonStart(text, i)) {
+      continue;
+    }
+    const { balanced, endIndex } = scanBalancedJson(text, i);
+    blockIndex += 1;
+    const candidate = text.slice(i, endIndex + 1);
+
+    if (!balanced) {
+      malformedBlocks.push({
+        part_number: partNumber,
+        block_index: blockIndex,
+        reason: 'TRUNCATED_JSON_BLOCK',
+        error: 'Detected embedded JSON start without matching closing delimiter.',
+        raw_snippet: candidate.slice(0, 500),
+      });
+      break;
+    }
+
+    parseJsonBlock({
+      rawText: candidate,
+      partNumber,
+      blockIndex,
+      extractedRecords,
+      malformedBlocks,
+    });
+    i = endIndex;
+  }
+  return blockIndex;
+}
+
 /**
  * Extract all JSON records and malformed/truncated blocks from one or more report parts.
  * Scans trailing text after the final closed code fence so earlier closed blocks never mask
@@ -149,17 +232,25 @@ function extractFromParts(parts) {
       }
     }
 
-    // Fallback: if no JSON fence appeared, treat entire trimmed input as raw JSON when applicable
+    // Fallback: if no JSON fence appeared, scan for embedded unfenced JSON blocks or raw JSON
     if (blockIndex === 0) {
-      const trimmed = fp.normalized.trim();
-      if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-        parseJsonBlock({
-          rawText: trimmed,
-          partNumber,
-          blockIndex: 1,
-          extractedRecords,
-          malformedBlocks,
-        });
+      const embeddedCount = extractEmbeddedJsonBlocks({
+        text: fp.normalized,
+        partNumber,
+        extractedRecords,
+        malformedBlocks,
+      });
+      if (embeddedCount === 0) {
+        const trimmed = fp.normalized.trim();
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          parseJsonBlock({
+            rawText: trimmed,
+            partNumber,
+            blockIndex: 1,
+            extractedRecords,
+            malformedBlocks,
+          });
+        }
       }
     }
   }

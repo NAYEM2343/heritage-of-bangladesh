@@ -182,6 +182,24 @@ describe('research-ingest extraction (large pastes, multi-part, malformed & trun
     assert.equal(extracted.extractedRecords.length, 2);
     assert.equal(extracted.malformedBlocks.length, 0);
   });
+
+  it('extracts unfenced JSON embedded in copied prose and detects truncated embedded JSON', () => {
+    const copiedUiText = [
+      '1. Overview\nSome [link text](https://example.com) prose.',
+      '2. Research Records (Valid JSON)\nJSON',
+      JSON.stringify([dataset[0], dataset[1]]),
+      '3. Source Bibliography\nMore prose.',
+    ].join('\n');
+    const extracted = extractFromParts([{ partNumber: 1, label: 'ui.md', content: copiedUiText }]);
+    assert.equal(extracted.extractedRecords.length, 2);
+    assert.equal(extracted.malformedBlocks.length, 0);
+
+    const truncatedUiText = 'Header\nJSON\n[ { "research_id": "BD-HER-DHA-02-001", "title": "Broken';
+    const truncated = extractFromParts([{ partNumber: 1, label: 'bad.md', content: truncatedUiText }]);
+    assert.equal(truncated.extractedRecords.length, 0);
+    assert.equal(truncated.malformedBlocks.length, 1);
+    assert.equal(truncated.malformedBlocks[0].reason, 'TRUNCATED_JSON_BLOCK');
+  });
 });
 
 describe('validateRecords & strict 4-way zero-drop accounting', () => {
