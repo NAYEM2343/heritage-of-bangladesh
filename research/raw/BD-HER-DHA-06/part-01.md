@@ -59,65 +59,99 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
   {
     "research_id": "BD-HER-DHA-06-001",
     "record_type": "heritage",
-    "title": "[Title]",
-    "local_name": "[Bengali name]",
+    "title": "Mohera Zamindar Bari",
     "alternative_names": [
-      "[Alt 1]",
-      "[Alt 2]"
+      "Mohera Zamindar House",
+      "Mahera Zamindar House"
     ],
-    "slug_suggestion": "[slug]",
+    "local_name": "মহেড়া জমিদার বাড়ি",
+    "slug_suggestion": "mohera-zamindar-bari-mirzapur-tangail",
     "division": "Dhaka",
-    "district": "[District]",
-    "category_suggestion": "[Category Suggestion]",
-    "historical_period": "[Historical Period]",
+    "district": "Tangail",
+    "category_suggestion": "landmarks",
+    "historical_period": "British Colonial Period (late 19th century; exact date uncertain)",
     "establishment_date": null,
-    "summary": "[2-3 sentence summary]",
-    "historical_background": "[Detailed historical background with citations]",
-    "architectural_description": "[Architectural details or null for intangible]",
-    "archaeological_significance": "[Archaeological significance or null]",
-    "cultural_significance": "[Cultural significance]",
-    "associated_people": [
-      "[Person 1]",
-      "[Person 2]"
-    ],
+    "summary": "Mohera Zamindar Bari is a late 19th-century colonial zamindar mansion complex in Mohera, Mirzapur Upazila, Tangail District, featuring named lodges including Anand Lodge, Maharaja Lodge, and Kalicharan Lodge alongside landscaped ponds. After the house had become abandoned, the Bangladesh Police established a Zonal Police Training School there in 1972 and upgraded it to the Police Training Centre (PTC), Tangail in 1990.",
+    "historical_background": "Situated in Mohera under Mirzapur Upazila in Tangail District—16 km from Mirzapur upazila sadar and about 100 km from Dhaka per the Bangladesh Police Headquarters source—Mohera Zamindar Bari is listed on the official Tangail District administration portal (`tangail.gov.bd`) and Mirzapur Upazila portal (`mirzapur.tangail.gov.bd`) as a prominent colonial-era architectural complex. According to Bangladesh Police Headquarters (`police.portal.gov.bd`) and Tangail District (`tangail.gov.bd`) institutional records, the Police Training Centre began operating at the abandoned Mohera Zamindar House in 1972 as the Zonal Police Training School (ZPTS) and was upgraded to Police Training Centre (PTC), Tangail in 1990. Local oral and institutional accounts differ on the estate's late 19th-century founders and family lineage (see uncertainties), and the Mirzapur Upazila portal records a local oral account stating that remaining zamindar family members were killed during the 1971 Liberation War prior to post-Independence state repurposing.",
+    "architectural_description": "As documented in bdnews24.com's March 2026 photographic report, The Daily Star's heritage coverage, and the Mirzapur Upazila administration portal (`mirzapur.tangail.gov.bd`), the brick and chun-surki masonry complex is set within landscaped grounds and gardens containing named residential lodges—including Anand Lodge, Maharaja Lodge, and Kalicharan Lodge (the latter functioning as a museum displaying Liberation War history, period weapons, and zamindari items)—alongside historic administrative outbuildings (kachari, nayeb, and gomstha quarters), an entrance pond named Bishakha Sagar in front, and Pasra Pond.",
+    "archaeological_significance": null,
+    "cultural_significance": "Mohera Zamindar Bari is one of Tangail District's best-known surviving colonial zamindari complexes, preserving public historical memory of 19th-century feudal estate life and 1971 Liberation War history while functioning concurrently as the Police Training Centre, Tangail and a public heritage destination.",
+    "associated_people": [],
     "associated_events": [
-      "[Event 1]",
-      "[Event 2]"
+      "1971 Bangladesh Liberation War events associated with the estate",
+      "1972 establishment of the Zonal Police Training School (ZPTS) at the abandoned Mohera Zamindar House",
+      "1990 upgrade of the facility to Police Training Centre (PTC), Tangail"
     ],
-    "current_condition": "[Current physical condition or null]",
-    "conservation_status": "[Conservation/protection status]",
-    "visitor_information": null,
+    "current_condition": null,
+    "conservation_status": "Currently used as the Police Training Centre, Tangail (per Bangladesh Police Headquarters and Tangail District portals); formal statutory protection by the Department of Archaeology is not confirmed in the verified sources.",
+    "visitor_information": "Located in Mohera, Mirzapur Upazila, Tangail District (~100 km from Dhaka). bdnews24.com (March 2026) documented a museum inside Kalicharan Lodge, a children's park, a mini-zoo (with deer, myna birds, rainbow lorikeets, and peacocks), Pasra Pond, and Bishakha Sagar pond in front; however, current visitor access and restrictions should be confirmed directly with Police Training Centre (PTC), Tangail, as the site is an active police training centre.",
     "latitude": null,
     "longitude": null,
     "coordinate_source": null,
     "image_references": [],
     "sources": [
       {
-        "title": "[Source Title]",
-        "organization": "[Organization]",
-        "url": "[URL]",
-        "publication_date": "[YYYY-MM-DD or null]",
+        "title": "ইউনিট ট্রেনিং ইনস্টিটিউট | পাতা | পুলিশ হেডকোয়ার্টার্স, বাংলাদেশ (Unit Training Institutes — Bangladesh Police Headquarters)",
+        "organization": "Bangladesh Police, Government of Bangladesh",
+        "url": "https://police.portal.gov.bd/pages/static-pages/6922e09a933eb65569e27c82",
+        "publication_date": null,
         "access_date": "2026-12-10",
-        "supports": "[Specific claims this source supports]"
+        "supports": "Official institutional confirmation that PTC, Tangail is situated at Mohera under Mirzapur upazila in Tangail (16 km from Mirzapur upazila sadar and about 100 km from Dhaka), started its journey in 1972 at the abandoned Jamindar house of Mohera as Zonal Police Training School (ZPTS), and was upgraded to Police Training Center in 1990."
       },
       {
-        "title": "[Source Title 2]",
-        "organization": "[Organization 2]",
-        "url": "[URL 2]",
-        "publication_date": "[YYYY-MM-DD or null]",
+        "title": "মহেড়া জমিদার বাড়ী | পর্যটন স্পট - টাঙ্গাইল জেলা (Mohera Zamindar Bari — Tangail District Portal)",
+        "organization": "Office of the Deputy Commissioner, Tangail (Government of Bangladesh)",
+        "url": "https://tangail.gov.bd/pages/tourist-spot/%E0%A6%AE%E0%A6%B9%E0%A7%87%E0%A7%9C%E0%A6%BE-%E0%A6%9C%E0%A6%AE%E0%A6%BF%E0%A6%A6%E0%A6%BE%E0%A6%B0-%E0%A6%AC%E0%A6%BE%E0%A7%9C%E0%A7%80-72ed00-699563fc35ce18e1c0759061",
+        "publication_date": "2026-12-06",
         "access_date": "2026-12-10",
-        "supports": "[Specific claims this source supports]"
+        "supports": "Official Tangail District confirmation of Mohera Zamindar Bari ('মহেড়া জমিদার বাড়ী') and establishment of the Zonal Police Training School in 1972 (corroborated by the Tangail Antiquities list at https://tangail.gov.bd/pages/static-pages/6995df9735ce18e1c07b0be9)."
+      },
+      {
+        "title": "উপজেলার ঐতিহ্য | পাতা - মির্জাপুর উপজেলা",
+        "organization": "Mirzapur Upazila Portal, Tangail District (Government of Bangladesh)",
+        "url": "https://mirzapur.tangail.gov.bd/pages/static-pages/6995975b35ce18e1c07867a2",
+        "publication_date": "2026-10-18",
+        "access_date": "2026-12-10",
+        "supports": "Mirzapur Upazila location; chun-surki and brick masonry craft; three main buildings alongside kachari, nayeb, and gomstha outbuildings; local oral account of remaining zamindar family members dying during the 1971 Liberation War."
+      },
+      {
+        "title": "মহেরা জমিদার বাড়ির সৌন্দর্য (Beauty of Mohera Zamindar Bari)",
+        "organization": "bdnews24.com",
+        "url": "https://bangla.bdnews24.com/media_bn/image/5685f0897d69",
+        "publication_date": "2026-03-31",
+        "access_date": "2026-12-10",
+        "supports": "Mirzapur, Tangail location; active use as Bangladesh Police Training Centre; documented buildings Anand Lodge, Maharaja Lodge, and Kalicharan Lodge (operating as a museum housing Liberation War history, period weapons, and zamindari items); Bishakha Sagar pond in front, Pasra Pond, children's park, and mini-zoo."
+      },
+      {
+        "title": "Staycations — Weekend getaways and your chance to escape the chaos",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/life-living/news/staycations-weekend-getaways-and-your-chance-escape-the-chaos-2985066",
+        "publication_date": "2022-03-17",
+        "access_date": "2026-12-10",
+        "supports": "Location in Tangail District approximately two and a half hours from Dhaka and visitor access (supplemented by The Daily Star's Tangail heritage feature at https://www.thedailystar.net/living-and-lifestyle/stories-your-home-1366294)."
+      },
+      {
+        "title": "Mohera Zamindar Bari: A witness to the 1971 genocide",
+        "organization": "The Business Standard",
+        "url": "https://www.tbsnews.net/videos/mohera-zamindar-bari-witness-1971-genocide-824076",
+        "publication_date": "2024-04-10",
+        "access_date": "2026-12-10",
+        "supports": "Alternate English name 'Mohera Zamindar House', age exceeding 130 years, and association with the 1971 Liberation War genocide."
       }
     ],
-    "confidence": "high",
+    "confidence": "medium",
     "verification_status": "needs_review",
     "uncertainties": [
-      "[Uncertainty 1]",
-      "[Uncertainty 2]"
+      "Founding family names, brother counts, and individual lodge origins are conflicting and unverified in primary academic historiography: a fourth-year student field assignment by Mohammad Julker Nayeen (Department of History, Jahangirnagar University, Feb 2024 / uploaded March 2026 on ResearchGate, citing a Tangail Police Training Center pamphlet) names four brothers—Bidu Saha, Buddu Saha, Horen Saha, and Kalicharan Saha—whereas the Mirzapur Upazila government portal (`mirzapur.tangail.gov.bd`) cites local elderly resident Goyez Mia naming two brothers, Kalicharan Saha and Ananda Saha (with successor Rajendra Roy Chowdhury), and counts three main buildings alongside outbuildings. Because no primary zamindari deed or peer-reviewed architectural monograph confirms either account, founding personal names and individual lodge origins are excluded from `associated_people` and asserted history.",
+      "Exact founding year is not established by an in situ inscription; sources place construction broadly in the late 19th century (over 130 years old as of 2024).",
+      "Current physical structural condition of individual historic wings is set to `null` pending an independent architectural conservation assessment."
     ],
     "duplicate_search_terms": [
-      "[Search term 1]",
-      "[Search term 2]"
+      "Mohera Zamindar Bari",
+      "Mohera Zamindar House",
+      "Mahera Zamindar House",
+      "মহেড়া জমিদার বাড়ি",
+      "মহেরা জমিদার বাড়ি"
     ]
   }
 ]
