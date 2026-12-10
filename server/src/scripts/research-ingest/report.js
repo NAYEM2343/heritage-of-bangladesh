@@ -5,6 +5,11 @@
  * @returns {string}
  */
 function buildValidationMarkdownReport(summary) {
+  const excludedCount = Array.isArray(summary.excluded) ? summary.excluded.length : 0;
+  const proposedLinks = Array.isArray(summary.proposed_destination_links)
+    ? summary.proposed_destination_links
+    : [];
+
   const lines = [
     '# Research Heritage Import Preview & Validation Report',
     '',
@@ -19,6 +24,7 @@ function buildValidationMarkdownReport(summary) {
     `| Raw Report Parts Saved | ${summary.raw_parts.length} |`,
     `| Total Extracted JSON Objects | ${summary.accounting.total_extracted} |`,
     `| Valid (Ready to Insert) | ${summary.ready_to_insert.length} |`,
+    `| Excluded by Approved Scope Filter | ${excludedCount} |`,
     `| Duplicates (Batch, Prior Batch, or DB) | ${summary.duplicates.length} |`,
     `| Requiring Manual Review | ${summary.manual_review.length} |`,
     `| Invalid (Schema/Mapping Errors) | ${summary.invalid.length} |`,
@@ -37,6 +43,26 @@ function buildValidationMarkdownReport(summary) {
       lines.push(
         `| \`${rec.research_id}\` | ${rec.title} | ${rec.district} | \`${item.category_slug}\` | \`${item.db_row.status}\` | ${rec.sources.length} | ${warnText} |`
       );
+    }
+    lines.push('');
+  }
+
+  if (proposedLinks.length > 0) {
+    lines.push('## Proposed Destination Relationships (Pending Explicit Approval)', '');
+    lines.push('| Research ID | Heritage Title | Destination ID | Destination Name | District | Already Linked |');
+    lines.push('|---|---|---:|---|---|---|');
+    for (const link of proposedLinks) {
+      lines.push(
+        `| \`${link.research_id}\` | ${link.heritage_title} | ${link.destination_id} | ${link.destination_name} | ${link.district_name} | ${link.already_linked ? 'YES (skip)' : 'NO (insert)'} |`
+      );
+    }
+    lines.push('');
+  }
+
+  if (excludedCount > 0) {
+    lines.push('## Excluded Records (Retained in Raw Research Unchanged)', '');
+    for (const ex of summary.excluded) {
+      lines.push(`- \`${ex.research_id}\` (${ex.title}, ${ex.district}): ${ex.reason}`);
     }
     lines.push('');
   }
@@ -76,7 +102,7 @@ function buildValidationMarkdownReport(summary) {
 
   lines.push(
     '## Explicit Approval Command (Run Only After Reviewing This Preview)',
-    '```bash',
+    '```powershell',
     `node server/src/scripts/importResearchHeritage.js --batch ${summary.batch_id} --approve --preview-hash ${summary.preview_hash}`,
     '```'
   );

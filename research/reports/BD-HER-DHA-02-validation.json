@@ -1,8 +1,8 @@
 {
   "batch_id": "BD-HER-DHA-02",
-  "generated_at": "2026-12-10T06:10:18.889Z",
+  "generated_at": "2026-12-10T06:20:01.919Z",
   "db_checked": true,
-  "preview_hash": "5e0ba47b3d0b39ce57b70e368a5707793e29b57eda85016a162373e438b2a60b",
+  "preview_hash": "0871c367c6d6688ee9144790de17c669547a2a1458ad3cff6dfdabedc7e09f9a",
   "raw_parts": [
     {
       "part_number": 1,
@@ -13,7 +13,8 @@
   ],
   "accounting": {
     "total_extracted": 13,
-    "valid_count": 13,
+    "valid_count": 10,
+    "excluded_count": 3,
     "duplicate_count": 0,
     "invalid_count": 0,
     "manual_review_count": 0,
@@ -28,6 +29,9 @@
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [
+        40
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-001",
         "record_type": "heritage",
@@ -213,7 +217,8 @@
         "item_index": 1
       },
       "warnings": [],
-      "category_slug": "history",
+      "category_slug": "landmarks",
+      "approved_destination_ids": [],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-002",
         "record_type": "heritage",
@@ -301,7 +306,7 @@
       },
       "db_row": {
         "district_id": 7,
-        "category_id": 1,
+        "category_id": 10,
         "title": "Teota Zamindar Bari",
         "summary": "Teota Zamindar Bari is an expansive 18th-century zamindari estate complex located near the Jamuna River in Shivalaya Upazila, Manikganj District. Founded by tobacco merchant Panchanan Sen and later partitioned into the Hemshankar and Joyshankar estates, the compound features palatial wings, twin natmandirs, a dolmancha pavilion, and the Laldighi tank, and holds major literary significance through its association with National Poet Kazi Nazrul Islam and Pramila Devi.",
         "details": "Established near the eastern bank of the Jamuna River in Shivalaya Upazila during the 1700s, the Teota estate was founded by Panchanan Sen, a wealthy tobacco merchant from North Bengal who built a multi-courtyard residence across roughly 7.38 acres containing approximately 55 rooms. Following Panchanan Sen, the estate was divided between two branches of the family: the northern wing became the Hemshankar Estate and the southern wing the Joyshankar Estate. Banglapedia records Teota as an expansive zamindari family seat comprising a maze of courtyards and historic buildings. Around 1921, Kazi Nazrul Islam visited the estate to perform at a cultural programme, where he met Pramila Devi (whose family resided in an adjoining house near the estate), initiating the relationship that led to their marriage. Following the mid-20th-century abolition of zamindari and family departure, the complex fell into abandonment. On 24 August 2025, the High Court Division of Bangladesh directed the Department of Archaeology to submit a detailed report within 60 days on the current state and preservation status of the 300-year-old site.\n\nArchitectural Description: Occupying approximately 7.38 acres, the brick-and-lime masonry complex originally comprised roughly 55 rooms organized around interconnected courtyards. Both the northern (Hemshankar) and southern (Joyshankar) wings fronted their own natmandirs (temple pavilions). On the eastern flank stood the Laldighi House (inner family quarters) beside Laldighi, a large pond equipped with two stone bathing ghats and a southern subterranean chamber locally described as a 'blind well'. Behind the main mansion stands a multi-tiered dolmancha (Teota Zamindar Bari Dol), separately catalogued in the Department of Archaeology inventory cited in the JICA/DTCA report.\n\nArchaeological Significance: Teota Zamindar Bari preserves an endangered architectural footprint of 18th-to-19th-century Bengali riverine zamindari planning—integrating domestic wings, twin ceremonial natmandirs, hydraulic tanks with masonry ghats, and a dolmancha—on the dynamic Jamuna floodplain.\n\nCultural Significance: Beyond its colonial-era architectural value in Manikganj District, Teota carries deep national literary and cultural resonance as the setting associated with Kazi Nazrul Islam and Pramila Devi, prompting active civil society advocacy and a 2025 High Court intervention for restoration.\n\nCurrent Condition: Severely dilapidated and endangered as of 2025: doors and windows are missing, grand gates are shattered, ceilings are cracked with partial room collapses, interiors suffer heavy damp and mould, the rear dolmancha is half-ruined, and parts of the estate face informal settlement encroachment and use as cattle sheds.\n\nConservation Status: Partially protected / under active judicial scrutiny: 'Teota Zamindar Bari Dol' is listed in the Department of Archaeology inventory cited by JICA/DTCA (Shivalaya Upazila, Manikganj), while the broader mansion complex remained un-restored and became the subject of a 24 August 2025 High Court directive to the DoA.",
@@ -400,6 +405,9 @@
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [
+        21
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-003",
         "record_type": "heritage",
@@ -582,6 +590,9 @@
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [
+        31
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-004",
         "record_type": "heritage",
@@ -766,6 +777,9 @@
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [
+        13
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-005",
         "record_type": "heritage",
@@ -930,6 +944,7 @@
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-006",
         "record_type": "heritage",
@@ -1088,322 +1103,11 @@
       "provenance": {
         "part_number": 1,
         "block_index": 1,
-        "item_index": 6
-      },
-      "warnings": [],
-      "category_slug": "landmarks",
-      "normalized_record": {
-        "research_id": "BD-HER-DHA-02-007",
-        "record_type": "heritage",
-        "title": "Qutub Mosque (Kutub Shah Mosque)",
-        "local_name": "কুতুব শাহ মসজিদ (অষ্টগ্রাম)",
-        "alternative_names": [
-          "Kutub Shah Mosque",
-          "Qutb Mosque, Austagram",
-          "Austagram Qutub Mosque"
-        ],
-        "division": "Dhaka",
-        "district": "Kishoreganj",
-        "category_suggestion": "Protected Late Sultanate Five-Domed Haor Mosque",
-        "historical_period": "Late Bengal Sultanate / Transitional 16th century CE",
-        "establishment_date": null,
-        "summary": "Qutub Mosque (locally known as Kutub Shah Mosque) in Austagram Upazila, Kishoreganj District, is a celebrated 16th-century brick mosque standing on the edge of the haor basin. Notable for its curved Bengali roofline inspired by indigenous vernacular architecture and its unusual multi-domed composition, it is among the most significant surviving medieval monuments in the eastern wetland region of Dhaka Division.",
-        "historical_background": "Situated in the remote haor (backswamp wetland) region of Austagram Upazila in eastern Kishoreganj, the mosque is traditionally named after a revered local Sufi saint, Qutub Shah, whose biographical dates remain rooted in popular tradition rather than contemporary epigraphy. Architectural and regional heritage surveys date the mosque to the 16th century CE during the late Sultanate to early transitional period of Bengal. Despite its remote monsoon-inundated setting, the mosque has remained an enduring landmark of Austagram's historic wetland settlements and is recognized as one of Kishoreganj's primary archaeological treasures.",
-        "architectural_description": "Constructed of brick with a pronounced curvilinear cornice echoing traditional Bengali vernacular house forms of the 16th century, the mosque stands on the edge of a wide water-margin bay with an open courtyard. Secondary architectural literature describes it as a five-domed Sultanate-style mosque (featuring a larger central dome flanked by four corner domes) embellished with terracotta ornamentation, though exact metric measurements from Banglapedia's standalone entry were not directly retrieved in this verification pass.",
-        "archaeological_significance": "Qutub Mosque provides rare architectural proof of sophisticated 16th-century brick-and-terracotta mosque patronage deep inside the seasonal haor wetland ecosystem of eastern Kishoreganj.",
-        "cultural_significance": "Serving as a cultural anchor for Austagram's wetland communities, the mosque reflects the historical spread of Sufi-associated religious centers across eastern Bengal's waterways and is currently highlighted by local journalists and heritage advocates for expanded conservation.",
-        "associated_people": [
-          "Qutub Shah (local Sufi saint associated with the mosque by popular tradition)"
-        ],
-        "associated_events": [
-          "16th-century CE construction in Austagram",
-          "February 2025 regional advocacy for strengthened conservation reported in The Daily Star"
-        ],
-        "current_condition": "Standing and recognizable as an active historical landmark as of February 2025, though local stakeholders have emphasized the need for further conservation efforts.",
-        "conservation_status": "Documented archaeological landmark of Kishoreganj (protected status under the Department of Archaeology cited in secondary summaries; direct DoA gazette verification flagged for audit).",
-        "visitor_information": null,
-        "latitude": null,
-        "longitude": null,
-        "coordinate_source": null,
-        "image_references": [],
-        "sources": [
-          {
-            "title": "Kutub Shah Mosque: A testament to country's architectural heritage",
-            "organization": "The Daily Star",
-            "url": "https://www.thedailystar.net/news/bangladesh/news/kutub-shah-mosque-testament-countrys-architectural-heritage-3828391",
-            "publication_date": "2025-02-19",
-            "access_date": "2026-12-10",
-            "supports": "Location in Austagram Upazila, Kishoreganj; status as one of the district's oldest and most significant archaeological landmarks; 2025 calls by local stakeholders for enhanced conservation."
-          },
-          {
-            "title": "Top 5 must-see places to visit in Kishoreganj",
-            "organization": "The Daily Star",
-            "url": "https://www.thedailystar.net/life-living/travel/news/top-5-must-see-places-visit-kishoreganj-3105166",
-            "publication_date": "2022-08-28",
-            "access_date": "2026-12-10",
-            "supports": "16th-century dating; curved cornice echoing traditional Bengali vernacular architecture; setting beside a wide bay/waterbody with an open courtyard."
-          }
-        ],
-        "confidence": "medium",
-        "verification_status": "needs_review",
-        "uncertainties": [
-          "Exact construction date and builder are unknown due to absence of a verified foundation inscription; accounts of Sufi saint Qutub Shah rely primarily on oral tradition.",
-          "Direct retrieval of Banglapedia's full 'Qutub Mosque' article (authored by Nasrin Akhter) and DoA's exact gazette entry is required to confirm exact dimensions, dome configuration, and formal legal protection date."
-        ],
-        "duplicate_search_terms": [
-          "Qutub Mosque Austagram",
-          "Kutub Shah Mosque",
-          "Qutb Mosque Kishoreganj",
-          "Ashtagram Qutub Mosque"
-        ]
-      },
-      "db_row": {
-        "district_id": 5,
-        "category_id": 10,
-        "title": "Qutub Mosque (Kutub Shah Mosque)",
-        "summary": "Qutub Mosque (locally known as Kutub Shah Mosque) in Austagram Upazila, Kishoreganj District, is a celebrated 16th-century brick mosque standing on the edge of the haor basin. Notable for its curved Bengali roofline inspired by indigenous vernacular architecture and its unusual multi-domed composition, it is among the most significant surviving medieval monuments in the eastern wetland region of Dhaka Division.",
-        "details": "Situated in the remote haor (backswamp wetland) region of Austagram Upazila in eastern Kishoreganj, the mosque is traditionally named after a revered local Sufi saint, Qutub Shah, whose biographical dates remain rooted in popular tradition rather than contemporary epigraphy. Architectural and regional heritage surveys date the mosque to the 16th century CE during the late Sultanate to early transitional period of Bengal. Despite its remote monsoon-inundated setting, the mosque has remained an enduring landmark of Austagram's historic wetland settlements and is recognized as one of Kishoreganj's primary archaeological treasures.\n\nArchitectural Description: Constructed of brick with a pronounced curvilinear cornice echoing traditional Bengali vernacular house forms of the 16th century, the mosque stands on the edge of a wide water-margin bay with an open courtyard. Secondary architectural literature describes it as a five-domed Sultanate-style mosque (featuring a larger central dome flanked by four corner domes) embellished with terracotta ornamentation, though exact metric measurements from Banglapedia's standalone entry were not directly retrieved in this verification pass.\n\nArchaeological Significance: Qutub Mosque provides rare architectural proof of sophisticated 16th-century brick-and-terracotta mosque patronage deep inside the seasonal haor wetland ecosystem of eastern Kishoreganj.\n\nCultural Significance: Serving as a cultural anchor for Austagram's wetland communities, the mosque reflects the historical spread of Sufi-associated religious centers across eastern Bengal's waterways and is currently highlighted by local journalists and heritage advocates for expanded conservation.\n\nCurrent Condition: Standing and recognizable as an active historical landmark as of February 2025, though local stakeholders have emphasized the need for further conservation efforts.\n\nConservation Status: Documented archaeological landmark of Kishoreganj (protected status under the Department of Archaeology cited in secondary summaries; direct DoA gazette verification flagged for audit).",
-        "specialty_tag": "Protected Late Sultanate Five-Domed Haor Mosque",
-        "attributes_json": {
-          "research_id": "BD-HER-DHA-02-007",
-          "record_type": "heritage",
-          "local_name": "কুতুব শাহ মসজিদ (অষ্টগ্রাম)",
-          "alternative_names": [
-            "Kutub Shah Mosque",
-            "Qutb Mosque, Austagram",
-            "Austagram Qutub Mosque"
-          ],
-          "category_suggestion": "Protected Late Sultanate Five-Domed Haor Mosque",
-          "historical_period": "Late Bengal Sultanate / Transitional 16th century CE",
-          "establishment_date": null,
-          "associated_people": [
-            "Qutub Shah (local Sufi saint associated with the mosque by popular tradition)"
-          ],
-          "associated_events": [
-            "16th-century CE construction in Austagram",
-            "February 2025 regional advocacy for strengthened conservation reported in The Daily Star"
-          ],
-          "current_condition": "Standing and recognizable as an active historical landmark as of February 2025, though local stakeholders have emphasized the need for further conservation efforts.",
-          "conservation_status": "Documented archaeological landmark of Kishoreganj (protected status under the Department of Archaeology cited in secondary summaries; direct DoA gazette verification flagged for audit).",
-          "visitor_information": null,
-          "latitude": null,
-          "longitude": null,
-          "coordinate_source": null,
-          "image_references": [],
-          "sources": [
-            {
-              "title": "Kutub Shah Mosque: A testament to country's architectural heritage",
-              "organization": "The Daily Star",
-              "url": "https://www.thedailystar.net/news/bangladesh/news/kutub-shah-mosque-testament-countrys-architectural-heritage-3828391",
-              "publication_date": "2025-02-19",
-              "access_date": "2026-12-10",
-              "supports": "Location in Austagram Upazila, Kishoreganj; status as one of the district's oldest and most significant archaeological landmarks; 2025 calls by local stakeholders for enhanced conservation."
-            },
-            {
-              "title": "Top 5 must-see places to visit in Kishoreganj",
-              "organization": "The Daily Star",
-              "url": "https://www.thedailystar.net/life-living/travel/news/top-5-must-see-places-visit-kishoreganj-3105166",
-              "publication_date": "2022-08-28",
-              "access_date": "2026-12-10",
-              "supports": "16th-century dating; curved cornice echoing traditional Bengali vernacular architecture; setting beside a wide bay/waterbody with an open courtyard."
-            }
-          ],
-          "confidence": "medium",
-          "verification_status": "needs_review",
-          "uncertainties": [
-            "Exact construction date and builder are unknown due to absence of a verified foundation inscription; accounts of Sufi saint Qutub Shah rely primarily on oral tradition.",
-            "Direct retrieval of Banglapedia's full 'Qutub Mosque' article (authored by Nasrin Akhter) and DoA's exact gazette entry is required to confirm exact dimensions, dome configuration, and formal legal protection date."
-          ],
-          "duplicate_search_terms": [
-            "Qutub Mosque Austagram",
-            "Kutub Shah Mosque",
-            "Qutb Mosque Kishoreganj",
-            "Ashtagram Qutub Mosque"
-          ],
-          "provenance": {
-            "part_number": 1,
-            "block_index": 1,
-            "item_index": 6
-          }
-        },
-        "status": "Draft",
-        "created_by": 12
-      }
-    },
-    {
-      "provenance": {
-        "part_number": 1,
-        "block_index": 1,
-        "item_index": 7
-      },
-      "warnings": [],
-      "category_slug": "history",
-      "normalized_record": {
-        "research_id": "BD-HER-DHA-02-008",
-        "record_type": "heritage",
-        "title": "Jangalbari Fort",
-        "local_name": "জঙ্গলবাড়ি দুর্গ",
-        "alternative_names": [
-          "Isha Khan's Jangalbari Fort",
-          "Junglebari with the memories of Ishakha (DoA listing)"
-        ],
-        "division": "Dhaka",
-        "district": "Kishoreganj",
-        "category_suggestion": "Protected Baro-Bhuiyan Riverine Fortress Ruins and Historic Compound",
-        "historical_period": "Late 16th century CE (Baro-Bhuiyan era; with possible pre-Muslim surface sherds noted in literature)",
-        "establishment_date": null,
-        "summary": "Jangalbari Fort in Karimganj Upazila, Kishoreganj District, preserves the moat-ringed ruins, Darbar House, and historic mosque associated with Isa Khan, leader of Bengal's Baro-Bhuiyans, and his descendants. Officially listed by the Department of Archaeology as 'Junglebari with the memories of Ishakha', the complex served as a major riverine stronghold along the Narasunda River and later became the hereditary seat of Isa Khan's lineage.",
-        "historical_background": "Situated in Jangalbari village (Karimganj Upazila, Kishoreganj District) adjacent to the Narasunda River, Jangalbari Fort served in the late 16th century as a fortified stronghold—commonly called the second capital—of Isa Khan, chief of the Baro-Bhuiyans who resisted Mughal imperial expansion in eastern Bengal. Historical tradition recounts that Isa Khan captured the pre-existing fortification from Koch chief Lakshmana Singh Hajra (accounts vary across the 1580s–1597) and erected residential, administrative, and religious buildings inside its moat-enclosed perimeter. After Isa Khan's son Musa Khan submitted to Mughal authority, the family relocated their seat from Sonargaon to Jangalbari as regional zamindars, and descendants continue to reside within the locality. Much of the historical masonry was severely damaged by the Great Assam Earthquake of 1897.",
-        "architectural_description": "Engineered as a wetland-and-riverine island fortress, the compound was defended by a deep encircling moat along its southern, western, and northern flanks connecting to the Narasunda River on the east—historically requiring boats to cross even in the dry season. Banglapedia's Karimganj Upazila inventory documents three surviving heritage components: the Darbar House of Isa Khan (16th century), Isa Khan Shahi Mosque (16th century), and the ruined residential structures and boundary wall of Isa Khan. Contemporary reporting indicates low archaeological mounds, scattered potsherds, remnants of 10–12 rooms, a pond, and a small mosque within the fort precinct.",
-        "archaeological_significance": "Jangalbari Fort is one of the very few surviving physical complexes of the 16th-century Baro-Bhuiyan polities in eastern Bengal; reported surface brickbats and potsherds indicate multi-period habitation potentially predating Isa Khan's occupation, warranting systematic stratigraphic excavation.",
-        "cultural_significance": "Distinct from the battlefield site of Egarasindhur Fort (`BD-HER-DHA-01-006`, Pakundia), Jangalbari embodies the political and dynastic continuity of Isa Khan's lineage in Kishoreganj, reinforced by the living presence of his descendants and ongoing local initiatives for an Isa Khan memorial museum.",
-        "associated_people": [
-          "Isa Khan (16th-century Baro-Bhuiyan leader)",
-          "Musa Khan (son of Isa Khan, whose lineage settled at Jangalbari)",
-          "Lakshmana Singh Hajra (Koch chieftain recorded in regional historical tradition)"
-        ],
-        "associated_events": [
-          "Late 16th-century capture and fortification of Jangalbari by Isa Khan",
-          "1897 Great Assam Earthquake causing major structural collapse",
-          "Department of Archaeology listing ('Junglebari with the memories of Ishakha') and contemporary renovation/excavation initiatives reported in 2025"
-        ],
-        "current_condition": "Largely ruined and facing land encroachment: the 1897 earthquake destroyed much of the original palace, and 2025 broadcast reporting documents encroachment along parts of the historic moat, though 10–12 rooms, the mosque, boundary wall sections, and low mounds survive amid limited renovation.",
-        "conservation_status": "Officially protected under the Department of Archaeology, Bangladesh (listed as 'Junglebari with the memories of Ishakha').",
-        "visitor_information": "Rural compound in Karimganj Upazila with partially occupied private descendant residences; no standardized DoA ticketing schedule verified.",
-        "latitude": null,
-        "longitude": null,
-        "coordinate_source": null,
-        "image_references": [],
-        "sources": [
-          {
-            "title": "প্রত্নস্থলের তালিকা (List of Protected Archaeological Sites)",
-            "organization": "Department of Archaeology, Government of the People's Republic of Bangladesh",
-            "url": "https://archaeology.gov.bd/pages/static-pages/6922e09f933eb65569e27e3e",
-            "publication_date": null,
-            "access_date": "2026-12-10",
-            "supports": "Official DoA protection of 'Junglebari with the memories of Ishakha' in Kishoreganj District."
-          },
-          {
-            "title": "Karimganj Upazila",
-            "organization": "Banglapedia (Asiatic Society of Bangladesh)",
-            "url": "https://en.banglapedia.org/index.php/Karimganj_Upazila",
-            "publication_date": "2023-10-26",
-            "access_date": "2026-12-10",
-            "supports": "Inventory of 16th-century heritage components at Jangalbari Fort: Darbar House of Isa Khan, Isa Khan Shahi Mosque, and ruins of Isa Khan's residence and boundary wall."
-          },
-          {
-            "title": "Top 5 must-see places to visit in Kishoreganj",
-            "organization": "The Daily Star",
-            "url": "https://www.thedailystar.net/life-living/travel/news/top-5-must-see-places-visit-kishoreganj-3105166",
-            "publication_date": "2022-08-28",
-            "access_date": "2026-12-10",
-            "supports": "Presence of deep waterways historically requiring boat crossings even in the dry season, scattered potsherds, and low structural mounds."
-          }
-        ],
-        "confidence": "high",
-        "verification_status": "needs_review",
-        "uncertainties": [
-          "Exact year when Isa Khan captured Jangalbari from Koch chief Lakshmana Singh Hajra varies across secondary accounts (1580s vs. 1585 vs. 1597).",
-          "Claims of pre-Muslim fortification phases beneath Jangalbari rely on unstratified surface brickbats/potsherds and have not been verified by published radiocarbon or stratigraphic reports."
-        ],
-        "duplicate_search_terms": [
-          "Jangalbari Fort",
-          "Junglebari Fort",
-          "Isha Khan's Fort Karimganj",
-          "Isa Khan Shahi Mosque Jangalbari"
-        ]
-      },
-      "db_row": {
-        "district_id": 5,
-        "category_id": 1,
-        "title": "Jangalbari Fort",
-        "summary": "Jangalbari Fort in Karimganj Upazila, Kishoreganj District, preserves the moat-ringed ruins, Darbar House, and historic mosque associated with Isa Khan, leader of Bengal's Baro-Bhuiyans, and his descendants. Officially listed by the Department of Archaeology as 'Junglebari with the memories of Ishakha', the complex served as a major riverine stronghold along the Narasunda River and later became the hereditary seat of Isa Khan's lineage.",
-        "details": "Situated in Jangalbari village (Karimganj Upazila, Kishoreganj District) adjacent to the Narasunda River, Jangalbari Fort served in the late 16th century as a fortified stronghold—commonly called the second capital—of Isa Khan, chief of the Baro-Bhuiyans who resisted Mughal imperial expansion in eastern Bengal. Historical tradition recounts that Isa Khan captured the pre-existing fortification from Koch chief Lakshmana Singh Hajra (accounts vary across the 1580s–1597) and erected residential, administrative, and religious buildings inside its moat-enclosed perimeter. After Isa Khan's son Musa Khan submitted to Mughal authority, the family relocated their seat from Sonargaon to Jangalbari as regional zamindars, and descendants continue to reside within the locality. Much of the historical masonry was severely damaged by the Great Assam Earthquake of 1897.\n\nArchitectural Description: Engineered as a wetland-and-riverine island fortress, the compound was defended by a deep encircling moat along its southern, western, and northern flanks connecting to the Narasunda River on the east—historically requiring boats to cross even in the dry season. Banglapedia's Karimganj Upazila inventory documents three surviving heritage components: the Darbar House of Isa Khan (16th century), Isa Khan Shahi Mosque (16th century), and the ruined residential structures and boundary wall of Isa Khan. Contemporary reporting indicates low archaeological mounds, scattered potsherds, remnants of 10–12 rooms, a pond, and a small mosque within the fort precinct.\n\nArchaeological Significance: Jangalbari Fort is one of the very few surviving physical complexes of the 16th-century Baro-Bhuiyan polities in eastern Bengal; reported surface brickbats and potsherds indicate multi-period habitation potentially predating Isa Khan's occupation, warranting systematic stratigraphic excavation.\n\nCultural Significance: Distinct from the battlefield site of Egarasindhur Fort (`BD-HER-DHA-01-006`, Pakundia), Jangalbari embodies the political and dynastic continuity of Isa Khan's lineage in Kishoreganj, reinforced by the living presence of his descendants and ongoing local initiatives for an Isa Khan memorial museum.\n\nCurrent Condition: Largely ruined and facing land encroachment: the 1897 earthquake destroyed much of the original palace, and 2025 broadcast reporting documents encroachment along parts of the historic moat, though 10–12 rooms, the mosque, boundary wall sections, and low mounds survive amid limited renovation.\n\nConservation Status: Officially protected under the Department of Archaeology, Bangladesh (listed as 'Junglebari with the memories of Ishakha').",
-        "specialty_tag": "Protected Baro-Bhuiyan Riverine Fortress Ruins and Historic Compound",
-        "attributes_json": {
-          "research_id": "BD-HER-DHA-02-008",
-          "record_type": "heritage",
-          "local_name": "জঙ্গলবাড়ি দুর্গ",
-          "alternative_names": [
-            "Isha Khan's Jangalbari Fort",
-            "Junglebari with the memories of Ishakha (DoA listing)"
-          ],
-          "category_suggestion": "Protected Baro-Bhuiyan Riverine Fortress Ruins and Historic Compound",
-          "historical_period": "Late 16th century CE (Baro-Bhuiyan era; with possible pre-Muslim surface sherds noted in literature)",
-          "establishment_date": null,
-          "associated_people": [
-            "Isa Khan (16th-century Baro-Bhuiyan leader)",
-            "Musa Khan (son of Isa Khan, whose lineage settled at Jangalbari)",
-            "Lakshmana Singh Hajra (Koch chieftain recorded in regional historical tradition)"
-          ],
-          "associated_events": [
-            "Late 16th-century capture and fortification of Jangalbari by Isa Khan",
-            "1897 Great Assam Earthquake causing major structural collapse",
-            "Department of Archaeology listing ('Junglebari with the memories of Ishakha') and contemporary renovation/excavation initiatives reported in 2025"
-          ],
-          "current_condition": "Largely ruined and facing land encroachment: the 1897 earthquake destroyed much of the original palace, and 2025 broadcast reporting documents encroachment along parts of the historic moat, though 10–12 rooms, the mosque, boundary wall sections, and low mounds survive amid limited renovation.",
-          "conservation_status": "Officially protected under the Department of Archaeology, Bangladesh (listed as 'Junglebari with the memories of Ishakha').",
-          "visitor_information": "Rural compound in Karimganj Upazila with partially occupied private descendant residences; no standardized DoA ticketing schedule verified.",
-          "latitude": null,
-          "longitude": null,
-          "coordinate_source": null,
-          "image_references": [],
-          "sources": [
-            {
-              "title": "প্রত্নস্থলের তালিকা (List of Protected Archaeological Sites)",
-              "organization": "Department of Archaeology, Government of the People's Republic of Bangladesh",
-              "url": "https://archaeology.gov.bd/pages/static-pages/6922e09f933eb65569e27e3e",
-              "publication_date": null,
-              "access_date": "2026-12-10",
-              "supports": "Official DoA protection of 'Junglebari with the memories of Ishakha' in Kishoreganj District."
-            },
-            {
-              "title": "Karimganj Upazila",
-              "organization": "Banglapedia (Asiatic Society of Bangladesh)",
-              "url": "https://en.banglapedia.org/index.php/Karimganj_Upazila",
-              "publication_date": "2023-10-26",
-              "access_date": "2026-12-10",
-              "supports": "Inventory of 16th-century heritage components at Jangalbari Fort: Darbar House of Isa Khan, Isa Khan Shahi Mosque, and ruins of Isa Khan's residence and boundary wall."
-            },
-            {
-              "title": "Top 5 must-see places to visit in Kishoreganj",
-              "organization": "The Daily Star",
-              "url": "https://www.thedailystar.net/life-living/travel/news/top-5-must-see-places-visit-kishoreganj-3105166",
-              "publication_date": "2022-08-28",
-              "access_date": "2026-12-10",
-              "supports": "Presence of deep waterways historically requiring boat crossings even in the dry season, scattered potsherds, and low structural mounds."
-            }
-          ],
-          "confidence": "high",
-          "verification_status": "needs_review",
-          "uncertainties": [
-            "Exact year when Isa Khan captured Jangalbari from Koch chief Lakshmana Singh Hajra varies across secondary accounts (1580s vs. 1585 vs. 1597).",
-            "Claims of pre-Muslim fortification phases beneath Jangalbari rely on unstratified surface brickbats/potsherds and have not been verified by published radiocarbon or stratigraphic reports."
-          ],
-          "duplicate_search_terms": [
-            "Jangalbari Fort",
-            "Junglebari Fort",
-            "Isha Khan's Fort Karimganj",
-            "Isa Khan Shahi Mosque Jangalbari"
-          ],
-          "provenance": {
-            "part_number": 1,
-            "block_index": 1,
-            "item_index": 7
-          }
-        },
-        "status": "Draft",
-        "created_by": 12
-      }
-    },
-    {
-      "provenance": {
-        "part_number": 1,
-        "block_index": 1,
         "item_index": 8
       },
       "warnings": [],
       "category_slug": "landmarks",
+      "approved_destination_ids": [],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-009",
         "record_type": "heritage",
@@ -1555,7 +1259,10 @@
         "item_index": 9
       },
       "warnings": [],
-      "category_slug": "history",
+      "category_slug": "landmarks",
+      "approved_destination_ids": [
+        5
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-010",
         "record_type": "heritage",
@@ -1637,7 +1344,7 @@
       },
       "db_row": {
         "district_id": 1,
-        "category_id": 1,
+        "category_id": 10,
         "title": "Armenian Apostolic Church of the Holy Resurrection",
         "summary": "Completed in 1781 CE in the historic Armanitola quarter of Old Dhaka, the Armenian Apostolic Church of the Holy Resurrection is the chief architectural monument of Dhaka's once-prominent Armenian merchant community. Surrounded by a cemetery containing more than 350 historic burials and Armenian-inscribed tombstones, the white-and-gold church preserves vital material testimony to Dhaka's 17th-to-19th-century cosmopolitan commercial history.",
         "details": "Armenian merchants settled in Dhaka from the 17th century onward, playing a transformative role in Bengal's textile, leather, and 19th-century jute trade as well as civic education (exemplified by zamindar Nicholas Pogose founding Pogose School in 1848). Their residential and commercial quarter became permanently known as Armanitola. Prior to 1781, Dhaka's Armenians worshipped in a small chapel adjacent to their burial ground; in 1781 CE, the community completed the Church of the Holy Resurrection on the cemetery grounds. In 1837, a clock tower was added to the western side of the church, which collapsed during the catastrophic Great Assam Earthquake of 1897. Although the resident Armenian population of Dhaka gradually dwindled during the 20th century, dedicated stewardship—most notably by the late long-time caretaker Michael Joseph Martin (Mikel Housep Martirossian) and subsequent church wardens including Armen Arslanian, alongside Italian-trained Armenian art restorers who conserved historic church paintings—has kept the compound intact.\n\nArchitectural Description: Compact and luminous rather than monumental in scale, the plastered masonry church is finished in white with restrained gold detailing framing its arches, columns, and interior floral trim. Inside, it retains historic wooden furnishings, altar paintings (restored by visiting specialists from the Armenian Church), and a carved eagle Gospel stand. Surrounding the nave—and extending beneath covered verandas—lies a historic graveyard containing more than 350 documented burials with inscribed Armenian gravestones, complemented in the garden compound by a traditional carved Armenian cross-stone (khachkar). The 1837 western clock tower no longer stands following the 1897 earthquake.\n\nArchaeological Significance: The church's cemetery corpus of over 350 inscribed tombstones constitutes an irreplaceable epigraphic and prosopographical archive of the Armenian diaspora in eastern Bengal from the 18th through 20th centuries.\n\nCultural Significance: Preserving the memory of a minority trading community that shaped Old Dhaka's urban toponymy (Armanitola), commerce, and education, the church represents a rare, well-maintained island of multi-cultural architectural heritage inside densely urbanized Old Dhaka.\n\nCurrent Condition: Clean, structurally maintained, and well cared for as of September 2026, standing in sharp contrast to rapid commercial redevelopment in surrounding Armanitola.\n\nConservation Status: Privately/ecclesiastically maintained historic religious heritage site under Armenian Church stewardship (not listed as a state-owned DoA archaeological site in the inspected DoA Dhaka roster).",
@@ -1726,160 +1433,13 @@
       "provenance": {
         "part_number": 1,
         "block_index": 1,
-        "item_index": 10
-      },
-      "warnings": [],
-      "category_slug": "landmarks",
-      "normalized_record": {
-        "research_id": "BD-HER-DHA-02-011",
-        "record_type": "heritage",
-        "title": "Khelaram Data Temple",
-        "local_name": "খেলারাম দাতার মন্দির (খেলারাম দাতার কোঠা)",
-        "alternative_names": [
-          "Khalaram Datar Temple",
-          "Temple of Khelaram Data",
-          "Khelaram Datar Kotha",
-          "Khelaram Data House"
-        ],
-        "division": "Dhaka",
-        "district": "Dhaka",
-        "category_suggestion": "Protected Historic Temple-Mansion Grouping and UNESCO Tentative List Site",
-        "historical_period": "Late Mughal to Colonial Period (exact construction date unverified in accessible primary records)",
-        "establishment_date": null,
-        "summary": "Khelaram Data Temple (also known locally as Khelaram Datar Kotha) in Kalakopa village, Nawabganj Upazila, Dhaka District, is a protected Department of Archaeology monument inscribed on UNESCO's World Heritage Tentative List under 'Mughal and Colonial Temples of Bangladesh' (Ref. 6673, Component G1). Representing rural Dhaka District's historic temple-grouping architecture along the Ichamati riverine belt, it expands documented heritage beyond metropolitan Old Dhaka.",
-        "historical_background": "Located in the historic Kalakopa zamindari and merchant locality of Nawabganj Upazila in southern Dhaka District, the monument is officially catalogued by the Department of Archaeology (as reflected in the JICA/DTCA Strategic Transport Plan heritage registry) as the 'Temple of Khelaram Data'. On 17 May 2023, the Permanent Delegation of Bangladesh inscribed it on the UNESCO World Heritage Tentative List as Component G1 ('Khalaram Datar Temple') under the 'Groupings' (C7) architectural category of 'Mughal and Colonial Temples of Bangladesh' (Ref. 6673). Local academic tourism research on Nawabganj identifies Khelaram Datar Kotha alongside Hasnabad Church and Braja Niketon as one of the upazila's foremost surviving historical structures, though rigorous epigraphic or archival documentation of the historical figure Khelaram Data and the building's exact foundation year remains absent in digitized institutional records.",
-        "architectural_description": "Classified in UNESCO Tentative List #6673 under Category C7 ('Groupings'—the assembling of similar types of separate brick temple edifices such as chala or bangla forms around a common courtyard or unified composition), the brick monument forms part of the late-Mughal to 19th-century Bengali terracotta-and-stucco masonry tradition. Detailed dimensional drawings from the DoA Nawabganj survey were not accessible online during this pass.",
-        "archaeological_significance": "Khelaram Data Temple provides verified architectural evidence of late-medieval/colonial temple-grouping design in the Ichamati basin of rural Nawabganj, complementing the urban Mughal monuments of metropolitan Dhaka.",
-        "cultural_significance": "Standing at the center of Kalakopa's historic heritage landscape in Nawabganj Upazila, the monument is a key point of regional identity and a formally recognized national candidate for World Heritage serial nomination.",
-        "associated_people": [
-          "Khelaram Data (eponymous historical/traditional figure associated with the structure; biographical historicity unverified in open primary sources)"
-        ],
-        "associated_events": [
-          "Listing as a protected monument by the Department of Archaeology, Bangladesh",
-          "17 May 2023 inscription on UNESCO World Heritage Tentative List ('Mughal and Colonial Temples of Bangladesh', Ref. 6673, Component G1)"
-        ],
-        "current_condition": null,
-        "conservation_status": "Officially protected monument under the Department of Archaeology, Bangladesh; inscribed on UNESCO World Heritage Tentative List (Ref. 6673).",
-        "visitor_information": null,
-        "latitude": 23.659889,
-        "longitude": 90.145944,
-        "coordinate_source": "UNESCO World Heritage Tentative List #6673 (converted from 23°39'35.6\" N, 90°08'45.4\" E)",
-        "image_references": [],
-        "sources": [
-          {
-            "title": "Mughal and Colonial Temples of Bangladesh (Tentative List Ref. 6673)",
-            "organization": "UNESCO World Heritage Centre / Permanent Delegation of Bangladesh to UNESCO",
-            "url": "https://whc.unesco.org/en/tentativelists/6673/",
-            "publication_date": "2023-05-17",
-            "access_date": "2026-12-10",
-            "supports": "Official UNESCO Tentative List designation ('G1. Khalaram Datar Temple'), Kalakopa village / Nawabganj Upazila / Dhaka District location, Category C7 ('Groupings') architectural typology, and verified coordinates (23°39'35.6\"N, 90°08'45.4\"E)."
-          },
-          {
-            "title": "The Project on the Revision and Updating of the Strategic Transport Plan for Dhaka (JICA/DTCA Report, citing DoA)",
-            "organization": "Japan International Cooperation Agency (JICA) / Dhaka Transport Coordination Authority",
-            "url": "https://openjicareport.jica.go.jp/pdf/12268272_02.pdf",
-            "publication_date": null,
-            "access_date": "2026-12-10",
-            "supports": "Official DoA protected monument listing ('Temple of Khelaram Data', Dhaka District, Nawabganj)."
-          }
-        ],
-        "confidence": "medium",
-        "verification_status": "needs_review",
-        "uncertainties": [
-          "Exact construction date, patron biography, and original dual residential/temple function ('Khelaram Datar Kotha' vs. 'Temple') require verification from DoA's internal dossier and Bangla archival publications.",
-          "Current physical conservation condition and detailed interior measurements were not retrievable in open digital institutional repositories."
-        ],
-        "duplicate_search_terms": [
-          "Khelaram Data Temple",
-          "Khalaram Datar Temple",
-          "Khelaram Datar Kotha",
-          "Kalakopa Temple Nawabganj"
-        ]
-      },
-      "db_row": {
-        "district_id": 1,
-        "category_id": 10,
-        "title": "Khelaram Data Temple",
-        "summary": "Khelaram Data Temple (also known locally as Khelaram Datar Kotha) in Kalakopa village, Nawabganj Upazila, Dhaka District, is a protected Department of Archaeology monument inscribed on UNESCO's World Heritage Tentative List under 'Mughal and Colonial Temples of Bangladesh' (Ref. 6673, Component G1). Representing rural Dhaka District's historic temple-grouping architecture along the Ichamati riverine belt, it expands documented heritage beyond metropolitan Old Dhaka.",
-        "details": "Located in the historic Kalakopa zamindari and merchant locality of Nawabganj Upazila in southern Dhaka District, the monument is officially catalogued by the Department of Archaeology (as reflected in the JICA/DTCA Strategic Transport Plan heritage registry) as the 'Temple of Khelaram Data'. On 17 May 2023, the Permanent Delegation of Bangladesh inscribed it on the UNESCO World Heritage Tentative List as Component G1 ('Khalaram Datar Temple') under the 'Groupings' (C7) architectural category of 'Mughal and Colonial Temples of Bangladesh' (Ref. 6673). Local academic tourism research on Nawabganj identifies Khelaram Datar Kotha alongside Hasnabad Church and Braja Niketon as one of the upazila's foremost surviving historical structures, though rigorous epigraphic or archival documentation of the historical figure Khelaram Data and the building's exact foundation year remains absent in digitized institutional records.\n\nArchitectural Description: Classified in UNESCO Tentative List #6673 under Category C7 ('Groupings'—the assembling of similar types of separate brick temple edifices such as chala or bangla forms around a common courtyard or unified composition), the brick monument forms part of the late-Mughal to 19th-century Bengali terracotta-and-stucco masonry tradition. Detailed dimensional drawings from the DoA Nawabganj survey were not accessible online during this pass.\n\nArchaeological Significance: Khelaram Data Temple provides verified architectural evidence of late-medieval/colonial temple-grouping design in the Ichamati basin of rural Nawabganj, complementing the urban Mughal monuments of metropolitan Dhaka.\n\nCultural Significance: Standing at the center of Kalakopa's historic heritage landscape in Nawabganj Upazila, the monument is a key point of regional identity and a formally recognized national candidate for World Heritage serial nomination.\n\nConservation Status: Officially protected monument under the Department of Archaeology, Bangladesh; inscribed on UNESCO World Heritage Tentative List (Ref. 6673).",
-        "specialty_tag": "Protected Historic Temple-Mansion Grouping and UNESCO Tentative List Site",
-        "attributes_json": {
-          "research_id": "BD-HER-DHA-02-011",
-          "record_type": "heritage",
-          "local_name": "খেলারাম দাতার মন্দির (খেলারাম দাতার কোঠা)",
-          "alternative_names": [
-            "Khalaram Datar Temple",
-            "Temple of Khelaram Data",
-            "Khelaram Datar Kotha",
-            "Khelaram Data House"
-          ],
-          "category_suggestion": "Protected Historic Temple-Mansion Grouping and UNESCO Tentative List Site",
-          "historical_period": "Late Mughal to Colonial Period (exact construction date unverified in accessible primary records)",
-          "establishment_date": null,
-          "associated_people": [
-            "Khelaram Data (eponymous historical/traditional figure associated with the structure; biographical historicity unverified in open primary sources)"
-          ],
-          "associated_events": [
-            "Listing as a protected monument by the Department of Archaeology, Bangladesh",
-            "17 May 2023 inscription on UNESCO World Heritage Tentative List ('Mughal and Colonial Temples of Bangladesh', Ref. 6673, Component G1)"
-          ],
-          "current_condition": null,
-          "conservation_status": "Officially protected monument under the Department of Archaeology, Bangladesh; inscribed on UNESCO World Heritage Tentative List (Ref. 6673).",
-          "visitor_information": null,
-          "latitude": 23.659889,
-          "longitude": 90.145944,
-          "coordinate_source": "UNESCO World Heritage Tentative List #6673 (converted from 23°39'35.6\" N, 90°08'45.4\" E)",
-          "image_references": [],
-          "sources": [
-            {
-              "title": "Mughal and Colonial Temples of Bangladesh (Tentative List Ref. 6673)",
-              "organization": "UNESCO World Heritage Centre / Permanent Delegation of Bangladesh to UNESCO",
-              "url": "https://whc.unesco.org/en/tentativelists/6673/",
-              "publication_date": "2023-05-17",
-              "access_date": "2026-12-10",
-              "supports": "Official UNESCO Tentative List designation ('G1. Khalaram Datar Temple'), Kalakopa village / Nawabganj Upazila / Dhaka District location, Category C7 ('Groupings') architectural typology, and verified coordinates (23°39'35.6\"N, 90°08'45.4\"E)."
-            },
-            {
-              "title": "The Project on the Revision and Updating of the Strategic Transport Plan for Dhaka (JICA/DTCA Report, citing DoA)",
-              "organization": "Japan International Cooperation Agency (JICA) / Dhaka Transport Coordination Authority",
-              "url": "https://openjicareport.jica.go.jp/pdf/12268272_02.pdf",
-              "publication_date": null,
-              "access_date": "2026-12-10",
-              "supports": "Official DoA protected monument listing ('Temple of Khelaram Data', Dhaka District, Nawabganj)."
-            }
-          ],
-          "confidence": "medium",
-          "verification_status": "needs_review",
-          "uncertainties": [
-            "Exact construction date, patron biography, and original dual residential/temple function ('Khelaram Datar Kotha' vs. 'Temple') require verification from DoA's internal dossier and Bangla archival publications.",
-            "Current physical conservation condition and detailed interior measurements were not retrievable in open digital institutional repositories."
-          ],
-          "duplicate_search_terms": [
-            "Khelaram Data Temple",
-            "Khalaram Datar Temple",
-            "Khelaram Datar Kotha",
-            "Kalakopa Temple Nawabganj"
-          ],
-          "provenance": {
-            "part_number": 1,
-            "block_index": 1,
-            "item_index": 10
-          }
-        },
-        "status": "Draft",
-        "created_by": 12
-      }
-    },
-    {
-      "provenance": {
-        "part_number": 1,
-        "block_index": 1,
         "item_index": 11
       },
       "warnings": [
         "Summary is 519 chars; will be word-boundary truncated to <=500 for heritage_records.summary and preserved in attributes_json.full_summary."
       ],
       "category_slug": "landmarks",
+      "approved_destination_ids": [],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-012",
         "record_type": "heritage",
@@ -2051,8 +1611,13 @@
         "block_index": 1,
         "item_index": 12
       },
-      "warnings": [],
+      "warnings": [
+        "Unsupported prose claims (1904 earthquake, Murshid Quli Khan kinship, Isa Khan descent, and adjacent single-domed mausoleum details are not listed in sources[].supports) flagged for subsequent editorial citation correction before publishing."
+      ],
       "category_slug": "landmarks",
+      "approved_destination_ids": [
+        26
+      ],
       "normalized_record": {
         "research_id": "BD-HER-DHA-02-013",
         "record_type": "heritage",
@@ -2205,11 +1770,90 @@
             "part_number": 1,
             "block_index": 1,
             "item_index": 12
-          }
+          },
+          "editorial_review_flags": [
+            "Unsupported prose claims (1904 earthquake, Murshid Quli Khan kinship, Isa Khan descent, and adjacent single-domed mausoleum details are not listed in sources[].supports) flagged for subsequent editorial citation correction before publishing."
+          ]
         },
         "status": "Draft",
         "created_by": 12
       }
+    }
+  ],
+  "proposed_destination_links": [
+    {
+      "research_id": "BD-HER-DHA-02-001",
+      "heritage_title": "Khalia Raja Ram Temple",
+      "destination_id": 40,
+      "destination_name": "Raja Ram Temple",
+      "district_id": 6,
+      "district_name": "Madaripur",
+      "already_linked": false
+    },
+    {
+      "research_id": "BD-HER-DHA-02-003",
+      "heritage_title": "Baba Adam's Mosque and Tomb",
+      "destination_id": 21,
+      "destination_name": "Baba Adam's Mosque",
+      "district_id": 8,
+      "district_name": "Munshiganj",
+      "already_linked": false
+    },
+    {
+      "research_id": "BD-HER-DHA-02-004",
+      "heritage_title": "Majlis Aulia Mosque (Pathrail Mosque)",
+      "destination_id": 31,
+      "destination_name": "Pathrail Mosque",
+      "district_id": 2,
+      "district_name": "Faridpur",
+      "already_linked": false
+    },
+    {
+      "research_id": "BD-HER-DHA-02-005",
+      "heritage_title": "Goaldi Mosque",
+      "destination_id": 13,
+      "destination_name": "Goaldi Mosque",
+      "district_id": 9,
+      "district_name": "Narayanganj",
+      "already_linked": false
+    },
+    {
+      "research_id": "BD-HER-DHA-02-010",
+      "heritage_title": "Armenian Apostolic Church of the Holy Resurrection",
+      "destination_id": 5,
+      "destination_name": "Armenian Church of the Holy Resurrection",
+      "district_id": 1,
+      "district_name": "Dhaka",
+      "already_linked": false
+    },
+    {
+      "research_id": "BD-HER-DHA-02-013",
+      "heritage_title": "Parulia Shahi Mosque",
+      "destination_id": 26,
+      "destination_name": "Parulia Shahi Mosque",
+      "district_id": 10,
+      "district_name": "Narsingdi",
+      "already_linked": false
+    }
+  ],
+  "excluded": [
+    {
+      "research_id": "BD-HER-DHA-02-007",
+      "title": "Qutub Mosque (Kutub Shah Mosque)",
+      "district": "Kishoreganj",
+      "reason": "Explicitly excluded by approved batch scope filter."
+    },
+    {
+      "research_id": "BD-HER-DHA-02-008",
+      "title": "Jangalbari Fort",
+      "district": "Kishoreganj",
+      "reason": "Explicitly excluded by approved batch scope filter."
+    },
+    {
+      "research_id": "BD-HER-DHA-02-011",
+      "title": "Khelaram Data Temple",
+      "district": "Dhaka",
+      "reason": "Explicitly excluded by approved batch scope filter."
     }
   ],
   "duplicates": [],

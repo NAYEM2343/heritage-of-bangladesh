@@ -24,6 +24,7 @@ const {
   runIngestPreview,
   importApprovedBatch,
   validateResearchRecords,
+  parseDestinationLinksArg,
   parseCliArgs,
 } = require('../src/scripts/importResearchHeritage');
 
@@ -49,6 +50,8 @@ function buildMockDbFixtures() {
       { id: 3, name: 'Gazipur', slug: 'gazipur', division_id: 1, division_name: 'Dhaka' },
       { id: 4, name: 'Gopalganj', slug: 'gopalganj', division_id: 1, division_name: 'Dhaka' },
       { id: 5, name: 'Kishoreganj', slug: 'kishoreganj', division_id: 1, division_name: 'Dhaka' },
+      { id: 6, name: 'Madaripur', slug: 'madaripur', division_id: 1, division_name: 'Dhaka' },
+      { id: 7, name: 'Manikganj', slug: 'manikganj', division_id: 1, division_name: 'Dhaka' },
       { id: 8, name: 'Munshiganj', slug: 'munshiganj', division_id: 1, division_name: 'Dhaka' },
       { id: 9, name: 'Narayanganj', slug: 'narayanganj', division_id: 1, division_name: 'Dhaka' },
       { id: 10, name: 'Narsingdi', slug: 'narsingdi', division_id: 1, division_name: 'Dhaka' },
@@ -59,10 +62,16 @@ function buildMockDbFixtures() {
       { id: 10, slug: 'landmarks' },
     ],
     destinations: [
-      { id: 8, district_id: 1, name: 'Bangladesh National Museum' },
-      { id: 24, district_id: 8, name: 'Nateshwar Deul Archaeological Site' },
-      { id: 25, district_id: 10, name: 'Wari-Bateshwar Archaeological Site' },
-      { id: 28, district_id: 13, name: 'Atia Mosque' },
+      { id: 5, district_id: 1, name: 'Armenian Church of the Holy Resurrection', status: 'PUBLISHED' },
+      { id: 8, district_id: 1, name: 'Bangladesh National Museum', status: 'PUBLISHED' },
+      { id: 13, district_id: 9, name: 'Goaldi Mosque', status: 'PUBLISHED' },
+      { id: 21, district_id: 8, name: "Baba Adam's Mosque", status: 'PUBLISHED' },
+      { id: 24, district_id: 8, name: 'Nateshwar Deul Archaeological Site', status: 'PUBLISHED' },
+      { id: 25, district_id: 10, name: 'Wari-Bateshwar Archaeological Site', status: 'PUBLISHED' },
+      { id: 26, district_id: 10, name: 'Parulia Shahi Mosque', status: 'PUBLISHED' },
+      { id: 28, district_id: 13, name: 'Atia Mosque', status: 'PUBLISHED' },
+      { id: 31, district_id: 2, name: 'Pathrail Mosque', status: 'PUBLISHED' },
+      { id: 40, district_id: 6, name: 'Raja Ram Temple', status: 'PUBLISHED' },
     ],
   };
 }
@@ -82,8 +91,17 @@ function createMockConnection({ failOnInsertIndex = null, initialRecords = [] } 
       if (sql.includes('FROM districts d')) return [fixtures.districts];
       if (sql.includes('FROM heritage_categories')) return [fixtures.categories];
       if (sql.includes('FROM users u')) return [[{ id: 12 }]];
+      if (sql.includes("SHOW TABLES LIKE 'tourist_destinations'")) {
+        return [[{ Tables_in_db: 'tourist_destinations' }]];
+      }
       if (sql.includes("SHOW TABLES LIKE 'destination_heritage_links'")) {
         return [[{ Tables_in_db: 'destination_heritage_links' }]];
+      }
+      if (sql.startsWith('SELECT id, district_id, name, status FROM tourist_destinations')) {
+        return [fixtures.destinations];
+      }
+      if (sql.startsWith('SELECT destination_id FROM destination_heritage_links')) {
+        return [storedLinks];
       }
       if (sql.startsWith('SELECT id, district_id, title, attributes_json FROM heritage_records')) {
         return [storedRecords];
@@ -116,6 +134,9 @@ function createMockConnection({ failOnInsertIndex = null, initialRecords = [] } 
           created_by: params[8],
         });
         return [{ insertId: id }];
+      }
+      if (sql.includes('FROM tourist_destinations WHERE id IN')) {
+        return [fixtures.destinations.filter((d) => params.includes(d.id))];
       }
       if (sql.includes('FROM tourist_destinations')) {
         return [fixtures.destinations.filter((d) => d.district_id === params[0])];
@@ -469,5 +490,139 @@ describe('heritage_records schema mapping, preview artifacts, approval gate & id
     } finally {
       await fsp.rm(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('supports Batch 02 category corrections, exclude-ids scoping, and explicit destination link verification', async () => {
+    const batch02ReportPath = path.resolve(
+      __dirname,
+      '../../docs/research/BD-HER-DHA-02.md'
+    );
+    const batch02Content = await fsp.readFile(batch02ReportPath, 'utf8');
+
+    const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hb-ingest-b2-test-'));
+    try {
+      const conn = createMockConnection();
+      const dbContext = await loadDbContext(conn);
+      const explicitDestinationLinks = parseDestinationLinksArg(
+        'BD-HER-DHA-02-001:40,BD-HER-DHA-02-003:21,BD-HER-DHA-02-004:31,BD-HER-DHA-02-005:13,BD-HER-DHA-02-010:5,BD-HER-DHA-02-013:26'
+      );
+
+      const preview = await runIngestPreview({
+        batchId: 'BD-HER-DHA-02-SCOPE-TEST',
+        parts: [{ partNumber: 1, label: 'BD-HER-DHA-02.md', content: batch02Content }],
+        researchDir: tmpDir,
+        dbContext,
+        excludeIds: new Set(['BD-HER-DHA-02-007', 'BD-HER-DHA-02-008', 'BD-HER-DHA-02-011']),
+        explicitDestinationLinks,
+      });
+
+      assert.equal(preview.accounting.total_extracted, 13);
+      assert.equal(preview.accounting.valid_count, 10);
+      assert.equal(preview.accounting.excluded_count, 3);
+      assert.equal(preview.accounting.zero_drop_verified, true);
+      assert.equal(preview.proposed_destination_links.length, 6);
+
+      const byId = Object.fromEntries(
+        preview.ready_to_insert.map((i) => [i.normalized_record.research_id, i])
+      );
+      assert.equal(byId['BD-HER-DHA-02-002'].category_slug, 'landmarks');
+      assert.equal(byId['BD-HER-DHA-02-010'].category_slug, 'landmarks');
+      assert.deepEqual(byId['BD-HER-DHA-02-003'].approved_destination_ids, [21]);
+      assert.deepEqual(byId['BD-HER-DHA-02-010'].approved_destination_ids, [5]);
+      assert.equal(
+        byId['BD-HER-DHA-02-013'].db_row.attributes_json.editorial_review_flags.length,
+        1
+      );
+
+      // Rejects cross-district mismatch on explicit destination link (using isolated temp dir)
+      const badLinkDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hb-ingest-badlink-'));
+      try {
+        await assert.rejects(
+          () =>
+            runIngestPreview({
+              batchId: 'BD-HER-DHA-02-BAD-LINK',
+              parts: [{ partNumber: 1, label: 'BD-HER-DHA-02.md', content: batch02Content }],
+              researchDir: badLinkDir,
+              dbContext,
+              excludeIds: new Set(['BD-HER-DHA-02-007', 'BD-HER-DHA-02-008', 'BD-HER-DHA-02-011']),
+              explicitDestinationLinks: parseDestinationLinksArg('BD-HER-DHA-02-001:5'),
+            }),
+          /District mismatch/
+        );
+      } finally {
+        await fsp.rm(badLinkDir, { recursive: true, force: true });
+      }
+
+      // Mock approved import verifies exact 10 records and 6 links
+      const imported = await importApprovedBatch(conn, {
+        batchId: 'BD-HER-DHA-02-SCOPE-TEST',
+        approve: true,
+        previewHash: preview.preview_hash,
+        researchDir: tmpDir,
+      });
+      assert.equal(imported.inserted, 10);
+      assert.equal(imported.destinationLinksInserted, 6);
+      assert.deepEqual(
+        conn.storedLinks.map((l) => l.destination_id).sort((a, b) => a - b),
+        [5, 13, 21, 26, 31, 40]
+      );
+    } finally {
+      await fsp.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('excludes historical transport infrastructure from geography while preserving natural geography and bridge mappings', async () => {
+    const conn = createMockConnection();
+    const dbContext = await loadDbContext(conn);
+
+    // Goalanda Ghat (BD-HER-DHA-04-002) -> history (category_id 1)
+    assert.equal(
+      resolveHeritageCategorySlug({
+        title: 'Goalanda Ghat Historic Rail-Steamer River Port',
+        category_suggestion: 'Historic Rail-Steamer River Port and Colonial Transport Heritage',
+      }),
+      'history'
+    );
+    const goalandaMapped = mapResearchRecordToRow(
+      {
+        research_id: 'BD-HER-DHA-04-002',
+        title: 'Goalanda Ghat Historic Rail-Steamer River Port',
+        division: 'Dhaka',
+        district: 'Munshiganj',
+        category_suggestion: 'Historic Rail-Steamer River Port and Colonial Transport Heritage',
+        summary: 'Historic rail-steamer river port.',
+        historical_background: 'Opened in 1871.',
+        verification_status: 'needs_review',
+      },
+      { dbContext }
+    );
+    assert.equal(goalandaMapped.categorySlug, 'history');
+    assert.equal(goalandaMapped.row.category_id, 1);
+
+    // Natural geographical features -> geography
+    for (const sample of [
+      { title: 'Tanguar Haor', category_suggestion: 'Freshwater Wetland Ecosystem' },
+      { title: 'Sundarbans', category_suggestion: 'Coastal Mangrove Forest and Delta' },
+      { title: 'Saint Martin', category_suggestion: 'Coral Island Geography' },
+      { title: 'Bandarban Hills', category_suggestion: 'Hill Tract River Valley' },
+    ]) {
+      assert.equal(resolveHeritageCategorySlug(sample), 'geography');
+    }
+
+    // Existing historical bridge and transport heritage -> history
+    assert.equal(
+      resolveHeritageCategorySlug({
+        title: 'Mirkadim Bridge (Pulghata Bridge)',
+        category_suggestion: 'Protected Historic Mughal Brick Arch Bridge (Engineering Infrastructure)',
+      }),
+      'history'
+    );
+    assert.equal(
+      resolveHeritageCategorySlug({
+        title: 'Historic River Ferry Terminal',
+        category_suggestion: 'Colonial River Transport Heritage',
+      }),
+      'history'
+    );
   });
 });

@@ -38,18 +38,42 @@ const CATEGORY_KEYWORD_RULES = [
   { pattern: /\b(agriculture|crop|farming|rice|jute)\b/i, slug: 'agriculture' },
   { pattern: /\b(fruit|mango|jackfruit|lychee)\b/i, slug: 'fruits' },
   { pattern: /\b(flower|floral)\b/i, slug: 'flowers' },
-  { pattern: /\b(geograph|river|hill|wetland|forest|delta|island)\b/i, slug: 'geography' },
   {
-    pattern: /\b(architectural monument|military fortification|shikhara|temple|mosque)\b/i,
+    pattern: /\b(geograph|river|hill|wetland|forest|delta|island)\b/i,
+    exclude: /\b(port|bridge|ghat|transport|historic)\b/i,
+    slug: 'geography',
+  },
+  {
+    pattern:
+      /\b(architectural monument|architectural heritage|military fortification|shikhara|temple|mosque|religious monument|zamindar|rajbari)\b/i,
     exclude: /\b(landscape|settlement|excavat)\b/i,
     slug: 'landmarks',
   },
   {
-    pattern: /\b(archaeological|fortified|excavat|epigraphic|collection|repository|monastic|historic)\b/i,
+    pattern:
+      /\b(archaeological|fortified|excavat|epigraphic|collection|repository|monastic|historic)\b/i,
     slug: 'history',
   },
   { pattern: /\b(culture|festival|tradition|intangible)\b/i, slug: 'culture' },
 ];
+
+/**
+ * Verified exact destination name aliases (no broad fuzzy matching) for same-site records
+ * whose tourist_destinations.name differs from the research title.
+ */
+const VERIFIED_DESTINATION_ALIASES = {
+  'BD-HER-DHA-02-003': ["Baba Adam's Mosque"],
+  'BD-HER-DHA-02-010': ['Armenian Church of the Holy Resurrection'],
+};
+
+/**
+ * Known editorial citation flags surfaced during Draft review without altering raw research.
+ */
+const EDITORIAL_REVIEW_FLAGS = {
+  'BD-HER-DHA-02-013': [
+    'Unsupported prose claims (1904 earthquake, Murshid Quli Khan kinship, Isa Khan descent, and adjacent single-domed mausoleum details are not listed in sources[].supports) flagged for subsequent editorial citation correction before publishing.',
+  ],
+};
 
 /**
  * Truncate text cleanly at a word boundary so it fits within a VARCHAR limit.
@@ -132,10 +156,13 @@ function buildHeritageDetails(record) {
  * Build the structured attributes_json payload preserving all original research metadata.
  *
  * @param {object} record
- * @param {{ summaryTruncated?: boolean, provenance?: object | null }} [options]
+ * @param {{ summaryTruncated?: boolean, provenance?: object | null, editorialFlags?: string[] }} [options]
  * @returns {object}
  */
-function buildAttributesJson(record, { summaryTruncated = false, provenance = null } = {}) {
+function buildAttributesJson(
+  record,
+  { summaryTruncated = false, provenance = null, editorialFlags = [] } = {}
+) {
   const attrs = {
     research_id: record.research_id || null,
     record_type: record.record_type || 'heritage',
@@ -164,6 +191,10 @@ function buildAttributesJson(record, { summaryTruncated = false, provenance = nu
 
   if (provenance) {
     attrs.provenance = provenance;
+  }
+
+  if (Array.isArray(editorialFlags) && editorialFlags.length > 0) {
+    attrs.editorial_review_flags = editorialFlags;
   }
 
   if (summaryTruncated && typeof record.summary === 'string' && record.summary.trim()) {
@@ -211,6 +242,7 @@ function resolveRecordStatus(record, overrideStatus) {
  *   createdBy?: number | null,
  *   statusOverride?: string,
  *   provenance?: object | null,
+ *   editorialFlags?: string[],
  * }} [options]
  * @returns {{ row: object, categorySlug: string, mappingErrors: string[] }}
  */
@@ -223,6 +255,7 @@ function mapResearchRecordToRow(
     createdBy = null,
     statusOverride,
     provenance = null,
+    editorialFlags = [],
   } = {}
 ) {
   const mappingErrors = [];
@@ -277,7 +310,11 @@ function mapResearchRecordToRow(
     mappingErrors.push('Constructed details narrative is empty.');
   }
 
-  const attributesJson = buildAttributesJson(record, { summaryTruncated, provenance });
+  const attributesJson = buildAttributesJson(record, {
+    summaryTruncated,
+    provenance,
+    editorialFlags,
+  });
   const status = resolveRecordStatus(record, statusOverride);
 
   const row = {
@@ -296,7 +333,7 @@ function mapResearchRecordToRow(
 }
 
 /**
- * Read-only inspection of live MySQL schema, reference tables, and existing heritage_records.
+ * Read-only inspection of live MySQL schema, reference tables, destinations, and existing heritage_records.
  *
  * @param {import('mysql2/promise').Pool | import('mysql2/promise').PoolConnection} db
  */
@@ -317,6 +354,9 @@ async function loadDbContext(db) {
   );
   const districtNameById = new Map(
     districtRows.map((d) => [d.id, normalizeText(d.name)])
+  );
+  const districtDisplayById = new Map(
+    districtRows.map((d) => [d.id, d.name])
   );
 
   const [categoryRows] = await db.query('SELECT id, slug FROM heritage_categories');
@@ -376,13 +416,40 @@ async function loadDbContext(db) {
     }
   }
 
+  let destinationsById = new Map();
+  let destinationsByDistrict = new Map();
+  let linkedDestinationIds = new Set();
+
+  const [destTableRows] = await db.query("SHOW TABLES LIKE 'tourist_destinations'");
+  if (destTableRows.length > 0) {
+    const [destRows] = await db.query(
+      'SELECT id, district_id, name, status FROM tourist_destinations'
+    );
+    destinationsById = new Map(destRows.map((d) => [d.id, d]));
+    for (const d of destRows) {
+      const list = destinationsByDistrict.get(d.district_id) || [];
+      list.push(d);
+      destinationsByDistrict.set(d.district_id, list);
+    }
+  }
+
+  const [linkTableRows] = await db.query("SHOW TABLES LIKE 'destination_heritage_links'");
+  if (linkTableRows.length > 0) {
+    const [linkRows] = await db.query('SELECT destination_id FROM destination_heritage_links');
+    linkedDestinationIds = new Set(linkRows.map((l) => l.destination_id));
+  }
+
   return {
     existingColumns,
     districtByName,
     districtBySlug,
+    districtDisplayById,
     categoryIdBySlug,
     createdBy,
     existingDbIndex: { researchIds, titleDistricts, searchTerms },
+    destinationsById,
+    destinationsByDistrict,
+    linkedDestinationIds,
   };
 }
 
@@ -452,6 +519,95 @@ function computePreviewHash(previewCore) {
   return crypto.createHash('sha256').update(JSON.stringify(previewCore), 'utf8').digest('hex');
 }
 
+function collectExactDestinationCandidates(record) {
+  const candidates = new Set();
+  if (typeof record.title === 'string' && record.title.trim()) {
+    candidates.add(record.title.trim().toLowerCase());
+  }
+  if (Array.isArray(record.alternative_names)) {
+    for (const alt of record.alternative_names) {
+      if (typeof alt === 'string' && alt.trim()) {
+        candidates.add(alt.trim().toLowerCase());
+      }
+    }
+  }
+  if (Array.isArray(record.duplicate_search_terms) && record.duplicate_search_terms.length > 0) {
+    const primarySearchTerm = record.duplicate_search_terms[0];
+    if (typeof primarySearchTerm === 'string' && primarySearchTerm.trim()) {
+      candidates.add(primarySearchTerm.trim().toLowerCase());
+    }
+  }
+  const explicitAliases = VERIFIED_DESTINATION_ALIASES[record.research_id];
+  if (Array.isArray(explicitAliases)) {
+    for (const alias of explicitAliases) {
+      candidates.add(alias.trim().toLowerCase());
+    }
+  }
+  return candidates;
+}
+
+function resolveProposedDestinationLinks({
+  record,
+  districtId,
+  dbContext,
+  explicitDestinationLinks = null,
+}) {
+  if (!dbContext) return [];
+
+  const researchId = String(record.research_id || '').trim();
+  const districtName = dbContext.districtDisplayById.get(districtId) || record.district;
+
+  if (explicitDestinationLinks && explicitDestinationLinks.size > 0) {
+    const requestedIds = explicitDestinationLinks.get(researchId) || [];
+    return requestedIds.map((destId) => {
+      const dest = dbContext.destinationsById.get(destId);
+      if (!dest) {
+        throw new Error(
+          `Requested destination_id ${destId} for ${researchId} does not exist in tourist_destinations.`
+        );
+      }
+      if (dest.district_id !== districtId) {
+        throw new Error(
+          `District mismatch for destination_id ${destId} (${dest.name}): belongs to district_id=${dest.district_id}, expected district_id=${districtId} (${districtName}).`
+        );
+      }
+      const candidates = collectExactDestinationCandidates(record);
+      if (!candidates.has(String(dest.name).trim().toLowerCase())) {
+        throw new Error(
+          `Destination ${destId} ("${dest.name}") is not in verified exact title/alias candidates for ${researchId}.`
+        );
+      }
+      return {
+        research_id: researchId,
+        heritage_title: record.title,
+        destination_id: dest.id,
+        destination_name: dest.name,
+        district_id: dest.district_id,
+        district_name: districtName,
+        already_linked: dbContext.linkedDestinationIds.has(dest.id),
+      };
+    });
+  }
+
+  const candidates = collectExactDestinationCandidates(record);
+  const districtDests = dbContext.destinationsByDistrict.get(districtId) || [];
+  const matches = [];
+  for (const dest of districtDests) {
+    if (candidates.has(String(dest.name).trim().toLowerCase())) {
+      matches.push({
+        research_id: researchId,
+        heritage_title: record.title,
+        destination_id: dest.id,
+        destination_name: dest.name,
+        district_id: dest.district_id,
+        district_name: districtName,
+        already_linked: dbContext.linkedDestinationIds.has(dest.id),
+      });
+    }
+  }
+  return matches;
+}
+
 /**
  * Run the non-destructive ingestion, extraction, validation, mapping, and preview stage.
  * Guarantees ZERO database writes.
@@ -462,6 +618,9 @@ function computePreviewHash(previewCore) {
  *   researchDir?: string,
  *   dbContext?: object | null,
  *   statusOverride?: string,
+ *   includeIds?: Set<string> | null,
+ *   excludeIds?: Set<string> | null,
+ *   explicitDestinationLinks?: Map<string, number[]> | null,
  * }} options
  */
 async function runIngestPreview({
@@ -470,6 +629,9 @@ async function runIngestPreview({
   researchDir = DEFAULT_RESEARCH_DIR,
   dbContext = null,
   statusOverride,
+  includeIds = null,
+  excludeIds = null,
+  explicitDestinationLinks = null,
 }) {
   if (!batchId || !String(batchId).trim()) {
     throw new Error('batchId is required for ingest preview.');
@@ -498,20 +660,50 @@ async function runIngestPreview({
     'utf8'
   );
 
+  // Filter records by approved scope if includeIds or excludeIds are specified
+  const scopedRecords = [];
+  const excluded = [];
+
+  for (const entry of extractedRecords) {
+    const recId = String(entry?.data?.research_id || '').trim();
+    const isExcludedByDeny = Boolean(excludeIds && excludeIds.size > 0 && excludeIds.has(recId));
+    const isExcludedByAllow = Boolean(includeIds && includeIds.size > 0 && !includeIds.has(recId));
+
+    if (isExcludedByDeny || isExcludedByAllow) {
+      excluded.push({
+        research_id: recId || 'NO_ID',
+        title: entry?.data?.title || 'UNTITLED',
+        district: entry?.data?.district || 'UNKNOWN',
+        reason: isExcludedByDeny
+          ? 'Explicitly excluded by approved batch scope filter.'
+          : 'Not included in approved batch allowlist.',
+      });
+      continue;
+    }
+
+    scopedRecords.push(entry);
+  }
+
   const priorBatchIndex = await loadPriorBatchIndex(researchDir, batchId);
-  const validation = validateRecords(extractedRecords, {
+  const validation = validateRecords(scopedRecords, {
     existingDbIndex: dbContext?.existingDbIndex || null,
     priorBatchIndex,
   });
 
   const readyToInsert = [];
   const invalid = [...validation.invalid];
+  const proposedDestinationLinks = [];
 
   for (const item of validation.valid) {
+    const recId = String(item.record.research_id || '').trim();
+    const editorialFlags = EDITORIAL_REVIEW_FLAGS[recId] || [];
+    const warnings = [...item.warnings, ...editorialFlags];
+
     const mapped = mapResearchRecordToRow(item.record, {
       dbContext,
       statusOverride,
       provenance: item.provenance,
+      editorialFlags,
     });
 
     if (mapped.mappingErrors.length > 0) {
@@ -520,29 +712,53 @@ async function runIngestPreview({
         title: item.record.title ?? null,
         provenance: item.provenance,
         errors: mapped.mappingErrors,
-        warnings: item.warnings,
+        warnings,
         raw_record: item.record,
       });
-    } else {
-      readyToInsert.push({
-        provenance: item.provenance,
-        warnings: item.warnings,
-        category_slug: mapped.categorySlug,
-        normalized_record: item.record,
-        db_row: mapped.row,
-      });
+      continue;
+    }
+
+    const links = resolveProposedDestinationLinks({
+      record: item.record,
+      districtId: mapped.row.district_id,
+      dbContext,
+      explicitDestinationLinks,
+    });
+    proposedDestinationLinks.push(...links);
+
+    readyToInsert.push({
+      provenance: item.provenance,
+      warnings,
+      category_slug: mapped.categorySlug,
+      approved_destination_ids: links.map((l) => l.destination_id),
+      normalized_record: item.record,
+      db_row: mapped.row,
+    });
+  }
+
+  // Verify every explicitly requested destination link belonged to a valid included record
+  if (explicitDestinationLinks && explicitDestinationLinks.size > 0) {
+    const includedIdsSet = new Set(readyToInsert.map((r) => r.normalized_record.research_id));
+    for (const [reqId] of explicitDestinationLinks.entries()) {
+      if (!includedIdsSet.has(reqId)) {
+        throw new Error(
+          `Explicit destination link requested for "${reqId}", which is not in ready_to_insert.`
+        );
+      }
     }
   }
 
   const accounting = {
     total_extracted: extractedRecords.length,
     valid_count: readyToInsert.length,
+    excluded_count: excluded.length,
     duplicate_count: validation.duplicates.length,
     invalid_count: invalid.length,
     manual_review_count: validation.manualReview.length,
     zero_drop_verified:
       extractedRecords.length ===
       readyToInsert.length +
+        excluded.length +
         validation.duplicates.length +
         invalid.length +
         validation.manualReview.length,
@@ -562,6 +778,8 @@ async function runIngestPreview({
     raw_parts: rawMetadata,
     accounting,
     ready_to_insert: readyToInsert,
+    proposed_destination_links: proposedDestinationLinks,
+    excluded,
     duplicates: validation.duplicates,
     manual_review: validation.manualReview,
     invalid,
@@ -587,37 +805,39 @@ async function runIngestPreview({
   };
 }
 
-async function linkMatchingDestinations(connection, record, districtId, heritageRecordId) {
-  const candidates = new Set();
-  if (typeof record.title === 'string' && record.title.trim()) {
-    candidates.add(record.title.trim().toLowerCase());
-  }
-  if (Array.isArray(record.alternative_names)) {
-    for (const alt of record.alternative_names) {
-      if (typeof alt === 'string' && alt.trim()) {
-        candidates.add(alt.trim().toLowerCase());
+async function linkApprovedDestinations(
+  connection,
+  { record, districtId, heritageRecordId, approvedDestinationIds = null }
+) {
+  let destRows = [];
+
+  if (Array.isArray(approvedDestinationIds)) {
+    if (approvedDestinationIds.length === 0) return 0;
+    const placeholders = approvedDestinationIds.map(() => '?').join(', ');
+    const [rows] = await connection.query(
+      `SELECT id, district_id, name FROM tourist_destinations WHERE id IN (${placeholders})`,
+      approvedDestinationIds
+    );
+    for (const dest of rows) {
+      if (dest.district_id !== districtId) {
+        throw new Error(
+          `District mismatch when linking destination ${dest.id} to heritage record ${heritageRecordId}`
+        );
       }
     }
+    destRows = rows;
+  } else {
+    const candidates = collectExactDestinationCandidates(record);
+    if (candidates.size === 0) return 0;
+    const [rows] = await connection.query(
+      'SELECT id, name FROM tourist_destinations WHERE district_id = ?',
+      [districtId]
+    );
+    destRows = rows.filter((d) => candidates.has(String(d.name).trim().toLowerCase()));
   }
-  if (Array.isArray(record.duplicate_search_terms) && record.duplicate_search_terms.length > 0) {
-    const primarySearchTerm = record.duplicate_search_terms[0];
-    if (typeof primarySearchTerm === 'string' && primarySearchTerm.trim()) {
-      candidates.add(primarySearchTerm.trim().toLowerCase());
-    }
-  }
-
-  if (candidates.size === 0) return 0;
-
-  const [destRows] = await connection.query(
-    'SELECT id, name FROM tourist_destinations WHERE district_id = ?',
-    [districtId]
-  );
 
   let linksInserted = 0;
   for (const dest of destRows) {
-    if (!candidates.has(String(dest.name).trim().toLowerCase())) {
-      continue;
-    }
     const [existingLink] = await connection.query(
       `SELECT id FROM destination_heritage_links
        WHERE destination_id = ? AND heritage_record_id = ?
@@ -703,10 +923,15 @@ async function importApprovedBatch(
 
   for (const item of payload.ready_to_insert || []) {
     const record = item.normalized_record;
+    const editorialFlags = Array.isArray(item.db_row?.attributes_json?.editorial_review_flags)
+      ? item.db_row.attributes_json.editorial_review_flags
+      : EDITORIAL_REVIEW_FLAGS[record.research_id] || [];
+
     const mapped = mapResearchRecordToRow(record, {
       dbContext,
       statusOverride: item.db_row?.status,
       provenance: item.provenance || null,
+      editorialFlags,
     });
     if (mapped.mappingErrors.length > 0) {
       throw new Error(
@@ -758,12 +983,14 @@ async function importApprovedBatch(
 
     let linkedCount = 0;
     if (canLinkDestinations) {
-      linkedCount = await linkMatchingDestinations(
-        connection,
+      linkedCount = await linkApprovedDestinations(connection, {
         record,
-        row.district_id,
-        recordId
-      );
+        districtId: row.district_id,
+        heritageRecordId: recordId,
+        approvedDestinationIds: Array.isArray(item.approved_destination_ids)
+          ? item.approved_destination_ids
+          : null,
+      });
       summary.destinationLinksInserted += linkedCount;
     }
 
@@ -851,6 +1078,27 @@ async function readInteractiveParts() {
   return parts;
 }
 
+function parseDestinationLinksArg(rawValue) {
+  const linkMap = new Map();
+  for (const pair of String(rawValue || '').split(',')) {
+    const trimmed = pair.trim();
+    if (!trimmed) continue;
+    const [researchId, destIdStr] = trimmed.split(':').map((s) => s.trim());
+    const destId = Number(destIdStr);
+    if (!researchId || !Number.isInteger(destId) || destId <= 0) {
+      throw new Error(
+        `Invalid --destination-links pair "${trimmed}"; expected <research_id>:<positive_integer>`
+      );
+    }
+    const existing = linkMap.get(researchId) || [];
+    if (!existing.includes(destId)) {
+      existing.push(destId);
+    }
+    linkMap.set(researchId, existing);
+  }
+  return linkMap;
+}
+
 function parseCliArgs(argv) {
   const options = {
     batchId: null,
@@ -863,6 +1111,9 @@ function parseCliArgs(argv) {
     previewHash: null,
     linkDestinations: true,
     overwriteRequested: false,
+    includeIds: null,
+    excludeIds: null,
+    explicitDestinationLinks: null,
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -892,6 +1143,25 @@ function parseCliArgs(argv) {
       i += 1;
     } else if (arg === '--no-link-destinations') {
       options.linkDestinations = false;
+    } else if (arg === '--include-ids' && argv[i + 1]) {
+      options.includeIds = new Set(
+        argv[i + 1]
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+      i += 1;
+    } else if (arg === '--exclude-ids' && argv[i + 1]) {
+      options.excludeIds = new Set(
+        argv[i + 1]
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+      i += 1;
+    } else if (arg === '--destination-links' && argv[i + 1]) {
+      options.explicitDestinationLinks = parseDestinationLinksArg(argv[i + 1]);
+      i += 1;
     } else if (arg === '--update' || arg === '--overwrite') {
       options.overwriteRequested = true;
     }
@@ -1001,6 +1271,9 @@ async function main() {
       researchDir: options.researchDir,
       dbContext,
       statusOverride: options.statusOverride,
+      includeIds: options.includeIds,
+      excludeIds: options.excludeIds,
+      explicitDestinationLinks: options.explicitDestinationLinks,
     });
 
     console.log('\nResearch heritage preview complete (ZERO database rows written).');
@@ -1009,6 +1282,8 @@ async function main() {
     console.log(`- Normalized JSON:       ${preview.paths.normalizedPath}`);
     console.log(`- Validation report:     ${preview.paths.reportMdPath}`);
     console.log(`- Ready to insert:       ${preview.ready_to_insert.length}`);
+    console.log(`- Proposed dest links:   ${preview.proposed_destination_links.length}`);
+    console.log(`- Excluded by scope:     ${preview.excluded.length}`);
     console.log(`- Duplicates skipped:    ${preview.duplicates.length}`);
     console.log(`- Manual review held:    ${preview.manual_review.length}`);
     console.log(`- Invalid records:       ${preview.invalid.length}`);
@@ -1030,6 +1305,8 @@ module.exports = {
   DEFAULT_DATASET_PATH,
   DEFAULT_RESEARCH_DIR,
   REQUIRED_HERITAGE_COLUMNS,
+  VERIFIED_DESTINATION_ALIASES,
+  EDITORIAL_REVIEW_FLAGS,
   truncateAtWordBoundary,
   resolveHeritageCategorySlug,
   buildHeritageDetails,
@@ -1042,5 +1319,6 @@ module.exports = {
   runIngestPreview,
   importApprovedBatch,
   validateResearchRecords,
+  parseDestinationLinksArg,
   parseCliArgs,
 };
