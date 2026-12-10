@@ -1,10 +1,31 @@
 .hb-home-hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--hb-bg-primary);
   padding: var(--hb-space-8) 0 var(--hb-space-10);
   border-bottom: 1px solid var(--hb-border-hairline);
 }
 
+.hb-home-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--hb-glow-gradient);
+  background-size: 180% 180%;
+  animation: hb-glow-drift 18s ease-in-out infinite alternate;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes hb-glow-drift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 60% 40%; }
+  100% { background-position: 100% 100%; }
+}
+
 .hb-home-hero__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hb-space-8);
@@ -39,6 +60,12 @@
   color: var(--hb-text-muted);
 }
 
+.hb-home-hero__scope-value {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--hb-accent-terracotta);
+}
+
 .hb-home-hero__actions {
   display: flex;
   flex-direction: column;
@@ -58,6 +85,11 @@
   overflow: hidden;
   border-radius: var(--hb-radius-sharp);
   background-color: var(--hb-bg-linen);
+  transition: box-shadow var(--hb-duration-editorial) var(--hb-ease-standard);
+}
+
+.hb-home-hero__media:hover {
+  box-shadow: var(--hb-shadow-overlay), 0 0 40px -8px var(--hb-accent-glow-emerald-soft);
 }
 
 .hb-home-hero__img {
@@ -66,6 +98,11 @@
   aspect-ratio: 4 / 3;
   max-height: 440px;
   object-fit: cover;
+  transition: transform 600ms var(--hb-ease-standard);
+}
+
+.hb-home-hero__media:hover .hb-home-hero__img {
+  transform: scale(1.04);
 }
 
 .hb-home-hero__caption {
@@ -92,13 +129,11 @@
   .hb-home-hero {
     padding: var(--hb-space-10) 0 var(--hb-space-12);
   }
-
   .hb-home-hero__actions {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
   }
-
   .hb-home-hero__actions .hb-btn {
     width: auto;
   }
@@ -108,13 +143,21 @@
   .hb-home-hero {
     padding: var(--hb-space-12) 0 var(--hb-space-14);
   }
-
   .hb-home-hero__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: var(--hb-space-12);
   }
-
   .hb-home-hero__grid--solo {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-home-hero__glow {
+    animation: none;
+  }
+  .hb-home-hero__img,
+  .hb-home-hero__media {
+    transition: none;
   }
 }
