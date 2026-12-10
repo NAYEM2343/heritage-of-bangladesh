@@ -38,7 +38,7 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
 ## 3. Recommended Accepted List (`[N]` Distinct Records)
 
 1. `BD-HER-DHA-06-001` — **[Title]** (`[District]`, `[category]`)
-2. `BD-HER-DHA-06-002` — **[Title]** (`[District]`, `[category]`)
+2. `BD-HER-DHA-06-002` — **Bhawal National Park and Sal Forest Ecosystem** (`Gazipur`, `[category]`)
 3. `BD-HER-DHA-06-003` — **[Title]** (`[District]`, `[category]`)
 4. `BD-HER-DHA-06-004` — **[Title]** (`[District]`, `[category]`)
 5. `BD-HER-DHA-06-005` — **[Title]** (`[District]`, `[category]`)
@@ -146,12 +146,112 @@ Every accepted record relies on **at least two independent non-Wikipedia sources
       "Exact founding year is not established by an in situ inscription; sources place construction broadly in the late 19th century (over 130 years old as of 2024).",
       "Current physical structural condition of individual historic wings is set to `null` pending an independent architectural conservation assessment."
     ],
-    "duplicate_search_terms": [
+      "duplicate_search_terms": [
       "Mohera Zamindar Bari",
       "Mohera Zamindar House",
       "Mahera Zamindar House",
       "মহেড়া জমিদার বাড়ি",
       "মহেরা জমিদার বাড়ি"
+    ]
+  },
+  {
+    "research_id": "BD-HER-DHA-06-002",
+    "record_type": "heritage",
+    "title": "Bhawal National Park and Sal Forest Ecosystem",
+    "local_name": "ভাওয়াল জাতীয় উদ্যান",
+    "alternative_names": [
+      "Bhawal National Park",
+      "ভাউয়াল জাতীয় উদ্যান"
+    ],
+    "slug_suggestion": "bhawal-national-park-sal-forest-ecosystem-gazipur",
+    "division": "Dhaka",
+    "district": "Gazipur",
+    "category_suggestion": "geography",
+    "historical_period": "Modern Conservation Era (developed from 1974; officially established as a National Park in 1982)",
+    "establishment_date": "1982",
+    "summary": "Bhawal National Park spans 5,022 hectares across Gazipur Sadar and Sreepur upazilas in Gazipur District, protecting remnant tropical moist deciduous Sal (Shorea robusta) forest on the southern Madhupur Tract. Officially established in 1982 under the Bangladesh Forest Department, it faces habitat degradation, encroachment, and urban waste-disposal pressures.",
+    "historical_background": "Situated in Gazipur District on the southern red-clay terrace of the Madhupur Tract (Banglapedia), Bhawal National Park was initiated through Forest Department development starting in 1974 and formally established as a National Park in 1982 (Bangladesh Forest Department; The Daily Star, 2008). According to Bangladesh Forest Department primary records, the park encompasses 5,022 hectares (5,022.2 hectares in the 2024 Forest Department SUFAL Red List summary) across Gazipur Sadar and Sreepur upazilas under the Dhaka Wildlife Management and Nature Conservation Division, and is covered under a 2015–2025 Forest Department Management Plan. Peer-reviewed ecological research by Kabir and Ahmed (2005) and forest-management research in Asian Social Science (2008) document that historical Sal-dominated woodlands in the area once supported larger wildlife populations and dense undergrowth, whereas decades of deforestation, coppice regeneration, private land enclaves inside the boundary, and adjacent development have altered forest structure. On 26 November 2025, the Bangladesh Forest Department held a Validation Workshop for its second revised Feasibility Study on Biodiversity Conservation and Ecotourism Development in Bhawal National Park, and on 5 May 2026 the High Court issued an injunction halting a Gazipur City Corporation waste disposal project after boundary wall demolition and Gazari (Sal) tree felling.",
+    "architectural_description": null,
+    "archaeological_significance": null,
+    "cultural_significance": "Bhawal National Park is a major remnant of central Bangladesh's Sal (Shorea robusta) forest ecosystem on the Madhupur Tract and a prominent public nature-recreation and conservation landscape in Gazipur District, distinct from the historic Bhawal Rajbari estate in Joydebpur and from Madhupur National Park in Tangail.",
+    "associated_people": [],
+    "associated_events": [
+      "1974 initiation of Forest Department park development",
+      "1982 official establishment of Bhawal National Park",
+      "2015–2025 Bhawal National Park Management Plan period (Bangladesh Forest Department)",
+      "26 November 2025 Bangladesh Forest Department Validation Workshop for Biodiversity Conservation and Ecotourism Development",
+      "5 May 2026 High Court injunction halting a waste disposal facility at Bhawal National Park"
+    ],
+    "current_condition": "Degraded and pressured by historical deforestation, secondary coppice composition, private land enclaves inside park boundaries, past land transfer (584 hectares noted in 2008 reporting), and an attempted April–May 2026 waste-disposal excavation that damaged boundary masonry and felled Gazari trees prior to a High Court halt.",
+    "conservation_status": "Statutory National Park established in 1982 and administered by the Bangladesh Forest Department (Dhaka Wildlife Management and Nature Conservation Division) under a 2015–2025 Management Plan.",
+    "visitor_information": "Located in Gazipur District across Gazipur Sadar and Sreepur upazilas; The Daily Star (2008) and Asian Social Science (2008) note public recreational visits, rest houses, picnic spots, and angling areas, but current official opening hours, booking rules, and entry fees are not verified in the opened sources.",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_source": null,
+    "image_references": [],
+    "sources": [
+      {
+        "title": "ভাওয়াল জাতীয় উদ্যান",
+        "organization": "Bangladesh Forest Department",
+        "url": "https://bforest.gov.bd/pages/static-pages/6922dca5933eb65569e116c0",
+        "publication_date": null,
+        "access_date": "2026-12-10",
+        "supports": "Official Bengali name 'ভাওয়াল জাতীয় উদ্যান', 1982 establishment year, Gazipur Sadar and Sreepur upazila extent in Gazipur District, 5,022-hectare area, and administration under the Dhaka Wildlife Management and Nature Conservation Division (corroborated with 5,022.2 ha / 1982 in http://sufal.bforest.gov.bd/redlist/wp-content/uploads/2024/09/Red-List-Summary-Bangla.pdf and Management Plan 2015–2025 listing at https://bforest.gov.bd/pages/static-pages/6922dcec933eb65569e12c49)."
+      },
+      {
+        "title": "Feasibility Study For Biodiversity Conservation And Ecotourism Development In Bhawal National Park (2nd Revised) — Validation Workshop",
+        "organization": "Bangladesh Forest Department",
+        "url": "https://bforest.gov.bd/pages/news/feasibility-study-for-biodiversity-conservation-and-ecotourism-development-in-bhawal-national-park-2nd-revised-%E0%A6%B6%E0%A7%80%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A6%95-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%87%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%B0-validation-workshop-ad94cc-695b989135ce18e1c05aebab",
+        "publication_date": "2025-11-26",
+        "access_date": "2026-12-10",
+        "supports": "Gazipur location, alternate Forest Department spelling 'ভাউয়াল জাতীয় উদ্যান', and the 26 November 2025 Validation Workshop for Biodiversity Conservation and Ecotourism Development in Bhawal National Park."
+      },
+      {
+        "title": "Madhupur Tract",
+        "organization": "Banglapedia (Asiatic Society of Bangladesh)",
+        "url": "https://en.banglapedia.org/index.php/Madhupur_Tract",
+        "publication_date": "2021-06-18",
+        "access_date": "2026-12-10",
+        "supports": "Southern Madhupur Tract red-clay plateau setting and identification of Bhawal National Park as one of two areas preserving remnants of the original Sal/Gazari forest."
+      },
+      {
+        "title": "Wildlife Biodiversity in Bhawal National Park: Management Techniques and Drawbacks of Wildlife Management and Nature Conservation",
+        "organization": "Our Nature (Kabir, D. S., & A. Z. Ahmed, 2005, via Nepal Journals Online)",
+        "url": "https://www.nepjol.info/index.php/ON/article/view/340/332",
+        "publication_date": null,
+        "access_date": "2026-12-10",
+        "supports": "Shorea robusta (Sal) forest composition, historical wildlife declines compared with earlier periods, and documented reptiles, amphibians, and mammals (including Bengal monitor, rock python, rhesus macaque, Irrawaddy squirrel, jackal, Bengal fox, and common mongoose)."
+      },
+      {
+        "title": "The Management of Bhawal National Park, Bangladesh by the Local Community for Resource Protection and Ecotourism",
+        "organization": "Asian Social Science (via ResearchGate)",
+        "url": "https://www.researchgate.net/publication/41846280_The_Management_of_Bhawal_National_Park_Bangladesh_by_the_Local_Community_for_Resource_Protection_and_Ecotourism",
+        "publication_date": "2008-07",
+        "access_date": "2026-12-10",
+        "supports": "Sal (Shorea robusta) forest ecology, 5,022 ha area and 1982 establishment context, private land enclaves inside park boundaries, timber cutting, grazing, and recreational facilities."
+      },
+      {
+        "title": "HC stops GCC waste project in Bhawal National Park",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/hc-stops-gcc-waste-project-bhawal-national-park-4167881",
+        "publication_date": "2026-05-05",
+        "access_date": "2026-12-10",
+        "supports": "5 May 2026 High Court injunction halting a waste disposal facility and waste dumping at Bhawal National Park after boundary wall demolition and Gazari tree felling (complemented on 1974 initiation / 1982 gazette and 584-hectare land transfer by https://www.thedailystar.net/news-detail-30786)."
+      }
+    ],
+    "confidence": "high",
+    "verification_status": "needs_review",
+    "uncertainties": [
+      "Bangladesh Forest Department static profile states 5,022 hectares and the 2024 SUFAL Red List summary states 5,022.2 hectares, while The Daily Star (2008) notes 584 hectares transferred for army use within the notified area.",
+      "Some sources note Forest Department development beginning in 1974 prior to the official 1982 National Park establishment recorded by the Forest Department.",
+      "The Forest Department portal uses 'ভাউয়াল জাতীয় উদ্যান' in navigation/workshop notices and 'ভাওয়াল জাতীয় উদ্যান' on the park profile page.",
+      "Single-point latitude, longitude, and coordinate_source are kept null because exact point coordinates for the multi-upazila park polygon were not verified from a primary coordinate source."
+    ],
+    "duplicate_search_terms": [
+      "Bhawal National Park and Sal Forest Ecosystem",
+      "Bhawal National Park",
+      "ভাওয়াল জাতীয় উদ্যান",
+      "ভাউয়াল জাতীয় উদ্যান"
     ]
   }
 ]
