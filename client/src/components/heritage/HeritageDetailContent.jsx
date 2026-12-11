@@ -1,4 +1,6 @@
 import { useId, useState } from "react";
+import ImageAttribution from "../common/ImageAttribution.jsx";
+import MediaPlaceholder from "../common/MediaPlaceholder.jsx";
 import "./HeritageDetailContent.css";
 
 // Extra single-value fields to show when present on the record.
@@ -64,17 +66,26 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
   const division = firstText(record.division_name, record.division);
   const location = [district, division].filter(Boolean).join(", ");
 
+  const primaryImageMeta =
+    Array.isArray(record.images) && record.images.length > 0
+      ? record.images[0]
+      : null;
   const imageObject =
     record.image && typeof record.image === "object" ? record.image : {};
   const imageSrc = firstText(
     record.primary_image_url,
+    primaryImageMeta?.image_url,
     typeof record.image === "string" ? record.image : "",
     imageObject.src,
     imageObject.url
   );
-  const imageCaption = toText(imageObject.caption);
-  const imageAltRaw = imageObject.alt ?? record.imageAlt;
-  const imageAlt = typeof imageAltRaw === "string" ? imageAltRaw : title;
+  const imageCaption = firstText(primaryImageMeta?.caption, imageObject.caption);
+  const imageAltRaw = firstText(
+    primaryImageMeta?.alt_text,
+    imageObject.alt,
+    record.imageAlt
+  );
+  const imageAlt = imageAltRaw || title;
   // Track the failed URL (not a boolean) so a new record's image gets a fresh try.
   const showImage = Boolean(imageSrc) && failedImageSrc !== imageSrc;
 
@@ -125,7 +136,7 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
         </header>
       )}
 
-      {showImage && (
+      {showImage ? (
         <figure className="hb-heritage-detail-content__figure">
           <img
             className="hb-heritage-detail-content__image"
@@ -134,12 +145,19 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
             decoding="async"
             onError={() => setFailedImageSrc(imageSrc)}
           />
-          {imageCaption && (
-            <figcaption className="hb-heritage-detail-content__caption">
-              {imageCaption}
-            </figcaption>
-          )}
+          <ImageAttribution
+            caption={imageCaption}
+            author={primaryImageMeta?.author}
+            licenseName={primaryImageMeta?.license_name}
+            licenseUrl={primaryImageMeta?.license_url}
+            sourceUrl={primaryImageMeta?.original_source_url}
+            sourceName={primaryImageMeta?.source_name}
+          />
         </figure>
+      ) : (
+        <div className="hb-heritage-detail-content__figure">
+          <MediaPlaceholder variant="detail" category={category} title={title} />
+        </div>
       )}
 
       {details.length > 0 && (

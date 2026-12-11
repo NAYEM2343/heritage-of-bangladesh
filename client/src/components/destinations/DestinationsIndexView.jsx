@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Search, X } from 'lucide-react';
+import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
 import './DestinationsIndexView.css';
 
 function formatPlace(districtName, divisionName) {
@@ -404,11 +405,7 @@ export default function DestinationsIndexView({
 
               return (
                 <li key={dest.id} className="dest-index__row">
-                  <div
-                    className={`dest-index__entry${
-                      hasImage ? ' dest-index__entry--with-media' : ''
-                    }`}
-                  >
+                  <div className="dest-index__entry dest-index__entry--with-media">
                     <span className="hb-mono dest-index__num" aria-hidden="true">
                       {String(idx + 1).padStart(3, '0')}
                     </span>
@@ -458,12 +455,12 @@ export default function DestinationsIndexView({
                       </div>
                     </div>
 
-                    {hasImage ? (
-                      <Link
-                        to={targetUrl}
-                        className="dest-index__thumb-link"
-                        aria-label={`View ${dest.name}`}
-                      >
+                    <Link
+                      to={targetUrl}
+                      className="dest-index__thumb-link"
+                      aria-label={`View ${dest.name}`}
+                    >
+                      {hasImage ? (
                         <img
                           src={dest.primaryImageUrl}
                           alt={place ? `${dest.name}, ${place}` : dest.name}
@@ -477,8 +474,14 @@ export default function DestinationsIndexView({
                           }}
                           onError={() => markImageFailed(dest.primaryImageUrl)}
                         />
-                      </Link>
-                    ) : null}
+                      ) : (
+                        <MediaPlaceholder
+                          variant="thumb"
+                          category={dest.categoryName}
+                          title={dest.name}
+                        />
+                      )}
+                    </Link>
                   </div>
                 </li>
               );

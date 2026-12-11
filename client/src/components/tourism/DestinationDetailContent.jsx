@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin } from 'lucide-react';
+import ImageAttribution from '../common/ImageAttribution.jsx';
+import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
 import './DestinationDetailContent.css';
 
 function formatPlace(districtName, divisionName) {
@@ -165,13 +167,24 @@ export default function DestinationDetailContent({ destination }) {
             }}
             onError={() => markFailed(leadImage.imageUrl)}
           />
-          {leadImage.caption ? (
-            <figcaption className="hb-dest-detail-content__caption">
-              {leadImage.caption}
-            </figcaption>
-          ) : null}
+          <ImageAttribution
+            caption={leadImage.caption}
+            author={leadImage.author}
+            licenseName={leadImage.licenseName}
+            licenseUrl={leadImage.licenseUrl}
+            sourceUrl={leadImage.originalSourceUrl}
+            sourceName={leadImage.originalSourceUrl ? 'Wikimedia Commons' : null}
+          />
         </figure>
-      ) : null}
+      ) : (
+        <div className="hb-dest-detail-content__figure">
+          <MediaPlaceholder
+            variant="detail"
+            category={destination.categoryName}
+            title={destination.name}
+          />
+        </div>
+      )}
 
       {galleryImages.length > 0 ? (
         <div

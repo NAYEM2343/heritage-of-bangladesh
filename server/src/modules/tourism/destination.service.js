@@ -177,10 +177,13 @@ async function getPublishedDestination(lookupField, value) {
 
   const destination = rows[0];
   const [images] = await pool.query(
-    `SELECT id, image_url, caption, is_primary
-     FROM destination_images
-     WHERE destination_id = ?
-     ORDER BY is_primary DESC, id ASC`,
+    `SELECT di.id, di.image_url, di.caption, di.is_primary,
+            dia.original_source_url, dia.author, dia.license_name,
+            dia.license_url, dia.attribution_text
+     FROM destination_images di
+     LEFT JOIN destination_image_attributions dia ON dia.destination_image_id = di.id
+     WHERE di.destination_id = ?
+     ORDER BY di.is_primary DESC, di.id ASC`,
     [destination.id]
   );
   destination.primary_image_url = images.length ? images[0].image_url : null;

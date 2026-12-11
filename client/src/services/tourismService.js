@@ -98,6 +98,11 @@ function normalizeImage(raw) {
     imageUrl: url,
     caption: toTextOrNull(raw.caption),
     isPrimary: Boolean(raw.is_primary),
+    originalSourceUrl: toTextOrNull(raw.original_source_url),
+    author: toTextOrNull(raw.author),
+    licenseName: toTextOrNull(raw.license_name),
+    licenseUrl: toTextOrNull(raw.license_url),
+    attributionText: toTextOrNull(raw.attribution_text),
   };
 }
 

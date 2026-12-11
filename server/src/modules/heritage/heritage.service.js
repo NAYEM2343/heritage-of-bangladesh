@@ -207,7 +207,13 @@ function buildListFilters({ district_id, category_id, division_id, q, status }, 
 
 async function attachHeritageImages(record, id) {
   const [imgRows] = await pool.query(
-    'SELECT id, image_url, caption, is_primary, uploaded_at FROM heritage_images WHERE heritage_record_id = ? ORDER BY is_primary DESC, id ASC',
+    `SELECT hi.id, hi.image_url, hi.caption, hi.is_primary, hi.uploaded_at,
+            hia.original_source_url, hia.source_name, hia.author,
+            hia.license_name, hia.license_url, hia.attribution_text, hia.alt_text
+     FROM heritage_images hi
+     LEFT JOIN heritage_image_attributions hia ON hia.heritage_image_id = hi.id
+     WHERE hi.heritage_record_id = ?
+     ORDER BY hi.is_primary DESC, hi.id ASC`,
     [id]
   );
   record.primary_image_url = imgRows.length ? imgRows[0].image_url : null;

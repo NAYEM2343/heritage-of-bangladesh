@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import MediaPlaceholder from "../common/MediaPlaceholder.jsx";
 import "./ExploreHeritageCard.css";
 
 /**
@@ -42,8 +43,8 @@ export default function ExploreHeritageCard({
 
   return (
     <article className={classes}>
-      {showImage && (
-        <div className="hb-explore-heritage-card__media">
+      <div className="hb-explore-heritage-card__media">
+        {showImage ? (
           <img
             className="hb-explore-heritage-card__image"
             src={image}
@@ -52,8 +53,10 @@ export default function ExploreHeritageCard({
             decoding="async"
             onError={() => setImageFailed(true)}
           />
-        </div>
-      )}
+        ) : (
+          <MediaPlaceholder variant="card" category={category} title={title} />
+        )}
+      </div>
 
       <div className="hb-explore-heritage-card__body">
         {category && (
