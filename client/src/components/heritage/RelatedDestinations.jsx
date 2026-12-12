@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './RelatedDestinations.css';
 
 /**
@@ -68,6 +69,10 @@ export default function RelatedDestinations({ destinations }) {
                   >
                     <img
                       src={dest.primary_image_url}
+                      {...getResponsiveImageProps(
+                        dest.primary_image_url,
+                        '(max-width: 640px) 100vw, 480px'
+                      )}
                       alt={
                         dest.district_name
                           ? `${dest.name}, ${dest.district_name}`

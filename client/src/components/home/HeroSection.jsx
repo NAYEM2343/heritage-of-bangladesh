@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, animate } from 'motion/react';
 import Button from '../ui/Button.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './HeroSection.css';
 
@@ -153,6 +154,10 @@ export default function HeroSection({
             <div className="hb-home-hero__media">
               <img
                 src={heroDestination.primaryImageUrl}
+                {...getResponsiveImageProps(
+                  heroDestination.primaryImageUrl,
+                  '(max-width: 768px) 100vw, 560px'
+                )}
                 alt={
                   placeLabel
                     ? `${heroDestination.name} in ${placeLabel}`

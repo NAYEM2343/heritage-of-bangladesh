@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import DivisionSectionState from './DivisionSectionState.jsx';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DivisionShared.css';
 import './DivisionDestinationsSection.css';
 
@@ -103,6 +104,10 @@ export default function DivisionDestinationsSection({
                       >
                         <img
                           src={dest.primaryImageUrl}
+                          {...getResponsiveImageProps(
+                            dest.primaryImageUrl,
+                            '(max-width: 640px) 100vw, 480px'
+                          )}
                           alt={
                             dest.districtName
                               ? `${dest.name}, ${dest.districtName}`

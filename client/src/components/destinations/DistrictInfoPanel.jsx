@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, X } from 'lucide-react';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DistrictInfoPanel.css';
 
 function formatCoordinate(lat, lon) {
@@ -336,9 +337,11 @@ export default function DistrictInfoPanel({
                     {thumbUrl ? (
                       <img
                         src={thumbUrl}
+                        {...getResponsiveImageProps(thumbUrl, '160px')}
                         alt={dest.name}
                         className="dest-panel__dest-thumb"
                         loading="lazy"
+                        decoding="async"
                         onError={() => markImageFailed(thumbUrl)}
                       />
                     ) : null}

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight, MapPin } from 'lucide-react';
 import ImageAttribution from '../common/ImageAttribution.jsx';
 import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DestinationDetailContent.css';
 
 function formatPlace(districtName, divisionName) {
@@ -157,6 +158,10 @@ export default function DestinationDetailContent({ destination }) {
         <figure className="hb-dest-detail-content__figure">
           <img
             src={leadImage.imageUrl}
+            {...getResponsiveImageProps(
+              leadImage.imageUrl,
+              '(max-width: 768px) 100vw, 1200px'
+            )}
             alt={leadImage.caption || destination.name}
             className="hb-dest-detail-content__image"
             decoding="async"
@@ -198,6 +203,10 @@ export default function DestinationDetailContent({ destination }) {
             >
               <img
                 src={img.imageUrl}
+                {...getResponsiveImageProps(
+                  img.imageUrl,
+                  '(max-width: 640px) 100vw, 480px'
+                )}
                 alt={img.caption || `${destination.name} photograph`}
                 className="hb-dest-detail-content__gallery-img"
                 loading="lazy"

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Search, X } from 'lucide-react';
 import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DestinationsIndexView.css';
 
 function formatPlace(districtName, divisionName) {
@@ -463,6 +464,7 @@ export default function DestinationsIndexView({
                       {hasImage ? (
                         <img
                           src={dest.primaryImageUrl}
+                          {...getResponsiveImageProps(dest.primaryImageUrl, '160px')}
                           alt={place ? `${dest.name}, ${place}` : dest.name}
                           className="dest-index__thumb"
                           loading="lazy"

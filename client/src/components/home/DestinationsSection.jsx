@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './DestinationsSection.css';
 
@@ -65,6 +66,10 @@ export default function DestinationsSection({
                 >
                   <img
                     src={dest.primaryImageUrl}
+                    {...getResponsiveImageProps(
+                      dest.primaryImageUrl,
+                      '(max-width: 640px) 100vw, 480px'
+                    )}
                     alt={place ? `${dest.name}, ${place}` : dest.name}
                     className="hb-dest-sec__img"
                     loading="lazy"
