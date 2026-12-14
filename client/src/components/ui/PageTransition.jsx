@@ -16,14 +16,14 @@ export default function PageTransition({ children, className = '' }) {
         exit: { opacity: 1, y: 0 },
       }
     : {
-        initial: { opacity: 0, y: 10 },
+        initial: { opacity: 0, y: 8 },
         animate: { opacity: 1, y: 0 },
         exit: { opacity: 0, y: -6 },
       };
 
   const transition = shouldReduceMotion
     ? { duration: 0.01 }
-    : { duration: 0.28, ease: EDITORIAL_EASE };
+    : { duration: 0.22, ease: EDITORIAL_EASE };
 
   return (
     <motion.div

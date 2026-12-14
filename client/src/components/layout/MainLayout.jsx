@@ -1,5 +1,4 @@
 import { useLocation, useOutlet } from 'react-router';
-import { AnimatePresence } from 'motion/react';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import PageTransition from '../ui/PageTransition.jsx';
@@ -21,9 +20,7 @@ export default function MainLayout() {
       <SiteHeader />
 
       <main id="main-content" className="hb-main-layout__main" tabIndex={-1}>
-        <AnimatePresence mode="wait" initial={false}>
-          <PageTransition key={location.pathname}>{outlet}</PageTransition>
-        </AnimatePresence>
+        <PageTransition key={location.pathname}>{outlet}</PageTransition>
       </main>
 
       <SiteFooter />
