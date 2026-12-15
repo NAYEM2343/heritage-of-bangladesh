@@ -1,3 +1,4 @@
+import { SkeletonCardGrid } from "../ui/Skeleton.jsx";
 import "./ExploreResultsState.css";
 
 const STATES = {
@@ -62,6 +63,10 @@ function Icon({ status }) {
 export default function ExploreResultsState({ status, message, onRetry }) {
   const state = STATES[status];
   if (!state) return null;
+
+  if (status === "loading") {
+    return <SkeletonCardGrid count={6} label={message || state.message} />;
+  }
 
   const showRetry = status === "error" && typeof onRetry === "function";
 

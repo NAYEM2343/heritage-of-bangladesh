@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, animate } from 'motion/react';
+import { motion, useInView, animate, useReducedMotion } from 'motion/react';
 import Button from '../ui/Button.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
@@ -36,23 +36,24 @@ function buildScopeItems({
   return items;
 }
 
-/** Counts up from 0 to `value` once it scrolls into view. */
+/** Counts up from 0 to `value` once it scrolls into view, or shows `value` immediately under reduced motion. */
 function AnimatedNumber({ value }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
-  const [display, setDisplay] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(() => (shouldReduceMotion ? value : 0));
 
   useEffect(() => {
-    if (!isInView) return undefined;
+    if (shouldReduceMotion || !isInView) return undefined;
     const controls = animate(0, value, {
       duration: 1.1,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });
     return () => controls.stop();
-  }, [isInView, value]);
+  }, [isInView, shouldReduceMotion, value]);
 
-  return <span ref={ref}>{display}</span>;
+  return <span ref={ref}>{shouldReduceMotion ? value : display}</span>;
 }
 
 const copyVariants = {

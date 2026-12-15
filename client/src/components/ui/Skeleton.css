@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Skeleton — Editorial loading placeholders matching --hb-* design tokens
+   ========================================================================== */
+
+.hb-skeleton {
+  display: block;
+  background-color: var(--hb-bg-linen);
+  border-radius: var(--hb-radius-sharp);
+  animation: hb-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.hb-skeleton--text {
+  height: 0.875rem;
+  width: 100%;
+}
+
+.hb-skeleton--heading {
+  height: 1.75rem;
+  width: 65%;
+}
+
+.hb-skeleton--eyebrow {
+  height: 0.6875rem;
+  width: 7.5rem;
+}
+
+.hb-skeleton--media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.hb-skeleton--rect {
+  width: 100%;
+  height: 6rem;
+}
+
+@keyframes hb-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* --- Section Preset (reserves editorial header + body space) --- */
+.hb-skeleton-section {
+  box-sizing: border-box;
+  background-color: var(--hb-bg-primary);
+  padding: var(--hb-space-12) 0 var(--hb-space-16);
+}
+
+.hb-skeleton-section__container {
+  box-sizing: border-box;
+  max-width: var(--hb-container-max);
+  margin: 0 auto;
+  padding: 0 var(--hb-margin-x);
+}
+
+.hb-skeleton-section__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-4);
+  max-width: 52rem;
+  padding: var(--hb-space-6);
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-skeleton-section__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-2);
+  margin-top: var(--hb-space-2);
+}
+
+/* --- Card Grid Preset (reserves card grid space without layout shift) --- */
+.hb-skeleton-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hb-gutter);
+}
+
+@media (min-width: 640px) {
+  .hb-skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-skeleton-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hb-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+  overflow: hidden;
+}
+
+.hb-skeleton-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+  padding: var(--hb-space-5);
+}
+
+.hb-skeleton-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-skeleton {
+    animation: none;
+    opacity: 0.6;
+  }
+}

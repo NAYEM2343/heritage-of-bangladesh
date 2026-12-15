@@ -1,8 +1,21 @@
-.hb-mobile-drawer {
-  box-sizing: border-box;
+.hb-mobile-drawer-overlay {
   position: fixed;
   inset: 0;
   z-index: 200;
+  overflow: hidden;
+}
+
+.hb-mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 31, 25, 0.55);
+}
+
+.hb-mobile-drawer {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -10,6 +23,7 @@
   background-color: var(--hb-bg-brand);
   color: var(--hb-text-inverse);
   overflow-y: auto;
+  will-change: transform;
 }
 
 .hb-mobile-drawer__top {
@@ -154,6 +168,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hb-mobile-drawer {
+    will-change: auto;
+  }
   .hb-mobile-drawer__link {
     transition: none;
   }

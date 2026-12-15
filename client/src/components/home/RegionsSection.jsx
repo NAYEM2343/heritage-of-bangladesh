@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import './HomeShared.css';
 import './RegionsSection.css';
 
@@ -95,30 +96,32 @@ export default function RegionsSection({ divisionsState, heritage, onRetry }) {
       aria-labelledby="regions-section-heading"
     >
       <div className="hb-home-container">
-        <header className="hb-home-section-head">
-          <div className="hb-home-section-head__copy">
-            <p className="hb-eyebrow hb-home-section-head__eyebrow">
-              Regional Geography
-            </p>
-            <h2
-              id="regions-section-heading"
-              className="hb-h1 hb-home-section-head__title"
-            >
-              Discover the Regions
-            </h2>
-            <p className="hb-home-section-head__lead">
-              Browse Bangladesh across its eight administrative divisions and
-              their constituent districts.
-            </p>
-          </div>
+        <Reveal>
+          <header className="hb-home-section-head">
+            <div className="hb-home-section-head__copy">
+              <p className="hb-eyebrow hb-home-section-head__eyebrow">
+                Regional Geography
+              </p>
+              <h2
+                id="regions-section-heading"
+                className="hb-h1 hb-home-section-head__title"
+              >
+                Discover the Regions
+              </h2>
+              <p className="hb-home-section-head__lead">
+                Browse Bangladesh across its eight administrative divisions and
+                their constituent districts.
+              </p>
+            </div>
 
-          <Link to="/discover" className="hb-home-link">
-            <span>Discover all regions</span>
-            <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
-          </Link>
-        </header>
+            <Link to="/discover" className="hb-home-link">
+              <span>Discover all regions</span>
+              <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+          </header>
+        </Reveal>
 
-        {body}
+        <Reveal delay={0.08}>{body}</Reveal>
       </div>
     </section>
   );

@@ -1,11 +1,14 @@
 import { Suspense, lazy } from 'react';
 import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router';
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
+
+const loadMotionFeatures = () =>
+  import('motion/react').then((mod) => mod.domAnimation);
 import MainLayout from '../components/layout/MainLayout.jsx';
 import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import HomePage from '../pages/HomePage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
-import '../components/ui/RoutePlaceholder.css';
+import { SkeletonSection } from '../components/ui/Skeleton.jsx';
 
 const AdminLayout = lazy(() => import('../components/layout/AdminLayout.jsx'));
 const ExplorePage = lazy(() => import('../pages/ExplorePage.jsx'));
@@ -43,18 +46,7 @@ const AdminGuidesPage = lazy(() => import('../pages/AdminGuidesPage.jsx'));
 const AdminCommunityPage = lazy(() => import('../pages/AdminCommunityPage.jsx'));
 
 function RouteLoadingFallback() {
-  return (
-    <section className="hb-route-shell" aria-busy="true" aria-live="polite">
-      <div className="hb-route-shell__container">
-        <div className="hb-route-shell__card">
-          <p className="hb-eyebrow hb-route-shell__eyebrow">Loading Section</p>
-          <p className="hb-prose hb-route-shell__description">
-            Preparing page view…
-          </p>
-        </div>
-      </div>
-    </section>
-  );
+  return <SkeletonSection label="Preparing page view…" />;
 }
 
 function withLazy(Component) {
@@ -67,10 +59,12 @@ function withLazy(Component) {
 
 function RootShell() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Outlet />
-      <ScrollRestoration />
-    </MotionConfig>
+    <LazyMotion features={loadMotionFeatures}>
+      <MotionConfig reducedMotion="user">
+        <Outlet />
+        <ScrollRestoration />
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

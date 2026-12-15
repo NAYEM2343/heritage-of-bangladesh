@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
@@ -26,7 +26,7 @@ export default function PageTransition({ children, className = '' }) {
     : { duration: 0.22, ease: EDITORIAL_EASE };
 
   return (
-    <motion.div
+    <m.div
       className={className || undefined}
       variants={variants}
       initial="initial"
@@ -35,6 +35,6 @@ export default function PageTransition({ children, className = '' }) {
       transition={transition}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

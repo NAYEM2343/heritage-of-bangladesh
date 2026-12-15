@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../../hooks/useAuth.js';
 import './MobileNavDrawer.css';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const DRAWER_EASE = [0.22, 1, 0.36, 1];
 
 /**
  * Full-screen Sundarbans Deep (#14332A) navigation drawer for viewports < 1024px.
@@ -19,6 +21,7 @@ export default function MobileNavDrawer({
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
   const wasOpenRef = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const { isLoading, isAuthenticated, hasRole, logout } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -88,19 +91,39 @@ export default function MobileNavDrawer({
     return undefined;
   }, [isOpen, onClose, returnFocusRef]);
 
-  if (!isOpen) {
-    return null;
-  }
+  const backdropTransition = shouldReduceMotion
+    ? { duration: 0.01 }
+    : { duration: 0.22, ease: DRAWER_EASE };
+
+  const drawerTransition = shouldReduceMotion
+    ? { duration: 0.01 }
+    : { duration: 0.28, ease: DRAWER_EASE };
 
   return (
-    <div
-      id="mobile-nav-drawer"
-      ref={drawerRef}
-      className="hb-mobile-drawer hb-surface-dark"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Primary site navigation"
-    >
+    <AnimatePresence>
+      {isOpen ? (
+        <div className="hb-mobile-drawer-overlay">
+          <motion.div
+            className="hb-mobile-drawer__backdrop"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={backdropTransition}
+            onClick={onClose}
+          />
+          <motion.div
+            id="mobile-nav-drawer"
+            ref={drawerRef}
+            className="hb-mobile-drawer hb-surface-dark"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Primary site navigation"
+            initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
+            transition={drawerTransition}
+          >
       <div className="hb-mobile-drawer__top">
         <Link to="/" className="hb-mobile-drawer__brand" onClick={onClose}>
           <span className="hb-mobile-drawer__title">HERITAGE OF BANGLADESH</span>
@@ -198,6 +221,9 @@ export default function MobileNavDrawer({
           8 DIVISIONS · 64 DISTRICTS · HERITAGE ARCHIVE
         </span>
       </div>
-    </div>
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
   );
 }
