@@ -2,7 +2,6 @@ import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin } from 'lucide-react';
 import ImageAttribution from '../common/ImageAttribution.jsx';
-import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DestinationDetailContent.css';
 
@@ -181,15 +180,7 @@ export default function DestinationDetailContent({ destination }) {
             sourceName={leadImage.originalSourceUrl ? 'Wikimedia Commons' : null}
           />
         </figure>
-      ) : (
-        <div className="hb-dest-detail-content__figure">
-          <MediaPlaceholder
-            variant="detail"
-            category={destination.categoryName}
-            title={destination.name}
-          />
-        </div>
-      )}
+      ) : null}
 
       {galleryImages.length > 0 ? (
         <div

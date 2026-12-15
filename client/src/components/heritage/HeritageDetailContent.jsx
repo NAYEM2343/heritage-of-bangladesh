@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import ImageAttribution from "../common/ImageAttribution.jsx";
-import MediaPlaceholder from "../common/MediaPlaceholder.jsx";
 import { getResponsiveImageProps } from "../../utils/responsiveImage.js";
 import "./HeritageDetailContent.css";
 
@@ -192,11 +191,7 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
             sourceName={primaryImageMeta?.source_name}
           />
         </figure>
-      ) : (
-        <div className="hb-heritage-detail-content__figure">
-          <MediaPlaceholder variant="detail" category={category} title={title} />
-        </div>
-      )}
+      ) : null}
 
       {details.length > 0 && (
         <div className="hb-heritage-detail-content__body">

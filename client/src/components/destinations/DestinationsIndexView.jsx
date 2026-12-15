@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Search, X } from 'lucide-react';
-import MediaPlaceholder from '../common/MediaPlaceholder.jsx';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DestinationsIndexView.css';
 
@@ -456,12 +455,12 @@ export default function DestinationsIndexView({
                       </div>
                     </div>
 
-                    <Link
-                      to={targetUrl}
-                      className="dest-index__thumb-link"
-                      aria-label={`View ${dest.name}`}
-                    >
-                      {hasImage ? (
+                    {hasImage ? (
+                      <Link
+                        to={targetUrl}
+                        className="dest-index__thumb-link"
+                        aria-label={`View ${dest.name}`}
+                      >
                         <img
                           src={dest.primaryImageUrl}
                           {...getResponsiveImageProps(dest.primaryImageUrl, '160px')}
@@ -476,14 +475,8 @@ export default function DestinationsIndexView({
                           }}
                           onError={() => markImageFailed(dest.primaryImageUrl)}
                         />
-                      ) : (
-                        <MediaPlaceholder
-                          variant="thumb"
-                          category={dest.categoryName}
-                          title={dest.name}
-                        />
-                      )}
-                    </Link>
+                      </Link>
+                    ) : null}
                   </div>
                 </li>
               );
