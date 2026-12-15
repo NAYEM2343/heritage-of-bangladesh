@@ -128,7 +128,7 @@
 .hb-seller-apply__select:focus,
 .hb-seller-apply__textarea:focus {
   outline: none;
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-seller-apply__input[aria-invalid='true'],

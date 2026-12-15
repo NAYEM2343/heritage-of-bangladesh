@@ -1,6 +1,8 @@
 import { useLocation, useOutlet } from 'react-router';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
+import SpotlightEffect from '../ui/SpotlightEffect.jsx';
+import ScrollProgress from '../ui/ScrollProgress.jsx';
 import PageTransition from '../ui/PageTransition.jsx';
 import PageMeta from '../common/PageMeta.jsx';
 import { resolveRouteMeta } from '../../utils/routeMeta.js';
@@ -16,6 +18,8 @@ export default function MainLayout() {
 
   return (
     <div className="hb-main-layout">
+      <ScrollProgress />
+      <SpotlightEffect />
       <PageMeta {...routeMeta} isFallback />
       <SiteHeader />
 

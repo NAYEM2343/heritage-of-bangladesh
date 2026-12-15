@@ -77,7 +77,7 @@
 
 .hb-admin-orders__tab--active {
   background-color: var(--hb-bg-brand);
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   color: var(--hb-text-inverse);
 }
 

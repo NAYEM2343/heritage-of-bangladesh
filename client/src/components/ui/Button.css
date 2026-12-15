@@ -26,7 +26,7 @@
 .hb-btn--primary {
   background-color: var(--hb-accent-terracotta);
   border-color: var(--hb-accent-terracotta);
-  color: var(--hb-text-inverse);
+  color: #1c120d;
 }
 
 .hb-btn--primary:hover {
@@ -36,24 +36,24 @@
 
 .hb-btn--secondary {
   background-color: transparent;
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-border-strong);
   color: var(--hb-text-primary);
 }
 
 .hb-btn--secondary:hover {
-  background-color: var(--hb-bg-secondary);
-  border-color: var(--hb-bg-brand);
+  background-color: var(--hb-bg-linen);
+  border-color: var(--hb-accent-gold);
 }
 
 .hb-btn--brand {
   background-color: var(--hb-bg-brand);
-  border-color: var(--hb-bg-brand);
+  border-color: #2f7a5f;
   color: var(--hb-text-inverse);
 }
 
 .hb-btn--brand:hover {
   background-color: var(--hb-bg-brand-hover);
-  border-color: var(--hb-bg-brand-hover);
+  border-color: var(--hb-accent-emerald);
 }
 
 .hb-btn--inverse {

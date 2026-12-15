@@ -9,6 +9,7 @@ import HomeFeaturedSection, {
 import HomeRecentlyAddedSection from '../components/home/HomeRecentlyAddedSection.jsx';
 import HomeSearchSection from '../components/home/HomeSearchSection.jsx';
 import HomeStatsSection from '../components/home/HomeStatsSection.jsx';
+import HomeStorySection from '../components/home/HomeStorySection.jsx';
 import HomeEditorialSection from '../components/home/HomeEditorialSection.jsx';
 
 /**
@@ -96,6 +97,8 @@ export default function HomePage() {
         categoriesState={categoriesState}
         onRetry={reloadCategories}
       />
+
+      <HomeStorySection />
 
       <HomeFeaturedSection
         heritageStatus={heritage.status}

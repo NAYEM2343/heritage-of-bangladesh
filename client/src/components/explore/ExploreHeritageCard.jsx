@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import useSpotlight from "../../hooks/useSpotlight.js";
 import { getResponsiveImageProps } from "../../utils/responsiveImage.js";
 import "./ExploreHeritageCard.css";
 
@@ -27,6 +28,7 @@ export default function ExploreHeritageCard({
   headingLevel = 3,
 }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const onSpotlight = useSpotlight();
 
   if (!title) return null;
 
@@ -42,7 +44,7 @@ export default function ExploreHeritageCard({
     .join(" ");
 
   return (
-    <article className={classes}>
+    <article className={classes} onPointerMove={onSpotlight}>
       {showImage ? (
         <div className="hb-explore-heritage-card__media">
           <img

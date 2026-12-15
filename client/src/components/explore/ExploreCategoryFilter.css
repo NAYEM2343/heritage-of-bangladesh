@@ -17,7 +17,7 @@
   font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-category-filter {
     --hb-chip-bg: #12302a;
     --hb-chip-text: #e8efe6;

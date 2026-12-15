@@ -14,7 +14,7 @@
   background-size: 100% 100%;
   will-change: transform;
   animation: hb-glow-drift 18s ease-in-out infinite alternate;
-  opacity: 0.6;
+  opacity: 0.85;
   pointer-events: none;
 }
 
@@ -88,7 +88,7 @@
 }
 
 .hb-home-hero__search-input:focus {
-  outline: 2px solid var(--hb-bg-brand);
+  outline: 2px solid var(--hb-accent-brand);
   outline-offset: 2px;
 }
 
@@ -218,5 +218,63 @@
   .hb-home-hero__img,
   .hb-home-hero__media {
     transition: none;
+  }
+}
+/* ---- Cinematic dark atmosphere: drifting aurora orbs + fine grid ---- */
+.hb-home-hero__orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hb-home-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  will-change: transform;
+}
+.hb-home-hero__orb--a {
+  width: 38vw; height: 38vw; max-width: 520px; max-height: 520px;
+  left: -8%; top: 4%;
+  background: radial-gradient(circle, #2ee6a8 0%, transparent 68%);
+  animation: hb-orb-a 22s ease-in-out infinite alternate;
+}
+.hb-home-hero__orb--b {
+  width: 30vw; height: 30vw; max-width: 420px; max-height: 420px;
+  right: -4%; top: 12%;
+  background: radial-gradient(circle, #d9b46a 0%, transparent 68%);
+  opacity: 0.3;
+  animation: hb-orb-b 26s ease-in-out infinite alternate;
+}
+.hb-home-hero__orb--c {
+  width: 34vw; height: 34vw; max-width: 480px; max-height: 480px;
+  left: 38%; bottom: -18%;
+  background: radial-gradient(circle, #e8855f 0%, transparent 68%);
+  opacity: 0.22;
+  animation: hb-orb-c 30s ease-in-out infinite alternate;
+}
+@keyframes hb-orb-a { to { transform: translate3d(14vw, 10vh, 0) scale(1.15); } }
+@keyframes hb-orb-b { to { transform: translate3d(-12vw, 14vh, 0) scale(0.9); } }
+@keyframes hb-orb-c { to { transform: translate3d(-10vw, -12vh, 0) scale(1.2); } }
+
+.hb-home-hero__grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(239, 233, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 233, 220, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-home-hero__glow,
+  .hb-home-hero__orb {
+    animation: none;
   }
 }

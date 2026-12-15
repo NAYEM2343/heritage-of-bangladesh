@@ -15,7 +15,7 @@
   font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-explore-intro {
     --hb-bg: #0c1f1b;
     --hb-text: #e8efe6;

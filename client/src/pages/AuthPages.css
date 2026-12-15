@@ -97,7 +97,7 @@
 
 .hb-auth-field__input:focus {
   outline: none;
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-auth-field__input[aria-invalid='true'] {

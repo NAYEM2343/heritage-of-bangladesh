@@ -35,7 +35,7 @@
 }
 
 .hb-home-cards__card:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   transform: translateY(-2px);
 }
 
@@ -85,7 +85,7 @@
 }
 
 .hb-home-cards__link:hover {
-  color: var(--hb-bg-brand);
+  color: var(--hb-accent-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

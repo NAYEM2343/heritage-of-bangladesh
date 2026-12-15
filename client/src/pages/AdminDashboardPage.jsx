@@ -1,3 +1,4 @@
+import CountUp from '../components/ui/CountUp.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../hooks/useAuth.js';
 import { fetchAdminOverview } from '../services/adminService.js';
@@ -74,14 +75,14 @@ export default function AdminDashboardPage() {
             <div className="hb-admin-stats">
               <div className="hb-admin-stat">
                 <span className="hb-mono hb-admin-stat__label">Users</span>
-                <p className="hb-admin-stat__value">{overview.users_count}</p>
+                <p className="hb-admin-stat__value"><CountUp value={overview.users_count} /></p>
                 <p className="hb-admin-stat__detail">Registered accounts</p>
               </div>
 
               <div className="hb-admin-stat">
                 <span className="hb-mono hb-admin-stat__label">Districts</span>
                 <p className="hb-admin-stat__value">
-                  {overview.districts_count}
+                  <CountUp value={overview.districts_count} />
                 </p>
                 <p className="hb-admin-stat__detail">Indexed in archive</p>
               </div>
@@ -91,7 +92,7 @@ export default function AdminDashboardPage() {
                   Heritage Records
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.heritage_records_count}
+                  <CountUp value={overview.heritage_records_count} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.published_heritage_count} published ·{' '}
@@ -105,7 +106,7 @@ export default function AdminDashboardPage() {
                   Community Posts
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.community_posts_count}
+                  <CountUp value={overview.community_posts_count} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.approved_community_posts_count} approved ·{' '}
@@ -118,7 +119,7 @@ export default function AdminDashboardPage() {
                   Seller Applications
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.pending_seller_applications_count ?? 0}
+                  <CountUp value={overview.pending_seller_applications_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   pending review · {overview.approved_sellers_count ?? 0} approved
@@ -130,7 +131,7 @@ export default function AdminDashboardPage() {
                   Marketplace Orders
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.orders_count ?? 0}
+                  <CountUp value={overview.orders_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.pending_orders_count ?? 0} pending orders
@@ -142,7 +143,7 @@ export default function AdminDashboardPage() {
                   Guide Applications
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.pending_guide_applications_count ?? 0}
+                  <CountUp value={overview.pending_guide_applications_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   pending review · {overview.approved_guides_count ?? 0} verified
@@ -154,7 +155,7 @@ export default function AdminDashboardPage() {
                   Community Moderation
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.open_reports_count ?? 0}
+                  <CountUp value={overview.open_reports_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   open content reports · {overview.community_posts_count ?? 0} posts

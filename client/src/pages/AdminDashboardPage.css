@@ -102,3 +102,28 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Staggered entrance + hover lift for stat cards (disabled for reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .hb-admin-stat {
+    animation: hb-admin-rise 520ms var(--hb-ease-standard) both;
+    transition: transform var(--hb-duration-fast) var(--hb-ease-standard),
+      border-color var(--hb-duration-fast) var(--hb-ease-standard);
+  }
+  .hb-admin-stat:nth-child(1) { animation-delay: 40ms; }
+  .hb-admin-stat:nth-child(2) { animation-delay: 100ms; }
+  .hb-admin-stat:nth-child(3) { animation-delay: 160ms; }
+  .hb-admin-stat:nth-child(4) { animation-delay: 220ms; }
+  .hb-admin-stat:nth-child(5) { animation-delay: 280ms; }
+  .hb-admin-stat:nth-child(6) { animation-delay: 340ms; }
+  .hb-admin-stat:nth-child(7) { animation-delay: 400ms; }
+  .hb-admin-stat:nth-child(8) { animation-delay: 460ms; }
+  .hb-admin-stat:hover {
+    transform: translateY(-2px);
+    border-color: var(--hb-accent-gold);
+  }
+}
+@keyframes hb-admin-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

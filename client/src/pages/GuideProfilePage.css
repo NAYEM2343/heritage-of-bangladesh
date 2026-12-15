@@ -26,7 +26,7 @@
 }
 
 .hb-guide-profile__back:hover {
-  color: var(--hb-bg-brand);
+  color: var(--hb-accent-brand);
 }
 
 .hb-guide-profile__header {

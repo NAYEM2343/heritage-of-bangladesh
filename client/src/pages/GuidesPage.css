@@ -154,7 +154,7 @@
 .hb-guides__spinner {
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid var(--hb-bg-brand);
+  border: 2px solid var(--hb-accent-brand);
   border-right-color: transparent;
   border-radius: 50%;
   animation: hb-guides-spin 0.9s linear infinite;
@@ -307,7 +307,7 @@
   font-family: var(--hb-font-mono);
   font-size: var(--hb-text-ui);
   font-weight: 600;
-  color: var(--hb-bg-brand);
+  color: var(--hb-accent-brand);
 }
 
 .hb-guides__pagination {

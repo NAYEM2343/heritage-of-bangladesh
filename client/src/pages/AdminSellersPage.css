@@ -62,7 +62,7 @@
 
 .hb-admin-sellers__tab--active {
   background-color: var(--hb-bg-brand);
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   color: var(--hb-text-inverse);
 }
 
@@ -129,7 +129,7 @@
 }
 
 .hb-admin-seller-item--selected {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   box-shadow: inset 3px 0 0 var(--hb-bg-brand);
 }
 

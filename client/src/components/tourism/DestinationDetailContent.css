@@ -125,7 +125,7 @@
 }
 
 .hb-dest-detail-content__inline-link {
-  color: var(--hb-bg-brand);
+  color: var(--hb-accent-brand);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

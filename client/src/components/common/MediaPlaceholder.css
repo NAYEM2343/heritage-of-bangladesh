@@ -73,7 +73,7 @@
   opacity: 0.82;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-media-placeholder {
     background: linear-gradient(145deg, #102a24 0%, #0b1f1b 100%);
     color: #9ec4b6;

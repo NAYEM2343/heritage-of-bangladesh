@@ -62,7 +62,7 @@
 }
 
 .hb-home-search__input:focus {
-  outline: 2px solid var(--hb-bg-brand);
+  outline: 2px solid var(--hb-accent-brand);
   outline-offset: 2px;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .hb-home-search__result-link:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-home-search__result-title {

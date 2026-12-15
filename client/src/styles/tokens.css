@@ -3,46 +3,67 @@
    Prefix: --hb- (prevents collisions with Leaflet or existing stylesheets)
    ========================================================================== */
 
+/* Dark theme is the site default. */
 :root {
+  color-scheme: dark;
   /* --- Surfaces & Backgrounds --- */
-  --hb-bg-primary: #f6f2ea;          /* Archival Ivory */
-  --hb-bg-secondary: #ede6d8;        /* Warm Parchment */
-  --hb-bg-linen: #e4dac9;            /* Loom Linen / image mats */
-  --hb-bg-brand: #14332a;            /* Sundarbans Deep */
-  --hb-bg-brand-hover: #1e463a;      /* Forest Moss */
+  --hb-bg-primary: #0a1411;          /* Archival Ivory */
+  --hb-bg-secondary: #0f1d18;        /* Warm Parchment */
+  --hb-bg-linen: #15271f;            /* Loom Linen / image mats */
+  --hb-bg-brand: #123a2e;            /* Sundarbans Deep */
+  --hb-bg-brand-hover: #1a4d3d;      /* Forest Moss */
 
   /* --- Text & Ink (WCAG 2.1 AA/AAA Verified) --- */
-  --hb-text-primary: #1c1f1d;        /* 14.8:1 on Ivory (AAA) */
-  --hb-text-secondary: #575b56;      /* 6.1:1 on Ivory (AA) */
-  --hb-text-muted: #666963;          /* 4.95:1 on Ivory (AA safe for small text) */
-  --hb-text-disabled: #848780;       /* Strictly for disabled UI & decorative rules */
+  --hb-text-primary: #efe9dc;        /* 14.8:1 on Ivory (AAA) */
+  --hb-text-secondary: #b9c2b8;      /* 6.1:1 on Ivory (AA) */
+  --hb-text-muted: #98a39a;          /* 4.95:1 on Ivory (AA safe for small text) */
+  --hb-text-disabled: #5f6b63;       /* Strictly for disabled UI & decorative rules */
   --hb-text-inverse: #f6f2ea;        /* 12.9:1 on Sundarbans Deep (AAA) */
-  --hb-text-inverse-muted: #d5ccb9;  /* 9.4:1 on Sundarbans Deep (AAA) */
+  --hb-text-inverse-muted: #cfd6cb;  /* 9.4:1 on Sundarbans Deep (AAA) */
 
   /* --- Cultural Accents --- */
-  --hb-accent-terracotta: #a84a2f;       /* 5.2:1 on Ivory; 5.2:1 with Ivory text (AA) */
-  --hb-accent-terracotta-hover: #8a3a22; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
-  --hb-accent-gold: #b08d4c;             /* Hairlines on light; 5.1:1 accent on dark */
+  --hb-accent-terracotta: #e8855f;       /* 5.2:1 on Ivory; 5.2:1 with Ivory text (AA) */
+  --hb-accent-terracotta-hover: #f09a78; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
+  --hb-accent-gold: #d9b46a;             /* Hairlines on light; 5.1:1 accent on dark */
   --hb-accent-gold-tint: #dfd1b4;
   /* --- Futuristic Glow Accents --- */
 --hb-accent-glow-emerald: #2ee6a8;
 --hb-accent-glow-emerald-soft: rgba(46, 230, 168, 0.35);
 --hb-accent-glow-gold: #ffd27a;
 --hb-glow-gradient:
-  radial-gradient(circle at 20% 20%, rgba(46, 230, 168, 0.35), transparent 60%),
-  radial-gradient(circle at 80% 30%, rgba(176, 141, 76, 0.30), transparent 55%),
-  radial-gradient(circle at 50% 90%, rgba(20, 51, 42, 0.55), transparent 60%);
+  radial-gradient(circle at 18% 22%, rgba(46, 230, 168, 0.28), transparent 55%),
+  radial-gradient(circle at 82% 28%, rgba(217, 180, 106, 0.22), transparent 55%),
+  radial-gradient(circle at 50% 95%, rgba(26, 77, 61, 0.7), transparent 60%);
+
+
+  /* --- Compatibility tokens (used across components; previously undefined) --- */
+  --hb-accent-brand: #6fd3ab;   /* readable green ink on dark surfaces */
+  --hb-accent-emerald: #4fd1a1;
+  --hb-bg-surface: #101e19;
+  --hb-border-medium: #3a4f45;
+  --hb-border-strong: #5c7468;
+  --hb-font-heading: var(--hb-font-display);
+  --hb-font-ui: var(--hb-font-body);
+  --hb-leading-snug: 1.35;
+  --hb-shadow-card: 0 14px 36px -20px rgba(0, 0, 0, 0.7);
+  --hb-text-micro: 0.6875rem;
+  --hb-text-on-dark: var(--hb-text-inverse);
+  --hb-text-small: 0.8125rem;
+  --hb-transition-fast: var(--hb-duration-fast) var(--hb-ease-standard);
+  --hb-weight-normal: 400;
+  --hb-weight-medium: 500;
+  --hb-weight-semibold: 600;
 
   /* --- Borders & Dividers --- */
-  --hb-border-hairline: #d5ccb9;
+  --hb-border-hairline: #24362e;
   --hb-border-dark: #2c5246;
-  --hb-border-focus: #a84a2f;
-  --hb-border-focus-inverse: #b08d4c;
+  --hb-border-focus: #e8855f;
+  --hb-border-focus-inverse: #d9b46a;
 
   /* --- Semantic Status (Muted Editorial) --- */
-  --hb-status-verified: #2e6b4e;     /* 5.9:1 on Ivory (AA) */
-  --hb-status-caution: #945920;      /* 5.1:1 on Ivory (AA darkened for small text) */
-  --hb-status-critical: #99332b;     /* 6.3:1 on Ivory (AA) */
+  --hb-status-verified: #5fc08f;     /* 5.9:1 on Ivory (AA) */
+  --hb-status-caution: #e0a350;      /* 5.1:1 on Ivory (AA darkened for small text) */
+  --hb-status-critical: #ef8a7f;     /* 6.3:1 on Ivory (AA) */
 
   /* --- Font Families --- */
   --hb-font-display: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
@@ -112,8 +133,8 @@
 
   /* --- Shape, Elevation & Motion --- */
   --hb-radius-sharp: 2px;
-  --hb-shadow-hover: 0 8px 24px -12px rgba(20, 51, 42, 0.12);
-  --hb-shadow-overlay: 0 16px 40px -12px rgba(20, 51, 42, 0.16);
+  --hb-shadow-hover: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  --hb-shadow-overlay: 0 24px 56px -16px rgba(0, 0, 0, 0.7);
   --hb-duration-fast: 180ms;
   --hb-duration-editorial: 350ms;
   --hb-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);

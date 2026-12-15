@@ -32,7 +32,7 @@
   --hb-line: rgba(155, 44, 44, 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-explore-results-state {
     --hb-bg: #12302a;
     --hb-text: #e8efe6;

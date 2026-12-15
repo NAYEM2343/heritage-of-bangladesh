@@ -93,7 +93,7 @@
 }
 
 .ddm__pin {
-  fill: var(--hb-bg-brand);
+  fill: var(--hb-accent-brand);
   stroke: var(--hb-bg-primary);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
@@ -116,13 +116,13 @@
 .ddm__pin--selected,
 .ddm__pin-group:hover .ddm__pin--selected {
   fill: var(--hb-accent-gold);
-  stroke: var(--hb-bg-brand);
+  stroke: var(--hb-accent-brand);
   stroke-width: 2;
 }
 
 .ddm__pin-ring {
   fill: none;
-  stroke: var(--hb-bg-brand);
+  stroke: var(--hb-accent-brand);
   stroke-width: 1.5;
   stroke-dasharray: 3 2;
   vector-effect: non-scaling-stroke;
@@ -138,7 +138,7 @@
 }
 
 .ddm__pin-leader {
-  stroke: var(--hb-bg-brand);
+  stroke: var(--hb-accent-brand);
   stroke-width: 1;
   stroke-opacity: 0.75;
   vector-effect: non-scaling-stroke;
@@ -159,7 +159,7 @@
 }
 
 .ddm__cluster-badge circle {
-  fill: var(--hb-bg-brand);
+  fill: var(--hb-accent-brand);
   stroke: var(--hb-bg-primary);
   stroke-width: 1.75;
   vector-effect: non-scaling-stroke;
@@ -167,7 +167,7 @@
 
 .ddm__cluster-badge--selected circle {
   fill: var(--hb-accent-gold);
-  stroke: var(--hb-bg-brand);
+  stroke: var(--hb-accent-brand);
 }
 
 .ddm__cluster-badge text {
@@ -222,4 +222,24 @@
   .ddm__district {
     transition: none;
   }
+}
+
+/* ---- Dark-theme legibility: lighter land, defined borders, soft glow ---- */
+.ddm {
+  --ddm-surface: #1b3a2f;
+  --ddm-border: #4a7a68;
+}
+.ddm__svg {
+  filter: drop-shadow(0 0 28px rgba(46, 230, 168, 0.12));
+}
+.ddm__outline path {
+  stroke: rgba(111, 211, 171, 0.55);
+  stroke-width: 3;
+}
+.ddm__district:hover {
+  fill: color-mix(in srgb, var(--hb-accent-emerald) 38%, var(--ddm-surface));
+  transition: fill 160ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ddm__district { transition: none; }
 }

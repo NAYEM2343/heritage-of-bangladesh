@@ -30,7 +30,7 @@
   opacity: 0.75;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-image-attribution {
     color: #b4c6bd;
   }

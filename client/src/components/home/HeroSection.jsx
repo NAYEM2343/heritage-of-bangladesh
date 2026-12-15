@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { motion, useInView, animate, useReducedMotion } from 'motion/react';
+import { m, useInView, animate, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Button from '../ui/Button.jsx';
+import SplitText from '../ui/SplitText.jsx';
+import Magnetic from '../ui/Magnetic.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
@@ -78,6 +80,13 @@ export default function HeroSection({
   onHeroImageError,
 }) {
   const navigate = useNavigate();
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const plateY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 60]);
   const [heroQuery, setHeroQuery] = useState('');
 
   const handleHeroSearch = (event) => {
@@ -100,37 +109,43 @@ export default function HeroSection({
   const hasVisual = Boolean(heroDestination?.primaryImageUrl);
 
   return (
-    <section className="hb-home-hero" aria-labelledby="home-hero-heading">
+    <section ref={sectionRef} className="hb-home-hero" aria-labelledby="home-hero-heading">
       <div className="hb-home-hero__glow" aria-hidden="true" />
+      <div className="hb-home-hero__orbs" aria-hidden="true">
+        <span className="hb-home-hero__orb hb-home-hero__orb--a" />
+        <span className="hb-home-hero__orb hb-home-hero__orb--b" />
+        <span className="hb-home-hero__orb hb-home-hero__orb--c" />
+      </div>
+      <div className="hb-home-hero__grid-lines" aria-hidden="true" />
       <div
         className={`hb-home-container hb-home-hero__grid${
           hasVisual ? '' : ' hb-home-hero__grid--solo'
         }`}
       >
-        <motion.div
+        <m.div
           className="hb-home-hero__copy"
           variants={copyVariants}
           initial="hidden"
           animate="show"
         >
-          <motion.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
+          <m.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
             The Living Monograph
-          </motion.p>
-          <motion.h1
+          </m.p>
+          <m.h1
             variants={itemVariants}
             id="home-hero-heading"
             className="hb-display hb-home-hero__title"
           >
-            Heritage of Bangladesh
-          </motion.h1>
-          <motion.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
+            <SplitText text="Heritage of Bangladesh" delay={0.15} />
+          </m.h1>
+          <m.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
             A curated national archive documenting Bangladesh’s historic
             monuments, riverine geography, indigenous agriculture, regional
             fruits and flora, folk music, and living crafts across all eight
             divisions.
-          </motion.p>
+          </m.p>
 
-          <motion.form
+          <m.form
             variants={itemVariants}
             className="hb-home-hero__search"
             role="search"
@@ -159,10 +174,10 @@ export default function HeroSection({
             <button type="submit" className="hb-btn hb-btn--brand hb-home-hero__search-btn">
               Search Archive
             </button>
-          </motion.form>
+          </m.form>
 
           {scopeItems.length > 0 ? (
-            <motion.ul
+            <m.ul
               variants={itemVariants}
               className="hb-home-hero__scope"
               aria-label="Archive scope"
@@ -175,24 +190,29 @@ export default function HeroSection({
                   {item.label}
                 </li>
               ))}
-            </motion.ul>
+            </m.ul>
           ) : null}
 
-          <motion.div variants={itemVariants} className="hb-home-hero__actions">
-            <Button variant="brand" to="/explore">
-              Explore the Heritage
-            </Button>
-            <Button variant="secondary" href="#divisions">
-              Explore by Division
-            </Button>
-          </motion.div>
-        </motion.div>
+          <m.div variants={itemVariants} className="hb-home-hero__actions">
+            <Magnetic>
+              <Button variant="primary" to="/explore">
+                Explore the Heritage
+              </Button>
+            </Magnetic>
+            <Magnetic>
+              <Button variant="secondary" href="#divisions">
+                Explore by Division
+              </Button>
+            </Magnetic>
+          </m.div>
+        </m.div>
 
         {hasVisual ? (
-          <motion.figure
+          <m.figure
             className="hb-home-hero__plate"
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            style={{ y: plateY }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
           >
             <div className="hb-home-hero__media">
@@ -227,7 +247,7 @@ export default function HeroSection({
                 </span>
               ) : null}
             </figcaption>
-          </motion.figure>
+          </m.figure>
         ) : null}
       </div>
     </section>

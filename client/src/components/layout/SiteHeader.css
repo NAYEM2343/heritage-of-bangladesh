@@ -226,7 +226,7 @@
 }
 
 .hb-site-header__status-btn:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   background-color: var(--hb-bg-linen);
 }
 
@@ -246,7 +246,7 @@
   min-height: 44px;
   min-width: 72px;
   padding: 0 var(--hb-space-4);
-  border: 1px solid var(--hb-bg-brand);
+  border: 1px solid var(--hb-accent-brand);
   border-radius: var(--hb-radius-sharp);
   background-color: transparent;
   color: var(--hb-text-primary);
@@ -300,7 +300,7 @@
   }
 
   .hb-site-header__auth-link:hover {
-    border-color: var(--hb-bg-brand);
+    border-color: var(--hb-accent-brand);
     background-color: var(--hb-bg-secondary);
   }
 

@@ -1,7 +1,7 @@
 .hb-site-footer {
   box-sizing: border-box;
   background-color: var(--hb-bg-primary);
-  border-top: 2px solid var(--hb-bg-brand);
+  border-top: 2px solid var(--hb-accent-brand);
   padding: var(--hb-space-14) 0 var(--hb-space-8);
 }
 

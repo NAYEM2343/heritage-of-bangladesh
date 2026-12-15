@@ -17,7 +17,7 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--hb-space-2) var(--hb-space-5);
-  border: 1px solid var(--hb-bg-brand);
+  border: 1px solid var(--hb-accent-brand);
   border-radius: var(--hb-radius-sharp);
   background: transparent;
   color: var(--hb-text-primary);

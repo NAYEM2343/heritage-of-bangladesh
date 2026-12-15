@@ -83,7 +83,7 @@
 
 .hb-marketplace__search-input:focus {
   outline: none;
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-marketplace__sort-group {
@@ -132,12 +132,12 @@
 }
 
 .hb-marketplace__cat-btn:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-marketplace__cat-btn--active {
   background-color: var(--hb-bg-brand);
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   color: var(--hb-text-inverse);
 }
 
@@ -182,7 +182,7 @@
 .hb-marketplace__spinner {
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid var(--hb-bg-brand);
+  border: 2px solid var(--hb-accent-brand);
   border-right-color: transparent;
   border-radius: 50%;
   animation: hb-marketplace-spin 0.9s linear infinite;
@@ -212,7 +212,7 @@
 }
 
 .hb-product-card:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
 }
 
 .hb-product-card__media-link {

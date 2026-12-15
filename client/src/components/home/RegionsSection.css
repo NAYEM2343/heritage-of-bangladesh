@@ -34,7 +34,7 @@
 }
 
 .hb-regions-sec__card:hover {
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-accent-brand);
   transform: translateY(-2px);
   box-shadow: var(--hb-shadow-card, 0 8px 24px -12px rgba(20, 51, 42, 0.16));
 }

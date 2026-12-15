@@ -23,7 +23,7 @@
   transition: border-color 0.15s ease;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .hb-explore-heritage-card {
     --hb-bg: #12302a;
     --hb-text: #e8efe6;
@@ -178,4 +178,19 @@
   .hb-explore-heritage-card--linked:hover .hb-explore-heritage-card__image {
     transform: none;
   }
+}
+
+/* Cursor spotlight (mouse only; pointer-events none keeps links clickable) */
+.hb-explore-heritage-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--hb-mx, 50%) var(--hb-my, 50%), rgba(217, 180, 106, 0.16), transparent 65%);
+  transition: opacity 250ms ease;
+}
+.hb-explore-heritage-card:hover::after {
+  opacity: 1;
 }
