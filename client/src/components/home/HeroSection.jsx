@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { Search } from 'lucide-react';
 import { motion, useInView, animate, useReducedMotion } from 'motion/react';
 import Button from '../ui/Button.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
@@ -75,6 +77,15 @@ export default function HeroSection({
   heroDestination,
   onHeroImageError,
 }) {
+  const navigate = useNavigate();
+  const [heroQuery, setHeroQuery] = useState('');
+
+  const handleHeroSearch = (event) => {
+    event.preventDefault();
+    const trimmed = heroQuery.trim();
+    navigate(trimmed ? `/explore?q=${encodeURIComponent(trimmed)}` : '/explore');
+  };
+
   const scopeItems = buildScopeItems({
     divisionsCount,
     districtsTotal,
@@ -103,20 +114,52 @@ export default function HeroSection({
           animate="show"
         >
           <motion.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
-            Heritage of Bangladesh
+            The Living Monograph
           </motion.p>
           <motion.h1
             variants={itemVariants}
             id="home-hero-heading"
             className="hb-display hb-home-hero__title"
           >
-            The Living Monograph
+            Heritage of Bangladesh
           </motion.h1>
           <motion.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
-            A public cultural and geographic record uniting Bangladesh’s historic
-            monuments, regional traditions, living crafts, and mapped field
-            destinations across every division.
+            A curated national archive documenting Bangladesh’s historic
+            monuments, riverine geography, indigenous agriculture, regional
+            fruits and flora, folk music, and living crafts across all eight
+            divisions.
           </motion.p>
+
+          <motion.form
+            variants={itemVariants}
+            className="hb-home-hero__search"
+            role="search"
+            aria-label="Search Bangladesh heritage archive"
+            onSubmit={handleHeroSearch}
+          >
+            <label htmlFor="hero-heritage-search" className="hb-sr-only">
+              Search heritage records
+            </label>
+            <div className="hb-home-hero__search-field">
+              <Search
+                size={18}
+                strokeWidth={1.75}
+                className="hb-home-hero__search-icon"
+                aria-hidden="true"
+              />
+              <input
+                id="hero-heritage-search"
+                type="search"
+                className="hb-home-hero__search-input"
+                placeholder="Search monuments, crafts, rivers, fruits…"
+                value={heroQuery}
+                onChange={(e) => setHeroQuery(e.target.value)}
+              />
+            </div>
+            <button type="submit" className="hb-btn hb-btn--brand hb-home-hero__search-btn">
+              Search Archive
+            </button>
+          </motion.form>
 
           {scopeItems.length > 0 ? (
             <motion.ul
@@ -137,10 +180,10 @@ export default function HeroSection({
 
           <motion.div variants={itemVariants} className="hb-home-hero__actions">
             <Button variant="brand" to="/explore">
-              Explore Heritage
+              Explore the Heritage
             </Button>
-            <Button variant="secondary" to="/discover">
-              Discover Bangladesh
+            <Button variant="secondary" href="#divisions">
+              Explore by Division
             </Button>
           </motion.div>
         </motion.div>

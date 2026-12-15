@@ -1,23 +1,25 @@
 import { useCallback, useMemo, useState } from 'react';
 import useHomeData from '../components/home/useHomeData.js';
 import HeroSection from '../components/home/HeroSection.jsx';
-import HeritageArchiveSection from '../components/home/HeritageArchiveSection.jsx';
-import FeaturedMapSection from '../components/home/FeaturedMapSection.jsx';
 import RegionsSection from '../components/home/RegionsSection.jsx';
-import DestinationsSection from '../components/home/DestinationsSection.jsx';
-import CultureSection from '../components/home/CultureSection.jsx';
-import ExploreMoreSection from '../components/home/ExploreMoreSection.jsx';
+import HomeCategoriesSection from '../components/home/HomeCategoriesSection.jsx';
+import HomeFeaturedSection, {
+  selectFeaturedHeritage,
+} from '../components/home/HomeFeaturedSection.jsx';
+import HomeRecentlyAddedSection from '../components/home/HomeRecentlyAddedSection.jsx';
+import HomeSearchSection from '../components/home/HomeSearchSection.jsx';
+import HomeStatsSection from '../components/home/HomeStatsSection.jsx';
+import HomeEditorialSection from '../components/home/HomeEditorialSection.jsx';
 
 /**
  * Heritage of Bangladesh — The Living Monograph homepage.
- * Introduces the overall website across curated editorial sections backed by
- * live heritage, geography, category, and destination APIs.
+ * Presents the complete national heritage experience in sections A–H:
+ * Hero, Divisions, Categories, Featured Heritage, Recently Added,
+ * Heritage Search, National Heritage Statistics, and Editorial Introduction.
  */
 export default function HomePage() {
   const {
     heritage,
-    heritageArchive,
-    setHeritageOffset,
     divisionsState,
     districtsTotal,
     categoriesState,
@@ -25,7 +27,6 @@ export default function HomePage() {
     reloadHeritage,
     reloadDivisions,
     reloadCategories,
-    reloadDestinations,
   } = useHomeData();
 
   const [failedHeroUrls, setFailedHeroUrls] = useState(() => new Set());
@@ -50,6 +51,22 @@ export default function HomePage() {
     );
   }, [destinationsState.status, destinationsState.items, failedHeroUrls]);
 
+  const featuredRecords = useMemo(() => {
+    if (heritage.status !== 'ready') return [];
+    return selectFeaturedHeritage(heritage.records, 6);
+  }, [heritage.status, heritage.records]);
+
+  const recentRecords = useMemo(() => {
+    if (heritage.status !== 'ready' || !Array.isArray(heritage.records)) {
+      return [];
+    }
+    const featuredIds = new Set(featuredRecords.map((r) => r.id));
+    return [...heritage.records]
+      .reverse()
+      .filter((r) => !featuredIds.has(r.id))
+      .slice(0, 6);
+  }, [heritage.status, heritage.records, featuredRecords]);
+
   return (
     <>
       <HeroSection
@@ -58,7 +75,7 @@ export default function HomePage() {
         }
         districtsTotal={districtsTotal}
         heritageTotal={
-          heritage.status === 'ready' ? heritage.pagination?.total : null
+          heritage.status === 'ready' ? heritage.records.length : null
         }
         categoriesTotal={
           categoriesState.status === 'ready' ? categoriesState.items.length : null
@@ -67,32 +84,42 @@ export default function HomePage() {
         heroDestination={heroDestination}
         onHeroImageError={handleHeroImageError}
       />
-      <HeritageArchiveSection
-        heritage={heritageArchive}
-        onRetry={reloadHeritage}
-        onPageChange={setHeritageOffset}
-      />
-      <FeaturedMapSection
-        districtsTotal={districtsTotal}
-        destinationsTotal={destinationsState.total}
-      />
+
       <RegionsSection
         divisionsState={divisionsState}
         heritage={heritage}
+        destinationsState={destinationsState}
         onRetry={reloadDivisions}
       />
-      <DestinationsSection
-        destinationsState={destinationsState}
-        excludedId={heroDestination?.id ?? null}
-        onRetry={reloadDestinations}
-      />
-      <CultureSection
+
+      <HomeCategoriesSection
         categoriesState={categoriesState}
-        heritage={heritage}
-        onRetryCategories={reloadCategories}
-        onRetryHeritage={reloadHeritage}
+        onRetry={reloadCategories}
       />
-      <ExploreMoreSection />
+
+      <HomeFeaturedSection
+        heritageStatus={heritage.status}
+        heritageError={heritage.error}
+        records={featuredRecords}
+        onRetry={reloadHeritage}
+      />
+
+      <HomeRecentlyAddedSection
+        heritageStatus={heritage.status}
+        heritageError={heritage.error}
+        records={recentRecords}
+        onRetry={reloadHeritage}
+      />
+
+      <HomeSearchSection heritage={heritage} />
+
+      <HomeStatsSection
+        heritage={heritage}
+        divisionsState={divisionsState}
+        categoriesState={categoriesState}
+      />
+
+      <HomeEditorialSection />
     </>
   );
 }

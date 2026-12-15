@@ -9,11 +9,6 @@ const EXACT_META = {
     description:
       'Search and filter published heritage records across all divisions, districts, and cultural categories of Bangladesh.',
   },
-  '/discover': {
-    title: 'Discover Bangladesh',
-    description:
-      'Discover Bangladesh division by division—regional heritage themes, crafts, culinary history, and architectural traditions.',
-  },
   '/destinations': {
     title: 'Destinations Atlas & District Map',
     description:

@@ -61,8 +61,8 @@ export default function SiteFooter() {
     divisionsContent = (
       <div className="hb-site-footer__state">
         <p>Division directory is currently unavailable.</p>
-        <Link to="/discover" className="hb-site-footer__link">
-          Browse Discover
+        <Link to="/explore" className="hb-site-footer__link">
+          Browse Archive
         </Link>
       </div>
     );

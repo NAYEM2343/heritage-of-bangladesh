@@ -30,9 +30,9 @@ export default function DivisionDetailPage() {
       >
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
-            <Link className="hb-division-hero__back" to="/discover">
+            <Link className="hb-division-hero__back" to="/#divisions">
               <ArrowLeft size={16} aria-hidden="true" />
-              <span>Back to Discover</span>
+              <span>Back to Divisions</span>
             </Link>
           </nav>
 
@@ -58,9 +58,9 @@ export default function DivisionDetailPage() {
         <PageMeta title="Division Not Found" noIndex />
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
-            <Link className="hb-division-hero__back" to="/discover">
+            <Link className="hb-division-hero__back" to="/#divisions">
               <ArrowLeft size={16} aria-hidden="true" />
-              <span>Back to Discover</span>
+              <span>Back to Divisions</span>
             </Link>
           </nav>
 
@@ -73,11 +73,11 @@ export default function DivisionDetailPage() {
             </h1>
             <p className="hb-lead hb-prose hb-division-state-box__message">
               No administrative division matches “{divisionSlug}”. Return to
-              Discover to browse all available divisions.
+              the homepage to browse all available divisions.
             </p>
             <div className="hb-division-state-box__actions">
-              <Button variant="brand" to="/discover">
-                Return to Discover
+              <Button variant="brand" to="/#divisions">
+                Return to Divisions
               </Button>
             </div>
           </div>
@@ -95,9 +95,9 @@ export default function DivisionDetailPage() {
         <PageMeta title="Unable to Load Division" noIndex />
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
-            <Link className="hb-division-hero__back" to="/discover">
+            <Link className="hb-division-hero__back" to="/#divisions">
               <ArrowLeft size={16} aria-hidden="true" />
-              <span>Back to Discover</span>
+              <span>Back to Divisions</span>
             </Link>
           </nav>
 
@@ -116,8 +116,8 @@ export default function DivisionDetailPage() {
               <Button variant="brand" onClick={reloadDivision}>
                 Try again
               </Button>
-              <Button variant="secondary" to="/discover">
-                Back to Discover
+              <Button variant="secondary" to="/#divisions">
+                Back to Divisions
               </Button>
             </div>
           </div>
@@ -168,9 +168,9 @@ export default function DivisionDetailPage() {
       <header className="hb-division-hero">
         <div className="hb-division-container">
           <nav className="hb-division-hero__nav" aria-label="Breadcrumb">
-            <Link className="hb-division-hero__back" to="/discover">
+            <Link className="hb-division-hero__back" to="/#divisions">
               <ArrowLeft size={16} aria-hidden="true" />
-              <span>Back to Discover</span>
+              <span>Back to Divisions</span>
             </Link>
           </nav>
 

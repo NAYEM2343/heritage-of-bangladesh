@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router';
 import { LazyMotion, MotionConfig } from 'motion/react';
 
 const loadMotionFeatures = () =>
@@ -13,7 +13,6 @@ import { SkeletonSection } from '../components/ui/Skeleton.jsx';
 const AdminLayout = lazy(() => import('../components/layout/AdminLayout.jsx'));
 const ExplorePage = lazy(() => import('../pages/ExplorePage.jsx'));
 const HeritageDetailPage = lazy(() => import('../pages/HeritageDetailPage.jsx'));
-const DiscoverPage = lazy(() => import('../pages/DiscoverPage.jsx'));
 const DivisionDetailPage = lazy(() => import('../pages/DivisionDetailPage.jsx'));
 const DestinationsPage = lazy(() => import('../pages/DestinationsPage.jsx'));
 const DestinationDetailPage = lazy(() => import('../pages/DestinationDetailPage.jsx'));
@@ -79,7 +78,7 @@ export const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           { path: 'explore', element: withLazy(ExplorePage) },
           { path: 'heritage/:id', element: withLazy(HeritageDetailPage) },
-          { path: 'discover', element: withLazy(DiscoverPage) },
+          { path: 'discover', element: <Navigate to="/" replace /> },
           { path: 'discover/:divisionSlug', element: withLazy(DivisionDetailPage) },
           { path: 'destinations', element: withLazy(DestinationsPage) },
           { path: 'destinations/:slug', element: withLazy(DestinationDetailPage) },

@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './RegionsSection.css';
 
@@ -11,14 +12,14 @@ function formatDivisionMeta(division, heritageCount) {
   if (typeof division.districtCount === 'number') {
     parts.push(
       `${division.districtCount} ${
-        division.districtCount === 1 ? 'district' : 'districts'
+        division.districtCount === 1 ? 'District' : 'Districts'
       }`
     );
   }
   if (heritageCount !== null) {
     parts.push(
       `${heritageCount} ${
-        heritageCount === 1 ? 'heritage record' : 'heritage records'
+        heritageCount === 1 ? 'Published Record' : 'Published Records'
       }`
     );
   }
@@ -26,23 +27,72 @@ function formatDivisionMeta(division, heritageCount) {
 }
 
 /**
- * Discover the Regions.
- * Lists all eight divisions with routes to /discover/:divisionSlug, live district
- * counts from /api/divisions, and heritage counts only when the catalog is complete.
+ * Explore Bangladesh by Division.
+ * Displays all eight divisions in a responsive grid with a representative
+ * verified photograph, live published record count, and route to /discover/:divisionSlug.
  */
-export default function RegionsSection({ divisionsState, heritage, onRetry }) {
+export default function RegionsSection({
+  divisionsState,
+  heritage,
+  destinationsState,
+  onRetry,
+}) {
   const { status, items, error } = divisionsState;
+  const [failedUrls, setFailedUrls] = useState(() => new Set());
 
-  const countsByDivision = useMemo(() => {
-    if (heritage?.status !== 'ready' || !heritage?.isComplete) return null;
-    const map = new Map();
-    for (const record of heritage.records) {
-      if (record?.divisionId !== null && record?.divisionId !== undefined) {
-        map.set(record.divisionId, (map.get(record.divisionId) || 0) + 1);
+  const markFailed = (url) => {
+    if (!url) return;
+    setFailedUrls((prev) => {
+      if (prev.has(url)) return prev;
+      const next = new Set(prev);
+      next.add(url);
+      return next;
+    });
+  };
+
+  const divisionStats = useMemo(() => {
+    const counts = new Map();
+    const images = new Map();
+
+    if (heritage?.status === 'ready' && Array.isArray(heritage.records)) {
+      for (const record of heritage.records) {
+        if (record?.divisionId == null) continue;
+        counts.set(record.divisionId, (counts.get(record.divisionId) || 0) + 1);
+        if (
+          !images.has(record.divisionId) &&
+          record.primaryImageUrl &&
+          !failedUrls.has(record.primaryImageUrl)
+        ) {
+          images.set(record.divisionId, record.primaryImageUrl);
+        }
       }
     }
-    return map;
-  }, [heritage?.status, heritage?.isComplete, heritage?.records]);
+
+    if (destinationsState?.status === 'ready' && Array.isArray(destinationsState.items)) {
+      for (const dest of destinationsState.items) {
+        if (
+          dest?.divisionId != null &&
+          !images.has(dest.divisionId) &&
+          dest.primaryImageUrl &&
+          !failedUrls.has(dest.primaryImageUrl)
+        ) {
+          images.set(dest.divisionId, dest.primaryImageUrl);
+        }
+      }
+    }
+
+    return {
+      counts: heritage?.status === 'ready' && heritage?.isComplete ? counts : null,
+      images,
+    };
+  }, [
+    heritage?.status,
+    heritage?.isComplete,
+    heritage?.records,
+    destinationsState?.status,
+    destinationsState?.items,
+    failedUrls,
+  ]);
 
   let body;
   if (status !== 'ready' || items.length === 0) {
@@ -59,29 +109,49 @@ export default function RegionsSection({ divisionsState, heritage, onRetry }) {
     body = (
       <ul className="hb-regions-sec__grid">
         {items.map((division) => {
-          const heritageCount = countsByDivision
-            ? countsByDivision.get(division.id) ?? 0
+          const heritageCount = divisionStats.counts
+            ? divisionStats.counts.get(division.id) ?? 0
             : null;
           const meta = formatDivisionMeta(division, heritageCount);
+          const imageUrl = divisionStats.images.get(division.id) ?? null;
 
           return (
             <li key={division.id} className="hb-regions-sec__item">
               <Link
                 to={`/discover/${division.slug}`}
-                className="hb-regions-sec__link"
+                className="hb-regions-sec__card"
               >
-                <span className="hb-regions-sec__label">
-                  <span className="hb-regions-sec__name">{division.name}</span>
+                {imageUrl ? (
+                  <div className="hb-regions-sec__media">
+                    <img
+                      src={imageUrl}
+                      {...getResponsiveImageProps(
+                        imageUrl,
+                        '(max-width: 640px) 100vw, 480px'
+                      )}
+                      alt={`${division.name} Division heritage`}
+                      className="hb-regions-sec__img"
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => markFailed(imageUrl)}
+                    />
+                  </div>
+                ) : null}
+
+                <div className="hb-regions-sec__card-body">
+                  <div className="hb-regions-sec__head">
+                    <span className="hb-regions-sec__name">{division.name}</span>
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.6}
+                      className="hb-regions-sec__arrow"
+                      aria-hidden="true"
+                    />
+                  </div>
                   {meta ? (
                     <span className="hb-mono hb-regions-sec__meta">{meta}</span>
                   ) : null}
-                </span>
-                <ArrowRight
-                  size={15}
-                  strokeWidth={1.6}
-                  className="hb-regions-sec__arrow"
-                  aria-hidden="true"
-                />
+                </div>
               </Link>
             </li>
           );
@@ -92,6 +162,7 @@ export default function RegionsSection({ divisionsState, heritage, onRetry }) {
 
   return (
     <section
+      id="divisions"
       className="hb-regions-sec"
       aria-labelledby="regions-section-heading"
     >
@@ -106,16 +177,16 @@ export default function RegionsSection({ divisionsState, heritage, onRetry }) {
                 id="regions-section-heading"
                 className="hb-h1 hb-home-section-head__title"
               >
-                Discover the Regions
+                Explore Bangladesh by Division
               </h2>
               <p className="hb-home-section-head__lead">
-                Browse Bangladesh across its eight administrative divisions and
-                their constituent districts.
+                Browse all eight administrative divisions, their constituent
+                districts, and published heritage records.
               </p>
             </div>
 
-            <Link to="/discover" className="hb-home-link">
-              <span>Discover all regions</span>
+            <Link to="/destinations" className="hb-home-link">
+              <span>View District Map</span>
               <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
             </Link>
           </header>

@@ -12,7 +12,7 @@ import './SiteHeader.css';
 
 /**
  * Sticky editorial masthead with skip-to-content link, bilingual wordmark,
- * prioritized primary navigation (Home, Destinations, Archive, Discover),
+ * prioritized primary navigation (Home, Destinations, Archive),
  * secondary menu for Guides / Marketplace / Community, and accessible mobile drawer.
  */
 export default function SiteHeader() {
@@ -165,17 +165,6 @@ export default function SiteHeader() {
           </nav>
 
           <div className="hb-site-header__actions">
-            <Link
-              to="/discover"
-              className="hb-site-header__status-btn"
-              title="Discover Bangladesh across 8 divisions"
-            >
-              <span>8 Divisions</span>
-              <span className="hb-site-header__status-pill hb-mono">
-                Atlas
-              </span>
-            </Link>
-
             {!isLoading &&
               (isAuthenticated ? (
                 <>
