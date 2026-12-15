@@ -22,7 +22,7 @@ function parseNonNegativeInt(val) {
 }
 
 function parseListQuery(query) {
-  const { district_id, category_id, division_id, q, search, sort, limit, offset } = query;
+  const { district_id, category_id, category, division_id, q, search, sort, limit, offset } = query;
 
   let lim = 20;
   if (limit !== undefined && limit !== '') {
@@ -54,6 +54,18 @@ function parseListQuery(query) {
     if (parsedCategoryId === null) {
       return { error: 'Invalid category_id; must be a positive integer' };
     }
+  }
+
+  let parsedCategorySlug;
+  if (category !== undefined && category !== '') {
+    if (typeof category !== 'string') {
+      return { error: 'Invalid category; must be a category slug string' };
+    }
+    const normalizedSlug = category.trim().toLowerCase();
+    if (normalizedSlug.length > 80 || !/^[a-z0-9-]+$/.test(normalizedSlug)) {
+      return { error: 'Invalid category; must be a valid category slug' };
+    }
+    parsedCategorySlug = normalizedSlug;
   }
 
   let parsedDivisionId;
@@ -91,6 +103,7 @@ function parseListQuery(query) {
     params: {
       district_id: parsedDistrictId,
       category_id: parsedCategoryId,
+      category: parsedCategorySlug,
       division_id: parsedDivisionId,
       q: keyword,
       sort: sortKey,

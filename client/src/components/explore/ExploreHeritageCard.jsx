@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import MediaPlaceholder from "../common/MediaPlaceholder.jsx";
+import { getResponsiveImageProps } from "../../utils/responsiveImage.js";
 import "./ExploreHeritageCard.css";
 
 /**
@@ -48,6 +49,7 @@ export default function ExploreHeritageCard({
           <img
             className="hb-explore-heritage-card__image"
             src={image}
+            {...getResponsiveImageProps(image, "(max-width: 640px) 100vw, 480px")}
             alt={imageAlt || title}
             loading="lazy"
             decoding="async"

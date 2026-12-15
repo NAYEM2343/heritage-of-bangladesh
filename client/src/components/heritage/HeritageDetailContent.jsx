@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import ImageAttribution from "../common/ImageAttribution.jsx";
 import MediaPlaceholder from "../common/MediaPlaceholder.jsx";
+import { getResponsiveImageProps } from "../../utils/responsiveImage.js";
 import "./HeritageDetailContent.css";
 
 // Extra single-value fields to show when present on the record.
@@ -52,8 +53,43 @@ const toParagraphs = (value) => {
  *
  * Requires React 18+ (uses useId).
  */
+const toSafeHttpUrl = (value) => {
+  const raw = toText(value);
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? parsed.toString()
+      : "";
+  } catch {
+    return "";
+  }
+};
+
+const extractResearchSources = (record) => {
+  let attrs = record?.attributes_json;
+  if (typeof attrs === "string") {
+    try {
+      attrs = JSON.parse(attrs);
+    } catch {
+      attrs = null;
+    }
+  }
+  const rawSources = Array.isArray(attrs?.sources) ? attrs.sources : [];
+  return rawSources
+    .filter((item) => item && typeof item === "object" && !Array.isArray(item))
+    .map((item) => ({
+      title: toText(item.title),
+      organization: toText(item.organization),
+      url: toSafeHttpUrl(item.url),
+      supports: toText(item.supports),
+    }))
+    .filter((item) => Boolean(item.title || item.organization || item.url));
+};
+
 export default function HeritageDetailContent({ record, headingLevel = 1 }) {
   const titleId = `hb-heritage-detail-content-title-${useId()}`;
+  const sourcesHeadingId = `hb-heritage-detail-content-sources-${useId()}`;
   const [failedImageSrc, setFailedImageSrc] = useState(null);
 
   if (!record || typeof record !== "object") return null;
@@ -93,13 +129,14 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
     ([, value]) => value
   );
   const tags = Array.isArray(record.tags) ? record.tags.map(toText).filter(Boolean) : [];
+  const sources = extractResearchSources(record);
 
   const level = Math.min(6, Math.max(1, Number(headingLevel) || 1));
   const Heading = `h${level}`;
   const hasHeader = Boolean(category || title || summary.length || location);
   const hasFacts = facts.length > 0 || tags.length > 0;
 
-  if (!hasHeader && !showImage && !details.length && !hasFacts) return null;
+  if (!hasHeader && !showImage && !details.length && !hasFacts && !sources.length) return null;
 
   return (
     <article
@@ -141,6 +178,7 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
           <img
             className="hb-heritage-detail-content__image"
             src={imageSrc}
+            {...getResponsiveImageProps(imageSrc, "(max-width: 768px) 100vw, 1200px")}
             alt={imageAlt}
             decoding="async"
             onError={() => setFailedImageSrc(imageSrc)}
@@ -192,6 +230,50 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
             </div>
           )}
         </dl>
+      )}
+
+      {sources.length > 0 && (
+        <section
+          className="hb-heritage-detail-content__sources"
+          aria-labelledby={sourcesHeadingId}
+        >
+          <h2 id={sourcesHeadingId} className="hb-heritage-detail-content__sources-heading">
+            Research Sources
+          </h2>
+          <ol className="hb-heritage-detail-content__sources-list">
+            {sources.map((src, index) => (
+              <li
+                className="hb-heritage-detail-content__source"
+                key={`${src.url || src.title || "source"}-${index}`}
+              >
+                <div className="hb-heritage-detail-content__source-title">
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hb-heritage-detail-content__source-link"
+                    >
+                      {src.title || src.url}
+                    </a>
+                  ) : (
+                    <span>{src.title || "Source"}</span>
+                  )}
+                  {src.organization ? (
+                    <span className="hb-heritage-detail-content__source-org">
+                      {" "}— {src.organization}
+                    </span>
+                  ) : null}
+                </div>
+                {src.supports ? (
+                  <p className="hb-heritage-detail-content__source-supports">
+                    {src.supports}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
     </article>
   );

@@ -169,7 +169,7 @@ const SORT_OPTIONS = {
 };
 
 // Build shared WHERE clause for heritage list queries
-function buildListFilters({ district_id, category_id, division_id, q, status }, includeStatusFilter = true) {
+function buildListFilters({ district_id, category_id, category, division_id, q, status }, includeStatusFilter = true) {
   const where = [];
   const params = [];
 
@@ -188,6 +188,10 @@ function buildListFilters({ district_id, category_id, division_id, q, status }, 
   if (category_id) {
     where.push('hr.category_id = ?');
     params.push(category_id);
+  }
+  if (category) {
+    where.push('hc.slug = ?');
+    params.push(category);
   }
   if (division_id) {
     where.push('d.division_id = ?');
@@ -280,10 +284,10 @@ async function getAnyById(id) {
 }
 
 // LIST – public, only Published, pagination, sorting, search & filters
-async function listPublished({ district_id, category_id, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
+async function listPublished({ district_id, category_id, category, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
   const orderBy = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
   const { whereClause, params } = buildListFilters(
-    { district_id, category_id, division_id, q, status: 'Published' },
+    { district_id, category_id, category, division_id, q, status: 'Published' },
     true
   );
 
@@ -291,6 +295,7 @@ async function listPublished({ district_id, category_id, division_id, q, sort = 
     SELECT COUNT(*) AS total
     FROM heritage_records hr
     INNER JOIN districts d ON d.id = hr.district_id
+    INNER JOIN heritage_categories hc ON hc.id = hr.category_id
     ${whereClause}
   `;
   const [countRows] = await pool.query(countSql, params);
@@ -320,10 +325,10 @@ async function listPublished({ district_id, category_id, division_id, q, sort = 
 }
 
 // LIST – ADMIN only, includes Draft/Published/Archived
-async function listAdminRecords({ status, district_id, category_id, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
+async function listAdminRecords({ status, district_id, category_id, category, division_id, q, sort = 'newest', limit = 20, offset = 0 }) {
   const orderBy = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
   const { whereClause, params } = buildListFilters(
-    { status, district_id, category_id, division_id, q },
+    { status, district_id, category_id, category, division_id, q },
     false
   );
 
@@ -331,6 +336,7 @@ async function listAdminRecords({ status, district_id, category_id, division_id,
     SELECT COUNT(*) AS total
     FROM heritage_records hr
     INNER JOIN districts d ON d.id = hr.district_id
+    INNER JOIN heritage_categories hc ON hc.id = hr.category_id
     ${whereClause}
   `;
   const [countRows] = await pool.query(countSql, params);

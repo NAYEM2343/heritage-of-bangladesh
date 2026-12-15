@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import DivisionSectionState from './DivisionSectionState.jsx';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DivisionShared.css';
 import './DivisionHeritageSection.css';
 
@@ -99,6 +100,7 @@ export default function DivisionHeritageSection({
                       <div className="hb-division-heritage__media">
                         <img
                           src={record.primaryImageUrl}
+                          {...getResponsiveImageProps(record.primaryImageUrl, '(max-width: 640px) 100vw, 480px')}
                           alt={record.title}
                           className="hb-division-heritage__img"
                           loading="lazy"

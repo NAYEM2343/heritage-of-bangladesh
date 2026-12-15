@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
+import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './HeritageArchiveSection.css';
 
@@ -90,6 +91,7 @@ export default function HeritageArchiveSection({
             <div className="hb-archive-sec__lead-media">
               <img
                 src={lead.primaryImageUrl}
+                {...getResponsiveImageProps(lead.primaryImageUrl, '(max-width: 640px) 100vw, 480px')}
                 alt={lead.title}
                 className="hb-archive-sec__lead-img"
                 loading="lazy"
@@ -146,6 +148,7 @@ export default function HeritageArchiveSection({
                       <div className="hb-archive-sec__thumb-wrap">
                         <img
                           src={record.primaryImageUrl}
+                          {...getResponsiveImageProps(record.primaryImageUrl, '160px')}
                           alt={record.title}
                           className="hb-archive-sec__thumb"
                           loading="lazy"

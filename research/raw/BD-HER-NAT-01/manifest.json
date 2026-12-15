@@ -1,0 +1,11 @@
+{
+  "batch_id": "BD-HER-NAT-01",
+  "parts": [
+    {
+      "part_number": 1,
+      "label": "BD-HER-NAT-01.json",
+      "sha256": "79763d1dfa42c866c9fce26d2fe5042b5d3848d368e3dd5b3b0b7cb9eb298b2f",
+      "bytes": 206143
+    }
+  ]
+}

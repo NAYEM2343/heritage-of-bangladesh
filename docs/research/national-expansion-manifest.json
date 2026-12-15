@@ -1,0 +1,2809 @@
+{
+  "batch_id": "BD-HER-NAT-01",
+  "generated_at": "2026-12-15T14:05:25.027Z",
+  "total_records": 88,
+  "with_verified_images": 64,
+  "missing_images": 24,
+  "records": [
+    {
+      "record_id": 85,
+      "research_id": "BD-HER-KHL-01-001",
+      "title": "The Sundarbans Mangrove Forest",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sundarbans,_The",
+          "title": "The Sundarbans — Banglapedia",
+          "supports": "Geographic extent, Sundari tree dominance, reserved forest history, and biodiversity.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/798/",
+          "title": "The Sundarbans — UNESCO World Heritage Centre",
+          "supports": "UNESCO World Heritage inscription (1997) and universal ecological value.",
+          "organization": "UNESCO"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Karamjal_Point-SUNDARBAn.jpg/1280px-Karamjal_Point-SUNDARBAn.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Karamjal_Point-SUNDARBAn.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Shahid BDWiki",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 86,
+      "research_id": "BD-HER-SYL-01-001",
+      "title": "Tanguar Haor Wetland Ecosystem",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Tanguar_Haor",
+          "title": "Tanguar Haor — Banglapedia",
+          "supports": "Location, area, interconnected beels, and biodiversity.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://rsis.ramsar.org/ris/1031",
+          "title": "Tanguar Haor — Ramsar Sites Information Service",
+          "supports": "Ramsar Site designation (2000) and international wetland conservation status.",
+          "organization": "Ramsar Convention Secretariat"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tanguar_haor%2C_Bangladesh_01.jpg/1280px-Tanguar_haor%2C_Bangladesh_01.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Tanguar_haor,_Bangladesh_01.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Abdul Momin",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 87,
+      "research_id": "BD-HER-SYL-01-002",
+      "title": "Hakaluki Haor Wetland Basin",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Hakaluki_Haor",
+          "title": "Hakaluki Haor — Banglapedia",
+          "supports": "Geographic setting, area, river inflows, and ECA status.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Hakaluki_Haor",
+          "title": "Hakaluki Haor — Wikipedia",
+          "supports": "Number of beels, district coverage, and ecological significance.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hakaluki_Haor_by_Fardous_Kabir_04.jpg/1280px-Hakaluki_Haor_by_Fardous_Kabir_04.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Hakaluki_Haor_by_Fardous_Kabir_04.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Grisly09",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 88,
+      "research_id": "BD-HER-RAJ-01-001",
+      "title": "Chalan Beel Wetland System",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Rajshahi",
+      "district": "Natore",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Chalan_Beel",
+          "title": "Chalan Beel — Banglapedia",
+          "supports": "Origin, river connections, historical extent, and district span.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Chalan_Beel",
+          "title": "Chalan Beel — Wikipedia",
+          "supports": "Hydrology, siltation trends, and ecological role.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Chalan_Beel_Natore_Bangladesh_%287%29.JPG/1280px-Chalan_Beel_Natore_Bangladesh_%287%29.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Chalan_Beel_Natore_Bangladesh_(7).JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Shahnoor Habib Munmun",
+        "license_name": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 89,
+      "research_id": "BD-HER-CTG-01-001",
+      "title": "St. Martin's Island (Narikel Jinjira)",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Chattogram",
+      "district": "Cox's Bazar",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/St_Martin's_Island",
+          "title": "St. Martin's Island — Banglapedia",
+          "supports": "Geology, local name Narikel Jinjira, zones, and ECA status.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/St._Martin's_Island",
+          "title": "St. Martin's Island — Wikipedia",
+          "supports": "Location south of Teknaf, coral ecology, and Marine Protected Area status.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Saint_Martin_%286%29.jpg/1280px-Saint_Martin_%286%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Saint_Martin_(6).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "ROCKY",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 90,
+      "research_id": "BD-HER-CTG-01-002",
+      "title": "Nijhum Dwip Estuarine Island",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Chattogram",
+      "district": "Noakhali",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Nijhum_Dwip",
+          "title": "Nijhum Dwip — Banglapedia",
+          "supports": "Accretion history, Hatiya location, and wildlife.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nijhum_Dwip",
+          "title": "Nijhum Dwip — Wikipedia",
+          "supports": "National Park designation (2001), mangrove afforestation, and shorebird habitat.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nijhum_Dwip.jpg/1280px-Nijhum_Dwip.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Nijhum_Dwip.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Md Saiful Islam Khan (Aopu)",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 91,
+      "research_id": "BD-HER-CTG-01-003",
+      "title": "Lower Padma-Meghna Confluence (Chandpur)",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Chattogram",
+      "district": "Chandpur",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Meghna_River",
+          "title": "Meghna River — Banglapedia",
+          "supports": "Confluence with the Padma at Chandpur and Lower Meghna estuary dynamics.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Padma_River",
+          "title": "Padma River — Banglapedia",
+          "supports": "Course of the Padma from Goalundo to Chandpur confluence.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Chandpur_Meghnar_Bangon_Picture_04-08-2019_%281%29.jpg/1280px-Chandpur_Meghnar_Bangon_Picture_04-08-2019_%281%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Chandpur_Meghnar_Bangon_Picture_04-08-2019_(1).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "DelwarHossain",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 92,
+      "research_id": "BD-HER-RNG-01-001",
+      "title": "Teesta River & Northern Floodplain",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Rangpur",
+      "district": "Lalmonirhat",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Tista_River",
+          "title": "Tista River — Banglapedia",
+          "supports": "1787 course shift, course through northern Bangladesh, and Teesta Barrage.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Teesta_River",
+          "title": "Teesta River — Wikipedia",
+          "supports": "Himalayan origin, transboundary basin, and confluence with Jamuna.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Teesta_Barrage_Bangladesh.jpg/1280px-Teesta_Barrage_Bangladesh.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Teesta_Barrage_Bangladesh.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Shafiul Islam Shaikot",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 93,
+      "research_id": "BD-HER-SYL-01-003",
+      "title": "Ratargul Freshwater Swamp Forest",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Gowainghat_Upazila",
+          "title": "Gowainghat Upazila — Banglapedia",
+          "supports": "Location of Ratargul along the Goain River in Sylhet.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ratargul_Swamp_Forest",
+          "title": "Ratargul Swamp Forest — Wikipedia",
+          "supports": "Freshwater swamp ecology, hijol-koroch flora, and sanctuary area.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ratargul_785_retouched.jpg/1280px-Ratargul_785_retouched.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Ratargul_785_retouched.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Original: Abdulmominbd Derivative work: Aristeas Derivative work: Iifar",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 94,
+      "research_id": "BD-HER-SYL-01-004",
+      "title": "Lawachara National Park",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Lawachara_National_Park",
+          "title": "Lawachara National Park — Banglapedia",
+          "supports": "1996 National Park designation, area, and biodiversity.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lawachara_National_Park",
+          "title": "Lawachara National Park — Wikipedia",
+          "supports": "West Bhanugach Reserved Forest origin and primate species.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Lawachara_Forest.jpg/1280px-Lawachara_Forest.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Lawachara_Forest.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Abdulmominbd",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 95,
+      "research_id": "BD-HER-CTG-01-004",
+      "title": "Boga Lake (Bagakain Lake)",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Chattogram",
+      "district": "Bandarban",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Baga_Lake",
+          "title": "Baga Lake — Banglapedia",
+          "supports": "Location in Ruma, elevation, dimensions, and physical setting.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bagakain_Lake",
+          "title": "Bagakain Lake — Wikipedia",
+          "supports": "Natural mountain lake characteristics and local context.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Boga_lake_02.jpg/1280px-Boga_lake_02.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Boga_lake_02.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Rocky Masum This work was made by Masum-al-Hasan Rocky and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Masum-al-Hasan Rocky as author and follow the terms of the chosen license. If you ",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 96,
+      "research_id": "BD-HER-CTG-01-005",
+      "title": "Kaptai Lake & Karnaphuli Basin",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Chattogram",
+      "district": "Rangamati",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Kaptai_Lake",
+          "title": "Kaptai Lake — Banglapedia",
+          "supports": "1961 damming of the Karnaphuli River, surface area, and hydropower role.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Kaptai_Lake",
+          "title": "Kaptai Lake — Wikipedia",
+          "supports": "Geography, Rangamati islands, and socio-ecological impacts.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hanging_Bridge%2C_Kaptai_Lake.jpg/1280px-Hanging_Bridge%2C_Kaptai_Lake.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Hanging_Bridge,_Kaptai_Lake.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Shakhawat Hossen Shafat",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 97,
+      "research_id": "BD-HER-RAJ-01-002",
+      "title": "Barind Tract (Varendra) Pleistocene Terrace",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Barind_Tract",
+          "title": "Barind Tract — Banglapedia",
+          "supports": "Pleistocene geology, clay soils, district extent, and climate.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Barind_Tract",
+          "title": "Barind Tract — Wikipedia",
+          "supports": "Physiographic boundaries and agricultural adaptation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/The_Neon_Veil_of_Barind-_A_Twilight_Study_in_Naogaon.jpg/1280px-The_Neon_Veil_of_Barind-_A_Twilight_Study_in_Naogaon.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:The_Neon_Veil_of_Barind-_A_Twilight_Study_in_Naogaon.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "S.H. Tanim",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 98,
+      "research_id": "BD-HER-MYM-01-001",
+      "title": "Garo Hills Foothills & Someshwari Valley",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Mymensingh",
+      "district": "Netrokona",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Durgapur_Upazila_(Netrokona_District)",
+          "title": "Durgapur Upazila — Banglapedia",
+          "supports": "Someshwari River, Susang hills, and china clay deposits.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Someshwari_River",
+          "title": "Someshwari River — Banglapedia",
+          "supports": "Origin in Garo Hills and course through Netrokona.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Ducking_on_the_bank_of_the_river_Someshwari_.jpg/1280px-Ducking_on_the_bank_of_the_river_Someshwari_.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Ducking_on_the_bank_of_the_river_Someshwari_.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Salim_Khandoker",
+        "license_name": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 99,
+      "research_id": "BD-HER-BAR-01-001",
+      "title": "Kuakata Coastal Beach & Mangrove Belt",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Barishal",
+      "district": "Patuakhali",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Kuakata",
+          "title": "Kuakata — Banglapedia",
+          "supports": "18 km beach length, Patuakhali location, Rakhine heritage, and sunrise-sunset orientation.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Kuakata",
+          "title": "Kuakata — Wikipedia",
+          "supports": "Coastal geography and adjacent mangrove reserves.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Kuakata_Sea_Beach.JPG/1280px-Kuakata_Sea_Beach.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Kuakata_Sea_Beach.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Fahimrb",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 100,
+      "research_id": "BD-HER-SYL-01-005",
+      "title": "Hail Haor & Baikka Beel Sanctuary",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Hail_Haor",
+          "title": "Hail Haor — Banglapedia",
+          "supports": "Location in Maulvibazar, monsoon extent, and hydrology.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://nishorgo.org/project/baikka-beel/",
+          "title": "Baikka Beel Sanctuary — Nishorgo Network",
+          "supports": "2003 permanent sanctuary designation and community co-management.",
+          "organization": "Bangladesh Forest Department / MACH"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 101,
+      "research_id": "BD-HER-MYM-01-002",
+      "title": "Jamuna-Brahmaputra Braided River & Char System",
+      "category": "Geography",
+      "category_slug": "geography",
+      "division": "Mymensingh",
+      "district": "Jamalpur",
+      "specialty_tag": "Geography",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jamuna_River",
+          "title": "Jamuna River — Banglapedia",
+          "supports": "Avulsion history, braided channel width, and char formation.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Jamuna_River_(Bangladesh)",
+          "title": "Jamuna River (Bangladesh) — Wikipedia",
+          "supports": "Course through Jamalpur and sediment dynamics.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Bangabandhu_Bridge_%28Jamuna_Multi-purpose_Bridge%29.jpg/1280px-Bangabandhu_Bridge_%28Jamuna_Multi-purpose_Bridge%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Mahbub Shaheed / Prometheus-BD",
+        "license_name": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 102,
+      "research_id": "BD-HER-CTG-01-006",
+      "title": "Jhum (Shifting) Cultivation of the Chittagong Hill Tracts",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Chattogram",
+      "district": "Rangamati",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jhum",
+          "title": "Jhum — Banglapedia",
+          "supports": "Traditional swidden method, mixed crops, and Chittagong Hill Tracts communities.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://www.fao.org/4/ab598e/ab598e0b.htm",
+          "title": "Shifting Cultivation in the Chittagong Hill Tracts",
+          "supports": "Crop diversity, fallow dynamics, and upland agroecology.",
+          "organization": "FAO"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 103,
+      "research_id": "BD-HER-SYL-01-006",
+      "title": "Haor Basin Deepwater Aman & Boro Rice System",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Haor",
+          "title": "Haor — Banglapedia",
+          "supports": "Seasonal inundation cycle and single-crop Boro rice ecology.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://brri.gov.bd/",
+          "title": "Rice Cultivation in Haor Areas",
+          "supports": "Winter Boro adaptation and flash-flood harvest window.",
+          "organization": "Bangladesh Rice Research Institute (BRRI)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Agriculture_of_Bangladesh_4.jpg/1280px-Agriculture_of_Bangladesh_4.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Agriculture_of_Bangladesh_4.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Balaram Mahalder",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 104,
+      "research_id": "BD-HER-MYM-01-003",
+      "title": "Three-Season Aus, Aman & Boro Rice Cropping System",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Mymensingh",
+      "district": "Mymensingh",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Rice",
+          "title": "Rice — Banglapedia",
+          "supports": "Aus, Aman, and Boro seasonal classification and topography adaptation.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://knowledgebank-brri.org/",
+          "title": "Bangladesh Rice Knowledge Bank",
+          "supports": "Seasonal rice varieties and cropping calendars.",
+          "organization": "Bangladesh Rice Research Institute (BRRI)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Paddy_field_preparation_in_rural_Bangladesh.jpg/1280px-Paddy_field_preparation_in_rural_Bangladesh.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Paddy_field_preparation_in_rural_Bangladesh.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "MdRamjanAliWiki",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 105,
+      "research_id": "BD-HER-DHA-07-001",
+      "title": "Jute (\"Golden Fibre\") Cultivation & Retting Tradition",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Dhaka",
+      "district": "Faridpur",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jute",
+          "title": "Jute — Banglapedia",
+          "supports": "Species (Corchorus capsularis/olitorius), retting process, and economic history.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bjri.gov.bd/",
+          "title": "Bangladesh Jute Research Institute (BJRI)",
+          "supports": "Major jute-growing districts including Faridpur and fiber varieties.",
+          "organization": "Government of Bangladesh"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Jute_Cultivation_and_Processing_Bangladesh_%282%29.JPG/1280px-Jute_Cultivation_and_Processing_Bangladesh_%282%29.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Jute_Cultivation_and_Processing_Bangladesh_(2).JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Shahnoor Habib Munmun",
+        "license_name": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 106,
+      "research_id": "BD-HER-SYL-01-007",
+      "title": "Malnichhara & Sylhet Heritage Tea Cultivation",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Tea_Industry",
+          "title": "Tea Industry — Banglapedia",
+          "supports": "1854 establishment of Malnichhara in Sylhet and plantation growth.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://teaboard.gov.bd/",
+          "title": "Bangladesh Tea Board — History",
+          "supports": "Origins of commercial tea estates in Sylhet and soil conditions.",
+          "organization": "Bangladesh Tea Board"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/View_of_Malnicherra_Tea_Estate%2C_Sylhet%2C_Bangladesh_11.jpg/1280px-View_of_Malnicherra_Tea_Estate%2C_Sylhet%2C_Bangladesh_11.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:View_of_Malnicherra_Tea_Estate,_Sylhet,_Bangladesh_11.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Kryesmin",
+        "license_name": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 107,
+      "research_id": "BD-HER-SYL-01-008",
+      "title": "Srimangal Hill-Slope Tea Estates",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sreemangal_Upazila",
+          "title": "Sreemangal Upazila — Banglapedia",
+          "supports": "Concentration of tea estates and BTRI in Sreemangal.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://btri.gov.bd/",
+          "title": "Bangladesh Tea Research Institute (BTRI)",
+          "supports": "Tea agronomy, shade-tree systems, and clonal varieties.",
+          "organization": "Bangladesh Tea Board"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Tea_Garden_near_Srimangal%2C_Sylhet%2C_Bangladesh.jpg/1280px-Tea_Garden_near_Srimangal%2C_Sylhet%2C_Bangladesh.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Tea_Garden_near_Srimangal,_Sylhet,_Bangladesh.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Xahidur Reza from Dhaka, Bangladesh",
+        "license_name": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 108,
+      "research_id": "BD-HER-RAJ-01-003",
+      "title": "Pan Boroj (Shaded Betel Leaf Cultivation)",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Betel_Leaf",
+          "title": "Betel Leaf — Banglapedia",
+          "supports": "Cultivation in boroj structures, major districts including Rajshahi, and cultural role.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bari.gov.bd/",
+          "title": "Pan Boroj Cultivation Practices",
+          "supports": "Shaded microclimate management and perennial vine care.",
+          "organization": "Bangladesh Agricultural Research Institute (BARI)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 109,
+      "research_id": "BD-HER-BAR-01-002",
+      "title": "Sorjan (Raised-Bed & Ditch) Tidal Farming System",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Barishal",
+      "district": "Pirojpur",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://www.fao.org/",
+          "title": "Sorjan System in Southern Coastal Bangladesh",
+          "supports": "Raised-bed and ditch agro-aquaculture adaptation in Barishal division.",
+          "organization": "FAO"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Pirojpur_District",
+          "title": "Pirojpur District — Banglapedia",
+          "supports": "Tidal agriculture, guava orchards, and canal-bed farming.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 110,
+      "research_id": "BD-HER-KHL-01-002",
+      "title": "Khejur Rash (Date Palm Sap Tapping & Molasses) Tradition",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Khulna",
+      "district": "Jashore",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Date_Palm",
+          "title": "Date Palm — Banglapedia",
+          "supports": "Phoenix sylvestris tapping by gachhis and gur production in Jashore.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Jessore_District",
+          "title": "Jessore District — Banglapedia",
+          "supports": "Regional fame for winter date palm molasses.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Neera_phoenix.JPG/1280px-Neera_phoenix.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Neera_phoenix.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Pakshya",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 111,
+      "research_id": "BD-HER-KHL-01-003",
+      "title": "Gadkhali Commercial Floriculture Belt",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Khulna",
+      "district": "Jashore",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Floriculture",
+          "title": "Floriculture — Banglapedia",
+          "supports": "Emergence of commercial flower farming in Jhikargachha/Gadkhali since the 1980s.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://dae.gov.bd/",
+          "title": "Floriculture Development in Jashore",
+          "supports": "Gadkhali cut-flower varieties and farmer cooperatives.",
+          "organization": "Department of Agricultural Extension (DAE)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 112,
+      "research_id": "BD-HER-RAJ-01-004",
+      "title": "Rajshahi Sericulture & Mulberry Silkworm Farming",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sericulture",
+          "title": "Sericulture — Banglapedia",
+          "supports": "Mulberry silkworm rearing, Rajshahi center, and institutional support.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bsdb.gov.bd/",
+          "title": "Bangladesh Sericulture Development Board",
+          "supports": "Mulberry cultivation and cocoon production in Rajshahi.",
+          "organization": "Ministry of Textiles and Jute"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 113,
+      "research_id": "BD-HER-KHL-01-004",
+      "title": "Coastal Polder Gher Aquaculture (Bagda & Golda)",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Shrimp_Culture",
+          "title": "Shrimp Culture — Banglapedia",
+          "supports": "Bagda and golda gher systems in Bagerhat, Khulna, and Satkhira.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://fisheries.gov.bd/",
+          "title": "Integrated Prawn-Rice Gher Systems",
+          "supports": "Freshwater golda-rice-vegetable integration on raised dikes.",
+          "organization": "WorldFish / Department of Fisheries"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Macrobrachium_rosenbergii.jpg/1280px-Macrobrachium_rosenbergii.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Macrobrachium_rosenbergii.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 114,
+      "research_id": "BD-HER-BAR-01-003",
+      "title": "Floating Guava & Produce Markets of Swarupkathi-Vimruli",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Barishal",
+      "district": "Pirojpur",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Nesarabad_Upazila",
+          "title": "Nesarabad (Swarupkathi) Upazila — Banglapedia",
+          "supports": "Kuriana guava orchards and canal-based agricultural trade.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Floating_market",
+          "title": "Floating market — Wikipedia",
+          "supports": "Atghar-Kuriana and Vimruli seasonal canal markets in Bangladesh.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Bhimruli_Floating_Guava_Market%2C_Jhalokathi%2C_Barisal.jpg/1280px-Bhimruli_Floating_Guava_Market%2C_Jhalokathi%2C_Barisal.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Bhimruli_Floating_Guava_Market,_Jhalokathi,_Barisal.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Lonely Explorer",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 115,
+      "research_id": "BD-HER-RNG-01-002",
+      "title": "Char Land Winter Crop (Maize, Chili & Mustard) Cultivation",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Rangpur",
+      "district": "Kurigram",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Char",
+          "title": "Char — Banglapedia",
+          "supports": "Alluvial sandbar formation and seasonal agricultural utilization.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://dae.gov.bd/",
+          "title": "Char Livelihoods & Rabi Cropping",
+          "supports": "Maize, chili, groundnut, and squash cultivation on northern chars.",
+          "organization": "DAE / CLP"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 116,
+      "research_id": "BD-HER-RAJ-01-005",
+      "title": "Barind Tract Pond Irrigation & Drought-Resilient Farming",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Rajshahi",
+      "district": "Naogaon",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Barind_Tract",
+          "title": "Barind Tract — Banglapedia",
+          "supports": "Low rainfall regime, clay soil water retention, and agricultural history.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bmda.gov.bd/",
+          "title": "Barind Multipurpose Development Authority (BMDA)",
+          "supports": "Surface pond re-excavation and dryland crop diversification.",
+          "organization": "Ministry of Agriculture"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/%E0%A6%A7%E0%A6%BE%E0%A6%A8_%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%A4_-_Paddy_Field.jpg/1280px-%E0%A6%A7%E0%A6%BE%E0%A6%A8_%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%A4_-_Paddy_Field.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:%E0%A6%A7%E0%A6%BE%E0%A6%A8_%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%A4_-_Paddy_Field.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Bivuti Bhuson Mahato",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 117,
+      "research_id": "BD-HER-SYL-01-009",
+      "title": "Murta Cane Cultivation for Shitalpati",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Shitalpati",
+          "title": "Shitalpati — Banglapedia",
+          "supports": "Murta (Schumannianthus dichotomus) cultivation in Sylhet marshlands.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/traditional-art-of-shital-pati-weaving-of-sylhet-01112",
+          "title": "Traditional Art of Shital Pati Weaving of Sylhet",
+          "supports": "Murta cane harvesting and preparation.",
+          "organization": "UNESCO Intangible Cultural Heritage"
+        }
+      ],
+      "image": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Murta_tree.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Murta_tree.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Mamun2a at English Wikipedia",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 118,
+      "research_id": "BD-HER-CTG-01-007",
+      "title": "Halda River Natural Carp Spawning & Stewardship",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Chattogram",
+      "district": "Chattogram",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Halda_River",
+          "title": "Halda River — Banglapedia",
+          "supports": "Natural carp spawning bends, April-June breeding season, and mud-pit hatcheries.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Halda_River",
+          "title": "Halda River — Wikipedia",
+          "supports": "Ecological uniqueness and conservation as a fisheries heritage river.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Halda_River_near_Narayan_Hat.jpg/1280px-Halda_River_near_Narayan_Hat.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Halda_River_near_Narayan_Hat.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Syed Nur Kamal",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 119,
+      "research_id": "BD-HER-CTG-01-008",
+      "title": "Coastal Solar Salt Pan Cultivation of Cox's Bazar",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Chattogram",
+      "district": "Cox's Bazar",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Salt_Industry",
+          "title": "Salt Industry — Banglapedia",
+          "supports": "Solar salt pan cultivation in Cox's Bazar, Maheshkhali, and Kutubdia.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bscic.gov.bd/",
+          "title": "Salt Cultivation & Production",
+          "supports": "Dry-season solar evaporation cycle and coastal production share.",
+          "organization": "BSCIC"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Salt_farming_in_Cox%27s_Bazar.jpg/1280px-Salt_farming_in_Cox%27s_Bazar.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Salt_farming_in_Cox%27s_Bazar.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Ayman Nakib Badhan",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 120,
+      "research_id": "BD-HER-KHL-01-005",
+      "title": "Black Bengal Goat Homestead Husbandry",
+      "category": "Agriculture",
+      "category_slug": "agriculture",
+      "division": "Khulna",
+      "district": "Chuadanga",
+      "specialty_tag": "Agriculture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Goat",
+          "title": "Goat — Banglapedia",
+          "supports": "Black Bengal breed characteristics, prolificacy, and leather quality.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://blri.gov.bd/",
+          "title": "Black Bengal Goat Conservation",
+          "supports": "Genetic traits and smallholder husbandry in western Bangladesh.",
+          "organization": "Bangladesh Livestock Research Institute (BLRI)"
+        }
+      ],
+      "image": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Black_Bengal_Goat_00812.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Black_Bengal_Goat_00812.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "No machine-readable author provided. Mamun2a assumed (based on copyright claims).",
+        "license_name": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 121,
+      "research_id": "BD-HER-RAJ-01-008",
+      "title": "Fazli Mango of Chapainawabganj",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rajshahi",
+      "district": "Chapainawabganj",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Mango",
+          "title": "Mango — Banglapedia",
+          "supports": "Fazli as a leading late-season commercial cultivar in Rajshahi/Chapainawabganj.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Fazli_(mango)",
+          "title": "Fazli (mango) — Wikipedia",
+          "supports": "Cultivar traits, late-season harvest, and GI status.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 122,
+      "research_id": "BD-HER-RAJ-01-009",
+      "title": "Langra Mango of Rajshahi",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Mango",
+          "title": "Mango — Banglapedia",
+          "supports": "Langra as a major traditional mango variety grown in northwestern Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Langra",
+          "title": "Langra — Wikipedia",
+          "supports": "Fruit characteristics, June-July ripening, and South Asian heritage.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 123,
+      "research_id": "BD-HER-KHL-01-007",
+      "title": "Himsagar (Khirsapat) Mango of Satkhira",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Khulna",
+      "district": "Satkhira",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Mango",
+          "title": "Mango — Banglapedia",
+          "supports": "Khirsapat/Himsagar as a premier sweet cultivar in Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Himsagar",
+          "title": "Himsagar — Wikipedia",
+          "supports": "Cultivar traits, May-June harvest, and regional prominence.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mango_Himsagar_Asit_ftg.jpg/1280px-Mango_Himsagar_Asit_ftg.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Mango_Himsagar_Asit_ftg.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Asit K. Ghosh Thaumaturgist",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 124,
+      "research_id": "BD-HER-RNG-01-004",
+      "title": "Haribhanga Mango of Rangpur",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rangpur",
+      "district": "Rangpur",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://bari.gov.bd/",
+          "title": "Haribhanga Mango Cultivation & GI",
+          "supports": "Mithapukur origin, cultivar traits, and GI status.",
+          "organization": "Bangladesh Agricultural Research Institute (BARI)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Haribhanga_mango",
+          "title": "Haribhanga mango — Wikipedia",
+          "supports": "Rangpur origin, June-July harvest, and fibreless pulp.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 125,
+      "research_id": "BD-HER-DHA-07-002",
+      "title": "Kathal (Jackfruit) — National Fruit of Bangladesh",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Dhaka",
+      "district": "Gazipur",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jackfruit",
+          "title": "Jackfruit — Banglapedia",
+          "supports": "National Fruit status, Gazipur/Madhupur tract hubs, and culinary uses.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Jackfruit",
+          "title": "Jackfruit — Wikipedia",
+          "supports": "Botanical traits (Artocarpus heterophyllus) and regional significance.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Artocarpus_heterophyllus_A74286320241124.jpg/1280px-Artocarpus_heterophyllus_A74286320241124.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Artocarpus_heterophyllus_A74286320241124.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Rjcastillo",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 126,
+      "research_id": "BD-HER-RNG-01-005",
+      "title": "Dinajpur Litchi (Bedana & Bombai)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rangpur",
+      "district": "Dinajpur",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Litchi",
+          "title": "Litchi — Banglapedia",
+          "supports": "Dinajpur as the premier litchi-producing district and May-July harvest.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://dae.gov.bd/",
+          "title": "Litchi Production in Dinajpur",
+          "supports": "Bedana, Bombai, and China-3 cultivars in Dinajpur.",
+          "organization": "Department of Agricultural Extension (DAE)"
+        }
+      ],
+      "image": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Lychee_%28Litchi_chinensis%29_%282858287136%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Lychee_(Litchi_chinensis)_(2858287136).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Cliff from Arlington, Virginia, USA",
+        "license_name": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 127,
+      "research_id": "BD-HER-DHA-07-003",
+      "title": "Madhupur Pineapple (Giant Kew & Honey Queen)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Dhaka",
+      "district": "Tangail",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Pineapple",
+          "title": "Pineapple — Banglapedia",
+          "supports": "Madhupur Tract cultivation, Giant Kew variety, and summer harvest.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bari.gov.bd/",
+          "title": "Pineapple Cultivation in Madhupur",
+          "supports": "Soil suitability and Giant Kew / Honey Queen cultivars.",
+          "organization": "BARI"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 128,
+      "research_id": "BD-HER-BAR-01-005",
+      "title": "Swarupkathi Guava (Peyara)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Barishal",
+      "district": "Pirojpur",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Guava",
+          "title": "Guava — Banglapedia",
+          "supports": "Nutritional value, monsoon harvest, and homestead/orchard cultivation.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Nesarabad_Upazila",
+          "title": "Nesarabad Upazila — Banglapedia",
+          "supports": "Swarupkathi/Kuriana guava orchard belt.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 129,
+      "research_id": "BD-HER-SYL-01-014",
+      "title": "Shatkora (Wild Hatkhora Citrus)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Kanaighat_Upazila",
+          "title": "Kanaighat Upazila — Banglapedia",
+          "supports": "Native citrus and shatkora cultivation in Sylhet hill zones.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Citrus_macroptera",
+          "title": "Citrus macroptera — Wikipedia",
+          "supports": "Botanical identity, Sylhet distribution, and culinary rind use.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%EA%A0%A2%EA%A0%A3%EA%A0%94%EA%A0%87%EA%A0%A0%EA%A0%A3.jpg/1280px-%EA%A0%A2%EA%A0%A3%EA%A0%94%EA%A0%87%EA%A0%A0%EA%A0%A3.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:%EA%A0%A2%EA%A0%A3%EA%A0%94%EA%A0%87%EA%A0%A0%EA%A0%A3.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Akhtar Owais Ahmed / Flickr user: bandashing",
+        "license_name": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 130,
+      "research_id": "BD-HER-DHA-07-004",
+      "title": "Lotkon (Burmese Grape) of Narsingdi",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Dhaka",
+      "district": "Narsingdi",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Lotkon (Baccaurea ramiflora) classified among local minor edible fruits.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Baccaurea_ramiflora",
+          "title": "Baccaurea ramiflora — Wikipedia",
+          "supports": "Cauliflorous trunk-fruiting habit and Narsingdi cultivation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 131,
+      "research_id": "BD-HER-BAR-01-006",
+      "title": "Barishal Amra (Hog Plum)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Barishal",
+      "district": "Barishal",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Amra among common indigenous monsoon fruits of Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Spondias_dulcis",
+          "title": "Spondias dulcis — Wikipedia",
+          "supports": "Botanical traits and South/Southeast Asian culinary use.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 132,
+      "research_id": "BD-HER-DHA-07-005",
+      "title": "Taal (Palmyra Palm Fruit)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Dhaka",
+      "district": "Faridpur",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Palmyra_Palm",
+          "title": "Palmyra Palm — Banglapedia",
+          "supports": "Borassus flabellifer uses: tal shash, ripe pulp, sap, and timber.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Borassus_flabellifer",
+          "title": "Borassus flabellifer — Wikipedia",
+          "supports": "Botanical profile and South Asian seasonal food traditions.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Borassus_flabellifer_fruit_on_tree.jpg/1280px-Borassus_flabellifer_fruit_on_tree.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Borassus_flabellifer_fruit_on_tree.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Engr.Raju",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 133,
+      "research_id": "BD-HER-SYL-01-015",
+      "title": "Jambura (Pomelo / Batabi Lebu)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Pomelo (Jambura) as a major post-monsoon homestead fruit.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Pomelo",
+          "title": "Pomelo — Wikipedia",
+          "supports": "Citrus maxima botanical traits and regional culinary preparation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%B0%E0%A6%BE.JPG/1280px-%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%B0%E0%A6%BE.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%B0%E0%A6%BE.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Nazmulhuqrussell",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 134,
+      "research_id": "BD-HER-KHL-01-008",
+      "title": "Kul / Boroi (Indian Jujube)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Khulna",
+      "district": "Satkhira",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Kul/Boroi winter fruiting and homestead prevalence.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ziziphus_mauritiana",
+          "title": "Ziziphus mauritiana — Wikipedia",
+          "supports": "Botanical traits, drought tolerance, and South Asian culinary use.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Indian_jujube_%28fruit%29.jpg/1280px-Indian_jujube_%28fruit%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Indian_jujube_(fruit).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Augustus Binu : flickr",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 135,
+      "research_id": "BD-HER-MYM-01-006",
+      "title": "Kamranga (Starfruit)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Mymensingh",
+      "district": "Mymensingh",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Kamranga listed among common homestead fruits of Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Carambola",
+          "title": "Carambola — Wikipedia",
+          "supports": "Averrhoa carambola botany and fruiting habits.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 136,
+      "research_id": "BD-HER-RAJ-01-010",
+      "title": "Bel (Wood Apple)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rajshahi",
+      "district": "Natore",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Bael",
+          "title": "Bael — Banglapedia",
+          "supports": "Aegle marmelos botany, dry-season ripening, and sherbet/medicinal use.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Aegle_marmelos",
+          "title": "Aegle marmelos — Wikipedia",
+          "supports": "Cultural and culinary significance across South Asia.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Aegle_marmelos_fruit_06.JPG/1280px-Aegle_marmelos_fruit_06.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Aegle_marmelos_fruit_06.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "Forestowlet",
+        "license_name": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 137,
+      "research_id": "BD-HER-RAJ-01-011",
+      "title": "Tentul (Tamarind)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Tamarind",
+          "title": "Tamarind — Banglapedia",
+          "supports": "Tamarindus indica distribution, winter pod harvest, and culinary uses.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tamarind",
+          "title": "Tamarind — Wikipedia",
+          "supports": "Botanical profile and South Asian culinary heritage.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tamarind_tree_%28Tamarindus_indica%29_with_pods.jpg/1280px-Tamarind_tree_%28Tamarindus_indica%29_with_pods.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Tamarind_tree_(Tamarindus_indica)_with_pods.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Salil Kumar Mukherjee",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 138,
+      "research_id": "BD-HER-BAR-01-007",
+      "title": "Chalta (Elephant Apple)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Barishal",
+      "district": "Patuakhali",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Chalta (Dillenia indica) as a traditional minor fruit of Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dillenia_indica",
+          "title": "Dillenia indica — Wikipedia",
+          "supports": "Botanical morphology and Bengali culinary uses.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 139,
+      "research_id": "BD-HER-CTG-01-010",
+      "title": "Jamrul (Wax Apple)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Chattogram",
+      "district": "Cumilla",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Edible_Fruits",
+          "title": "Edible Fruits — Banglapedia",
+          "supports": "Jamrul among traditional summer homestead fruits.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Syzygium_samarangense",
+          "title": "Syzygium samarangense — Wikipedia",
+          "supports": "Botanical traits and tropical cultivation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Wax_apple_%28Syzygium_samarangense%29.jpg/1280px-Wax_apple_%28Syzygium_samarangense%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Wax_apple_(Syzygium_samarangense).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Salil Kumar Mukherjee",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 140,
+      "research_id": "BD-HER-DHA-07-006",
+      "title": "Sagar Kola (Heritage Banana of Munshiganj-Narsingdi)",
+      "category": "Fruits",
+      "category_slug": "fruits",
+      "division": "Dhaka",
+      "district": "Munshiganj",
+      "specialty_tag": "Fruits",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Banana",
+          "title": "Banana — Banglapedia",
+          "supports": "Sagar/Amritasagar cultivar and Munshiganj-Narsingdi production belt.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.banglapedia.org/index.php/Munshiganj_District",
+          "title": "Munshiganj District — Banglapedia",
+          "supports": "Historical reputation for Sagar Kola cultivation.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Aerial_view_of_a_banana_plantation_in_Bangladesh.jpg/1280px-Aerial_view_of_a_banana_plantation_in_Bangladesh.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_banana_plantation_in_Bangladesh.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "The Roving Rokibul",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 141,
+      "research_id": "BD-HER-DHA-07-007",
+      "title": "Shapla (White Water Lily) — National Flower",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Dhaka",
+      "district": "Gopalganj",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Water_Lily",
+          "title": "Water Lily — Banglapedia",
+          "supports": "National Flower status, wetland habitat, national emblem, and culinary stems.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nymphaea_nouchali",
+          "title": "Nymphaea nouchali — Wikipedia",
+          "supports": "Botanical taxonomy and national symbol of Bangladesh.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 142,
+      "research_id": "BD-HER-BAR-01-008",
+      "title": "Padma (Sacred Lotus) of Satla-Barishal Wetlands",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Barishal",
+      "district": "Barishal",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Lotus",
+          "title": "Lotus — Banglapedia",
+          "supports": "Nelumbo nucifera distinction from water lily, wetland habitat, and cultural symbolism.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nelumbo_nucifera",
+          "title": "Nelumbo nucifera — Wikipedia",
+          "supports": "Aquatic morphology and South Asian cultural significance.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Nelumno_nucifera_open_flower_-_botanic_garden_adelaide2.jpg/1280px-Nelumno_nucifera_open_flower_-_botanic_garden_adelaide2.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Nelumno_nucifera_open_flower_-_botanic_garden_adelaide2.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Peripitus",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 143,
+      "research_id": "BD-HER-DHA-07-008",
+      "title": "Kadam (Burflower Tree)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Dhaka",
+      "district": "Gazipur",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Kadam",
+          "title": "Kadam — Banglapedia",
+          "supports": "Botanical traits, monsoon blooming, and Bengali literary significance.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Neolamarckia_cadamba",
+          "title": "Neolamarckia cadamba — Wikipedia",
+          "supports": "Floral morphology and South Asian cultural heritage.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kadam_%28Neolamarckia_cadamba%29.jpg/1280px-Kadam_%28Neolamarckia_cadamba%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Kadam_(Neolamarckia_cadamba).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Salil Kumar Mukherjee",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 144,
+      "research_id": "BD-HER-SYL-01-016",
+      "title": "Shimul (Red Silk-Cotton Tree) of Tahirpur",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Simul",
+          "title": "Simul — Banglapedia",
+          "supports": "Bombax ceiba blooming cycle, kapok fiber, and ecological role.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bombax_ceiba",
+          "title": "Bombax ceiba — Wikipedia",
+          "supports": "Botanical description and spring flowering across South Asia.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bombax_ceiba_-_Shimul_Flower.jpg/1280px-Bombax_ceiba_-_Shimul_Flower.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Bombax_ceiba_-_Shimul_Flower.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Saad Faruque from Bangalore, India",
+        "license_name": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 145,
+      "research_id": "BD-HER-RAJ-01-012",
+      "title": "Palash (Flame of the Forest)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Palash",
+          "title": "Palash — Banglapedia",
+          "supports": "Butea monosperma spring flowering, dye extraction, and literary heritage.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Butea_monosperma",
+          "title": "Butea monosperma — Wikipedia",
+          "supports": "Botanical morphology and cultural uses.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Butea_monosperma_-_Palash%2CKesudo%2CFlame_of_the_Forest_flowers_used_as_natural_pigments.jpg/1280px-Butea_monosperma_-_Palash%2CKesudo%2CFlame_of_the_Forest_flowers_used_as_natural_pigments.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Butea_monosperma_-_Palash,Kesudo,Flame_of_the_Forest_flowers_used_as_natural_pigments.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Sneha G Gupta",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 146,
+      "research_id": "BD-HER-MYM-01-007",
+      "title": "Shiuli (Night-Flowering Jasmine)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Mymensingh",
+      "district": "Mymensingh",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sheuli",
+          "title": "Sheuli — Banglapedia",
+          "supports": "Autumn blooming, nocturnal fragrance, orange-tube dye, and Sharat symbolism.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nyctanthes_arbor-tristis",
+          "title": "Nyctanthes arbor-tristis — Wikipedia",
+          "supports": "Botanical traits and Bengali cultural traditions.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nyctanthes_arbor-tristis_2.jpg/1280px-Nyctanthes_arbor-tristis_2.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Nyctanthes_arbor-tristis_2.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "BARAKAT2011",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 147,
+      "research_id": "BD-HER-DHA-07-009",
+      "title": "Krishnachura (Royal Poinciana)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Krishnachura",
+          "title": "Krishnachura — Banglapedia",
+          "supports": "Delonix regia summer blooming and urban avenue planting in Dhaka.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Delonix_regia",
+          "title": "Delonix regia — Wikipedia",
+          "supports": "Botanical traits and tropical ornamental cultivation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Krishnachura_-_Delonix_regia.jpg/1280px-Krishnachura_-_Delonix_regia.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Krishnachura_-_Delonix_regia.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Mi Somrat",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 148,
+      "research_id": "BD-HER-CTG-01-011",
+      "title": "Bakul (Spanish Cherry / Bullet Wood)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Chattogram",
+      "district": "Chattogram",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Bakul",
+          "title": "Bakul — Banglapedia",
+          "supports": "Mimusops elengi fragrant blossoms, garland-making, and shade tree heritage.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Mimusops_elengi",
+          "title": "Mimusops elengi — Wikipedia",
+          "supports": "Botanical profile and traditional medicinal/ornamental uses.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Mimusops_elengi_01.jpg/1280px-Mimusops_elengi_01.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Mimusops_elengi_01.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Ganesh Mohan T",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 149,
+      "research_id": "BD-HER-KHL-01-009",
+      "title": "Kamini (Orange Jessamine)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Khulna",
+      "district": "Khulna",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Flora",
+          "title": "Flora of Bangladesh — Banglapedia",
+          "supports": "Common ornamental and fragrant garden shrubs including Kamini.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Murraya_paniculata",
+          "title": "Murraya paniculata — Wikipedia",
+          "supports": "Botanical traits, citrus-family fragrance, and garden use.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Murraya_Paniculata_%28Kamini%29_flower_tree.jpg/1280px-Murraya_Paniculata_%28Kamini%29_flower_tree.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Murraya_Paniculata_(Kamini)_flower_tree.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Chinmayee Mishra",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 150,
+      "research_id": "BD-HER-RAJ-01-013",
+      "title": "Gandharaj (Cape Jasmine)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Gardenia",
+          "title": "Gardenia / Gandharaj — Banglapedia",
+          "supports": "Ornamental cultivation and prized fragrance in Bangladeshi gardens.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Gardenia_jasminoides",
+          "title": "Gardenia jasminoides — Wikipedia",
+          "supports": "Botanical characteristics and horticultural heritage.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Gardenia_jasminoides_flower.jpg/1280px-Gardenia_jasminoides_flower.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Md Arif bd",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 151,
+      "research_id": "BD-HER-DHA-07-010",
+      "title": "Beli (Arabian Jasmine)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Dhaka",
+      "district": "Narayanganj",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jasmine",
+          "title": "Jasmine — Banglapedia",
+          "supports": "Beli (Jasminum sambac) cultivation and garland traditions in Bangladesh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Jasminum_sambac",
+          "title": "Jasminum sambac — Wikipedia",
+          "supports": "Botanical traits and South Asian floral culture.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Jasminum_sambac_kz01.jpg/1280px-Jasminum_sambac_kz01.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_kz01.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Krzysztof Ziarnek, Kenraiz",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 152,
+      "research_id": "BD-HER-KHL-01-010",
+      "title": "Rajanigandha (Tuberose) of Gadkhali",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Khulna",
+      "district": "Jashore",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Floriculture",
+          "title": "Floriculture — Banglapedia",
+          "supports": "Tuberose (Rajanigandha) as a foundational cut flower in Gadkhali, Jashore.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Agave_amica",
+          "title": "Agave amica (Tuberose) — Wikipedia",
+          "supports": "Botanical identity, nocturnal fragrance, and cut-flower cultivation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Polianthes_tuberosa%2C_Burdwan%2C_West_Bengal%2C_India_10_01_2013.jpg/1280px-Polianthes_tuberosa%2C_Burdwan%2C_West_Bengal%2C_India_10_01_2013.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Polianthes_tuberosa,_Burdwan,_West_Bengal,_India_10_01_2013.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Joydeep",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 153,
+      "research_id": "BD-HER-KHL-01-011",
+      "title": "Genda (Marigold) of Gadkhali",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Khulna",
+      "district": "Jashore",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Floriculture",
+          "title": "Floriculture — Banglapedia",
+          "supports": "Marigold cultivation in Jashore and domestic garland demand.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tagetes_erecta",
+          "title": "Tagetes erecta — Wikipedia",
+          "supports": "Botanical traits and South Asian ceremonial garland usage.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Gro%C3%9Fe_Blaue_Holzbiene_Tagetes-20241026-RM-152720.jpg/1280px-Gro%C3%9Fe_Blaue_Holzbiene_Tagetes-20241026-RM-152720.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fe_Blaue_Holzbiene_Tagetes-20241026-RM-152720.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Reinhold Möller Ermell",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 154,
+      "research_id": "BD-HER-KHL-01-012",
+      "title": "Gladiolus Floriculture of Jashore",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Khulna",
+      "district": "Jashore",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Floriculture",
+          "title": "Floriculture — Banglapedia",
+          "supports": "Gladiolus adoption in Jashore commercial floriculture.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bari.gov.bd/",
+          "title": "Gladiolus Varieties & Agronomy",
+          "supports": "High-yielding gladiolus varieties developed for Bangladeshi growers.",
+          "organization": "BARI"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Gladiolus_red_02.jpg/1280px-Gladiolus_red_02.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Gladiolus_red_02.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "ShohagS",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 155,
+      "research_id": "BD-HER-RNG-01-006",
+      "title": "Sonalu (Golden Shower Tree)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Rangpur",
+      "district": "Dinajpur",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sonalu",
+          "title": "Sonalu — Banglapedia",
+          "supports": "Cassia fistula summer blooming, golden racemes, and local names.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Cassia_fistula",
+          "title": "Cassia fistula — Wikipedia",
+          "supports": "Botanical description and South Asian distribution.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 156,
+      "research_id": "BD-HER-SYL-01-017",
+      "title": "Jarul (Queen’s Crape Myrtle)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Jarul",
+          "title": "Jarul — Banglapedia",
+          "supports": "Lagerstroemia speciosa distribution, purple blooms, and timber heritage.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lagerstroemia_speciosa",
+          "title": "Lagerstroemia speciosa — Wikipedia",
+          "supports": "Botanical traits and South Asian ecological range.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Jarul_Flower_Lagerstroemia_speciosa_by_Dr._Raju_Kasambe_DSCN8917_%283%29.jpg/1280px-Jarul_Flower_Lagerstroemia_speciosa_by_Dr._Raju_Kasambe_DSCN8917_%283%29.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Jarul_Flower_Lagerstroemia_speciosa_by_Dr._Raju_Kasambe_DSCN8917_(3).jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Dr. Raju Kasambe",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 157,
+      "research_id": "BD-HER-CTG-01-012",
+      "title": "Swarna Chapa (Champaca Blossom)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Chattogram",
+      "district": "Bandarban",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Champa",
+          "title": "Champa / Chapa — Banglapedia",
+          "supports": "Magnolia champaca hill-forest habitat and fragrant golden flowers.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Magnolia_champaca",
+          "title": "Magnolia champaca — Wikipedia",
+          "supports": "Botanical taxonomy and South Asian cultural significance.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Magnolia_champaca_flowers_from_Villupuram_dt_IMG_3897.JPG/1280px-Magnolia_champaca_flowers_from_Villupuram_dt_IMG_3897.JPG",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Magnolia_champaca_flowers_from_Villupuram_dt_IMG_3897.JPG",
+        "source_name": "Wikimedia Commons",
+        "author": "P Jeganathan",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 158,
+      "research_id": "BD-HER-BAR-01-009",
+      "title": "Aparajita (Butterfly Pea)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Barishal",
+      "district": "Jhalokathi",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Flora",
+          "title": "Flora of Bangladesh — Banglapedia",
+          "supports": "Indigenous and naturalized flowering vines including Aparajita.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Clitoria_ternatea",
+          "title": "Clitoria ternatea — Wikipedia",
+          "supports": "Botanical traits, natural anthocyanin dye, and South Asian uses.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Clitoria_ternatea_-_Aparajita_-_white_flower.jpg/1280px-Clitoria_ternatea_-_Aparajita_-_white_flower.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Clitoria_ternatea_-_Aparajita_-_white_flower.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Nizil Shah",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 159,
+      "research_id": "BD-HER-RAJ-01-014",
+      "title": "Togor (Crape Jasmine / Pinwheel Flower)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Rajshahi",
+      "district": "Pabna",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Flora",
+          "title": "Flora of Bangladesh — Banglapedia",
+          "supports": "Commonly cultivated garden shrubs including Togor.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tabernaemontana_divaricata",
+          "title": "Tabernaemontana divaricata — Wikipedia",
+          "supports": "Botanical morphology and South Asian garden prevalence.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pinwheel_Flower_in_Gujarat%2C_India.jpg/1280px-Pinwheel_Flower_in_Gujarat%2C_India.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Pinwheel_Flower_in_Gujarat,_India.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Brihaspati",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 160,
+      "research_id": "BD-HER-SYL-01-018",
+      "title": "Hijol (Freshwater Mangrove Blossom)",
+      "category": "Flowers",
+      "category_slug": "flowers",
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "specialty_tag": "Flowers",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Hijol",
+          "title": "Hijol — Banglapedia",
+          "supports": "Barringtonia acutangula wetland ecology, drooping pink racemes, and haor role.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Barringtonia_acutangula",
+          "title": "Barringtonia acutangula — Wikipedia",
+          "supports": "Botanical traits and flood-tolerant riparian habitat.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Barringtonia-acutangula-SF24275-02.jpg/1280px-Barringtonia-acutangula-SF24275-02.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Barringtonia-acutangula-SF24275-02.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Steve Fitzgerald",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 161,
+      "research_id": "BD-HER-RNG-01-003",
+      "title": "Bhawaiya Folk Song Tradition of Rangpur",
+      "category": "Folk Music",
+      "category_slug": "folk-music",
+      "division": "Rangpur",
+      "district": "Kurigram",
+      "specialty_tag": "Folk Music",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Bhawaiya",
+          "title": "Bhawaiya — Banglapedia",
+          "supports": "Origin in Rangpur/Cooch Behar region, themes, dotara accompaniment, and vocal break.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bhawaiya",
+          "title": "Bhawaiya — Wikipedia",
+          "supports": "Cultural heritage and Abbasuddin Ahmed’s role in popularizing the genre.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bhawaiya_performance_at_Bhawaiya_Mela.jpg/1280px-Bhawaiya_performance_at_Bhawaiya_Mela.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Bhawaiya_performance_at_Bhawaiya_Mela.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Contact Base (WB)",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 162,
+      "research_id": "BD-HER-BAR-01-004",
+      "title": "Bhatiali Boatmen's Song Tradition",
+      "category": "Folk Music",
+      "category_slug": "folk-music",
+      "division": "Barishal",
+      "district": "Barishal",
+      "specialty_tag": "Folk Music",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Bhatiali",
+          "title": "Bhatiali — Banglapedia",
+          "supports": "Etymology from bhata, downstream boatmen origin, and melodic structure.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bhatiali",
+          "title": "Bhatiali — Wikipedia",
+          "supports": "Riverine distribution across Bengal and notable exponents.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 163,
+      "research_id": "BD-HER-SYL-01-010",
+      "title": "Dhamail Folk Song & Circle Dance Tradition",
+      "category": "Folk Music",
+      "category_slug": "folk-music",
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "specialty_tag": "Folk Music",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Dhamail_Song",
+          "title": "Dhamail Song — Banglapedia",
+          "supports": "Sylhet-Sunamganj origin, Radha Raman Dutta, and wedding performance context.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dhamail",
+          "title": "Dhamail — Wikipedia",
+          "supports": "Choreography, hand-clapping rhythm, and lyrical themes.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 164,
+      "research_id": "BD-HER-KHL-01-006",
+      "title": "Rash Mela of Dublar Char",
+      "category": "Culture",
+      "category_slug": "culture",
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "specialty_tag": "Culture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Dublar_Char",
+          "title": "Dublar Char — Banglapedia",
+          "supports": "Location in Sundarbans, seasonal dry-fish camps, and annual Rash Mela.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dublar_Char",
+          "title": "Dublar Char — Wikipedia",
+          "supports": "Kartik Purnima pilgrimage and Forest Department regulation.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Dublar_char%2C_sundorban%2C_Bangladesh.jpg/1280px-Dublar_char%2C_sundorban%2C_Bangladesh.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Dublar_char,_sundorban,_Bangladesh.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Ashraful Islam Shimul",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 165,
+      "research_id": "BD-HER-MYM-01-004",
+      "title": "Wangala Harvest Festival of the Garo Community",
+      "category": "Culture",
+      "category_slug": "culture",
+      "division": "Mymensingh",
+      "district": "Netrokona",
+      "specialty_tag": "Culture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Garo,_The",
+          "title": "The Garo — Banglapedia",
+          "supports": "Wangala harvest festival, Misi Saljong, and Garo presence in Netrokona/Mymensingh.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Wangala",
+          "title": "Wangala — Wikipedia",
+          "supports": "Drumming traditions, post-harvest timing, and ceremonial rituals.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Wangala_%28Crop_Festival%29_A_Mandi_%28Garo%29_Girl_%28c%29_Biplob_Rahman.jpg/1280px-Wangala_%28Crop_Festival%29_A_Mandi_%28Garo%29_Girl_%28c%29_Biplob_Rahman.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Wangala_(Crop_Festival)_A_Mandi_(Garo)_Girl_(c)_Biplob_Rahman.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Biplob Rahman-BD",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 166,
+      "research_id": "BD-HER-RAJ-01-006",
+      "title": "Nabanna Autumn Harvest Festival",
+      "category": "Culture",
+      "category_slug": "culture",
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "specialty_tag": "Culture",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Nabanna",
+          "title": "Nabanna — Banglapedia",
+          "supports": "Agrahayan timing, new Aman rice offerings, and rural fairs.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nabanna",
+          "title": "Nabanna — Wikipedia",
+          "supports": "Cultural significance across Bengal and Bogura harvest celebrations.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kholajali_pitha.jpg/1280px-Kholajali_pitha.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Kholajali_pitha.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Common damnman",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 167,
+      "research_id": "BD-HER-SYL-01-011",
+      "title": "Shital Pati Weaving of Sylhet",
+      "category": "Arts & Crafts",
+      "category_slug": "arts-and-crafts",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Arts & Crafts",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Shitalpati",
+          "title": "Shitalpati — Banglapedia",
+          "supports": "Murta strip preparation, patiyal weavers of Sylhet, and decorative motifs.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/traditional-art-of-shital-pati-weaving-of-sylhet-01112",
+          "title": "Traditional Art of Shital Pati Weaving of Sylhet",
+          "supports": "2017 UNESCO Intangible Cultural Heritage inscription.",
+          "organization": "UNESCO"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 168,
+      "research_id": "BD-HER-MYM-01-005",
+      "title": "Nakshi Kantha Embroidery of Jamalpur",
+      "category": "Arts & Crafts",
+      "category_slug": "arts-and-crafts",
+      "division": "Mymensingh",
+      "district": "Jamalpur",
+      "specialty_tag": "Arts & Crafts",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Nakshi_Kantha",
+          "title": "Nakshi Kantha — Banglapedia",
+          "supports": "Layered sari construction, running-stitch motifs, and Jamalpur center.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Nakshi_kantha",
+          "title": "Nakshi kantha — Wikipedia",
+          "supports": "Cultural history, symbolic motifs, and modern artisan cooperatives.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kantha_%28Quilt%29_LACMA_AC1994.131.1.jpg/1280px-Kantha_%28Quilt%29_LACMA_AC1994.131.1.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Kantha_(Quilt)_LACMA_AC1994.131.1.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Unknown (see Wikimedia Commons)",
+        "license_name": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Kantha_(Quilt)_LACMA_AC1994.131.1.jpg",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 169,
+      "research_id": "BD-HER-SYL-01-012",
+      "title": "Manipuri Handloom Weaving of Maulvibazar",
+      "category": "Arts & Crafts",
+      "category_slug": "arts-and-crafts",
+      "division": "Sylhet",
+      "district": "Maulvibazar",
+      "specialty_tag": "Arts & Crafts",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Manipuri,_The",
+          "title": "The Manipuri — Banglapedia",
+          "supports": "Manipuri settlement in Maulvibazar/Kamalganj and handloom weaving tradition.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://bscic.gov.bd/",
+          "title": "Manipuri Handloom Heritage",
+          "supports": "Kamalganj handloom clusters and moirangphee border motifs.",
+          "organization": "Bangladesh Small and Cottage Industries Corporation (BSCIC)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 170,
+      "research_id": "BD-HER-RAJ-01-007",
+      "title": "Natore Kacha Golla",
+      "category": "Traditional Food",
+      "category_slug": "traditional-food",
+      "division": "Rajshahi",
+      "district": "Natore",
+      "specialty_tag": "Traditional Food",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Natore_District",
+          "title": "Natore District — Banglapedia",
+          "supports": "Regional fame of Natore Kacha Golla sweetmeat.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Kachagolla",
+          "title": "Kachagolla — Wikipedia",
+          "supports": "Preparation from fresh chhana and sugar, and GI recognition.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    },
+    {
+      "record_id": 171,
+      "research_id": "BD-HER-CTG-01-009",
+      "title": "Cumilla Roshmalai",
+      "category": "Traditional Food",
+      "category_slug": "traditional-food",
+      "division": "Chattogram",
+      "district": "Cumilla",
+      "specialty_tag": "Traditional Food",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Comilla_District",
+          "title": "Comilla District — Banglapedia",
+          "supports": "Cumilla’s renown for Roshmalai and khadi.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ras_malai",
+          "title": "Ras malai — Wikipedia",
+          "supports": "Cumilla’s distinctive miniature-dumpling Roshmalai tradition and GI recognition.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Rasmalai_with_carrot.jpg/1280px-Rasmalai_with_carrot.jpg",
+        "original_source_url": "https://commons.wikimedia.org/wiki/File:Rasmalai_with_carrot.jpg",
+        "source_name": "Wikimedia Commons",
+        "author": "Shreya13jain",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": 172,
+      "research_id": "BD-HER-SYL-01-013",
+      "title": "Sylheti Shatkora Beef & Citrus Cuisine",
+      "category": "Traditional Food",
+      "category_slug": "traditional-food",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "specialty_tag": "Traditional Food",
+      "status": "Draft",
+      "sources": [
+        {
+          "url": "https://en.banglapedia.org/index.php/Sylhet_District",
+          "title": "Sylhet District — Banglapedia",
+          "supports": "Regional culinary identity and citrus-based dishes of Sylhet.",
+          "organization": "Banglapedia (National Encyclopedia of Bangladesh)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Citrus_macroptera",
+          "title": "Citrus macroptera — Wikipedia",
+          "supports": "Culinary use of shatkora rind in Sylheti beef and fish curries.",
+          "organization": "Wikimedia Foundation"
+        }
+      ],
+      "image": null
+    }
+  ]
+}

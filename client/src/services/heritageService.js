@@ -341,9 +341,10 @@ async function fetchPaginatedHeritage(buildUrl, { signal } = {}) {
  * @param {AbortSignal} [options.signal]
  * @returns {Promise<Array<object>>}
  */
-export async function fetchAllHeritageRecords({ signal } = {}) {
+export async function fetchAllHeritageRecords({ sort, signal } = {}) {
+  const sortParam = sort ? `&sort=${encodeURIComponent(sort)}` : '';
   const { records } = await fetchPaginatedHeritage(
-    (limit, offset) => `/api/heritage?limit=${limit}&offset=${offset}`,
+    (limit, offset) => `/api/heritage?limit=${limit}&offset=${offset}${sortParam}`,
     { signal }
   );
   return records;

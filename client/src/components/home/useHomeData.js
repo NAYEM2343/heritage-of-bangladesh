@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  fetchAllHeritageRecords,
   fetchDestinationDivisions,
   fetchHeritageCategories,
-  fetchHeritageCatalogPage,
 } from '../../services/heritageService.js';
 import { fetchDestinationsPreview } from '../../services/tourismService.js';
 
@@ -66,19 +66,17 @@ export default function useHomeData() {
 
     setHeritage((prev) => ({ ...prev, status: 'loading', error: null }));
 
-    fetchHeritageCatalogPage({
-      limit: 100,
-      offset: heritageOffset,
+    fetchAllHeritageRecords({
       sort: 'oldest',
       signal,
     })
-      .then(({ records, pagination, isComplete }) => {
+      .then((records) => {
         if (signal.aborted) return;
         setHeritage({
           status: 'ready',
           records,
-          pagination,
-          isComplete,
+          pagination: { total: records.length, limit: 100, offset: 0 },
+          isComplete: true,
           error: null,
         });
       })
@@ -87,14 +85,14 @@ export default function useHomeData() {
         setHeritage({
           status: 'error',
           records: [],
-          pagination: { total: null, limit: 100, offset: heritageOffset },
+          pagination: { total: null, limit: 100, offset: 0 },
           isComplete: false,
           error: 'Heritage archive records are currently unavailable.',
         });
       });
 
     return () => controller.abort();
-  }, [heritageAttempt, heritageOffset]);
+  }, [heritageAttempt]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -186,6 +184,18 @@ export default function useHomeData() {
     return sum;
   }, [divisionsState]);
 
+  const heritageArchive = useMemo(() => {
+    if (heritage.status !== 'ready') return heritage;
+    const total = heritage.records.length;
+    const limit = 100;
+    const safeOffset = Math.max(0, Math.min(heritageOffset, total));
+    return {
+      ...heritage,
+      records: heritage.records.slice(safeOffset, safeOffset + limit),
+      pagination: { total, limit, offset: safeOffset },
+    };
+  }, [heritage, heritageOffset]);
+
   const reloadHeritage = useCallback(() => setHeritageAttempt((n) => n + 1), []);
   const reloadDivisions = useCallback(() => setDivisionsAttempt((n) => n + 1), []);
   const reloadCategories = useCallback(() => setCategoriesAttempt((n) => n + 1), []);
@@ -193,6 +203,7 @@ export default function useHomeData() {
 
   return {
     heritage,
+    heritageArchive,
     setHeritageOffset,
     divisionsState,
     districtsTotal,

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  fetchAllHeritageRecords,
   fetchDestinationDivisions,
   fetchHeritageCategories,
-  fetchHeritageCatalogPage,
 } from '../../services/heritageService.js';
 
 const isAbort = (err, signal) => signal.aborted || err?.name === 'AbortError';
@@ -55,10 +55,10 @@ export default function useDiscoverData() {
 
     setHeritage((prev) => ({ ...prev, status: 'loading', error: null }));
 
-    fetchHeritageCatalogPage({ limit: 100, offset: 0, sort: 'oldest', signal })
-      .then(({ records, isComplete }) => {
+    fetchAllHeritageRecords({ sort: 'oldest', signal })
+      .then((records) => {
         if (signal.aborted) return;
-        setHeritage({ status: 'ready', records, isComplete, error: null });
+        setHeritage({ status: 'ready', records, isComplete: true, error: null });
       })
       .catch((err) => {
         if (isAbort(err, signal)) return;

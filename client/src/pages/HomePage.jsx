@@ -16,6 +16,7 @@ import ExploreMoreSection from '../components/home/ExploreMoreSection.jsx';
 export default function HomePage() {
   const {
     heritage,
+    heritageArchive,
     setHeritageOffset,
     divisionsState,
     districtsTotal,
@@ -67,7 +68,7 @@ export default function HomePage() {
         onHeroImageError={handleHeroImageError}
       />
       <HeritageArchiveSection
-        heritage={heritage}
+        heritage={heritageArchive}
         onRetry={reloadHeritage}
         onPageChange={setHeritageOffset}
       />

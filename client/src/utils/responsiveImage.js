@@ -31,15 +31,33 @@ const OPTIMIZED_DESTINATION_IMAGES = {
   },
 };
 
+const WIKIMEDIA_THUMB_RE =
+  /^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/?#]+)$/;
+
 export function getResponsiveImageProps(
   src,
   sizes = '(max-width: 640px) 100vw, 480px'
 ) {
   if (typeof src !== 'string') return {};
   const entry = OPTIMIZED_DESTINATION_IMAGES[src];
-  if (!entry) return {};
-  return {
-    srcSet: `${entry.w480} 480w, ${entry.w1200} ${entry.maxWidth}w`,
-    sizes,
-  };
+  if (entry) {
+    return {
+      srcSet: `${entry.w480} 480w, ${entry.w1200} ${entry.maxWidth}w`,
+      sizes,
+    };
+  }
+
+  const wikiMatch = src.match(WIKIMEDIA_THUMB_RE);
+  if (wikiMatch) {
+    const [, prefix, widthStr, filename] = wikiMatch;
+    const maxWidth = Number(widthStr);
+    if (maxWidth >= 960) {
+      return {
+        srcSet: `${prefix}500px-${filename} 500w, ${prefix}${maxWidth}px-${filename} ${maxWidth}w`,
+        sizes,
+      };
+    }
+  }
+
+  return {};
 }
