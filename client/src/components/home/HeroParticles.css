@@ -1,0 +1,28 @@
+.hb-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hb-particles__mote {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: var(--hb-accent-gold);
+  box-shadow: 0 0 8px 1px rgba(217, 180, 106, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: hb-mote-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes hb-mote-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: 0.85; }
+  85%  { opacity: 0.5; }
+  100% { transform: translate3d(var(--hb-drift, 0), -90vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-particles { display: none; }
+}

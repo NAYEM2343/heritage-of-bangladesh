@@ -5,6 +5,7 @@ import './styles/typography.css';
 import './index.css';
 import './styles/effects.css';
 import App from './App.jsx';
+import './styles/theme-lift.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

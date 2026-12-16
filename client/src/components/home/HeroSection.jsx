@@ -9,6 +9,7 @@ import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './HeroSection.css';
+import HeroParticles from './HeroParticles.jsx';
 
 function buildScopeItems({
   divisionsCount,
@@ -117,6 +118,7 @@ export default function HeroSection({
         <span className="hb-home-hero__orb hb-home-hero__orb--c" />
       </div>
       <div className="hb-home-hero__grid-lines" aria-hidden="true" />
+      <HeroParticles />
       <div
         className={`hb-home-container hb-home-hero__grid${
           hasVisual ? '' : ' hb-home-hero__grid--solo'

@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Theme lift: a softer, lighter dark theme + continuous ambient motion.
+   MUST be imported LAST in main.jsx (after App.jsx) so it wins over the
+   component-level hard-coded dark values.
+   ========================================================================== */
+
+:root {
+  /* Surfaces: roughly +8-10% lightness, still clearly dark */
+  --hb-bg-primary: #14241d;
+  --hb-bg-secondary: #1b2f26;
+  --hb-bg-linen: #233a30;
+  --hb-bg-surface: #1a2d25;
+  --hb-bg-brand: #1c5844;
+  --hb-bg-brand-hover: #26705a;
+
+  /* Text: a touch brighter so contrast stays high on the lighter surfaces */
+  --hb-text-primary: #f3eee2;
+  --hb-text-secondary: #c8d0c6;
+  --hb-text-muted: #a9b5ab;
+  --hb-text-disabled: #70806f;
+
+  /* Borders */
+  --hb-border-hairline: #324a3f;
+  --hb-border-medium: #46604f;
+  --hb-border-strong: #6a8878;
+
+  /* Accent ink */
+  --hb-accent-brand: #7fdcb6;
+  --hb-accent-emerald: #5adcaa;
+
+  /* Softer shadows (heavy black looks muddy on lighter surfaces) */
+  --hb-shadow-card: 0 12px 30px -18px rgba(0, 0, 0, 0.5);
+  --hb-shadow-hover: 0 12px 30px -14px rgba(0, 0, 0, 0.45);
+  --hb-shadow-overlay: 0 20px 48px -16px rgba(0, 0, 0, 0.55);
+
+  --hb-glow-gradient:
+    radial-gradient(circle at 18% 22%, rgba(46, 230, 168, 0.32), transparent 55%),
+    radial-gradient(circle at 82% 28%, rgba(217, 180, 106, 0.26), transparent 55%),
+    radial-gradient(circle at 50% 95%, rgba(38, 112, 90, 0.7), transparent 60%);
+}
+
+/* ---- Hard-coded dark values inside component stylesheets ---------------- */
+.hb-category-filter { --hb-chip-bg: #1f4237; }
+.hb-division-filter,
+.hb-explore-heritage-card,
+.hb-explore-results-state,
+.hb-explore-search { --hb-bg: #1f4237; }
+.hb-explore-intro { --hb-bg: #16302a; }
+
+.hb-media-placeholder {
+  background: linear-gradient(145deg, #1f4237 0%, #172f27 100%);
+  color: #a9d3c3;
+}
+
+.hb-story {
+  background: linear-gradient(180deg, var(--hb-bg-primary), #19302a 50%, var(--hb-bg-primary));
+}
+
+.ddm {
+  --ddm-surface: #27503f;
+  --ddm-border: #5f9480;
+}
+
+/* ---- Hero: livelier aurora (faster, more visible, still blurred) -------- */
+.hb-home-hero__orb--a { opacity: 0.55; animation-duration: 14s; }
+.hb-home-hero__orb--b { opacity: 0.38; animation-duration: 17s; }
+.hb-home-hero__orb--c { opacity: 0.3;  animation-duration: 19s; }
+
+/* Hero image plate: gentle perpetual float.
+   Uses the individual `translate` property so it never fights the scroll
+   parallax (which drives `transform` on the figure). */
+.hb-home-hero__media {
+  animation: hb-float 7s ease-in-out infinite;
+}
+@keyframes hb-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* Slow gold shimmer that travels across the hero title.
+   Applied to each SplitText word (the element that holds the text) because
+   background-clip:text breaks when composited/transformed children sit inside. */
+.hb-home-hero__title .hb-split__word {
+  background-image: linear-gradient(
+    100deg,
+    var(--hb-text-primary) 0%,
+    var(--hb-text-primary) 42%,
+    var(--hb-accent-gold) 50%,
+    var(--hb-text-primary) 58%,
+    var(--hb-text-primary) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: hb-title-shimmer 9s ease-in-out 1.6s infinite;
+}
+@keyframes hb-title-shimmer {
+  0%   { background-position: 100% 0; }
+  55%, 100% { background-position: 0% 0; }
+}
+
+/* Light sweep across primary / brand buttons */
+.hb-btn--primary,
+.hb-btn--brand {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hb-btn--primary::after,
+.hb-btn--brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: hb-btn-sweep 5.5s ease-in-out 2s infinite;
+}
+@keyframes hb-btn-sweep {
+  0%        { transform: translateX(-120%); }
+  35%, 100% { transform: translateX(120%); }
+}
+
+/* Slow breathing glow behind the story section */
+.hb-story__glow {
+  animation: hb-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes hb-breathe {
+  from { opacity: 0.6; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.06); }
+}
+
+/* ---- Everything above stops for users who prefer reduced motion --------- */
+@media (prefers-reduced-motion: reduce) {
+  .hb-home-hero__media,
+  .hb-btn--primary::after,
+  .hb-btn--brand::after,
+  .hb-story__glow {
+    animation: none;
+  }
+  .hb-home-hero__title .hb-split__word {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--hb-text-primary);
+  }
+}
