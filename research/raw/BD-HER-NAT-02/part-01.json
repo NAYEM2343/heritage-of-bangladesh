@@ -1,0 +1,2398 @@
+[
+  {
+    "research_id": "BD-HER-DHA-11-001",
+    "record_type": "heritage",
+    "title": "Murshidi Song Tradition",
+    "alternative_names": [
+      "Murshidi Gan"
+    ],
+    "division": "Dhaka",
+    "district": "Faridpur",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Devotional Folk Song",
+    "summary": "Devotional folk songs about seeking God through a murshid, or spiritual guide.",
+    "historical_background": "Murshidi songs are religious songs usually sung by a single performer. Their subjects include the soul and the bond between guru and disciple.",
+    "cultural_significance": "They carry the mystical, guide-centred strand of Bengal's devotional folk music.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Murshidi Song Tradition",
+      "Murshidi Gan"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-KHL-11-001",
+    "record_type": "heritage",
+    "title": "Marfati Song Tradition",
+    "alternative_names": [
+      "Marfati Gan"
+    ],
+    "division": "Khulna",
+    "district": "Kushtia",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Mystic Folk Song",
+    "summary": "Mystical folk songs grouped with murshidi and baul music and usually sung solo.",
+    "historical_background": "Marfati is counted among the religious folk song forms of Bengal alongside murshidi and baul songs. The sarinda is used by Sufi practitioners to accompany it.",
+    "cultural_significance": "The form belongs to the Sufi-influenced devotional culture of rural Bangladesh.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Marfati Song Tradition",
+      "Marfati Gan"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-11-002",
+    "record_type": "heritage",
+    "title": "Jari Gan of Muharram",
+    "alternative_names": [
+      "Jarigan",
+      "Jari Song"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Karbala Narrative Song",
+    "summary": "Group songs of mourning that narrate the Karbala tragedy, associated with Muharram.",
+    "historical_background": "Jari songs are sung by groups with a tone of pathos and are performed at dargahs. Later subjects include Islamic sacrifice and Independence Day. Banglapedia links the form to Dhaka, Mymensingh, Sylhet, Faridpur and Murshidabad.",
+    "cultural_significance": "The form joins religious remembrance with communal storytelling.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Jari Gan of Muharram",
+      "Jarigan",
+      "Jari Song"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-11-001",
+    "record_type": "heritage",
+    "title": "Sari Gan Boat-Race Songs",
+    "alternative_names": [
+      "Sari Gan",
+      "Sari Song"
+    ],
+    "division": "Sylhet",
+    "district": "Sunamganj",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Boat-Race Song",
+    "summary": "Quick-tempo boat songs generally sung during boat races in the low-lying areas of Sylhet and Mymensingh.",
+    "historical_background": "Sari songs are sung on boats, particularly during races. Their themes include Radha and Krishna, Rama and Sita, and historical and natural events.",
+    "cultural_significance": "The songs belong to the riverine culture of the haor and wetland region.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Sari Gan Boat-Race Songs",
+      "Sari Gan",
+      "Sari Song"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-11-001",
+    "record_type": "heritage",
+    "title": "Gambhira Song of Chapainawabganj and Rajshahi",
+    "alternative_names": [
+      "Gambhira Gan",
+      "Gombhira"
+    ],
+    "division": "Rajshahi",
+    "district": "Chapainawabganj",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Satirical Folk Performance",
+    "summary": "A choral performance that began as songs addressed to Shiva and later took up social and political issues.",
+    "historical_background": "Gambhira is associated with the Rajshahi and Maldah region. It was originally addressed to Shiva as god of agriculture; later versions comment on politics, society, education, the economy, disasters and corruption.",
+    "cultural_significance": "It gives rural audiences a lively form of public commentary.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Gambhira Song of Chapainawabganj and Rajshahi",
+      "Gambhira Gan",
+      "Gombhira"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-11-003",
+    "record_type": "heritage",
+    "title": "Kavigan Competitive Song Contest",
+    "alternative_names": [
+      "Kabigan",
+      "Kavi Gan"
+    ],
+    "division": "Dhaka",
+    "district": "Gopalganj",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Verse Duel",
+    "summary": "Competitive singing in which two groups take turns on stage, each led by a kaviyal or sarkar.",
+    "historical_background": "Banglapedia records that kavigan began in Kolkata in the nineteenth century and spread across the country. It is sung in chorus.",
+    "cultural_significance": "It rewards improvisation, wit and command of verse.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Kavigan Competitive Song Contest",
+      "Kabigan",
+      "Kavi Gan"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-11-002",
+    "record_type": "heritage",
+    "title": "Leto Gan Folk Entertainment",
+    "alternative_names": [
+      "Leto Song"
+    ],
+    "division": "Rajshahi",
+    "district": "Rajshahi",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Entertainment",
+    "summary": "Choral entertainment songs in which boys played women's roles.",
+    "historical_background": "Leto songs are sung in chorus by all-male troupes, traditionally before male audiences.",
+    "cultural_significance": "The form records a once-popular style of travelling rural entertainment.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Leto Gan Folk Entertainment",
+      "Leto Song"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-11-003",
+    "record_type": "heritage",
+    "title": "Alkap Gan Song and Dance",
+    "alternative_names": [
+      "Alkap"
+    ],
+    "division": "Rajshahi",
+    "district": "Naogaon",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Song-Dance Performance",
+    "summary": "A choral song-and-dance entertainment, often built around the love of Radha and Krishna.",
+    "historical_background": "Alkap is performed with dance, with boys playing women's roles.",
+    "cultural_significance": "It combines singing, dance and dramatic play in one rural performance.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Alkap Gan Song and Dance",
+      "Alkap"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-11-002",
+    "record_type": "heritage",
+    "title": "Jhumur Song",
+    "alternative_names": [
+      "Jhumur Gan"
+    ],
+    "division": "Sylhet",
+    "district": "Maulvibazar",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Rhythmic Love Song",
+    "summary": "Quick-tempo songs about love, quarrels, union and estrangement.",
+    "historical_background": "Banglapedia notes a quick tempo and traces of the Khamvaj or Pilu ragas in jhumur.",
+    "cultural_significance": "It is a distinct rhythmic strand of Bengal's folk song.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Jhumur Song",
+      "Jhumur Gan"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-11-003",
+    "record_type": "heritage",
+    "title": "Ghatu Gan of the Haor Region",
+    "alternative_names": [
+      "Ghatu Song"
+    ],
+    "division": "Sylhet",
+    "district": "Sunamganj",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Riverside Song-Dance",
+    "summary": "A song and dance tradition once popular in eastern Mymensingh, northern Comilla and western Sylhet, now declining.",
+    "historical_background": "Tradition dates it to the early sixteenth century and links it to Azmiriganj. Boys dressed as Radha sang and danced at riverbank ghats and on boats in the rainy season, in groups led by a sarkar.",
+    "cultural_significance": "It is an endangered part of the wetland region's performance heritage.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Ghatu Gan",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php?title=Ghatu_Gan",
+        "supports": "Region, origin tradition and performance of ghatu songs."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Ghatu Gan of the Haor Region",
+      "Ghatu Song"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-MYM-11-001",
+    "record_type": "heritage",
+    "title": "Baramasi Song of the Twelve Months",
+    "alternative_names": [
+      "Baramasi Gan",
+      "Baromashi"
+    ],
+    "division": "Mymensingh",
+    "district": "Mymensingh",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Seasonal Narrative Song",
+    "summary": "Songs that follow the twelve months of the year to express village women's joys and sorrows.",
+    "historical_background": "Baramasi songs move through the months, often telling of love and separation.",
+    "cultural_significance": "They preserve a seasonal view of rural life from women's perspective.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Music",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Music",
+        "supports": "Regions and manner of singing of folk song genres."
+      },
+      {
+        "title": "Folk Literature",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Literature",
+        "supports": "Themes, occasions and performers of folk song genres."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Baramasi Song of the Twelve Months",
+      "Baramasi Gan",
+      "Baromashi"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-KHL-11-002",
+    "record_type": "heritage",
+    "title": "Ektara, the One-String Folk Instrument",
+    "alternative_names": [
+      "Ektara"
+    ],
+    "division": "Khulna",
+    "district": "Kushtia",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Instrument",
+    "summary": "A one-string instrument used by Baul singers, fakirs and vairagis to accompany their songs.",
+    "historical_background": "Its body is made from the dried shell of a gourd, wood-apple or coconut. The Daily Star notes that the gopi-jantra is often mistakenly called ektara.",
+    "cultural_significance": "It is one of the most recognisable instruments of Baul performance.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Musical Instruments",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Musical_Instruments",
+        "supports": "Construction and use of the instrument."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Ektara, the One-String Folk Instrument",
+      "Ektara"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RNG-11-001",
+    "record_type": "heritage",
+    "title": "Dotara Folk Lute",
+    "alternative_names": [
+      "Dotara"
+    ],
+    "division": "Rangpur",
+    "district": "Rangpur",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Instrument",
+    "summary": "A plucked lute, usually with four strings, central to bhawaiya and other folk songs.",
+    "historical_background": "The body is made of coconut shell according to Banglapedia. It mainly accompanies singing but can be played alone.",
+    "cultural_significance": "Bhawaiya is so closely tied to it that it is often called the song of the dotara.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Musical Instruments",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Musical_Instruments",
+        "supports": "Construction and use of the instrument."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Dotara Folk Lute",
+      "Dotara"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-11-004",
+    "record_type": "heritage",
+    "title": "Sarinda Bowed Folk Fiddle",
+    "alternative_names": [
+      "Sarinda"
+    ],
+    "division": "Dhaka",
+    "district": "Faridpur",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Instrument",
+    "summary": "A wooden bowed string instrument used to accompany devotional folk singing.",
+    "historical_background": "The Daily Star describes a three-stringed bowed instrument used by Sufi practitioners in marfati songs and by Bauls.",
+    "cultural_significance": "Its sound, described by Banglapedia as very sweet, suits both accompaniment and solo playing.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Musical Instruments",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Musical_Instruments",
+        "supports": "Construction and use of the instrument."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Sarinda Bowed Folk Fiddle",
+      "Sarinda"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-11-005",
+    "record_type": "heritage",
+    "title": "Dhol Folk Drum",
+    "alternative_names": [
+      "Dhol"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Instrument",
+    "summary": "A two-headed hide drum played with a stick and the hand.",
+    "historical_background": "The dhol is smaller than the dhak, with skin stretched over both ends. It can be played with a stick on one side and the hand on the other, or by hand on both.",
+    "cultural_significance": "It supplies the rhythm for many folk performances.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Musical Instruments",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Musical_Instruments",
+        "supports": "Construction and use of the instrument."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Dhol Folk Drum",
+      "Dhol"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-MYM-11-002",
+    "record_type": "heritage",
+    "title": "Bangla Bansi Bamboo Flute",
+    "alternative_names": [
+      "Bansi",
+      "Banshi"
+    ],
+    "division": "Mymensingh",
+    "district": "Netrokona",
+    "category_slug": "folk-music",
+    "category_suggestion": "Folk Music",
+    "specialty_tag": "Folk Instrument",
+    "summary": "The bamboo flute of Bangladeshi folk music, a very old wind instrument.",
+    "historical_background": "Types listed by Banglapedia include the saral bansi, murali, tipra bansi and laya bansi.",
+    "cultural_significance": "It is valued for expressing moods from joy to deep sadness.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Musical Instruments",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Musical_Instruments",
+        "supports": "Construction and use of the instrument."
+      },
+      {
+        "title": "Folk musical instruments of the land",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/supplements/28th-anniversary-supplements/deshi-first/news/folk-musical-instruments-the-land-1704676",
+        "supports": "The instrument's role in folk music."
+      }
+    ],
+    "uncertainties": [
+      "Practised or used across a wider region; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Bangla Bansi Bamboo Flute",
+      "Bansi",
+      "Banshi"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-001",
+    "record_type": "heritage",
+    "title": "Nouka Baich Boat Racing",
+    "alternative_names": [
+      "Nouka Baich",
+      "Boat Race"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Folk Sport",
+    "summary": "A popular folk sport of riverine Bangladesh, usually held after the monsoon in Bhadra and Ashwin.",
+    "historical_background": "Banglapedia traces it to the Muslim-era naval fleets of Bengal. Crews of rowers race long boats while singing together. The Bangladesh Rowing Federation, formed in 1974, organises a national race.",
+    "cultural_significance": "It draws large crowds and keeps regional boat-building styles in view.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Boat Race",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Boat_Race",
+        "supports": "Boat types, season, history and organisation."
+      },
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Nouka Baich Boat Racing",
+      "Nouka Baich",
+      "Boat Race"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-002",
+    "record_type": "heritage",
+    "title": "Dhamrai Rath Mela",
+    "alternative_names": [
+      "Dhamrai Ratha Yatra"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Chariot Festival",
+    "summary": "The best-known chariot fair in Bangladesh, held at Dhamrai in the month of Ashar.",
+    "historical_background": "Banglapedia describes the Dhamrai chariot as the country's largest. The fair runs around the Rath and return-Rath processions.",
+    "cultural_significance": "It is a major Hindu festival and public fair in the Dhaka area.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Festivals in Bangladesh",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Festivals_in_Bangladesh",
+        "supports": "Timing and listing of the festival."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Dhamrai Rath Mela",
+      "Dhamrai Ratha Yatra"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-003",
+    "record_type": "heritage",
+    "title": "Halkhata New Year Account Opening",
+    "alternative_names": [
+      "Halkhata"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "New Year Custom",
+    "summary": "A Bengali New Year custom in which traders open new account books and welcome customers with sweets.",
+    "historical_background": "Businesses close the previous year's accounts, often in a red cloth-bound ledger, and customers clear dues.",
+    "cultural_significance": "It links commerce with hospitality at the start of the year.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Halkhata New Year Account Opening",
+      "Halkhata"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-004",
+    "record_type": "heritage",
+    "title": "Baishakhi Mela New Year Fairs",
+    "alternative_names": [
+      "Boishakhi Mela"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Seasonal Fair",
+    "summary": "Fairs held across the country at the start of the Bengali year, mixing crafts, food, music and games.",
+    "historical_background": "In most districts the fair continues through the month of Baishakh. Banglapedia puts the number of New Year fairs at about two hundred.",
+    "cultural_significance": "They give artisans and performers a yearly public market.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Baishakhi Mela New Year Fairs",
+      "Boishakhi Mela"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-12-001",
+    "record_type": "heritage",
+    "title": "Jabbarer Bali Khela Wrestling of Chattogram",
+    "alternative_names": [
+      "Jabbar's Boli Khela"
+    ],
+    "division": "Chattogram",
+    "district": "Chattogram",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Traditional Wrestling",
+    "summary": "A traditional wrestling contest held in Chattogram as part of the Baishakhi fair.",
+    "historical_background": "The wrestling draws crowds for a whole day and is one of the best-known regional New Year events.",
+    "cultural_significance": "It is a signature sporting tradition of Chattogram.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Jabbarer Bali Khela Wrestling of Chattogram",
+      "Jabbar's Boli Khela"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-005",
+    "record_type": "heritage",
+    "title": "Durga Puja in Bangladesh",
+    "alternative_names": [
+      "Sharadiya Durga Puja"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Religious Festival",
+    "summary": "The largest Hindu festival in Bengal, celebrated in autumn and ending with immersion of the image.",
+    "historical_background": "Worship follows the awakening of the goddess. Community-organised puja developed in the twentieth century.",
+    "cultural_significance": "It is a major public festival with wide social participation.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Festivals in Bangladesh",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Festivals_in_Bangladesh",
+        "supports": "Timing and listing of the festival."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Durga Puja in Bangladesh",
+      "Sharadiya Durga Puja"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-006",
+    "record_type": "heritage",
+    "title": "Ekushey Book Fair",
+    "alternative_names": [
+      "Amar Ekushey Boi Mela"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Literary Fair",
+    "summary": "The book fair held through February on the Bangla Academy premises in Dhaka.",
+    "historical_background": "The fair is tied to Ekushey February, the commemoration of the Language Movement.",
+    "cultural_significance": "It is a central yearly event for Bangla publishing and reading.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Festivals in Bangladesh",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Festivals_in_Bangladesh",
+        "supports": "Timing and listing of the festival."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Ekushey Book Fair",
+      "Amar Ekushey Boi Mela"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-007",
+    "record_type": "heritage",
+    "title": "Muharram Observance and Tazia Procession",
+    "alternative_names": [
+      "Ashura"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Religious Observance",
+    "summary": "Mourning observance of Muharram with tazia processions and fairs, centred in Dhaka on Ashura.",
+    "historical_background": "Banglapedia records tazia processions and mourning chants, and fairs at Hussaini Dalan, Farashganj and Azimpur.",
+    "cultural_significance": "It commemorates the Karbala tragedy and shapes a distinctive urban ritual.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Muharram Observance and Tazia Procession",
+      "Ashura"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-12-002",
+    "record_type": "heritage",
+    "title": "Biju Festival of the Chakma Community",
+    "alternative_names": [
+      "Bijhu",
+      "Bizu"
+    ],
+    "division": "Chattogram",
+    "district": "Rangamati",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Indigenous New Year",
+    "summary": "The three-day Chakma festival marking the turn of the year in the Chittagong Hill Tracts.",
+    "historical_background": "The celebration and its fairs take place at the end of Chaitra and the start of the new year.",
+    "cultural_significance": "It is one of the most important community festivals of the hills.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      },
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Biju Festival of the Chakma Community",
+      "Bijhu",
+      "Bizu"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-12-003",
+    "record_type": "heritage",
+    "title": "Sangrai New Year Festival of the Marma",
+    "alternative_names": [
+      "Sagrai"
+    ],
+    "division": "Chattogram",
+    "district": "Bandarban",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Indigenous New Year",
+    "summary": "The New Year festival of the Chittagong Hill Tracts, with Marma rituals including the bathing of Buddha images.",
+    "historical_background": "Banglapedia describes a four-day celebration; coloured-water play is noted among the Rakhain.",
+    "cultural_significance": "It joins Buddhist devotion with community renewal.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      },
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Sangrai New Year Festival of the Marma",
+      "Sagrai"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-008",
+    "record_type": "heritage",
+    "title": "Christmas Fairs of Kaliganj and Kaligram",
+    "alternative_names": [
+      "Boro Din Mela"
+    ],
+    "division": "Dhaka",
+    "district": "Gazipur",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Christmas Fair",
+    "summary": "Christmas, known as Boro Din, marked with church prayers, feasts and local fairs.",
+    "historical_background": "Banglapedia names Christmas fairs at Kaliganj in Gazipur and Kaligram in Gopalganj, the latter running seven days.",
+    "cultural_significance": "They show how the Christian festival took local fair form.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Festivals in Bangladesh",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Festivals_in_Bangladesh",
+        "supports": "Christmas is known as Boro Din"
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Christmas Fairs of Kaliganj and Kaligram",
+      "Boro Din Mela"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-12-004",
+    "record_type": "heritage",
+    "title": "Buddha Purnima",
+    "alternative_names": [
+      "Baishakhi Purnima"
+    ],
+    "division": "Chattogram",
+    "district": "Chattogram",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Religious Festival",
+    "summary": "The most important Buddhist festival, on the full moon of Baishakh.",
+    "historical_background": "It commemorates the birth, enlightenment and passing of the Buddha.",
+    "cultural_significance": "It is a central observance for Bangladesh's Buddhist communities.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Festivals in Bangladesh",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Festivals_in_Bangladesh",
+        "supports": "Timing and listing of the festival."
+      }
+    ],
+    "uncertainties": [
+      "Observed across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Buddha Purnima",
+      "Baishakhi Purnima"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-12-001",
+    "record_type": "heritage",
+    "title": "Punyah Revenue-Day Festival",
+    "alternative_names": [
+      "Punya"
+    ],
+    "division": "Rajshahi",
+    "district": "Natore",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Historical Custom",
+    "summary": "A former New Year custom in which tenants paid rent at zamindar offices amid festivity.",
+    "historical_background": "Tenants came in good clothes to the kachari to pay, with fairs and music. It faded after the zamindari revenue system ended.",
+    "cultural_significance": "It records the social life of the zamindari period.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Festivals",
+        "supports": "Description of the observance and its customs."
+      },
+      {
+        "title": "Folk Festivals",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Festivals",
+        "supports": "Description of the folk custom."
+      }
+    ],
+    "uncertainties": [
+      "A historical custom that is no longer generally practised. The district is representative."
+    ],
+    "duplicate_search_terms": [
+      "Punyah Revenue-Day Festival",
+      "Punya"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-12-009",
+    "record_type": "heritage",
+    "title": "Langalbandh Ashtami Snan",
+    "alternative_names": [
+      "Ashtami Snan",
+      "Punyasnan Mela"
+    ],
+    "division": "Dhaka",
+    "district": "Narayanganj",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Holy Bathing Festival",
+    "summary": "Annual Hindu holy bath in the old Brahmaputra at Langalbandh, accompanied by a fair.",
+    "historical_background": "Devotees gather on the eighth lunar day of the bright fortnight in spring; a Basanti fair runs alongside.",
+    "cultural_significance": "It is one of the largest Hindu pilgrim gatherings in the country.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Holy Ashtami Snan starts tomorrow",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/city/holy-astami-snan-starts-tomorrow-1552150",
+        "supports": "Reporting on the annual bathing festival at Langalbandh."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Langalbandh Ashtami Snan",
+      "Ashtami Snan",
+      "Punyasnan Mela"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-12-001",
+    "record_type": "heritage",
+    "title": "Manipuri Raslila of Kamalganj",
+    "alternative_names": [
+      "Raas Mela",
+      "Moha Ras Lila"
+    ],
+    "division": "Sylhet",
+    "district": "Maulvibazar",
+    "category_slug": "culture",
+    "category_suggestion": "Culture",
+    "specialty_tag": "Devotional Dance-Drama",
+    "summary": "The Raas festival of the Manipuri community, with devotional dance, held at Kamalganj at the end of Kartik.",
+    "historical_background": "Manipuri devotees perform the Ras-leela of Radha and Krishna. Press reporting marks a tradition of more than 180 years.",
+    "cultural_significance": "It is a leading showcase of Manipuri dance and devotion.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Mela",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Mela",
+        "supports": "Place, time and character of the fair."
+      },
+      {
+        "title": "Manipuri Raas festival celebrates 184 years of tradition in Moulvibazar",
+        "organization": "Prothom Alo",
+        "url": "https://en.prothomalo.com/photo/tluhl0z4lx",
+        "supports": "Reporting on the Manipuri Raas festival in Moulvibazar."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Manipuri Raslila of Kamalganj",
+      "Raas Mela",
+      "Moha Ras Lila"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-001",
+    "record_type": "heritage",
+    "title": "Bengal Pottery Craft",
+    "alternative_names": [
+      "Mritshilpa"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Clay Craft",
+    "summary": "Clay craft producing household utensils, toys and ritual images, practised in most parts of Bangladesh.",
+    "historical_background": "Banglapedia traces pottery in ancient Bengal to about 500 BC. Potters make lamps, plates, pots, idols and toys, some decorated and some plain.",
+    "cultural_significance": "It is one of the oldest living crafts of the delta.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Bengal Pottery Craft",
+      "Mritshilpa"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-13-001",
+    "record_type": "heritage",
+    "title": "Sakher Hari Painted Pots of Rajshahi",
+    "alternative_names": [
+      "Shokher Hari"
+    ],
+    "division": "Rajshahi",
+    "district": "Rajshahi",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Painted Pottery",
+    "summary": "Brightly painted clay pots of Rajshahi, decorated with fish, birds, lotuses and geometric designs.",
+    "historical_background": "The pots are painted mainly in red, yellow and green and are used to carry gifts of fruit and sweets at weddings.",
+    "cultural_significance": "They are a distinctive regional folk art tied to marriage customs.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "The clay that spoke of 'shokh'",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/lifestyle/the-clay-spoke-shokh-1562842",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Sakher Hari Painted Pots of Rajshahi",
+      "Shokher Hari"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-002",
+    "record_type": "heritage",
+    "title": "Gazir Pat Scroll Painting",
+    "alternative_names": [
+      "Gazir Pot"
+    ],
+    "division": "Dhaka",
+    "district": "Munshiganj",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Narrative Scroll",
+    "summary": "Panel scrolls illustrating the miracles of Gazi Pir, now painted by very few artists.",
+    "historical_background": "Banglapedia notes that only one or two patuyas in Munshiganj and Narsingdi still paint it. Painted scrolls were used to tell tales from village to village.",
+    "cultural_significance": "It is an endangered link between painting and storytelling.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Gazir Pat Scroll Painting",
+      "Gazir Pot"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-003",
+    "record_type": "heritage",
+    "title": "Patachitra Scroll Painting",
+    "alternative_names": [
+      "Pot Painting"
+    ],
+    "division": "Dhaka",
+    "district": "Narsingdi",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Folk Painting",
+    "summary": "Long painted scrolls by patuya artists that narrate religious and folk stories.",
+    "historical_background": "Painted on silk or linen and later on paper, scrolls could be up to thirty feet long and told stories of Krishna, Rama, Manasa and Gazi Pir.",
+    "cultural_significance": "It joins visual art with oral narration.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Patachitra Scroll Painting",
+      "Pot Painting"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-004",
+    "record_type": "heritage",
+    "title": "Shola Pith Craft",
+    "alternative_names": [
+      "Sholapith"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Pith Craft",
+    "summary": "Delicate work in shola pith, used for wedding headgear, garlands, dolls and ritual decoration.",
+    "historical_background": "Artisans cut the spongy wood of a wetland plant with a sharp knife and scissors to make the topor, bridal tiara and deity backdrops.",
+    "cultural_significance": "It is essential to many wedding and puja rituals.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      },
+      {
+        "title": "Shola wedding crowns: A centuries-old craft that still lives on in Shankharibazar",
+        "organization": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/1290966",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Shola Pith Craft",
+      "Sholapith"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-005",
+    "record_type": "heritage",
+    "title": "Conch Shell Craft of Shankhari Bazar",
+    "alternative_names": [
+      "Shankha Shilpa"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Shell Carving",
+    "summary": "Carving of conch shells into bangles, rings and ritual objects, centred on Shankhari Patti in Old Dhaka.",
+    "historical_background": "Artisans make finely cut bridal bangles, ornaments and containers with simple tools. Conch shells are also blown at Hindu ceremonies.",
+    "cultural_significance": "The shankha bangle is an important marriage symbol.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Conch Shell Craft of Shankhari Bazar",
+      "Shankha Shilpa"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-13-001",
+    "record_type": "heritage",
+    "title": "Bamboo Craft of Bangladesh",
+    "alternative_names": [
+      "Bansh Shilpa"
+    ],
+    "division": "Sylhet",
+    "district": "Habiganj",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Bamboo Craft",
+    "summary": "Everyday and decorative objects made from bamboo, from tools and baskets to patterned partitions.",
+    "historical_background": "Bamboo is used for houses, farm and fishing tools, basketry, mats and temporary festival structures.",
+    "cultural_significance": "It supports rural livelihoods and domestic life.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Bamboo Craft of Bangladesh",
+      "Bansh Shilpa"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-SYL-13-002",
+    "record_type": "heritage",
+    "title": "Cane Craft of Bangladesh",
+    "alternative_names": [
+      "Bet Shilpa"
+    ],
+    "division": "Sylhet",
+    "district": "Sylhet",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Cane Craft",
+    "summary": "Furniture, baskets, mats and ritual items woven from cane.",
+    "historical_background": "Cane is made into furniture, baskets, lamps, winnowing trays and Lakshmi baskets.",
+    "cultural_significance": "It is a long-standing household craft.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Cane Craft of Bangladesh",
+      "Bet Shilpa"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-006",
+    "record_type": "heritage",
+    "title": "Muslin Weaving Heritage of the Sitalakhya",
+    "alternative_names": [
+      "Dhaka Muslin"
+    ],
+    "division": "Dhaka",
+    "district": "Narayanganj",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Fine Cotton Textile",
+    "summary": "The celebrated fine cotton cloth of Bengal, historically woven along the Sitalakhya river.",
+    "historical_background": "Banglapedia records muslin weaving of great antiquity; Bengal muslin was known to the Roman and Greek world and prized at the Mughal court. Figured muslin developed into jamdani.",
+    "cultural_significance": "It is the most famous symbol of Bengal's textile skill.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Art_and_Crafts",
+        "supports": "Historical use of the craft in Bengal."
+      },
+      {
+        "title": "Handicrafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Handicrafts",
+        "supports": "History and materials of the craft."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Muslin Weaving Heritage of the Sitalakhya",
+      "Dhaka Muslin"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-BAR-13-001",
+    "record_type": "heritage",
+    "title": "Daruchitra Wood Carving",
+    "alternative_names": [
+      "Wood Engraving"
+    ],
+    "division": "Barishal",
+    "district": "Pirojpur",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Wood Carving",
+    "summary": "Carved and painted woodwork on doors, pillars, boats, palanquins, toys and dolls.",
+    "historical_background": "Carved designs, often lotus and creeper motifs, are cut into timber and then painted.",
+    "cultural_significance": "It shows the decorative skill of village carpenters.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Handicrafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Handicrafts",
+        "supports": "History and materials of the craft."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Daruchitra Wood Carving",
+      "Wood Engraving"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-007",
+    "record_type": "heritage",
+    "title": "Jute Craft and Sika",
+    "alternative_names": [
+      "Pat Shilpa",
+      "Sika"
+    ],
+    "division": "Dhaka",
+    "district": "Faridpur",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Jute Craft",
+    "summary": "Mats, bags and patterned hanging holders made from jute twine.",
+    "historical_background": "The sika, a braided hanging holder for food vessels, is named by size and design. Jute later became a major handicraft material.",
+    "cultural_significance": "It turns the country's signature fibre into household art.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Handicrafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Handicrafts",
+        "supports": "History and materials of the craft."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Jute Craft and Sika",
+      "Pat Shilpa",
+      "Sika"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-13-008",
+    "record_type": "heritage",
+    "title": "Traditional Gold and Silver Ornament Making",
+    "alternative_names": [
+      "Gahana"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Jewellery",
+    "summary": "Handmade ornaments of gold, silver, copper and brass, from anklets to lockets.",
+    "historical_background": "Village goldsmiths work with simple tools, sometimes setting gems and pearls. Fine metal objects from Bengal were prized at the Mughal court.",
+    "cultural_significance": "Ornaments are central to weddings and family custom.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "Handicrafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Handicrafts",
+        "supports": "History and materials of the craft."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Traditional Gold and Silver Ornament Making",
+      "Gahana"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-13-002",
+    "record_type": "heritage",
+    "title": "Alpana Floor Painting of Tikoil",
+    "alternative_names": [
+      "Alpona"
+    ],
+    "division": "Rajshahi",
+    "district": "Chapainawabganj",
+    "category_slug": "arts-and-crafts",
+    "category_suggestion": "Arts and Crafts",
+    "specialty_tag": "Floor and Wall Art",
+    "summary": "Decorative painting with rice paste for rituals and celebrations; Tikoil village is known for painted homes.",
+    "historical_background": "Alpana is drawn for vratas, weddings and rice-eating ceremonies, and on roads to the Shaheed Minar on 21 February.",
+    "cultural_significance": "It is a living domestic art largely practised by women.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      },
+      {
+        "title": "A village of alpona",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/frontpage/village-alpona-1323910",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Alpana Floor Painting of Tikoil",
+      "Alpona"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-MYM-14-001",
+    "record_type": "heritage",
+    "title": "Muktagachha Monda",
+    "alternative_names": [
+      "Monda"
+    ],
+    "division": "Mymensingh",
+    "district": "Mymensingh",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Regional Sweet",
+    "summary": "A soft sandesh-type sweet of Muktagachha.",
+    "historical_background": "The Daily Star dates it to 1824, when Gopal Pal first made it and offered it to the local zamindar. His descendants still run the original shop.",
+    "cultural_significance": "It is the best-known food emblem of Muktagachha.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Sweetmeats",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Sweetmeats",
+        "supports": "The sweet, its place and preparation."
+      },
+      {
+        "title": "Sweetmeat Monda: A rich tradition",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/node/953623",
+        "supports": "Origin of the sweet in 1824 and the Pal family business."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Muktagachha Monda",
+      "Monda"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-14-001",
+    "record_type": "heritage",
+    "title": "Chhanamukhi of Brahmanbaria",
+    "alternative_names": [
+      "Chanamukhi"
+    ],
+    "division": "Chattogram",
+    "district": "Brahmanbaria",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Regional Sweet",
+    "summary": "A chhana sweet coated in sugar syrup, a speciality of Brahmanbaria.",
+    "historical_background": "The sweet is made from curdled-milk pieces with sugar syrup. It has been reported as receiving geographical indication recognition.",
+    "cultural_significance": "It is a marker of district identity.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      },
+      {
+        "title": "GI status for Brahmanbaria's Chhanamukhi",
+        "organization": "BSS",
+        "url": "https://bssnews.net/news/212736",
+        "supports": "Registered as geographical indication GI-75 on 8 April 2024"
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Chhanamukhi of Brahmanbaria",
+      "Chanamukhi"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-14-001",
+    "record_type": "heritage",
+    "title": "Bakarkhani of Old Dhaka",
+    "alternative_names": [
+      "Bakorkhani"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Traditional Bread",
+    "summary": "A dry, layered flat bread of Dhaka baked in a tandoor or over charcoal.",
+    "historical_background": "Banglapedia describes it as a Dhaka speciality that pairs with kabab.",
+    "cultural_significance": "It is closely associated with Old Dhaka's food culture.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Food Habits",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Food_Habits",
+        "supports": "The dish and how it is eaten."
+      },
+      {
+        "title": "Bakarkhani: A love story",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/city/news/bakarkhani-love-story-1777957",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Bakarkhani of Old Dhaka",
+      "Bakorkhani"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-KHL-14-001",
+    "record_type": "heritage",
+    "title": "Chui Jhal Cooking of the Southwest",
+    "alternative_names": [
+      "Chui Jhal"
+    ],
+    "division": "Khulna",
+    "district": "Khulna",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Regional Spice Dish",
+    "summary": "Meat and fish cooked with the chopped stems and roots of the chui jhal creeper (Piper chaba).",
+    "historical_background": "The climbing plant is grown around larger trees and used mainly in Jashore, Khulna, Satkhira and Bagerhat to add heat and flavour.",
+    "cultural_significance": "It defines the taste of southwestern cooking.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Chui Jhal, the special spice of southern Bangladesh",
+        "organization": "Prothom Alo",
+        "url": "https://en.prothomalo.com/bangladesh/Chui-Jhal-the-special-spice-of-southern",
+        "supports": "The plant, the districts and its use in cooking."
+      },
+      {
+        "title": "Chui jhal farming spreads",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/chui-jhal-farming-spreads-3185246",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Chui Jhal Cooking of the Southwest",
+      "Chui Jhal"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-14-002",
+    "record_type": "heritage",
+    "title": "Panta Bhat",
+    "alternative_names": [
+      "Fermented Rice"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Everyday Fermented Rice",
+    "summary": "Cooked rice soaked overnight in water and eaten with salt and chilli.",
+    "historical_background": "A common rural breakfast, especially for farm labourers and fishers, it is also eaten at Pahela Baishakh.",
+    "cultural_significance": "It links daily rural life with New Year celebration.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Food Habits",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Food_Habits",
+        "supports": "The dish and how it is eaten."
+      },
+      {
+        "title": "Paanta Bhaat",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/lifestyle/deshi-mix/news/paanta-bhaat-1726258",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Panta Bhat",
+      "Fermented Rice"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-14-001",
+    "record_type": "heritage",
+    "title": "Pati Shapta Pitha",
+    "alternative_names": [
+      "Patisapta"
+    ],
+    "division": "Rajshahi",
+    "district": "Natore",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Rice Cake",
+    "summary": "A thin rolled rice-flour pancake filled with kheer.",
+    "historical_background": "It belongs to the pitha family made at home, especially with new rice in the cool season.",
+    "cultural_significance": "It is a favourite winter delicacy.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Food Habits",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Food_Habits",
+        "supports": "The dish and how it is eaten."
+      },
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Pati Shapta Pitha",
+      "Patisapta"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-BAR-14-001",
+    "record_type": "heritage",
+    "title": "Chitoi Pitha",
+    "alternative_names": [
+      "Chitai Pitha"
+    ],
+    "division": "Barishal",
+    "district": "Barishal",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Rice Cake",
+    "summary": "A plain rice cake cooked dry in a clay pan and eaten with gravy or sweetened milk.",
+    "historical_background": "It is eaten with chicken or duck gravy, or soaked in sweetened milk.",
+    "cultural_significance": "It is a staple of winter pitha making.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Food Habits",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Food_Habits",
+        "supports": "The dish and how it is eaten."
+      },
+      {
+        "title": "Pitha",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Pitha",
+        "supports": "Listing of the pitha among Bengali rice cakes."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Chitoi Pitha",
+      "Chitai Pitha"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-14-002",
+    "record_type": "heritage",
+    "title": "Raskadam of Rajshahi",
+    "alternative_names": [
+      "Roshkodom"
+    ],
+    "division": "Rajshahi",
+    "district": "Rajshahi",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Regional Sweet",
+    "summary": "A round dry sweet of curd and mawa covered in tiny sugar beads.",
+    "historical_background": "Banglapedia and the sweets listing associate it with Rajshahi.",
+    "cultural_significance": "It is a popular gift sweet of the region.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Sweetmeats",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Sweetmeats",
+        "supports": "The sweet, its place and preparation."
+      },
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Raskadam of Rajshahi",
+      "Roshkodom"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RAJ-14-003",
+    "record_type": "heritage",
+    "title": "Pranhara Sweet",
+    "alternative_names": [
+      "Pranohora"
+    ],
+    "division": "Rajshahi",
+    "district": "Natore",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Traditional Sweet",
+    "summary": "A soft sandesh-style sweet made with mawa, essence and curd.",
+    "historical_background": "Banglapedia associates it with Dhaka, while the Wikipedia list gives Natore.",
+    "cultural_significance": "It is part of the older milk-sweet repertoire.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Sweetmeats",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Sweetmeats",
+        "supports": "The sweet, its place and preparation."
+      },
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      }
+    ],
+    "uncertainties": [
+      "Sources differ on the associated place (Dhaka or Natore)."
+    ],
+    "duplicate_search_terms": [
+      "Pranhara Sweet",
+      "Pranohora"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-DHA-14-003",
+    "record_type": "heritage",
+    "title": "Amriti of Dhaka",
+    "alternative_names": [
+      "Amrti"
+    ],
+    "division": "Dhaka",
+    "district": "Dhaka",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Fried Syrup Sweet",
+    "summary": "Coils of batter fried and soaked in sugar syrup.",
+    "historical_background": "Banglapedia associates amriti and jilapi with Dhaka.",
+    "cultural_significance": "It is a syrup sweet associated with Dhaka.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Sweetmeats",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Sweetmeats",
+        "supports": "The sweet, its place and preparation."
+      },
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      }
+    ],
+    "uncertainties": [
+      "The Wikipedia list gives Sylhet as origin."
+    ],
+    "duplicate_search_terms": [
+      "Amriti of Dhaka",
+      "Amrti"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-CTG-14-002",
+    "record_type": "heritage",
+    "title": "Mezban Feast of Chattogram",
+    "alternative_names": [
+      "Mejjan"
+    ],
+    "division": "Chattogram",
+    "district": "Chattogram",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Community Feast",
+    "summary": "A community feast of white rice with richly spiced beef, served to many guests.",
+    "historical_background": "The word comes from Persian for host. Families hold mezban for memorials, births, ceremonies and reunions, with beef curry, bone broth and a dal with beef.",
+    "cultural_significance": "It is a defining custom of Chattogram hospitality.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Majestic mezban",
+        "organization": "The Daily Star",
+        "url": "https://www.thedailystar.net/node/1166614",
+        "supports": "Meaning, occasions and dishes of the feast."
+      },
+      {
+        "title": "Mezban: Cuisine of choice for feasts",
+        "organization": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/310606",
+        "supports": "Supplementary reading on the subject (identified by headline; article text not reviewed)."
+      }
+    ],
+    "uncertainties": [],
+    "duplicate_search_terms": [
+      "Mezban Feast of Chattogram",
+      "Mejjan"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-MYM-14-002",
+    "record_type": "heritage",
+    "title": "Nakshi Pitha",
+    "alternative_names": [
+      "Naksi Pitha"
+    ],
+    "division": "Mymensingh",
+    "district": "Netrokona",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Decorated Rice Cake",
+    "summary": "Rice cakes pressed or cut with decorative patterns, fried and dipped in syrup.",
+    "historical_background": "Banglapedia associates it with Dhaka and Mymensingh, made especially for guests at weddings.",
+    "cultural_significance": "It joins food with folk design.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "Food Habits",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Food_Habits",
+        "supports": "The dish and how it is eaten."
+      },
+      {
+        "title": "Folk Art and Crafts",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Folk_Art_and_Crafts",
+        "supports": "Materials, places and description of the craft."
+      }
+    ],
+    "uncertainties": [
+      "Made or eaten across a wider area; the district is a representative placement for the database."
+    ],
+    "duplicate_search_terms": [
+      "Nakshi Pitha",
+      "Naksi Pitha"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  },
+  {
+    "research_id": "BD-HER-RNG-14-001",
+    "record_type": "heritage",
+    "title": "Rasomanjuri of Rangpur",
+    "alternative_names": [
+      "Roshomonjuri"
+    ],
+    "division": "Rangpur",
+    "district": "Rangpur",
+    "category_slug": "traditional-food",
+    "category_suggestion": "Traditional Food",
+    "specialty_tag": "Regional Sweet",
+    "summary": "A milk sweet of chhana, milk and sugar associated with Rangpur.",
+    "historical_background": "Small chhana pieces are served in thickened sweetened milk; the sweet is listed for Rangpur.",
+    "cultural_significance": "It is a representative sweet of the northern region.",
+    "associated_people": [],
+    "associated_events": [],
+    "image_references": [],
+    "sources": [
+      {
+        "title": "List of Bangladeshi sweets and desserts",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_Bangladeshi_sweets_and_desserts",
+        "supports": "Listing and associated place of the sweet."
+      },
+      {
+        "title": "Sweetmeats",
+        "organization": "Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Sweetmeats",
+        "supports": "The sweet, its place and preparation."
+      }
+    ],
+    "uncertainties": [
+      "Only the Wikipedia list names this sweet; the Banglapedia source covers the related family of milk sweets."
+    ],
+    "duplicate_search_terms": [
+      "Rasomanjuri of Rangpur",
+      "Roshomonjuri"
+    ],
+    "confidence": "medium",
+    "verification_status": "needs_review"
+  }
+]
