@@ -80,7 +80,8 @@
 /* Slow gold shimmer that travels across the hero title.
    Applied to each SplitText word (the element that holds the text) because
    background-clip:text breaks when composited/transformed children sit inside. */
-.hb-home-hero__title .hb-split__word {
+.hb-home-hero__title .hb-split__word,
+:where(.hb-main-layout__main, .hb-admin-layout__main) h1:not(.hb-home-hero__title) {
   background-image: linear-gradient(
     100deg,
     var(--hb-text-primary) 0%,
@@ -142,7 +143,8 @@
   .hb-story__glow {
     animation: none;
   }
-  .hb-home-hero__title .hb-split__word {
+  .hb-home-hero__title .hb-split__word,
+  :where(.hb-main-layout__main, .hb-admin-layout__main) h1:not(.hb-home-hero__title) {
     animation: none;
     background-image: none;
     -webkit-text-fill-color: currentColor;

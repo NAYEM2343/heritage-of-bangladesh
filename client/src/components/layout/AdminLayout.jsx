@@ -4,6 +4,8 @@ import { AnimatePresence } from 'motion/react';
 import { ArrowLeft, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import PageTransition from '../ui/PageTransition.jsx';
+import ScrollProgress from '../ui/ScrollProgress.jsx';
+import SpotlightEffect from '../ui/SpotlightEffect.jsx';
 import PageMeta from '../common/PageMeta.jsx';
 import { resolveRouteMeta } from '../../utils/routeMeta.js';
 import './AdminLayout.css';
@@ -32,6 +34,8 @@ export default function AdminLayout() {
 
   return (
     <div className="hb-admin-layout">
+      <ScrollProgress />
+      <SpotlightEffect />
       <PageMeta {...routeMeta} noIndex isFallback />
       <a className="hb-skip-link" href="#main-content">
         Skip to main content

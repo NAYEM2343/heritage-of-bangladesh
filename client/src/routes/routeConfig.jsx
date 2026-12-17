@@ -9,6 +9,7 @@ import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import HomePage from '../pages/HomePage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 import { SkeletonSection } from '../components/ui/Skeleton.jsx';
+import AmbientBackdrop from '../components/ui/AmbientBackdrop.jsx';
 
 const AdminLayout = lazy(() => import('../components/layout/AdminLayout.jsx'));
 const ExplorePage = lazy(() => import('../pages/ExplorePage.jsx'));
@@ -60,6 +61,7 @@ function RootShell() {
   return (
     <LazyMotion features={loadMotionFeatures}>
       <MotionConfig reducedMotion="user">
+        <AmbientBackdrop />
         <Outlet />
         <ScrollRestoration />
       </MotionConfig>
