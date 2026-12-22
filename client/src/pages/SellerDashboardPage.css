@@ -99,14 +99,14 @@
 }
 
 .hb-seller-dash__alert--success {
-  background-color: rgba(46, 107, 78, 0.09);
-  border-color: rgba(46, 107, 78, 0.35);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
+  border-color: color-mix(in srgb, var(--hb-status-verified) 42%, transparent);
   color: var(--hb-status-verified);
 }
 
 .hb-seller-dash__alert--error {
-  background-color: rgba(153, 51, 43, 0.08);
-  border-color: rgba(153, 51, 43, 0.35);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
+  border-color: color-mix(in srgb, var(--hb-status-critical) 42%, transparent);
   color: var(--hb-status-critical);
 }
 
@@ -192,7 +192,7 @@
 .hb-seller-pub-badge--live {
   border-color: var(--hb-status-verified);
   color: var(--hb-status-verified);
-  background-color: rgba(46, 107, 78, 0.08);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
 }
 
 .hb-seller-pub-badge--draft {
