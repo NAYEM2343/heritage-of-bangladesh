@@ -5,7 +5,7 @@
 }
 
 .hb-home-cards--alt {
-  background-color: var(--hb-bg-linen, #f3efe6);
+  background-color: var(--hb-bg-linen);
 }
 
 .hb-home-cards__grid {
@@ -27,7 +27,7 @@
   width: 100%;
   border: 1px solid var(--hb-border-hairline);
   border-radius: var(--hb-radius-sharp);
-  background-color: var(--hb-bg-surface, #fffdf9);
+  background-color: var(--hb-surface);
   overflow: hidden;
   transition:
     border-color var(--hb-duration-fast) var(--hb-ease-standard),
@@ -36,7 +36,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .hb-home-cards__card:hover {
-    border-color: var(--hb-bg-brand);
+    border-color: var(--hb-accent-gold);
   }
 }
 

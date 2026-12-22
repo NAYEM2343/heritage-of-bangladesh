@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function useOffscreenPause(options = {}) {
   const { rootMargin = '120px 0px', threshold = 0 } = options;
-  const ref = useRef(null);
+  const [node, setNode] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    const node = ref.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
       return undefined;
     }
@@ -23,7 +22,7 @@ export default function useOffscreenPause(options = {}) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [rootMargin, threshold]);
+  }, [node, rootMargin, threshold]);
 
-  return { ref, isVisible };
+  return { ref: setNode, isVisible };
 }

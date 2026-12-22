@@ -45,7 +45,7 @@
   max-width: var(--hb-container-max);
   height: 100%;
   margin: 0 auto;
-  padding: 0 var(--hb-margin-x);
+  padding: 0 var(--hb-space-3);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,7 +55,7 @@
 .hb-site-header__brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--hb-space-3);
+  gap: var(--hb-space-2);
   min-width: 0;
   text-decoration: none;
   color: var(--hb-text-primary);
@@ -64,11 +64,12 @@
 
 .hb-site-header__wordmark {
   font-family: var(--hb-font-display);
-  font-size: clamp(0.8125rem, 3.8vw, 1.0625rem);
+  font-size: clamp(0.72rem, 3.2vw, 0.95rem);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.025em;
   line-height: 1.1;
   color: var(--hb-text-primary);
+  white-space: nowrap;
 }
 
 .hb-site-header__rule {
@@ -305,16 +306,16 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  min-width: 58px;
+  min-width: 54px;
   padding: 0 var(--hb-space-2);
   border: 1px solid var(--hb-border-strong);
   border-radius: var(--hb-radius-sharp);
   background-color: transparent;
   color: var(--hb-text-primary);
   font-family: var(--hb-font-mono);
-  font-size: var(--hb-text-mono);
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   cursor: pointer;
 }
 
@@ -324,18 +325,23 @@
 
 @media (min-width: 640px) {
   .hb-site-header__inner {
-    gap: var(--hb-space-4);
+    padding: 0 var(--hb-margin-x);
+    gap: var(--hb-space-3);
+  }
+
+  .hb-site-header__brand {
+    gap: var(--hb-space-2);
+    flex-shrink: 0;
   }
 
   .hb-site-header__actions {
-    gap: var(--hb-space-3);
+    gap: var(--hb-space-2);
   }
 
   .hb-site-header__search-trigger {
     padding: 0 var(--hb-space-3);
   }
 
-  .hb-site-header__search-label,
   .hb-site-header__search-kbd {
     display: inline-flex;
     align-items: center;
@@ -348,8 +354,9 @@
   }
 
   .hb-site-header__wordmark {
-    font-size: 1.1875rem;
-    letter-spacing: 0.06em;
+    font-size: 1.0625rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 
   .hb-site-header__rule,
@@ -359,6 +366,23 @@
 }
 
 @media (min-width: 1024px) {
+  .hb-site-header__inner {
+    gap: var(--hb-space-4);
+  }
+
+  .hb-site-header__brand {
+    gap: var(--hb-space-3);
+  }
+
+  .hb-site-header__wordmark {
+    font-size: 1.1875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hb-site-header__actions {
+    gap: var(--hb-space-3);
+  }
+
   .hb-site-header__nav {
     display: block;
   }

@@ -1,0 +1,116 @@
+.hb-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-4);
+}
+
+.hb-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-3);
+}
+
+.hb-carousel__hint {
+  font-family: var(--hb-font-mono);
+  font-size: var(--hb-text-mono);
+  letter-spacing: var(--hb-tracking-mono);
+  text-transform: uppercase;
+  color: var(--hb-text-muted);
+}
+
+.hb-carousel__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+}
+
+.hb-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--hb-border-strong);
+  border-radius: 999px;
+  background-color: var(--hb-surface);
+  color: var(--hb-text-primary);
+  cursor: pointer;
+  transition:
+    border-color var(--hb-duration-fast) var(--hb-ease-standard),
+    background-color var(--hb-duration-fast) var(--hb-ease-standard),
+    color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-carousel__btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.hb-carousel__btn:focus-visible {
+  outline: 2px solid var(--hb-border-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hb-carousel__btn:not(:disabled):hover {
+    border-color: var(--hb-heading);
+    background-color: var(--hb-bg-secondary);
+    color: var(--hb-heading);
+  }
+}
+
+.hb-carousel__viewport {
+  overflow: hidden;
+  padding: var(--hb-space-1) 0 var(--hb-space-2);
+  width: 100%;
+}
+
+.hb-carousel__track {
+  display: flex;
+  gap: var(--hb-space-5);
+  cursor: grab;
+  will-change: transform;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.hb-carousel__track:active {
+  cursor: grabbing;
+}
+
+.hb-carousel__slide {
+  flex: 0 0 min(84vw, 22rem);
+  display: flex;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .hb-carousel__slide {
+    flex: 0 0 21rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-carousel__slide {
+    flex: 0 0 calc((100% - (var(--hb-space-5) * 2)) / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-carousel__viewport {
+    overflow-x: auto;
+  }
+
+  .hb-carousel__track {
+    cursor: default;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .hb-carousel__btn {
+    transition: none;
+  }
+}

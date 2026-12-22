@@ -7,6 +7,15 @@
   will-change: transform, opacity, filter;
 }
 
+.hb-blur-text__word:not(:last-of-type) {
+  margin-inline-end: 0.24em;
+}
+
+.hb-blur-text__space {
+  display: inline;
+  font-size: 0;
+}
+
 .hb-count-up {
   font-variant-numeric: tabular-nums;
 }

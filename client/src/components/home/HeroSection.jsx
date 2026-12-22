@@ -1,85 +1,60 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { Search } from 'lucide-react';
-import { m, useInView, animate, useReducedMotion } from 'motion/react';
+import { Link, useNavigate } from 'react-router';
+import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowUpRight, Pause, Play, Search } from 'lucide-react';
 import ArchivalBlurText from '../motion/ArchivalBlurText.jsx';
-import Button from '../ui/Button.jsx';
+import useOffscreenPause from '../motion/useOffscreenPause.js';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './HeroSection.css';
 
-function buildScopeItems({
-  divisionsCount,
-  districtsTotal,
-  heritageTotal,
-  categoriesTotal,
-  destinationsTotal,
-}) {
-  const items = [];
-  if (typeof divisionsCount === 'number' && divisionsCount > 0) {
-    items.push({ id: 'divisions', value: divisionsCount, label: 'Divisions' });
-  }
-  if (typeof districtsTotal === 'number' && districtsTotal > 0) {
-    items.push({ id: 'districts', value: districtsTotal, label: 'Districts' });
-  }
-  if (typeof heritageTotal === 'number') {
-    items.push({
-      id: 'heritage',
-      value: heritageTotal,
-      label: heritageTotal === 1 ? 'Archive Entry' : 'Archive Entries',
-    });
-  }
-  if (typeof categoriesTotal === 'number' && categoriesTotal > 0) {
-    items.push({ id: 'categories', value: categoriesTotal, label: 'Categories' });
-  }
-  if (typeof destinationsTotal === 'number' && destinationsTotal > 0) {
-    items.push({ id: 'destinations', value: destinationsTotal, label: 'Destinations' });
-  }
-  return items;
-}
-
-/** Counts up from 0 to `value` once it scrolls into view, or shows `value` immediately under reduced motion. */
-function AnimatedNumber({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
-  const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(() => (shouldReduceMotion ? value : 0));
-
-  useEffect(() => {
-    if (shouldReduceMotion || !isInView) return undefined;
-    const controls = animate(0, value, {
-      duration: 1.1,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [isInView, shouldReduceMotion, value]);
-
-  return <span ref={ref}>{shouldReduceMotion ? value : display}</span>;
-}
-
-const copyVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
+const SLIDE_DURATION_MS = 7000;
 
 export default function HeroSection({
-  divisionsCount,
-  districtsTotal,
-  heritageTotal,
-  categoriesTotal,
-  destinationsTotal,
-  heroDestination,
+  heroDestinations = [],
   onHeroImageError,
 }) {
   const navigate = useNavigate();
+  const heroRef = useRef(null);
+  const { ref: visibilityRef, isVisible } = useOffscreenPause({ rootMargin: '60px 0px' });
+  const prefersReducedMotion = useReducedMotion();
+
   const [heroQuery, setHeroQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isUserPaused, setIsUserPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocusedInside, setIsFocusedInside] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+
+  const slideCount = heroDestinations.length;
+  const safeIndex = slideCount > 0 ? activeIndex % slideCount : 0;
+  const activeDest = slideCount > 0 ? heroDestinations[safeIndex] : null;
+  const isPaused =
+    Boolean(prefersReducedMotion) ||
+    isUserPaused ||
+    isHovered ||
+    isFocusedInside ||
+    !isVisible ||
+    slideCount <= 1;
+
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slideCount);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, safeIndex, slideCount]);
+
+  const setRefs = (node) => {
+    heroRef.current = node;
+    visibilityRef(node);
+  };
 
   const handleHeroSearch = (event) => {
     event.preventDefault();
@@ -87,53 +62,80 @@ export default function HeroSection({
     navigate(trimmed ? `/explore?q=${encodeURIComponent(trimmed)}` : '/explore');
   };
 
-  const scopeItems = buildScopeItems({
-    divisionsCount,
-    districtsTotal,
-    heritageTotal,
-    categoriesTotal,
-    destinationsTotal,
-  });
+  const handleBlurCapture = (event) => {
+    if (!heroRef.current?.contains(event.relatedTarget)) {
+      setIsFocusedInside(false);
+    }
+  };
 
-  const placeLabel = heroDestination
-    ? formatPlaceLabel(heroDestination.districtName, heroDestination.divisionName)
+  const activePlace = activeDest
+    ? formatPlaceLabel(activeDest.districtName, activeDest.divisionName)
     : '';
-  const hasVisual = Boolean(heroDestination?.primaryImageUrl);
+  const activeHref = activeDest?.slug
+    ? `/destinations/${activeDest.slug}`
+    : '/destinations';
 
   return (
-    <section className="hb-home-hero" aria-labelledby="home-hero-heading">
-      <div className="hb-home-hero__glow" aria-hidden="true" />
-      <div
-        className={`hb-home-container hb-home-hero__grid${
-          hasVisual ? '' : ' hb-home-hero__grid--solo'
-        }`}
-      >
-        <m.div
-          className="hb-home-hero__copy"
-          variants={copyVariants}
-          initial="hidden"
-          animate="show"
-        >
-          <m.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
-            The Living Monograph
-          </m.p>
+    <section
+      ref={setRefs}
+      className={`hb-home-hero${isPaused ? ' is-paused' : ''}`}
+      aria-labelledby="home-hero-heading"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocusedInside(true)}
+      onBlurCapture={handleBlurCapture}
+    >
+      {activeDest?.primaryImageUrl ? (
+        <div className="hb-home-hero__canvas" aria-hidden="true">
+          <AnimatePresence initial={false} mode="sync">
+            <m.img
+              key={activeDest.id ?? activeDest.primaryImageUrl}
+              src={activeDest.primaryImageUrl}
+              {...getResponsiveImageProps(activeDest.primaryImageUrl, '100vw')}
+              alt=""
+              className="hb-home-hero__bg-img"
+              style={prefersReducedMotion ? undefined : { y: bgY }}
+              initial={
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 1.02 }
+              }
+              animate={
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1.08 }
+              }
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+              transition={{
+                opacity: { duration: prefersReducedMotion ? 0.01 : 1.05, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
+              }}
+              decoding="async"
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth === 0) {
+                  onHeroImageError?.(activeDest.primaryImageUrl);
+                }
+              }}
+              onError={() => onHeroImageError?.(activeDest.primaryImageUrl)}
+            />
+          </AnimatePresence>
+          <div className="hb-home-hero__scrim" />
+        </div>
+      ) : null}
+
+      <div className="hb-home-container hb-home-hero__inner">
+        <div className="hb-home-hero__copy">
           <ArchivalBlurText
             text="Heritage of Bangladesh"
             as="h1"
             id="home-hero-heading"
             className="hb-display hb-home-hero__title"
-            delay={0.08}
-            stagger={0.06}
+            delay={0.05}
+            stagger={0.055}
           />
-          <m.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
-            A curated national archive documenting Bangladesh’s historic
-            monuments, riverine geography, indigenous agriculture, regional
-            fruits and flora, folk music, and living crafts across all eight
-            divisions.
-          </m.p>
 
-          <m.form
-            variants={itemVariants}
+          <p className="hb-home-hero__lead">
+            Monuments, rivers, living crafts, and regional traditions across every
+            district of Bangladesh.
+          </p>
+
+          <form
             className="hb-home-hero__search"
             role="search"
             aria-label="Search Bangladesh heritage archive"
@@ -142,94 +144,104 @@ export default function HeroSection({
             <label htmlFor="hero-heritage-search" className="hb-sr-only">
               Search heritage records
             </label>
-            <div className="hb-home-hero__search-field">
+            <Search
+              size={17}
+              strokeWidth={1.85}
+              className="hb-home-hero__search-icon"
+              aria-hidden="true"
+            />
+            <input
+              id="hero-heritage-search"
+              type="search"
+              className="hb-home-hero__search-input"
+              placeholder="Search sites, crafts, rivers…"
+              value={heroQuery}
+              onChange={(e) => setHeroQuery(e.target.value)}
+            />
+            <button
+              type="submit"
+              className="hb-home-hero__search-btn"
+              aria-label="Search archive"
+            >
+              <span className="hb-home-hero__search-btn-label">Search</span>
               <Search
-                size={18}
-                strokeWidth={1.75}
-                className="hb-home-hero__search-icon"
+                size={16}
+                strokeWidth={2}
+                className="hb-home-hero__search-btn-icon"
                 aria-hidden="true"
               />
-              <input
-                id="hero-heritage-search"
-                type="search"
-                className="hb-home-hero__search-input"
-                placeholder="Search monuments, crafts, rivers, fruits…"
-                value={heroQuery}
-                onChange={(e) => setHeroQuery(e.target.value)}
-              />
-            </div>
-            <button type="submit" className="hb-btn hb-btn--brand hb-home-hero__search-btn">
-              Search Archive
             </button>
-          </m.form>
+          </form>
+        </div>
 
-          {scopeItems.length > 0 ? (
-            <m.ul
-              variants={itemVariants}
-              className="hb-home-hero__scope"
-              aria-label="Archive scope"
-            >
-              {scopeItems.map((item) => (
-                <li key={item.id} className="hb-mono hb-home-hero__scope-item">
-                  <span className="hb-home-hero__scope-value">
-                    <AnimatedNumber value={item.value} />
-                  </span>{' '}
-                  {item.label}
-                </li>
-              ))}
-            </m.ul>
-          ) : null}
-
-          <m.div variants={itemVariants} className="hb-home-hero__actions">
-            <Button variant="brand" to="/explore">
-              Explore the Heritage
-            </Button>
-            <Button variant="secondary" href="#divisions">
-              Explore by Division
-            </Button>
-          </m.div>
-        </m.div>
-
-        {hasVisual ? (
-          <m.figure
-            className="hb-home-hero__plate"
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-          >
-            <div className="hb-home-hero__media">
-              <img
-                src={heroDestination.primaryImageUrl}
-                {...getResponsiveImageProps(
-                  heroDestination.primaryImageUrl,
-                  '(max-width: 768px) 100vw, 560px'
-                )}
-                alt={
-                  placeLabel
-                    ? `${heroDestination.name} in ${placeLabel}`
-                    : heroDestination.name
-                }
-                className="hb-home-hero__img"
-                decoding="async"
-                onLoad={(e) => {
-                  if (e.currentTarget.naturalWidth === 0) {
-                    onHeroImageError?.(heroDestination.primaryImageUrl);
-                  }
-                }}
-                onError={() => onHeroImageError?.(heroDestination.primaryImageUrl)}
-              />
-            </div>
-            <figcaption className="hb-home-hero__caption">
-              <span className="hb-home-hero__caption-title">
-                {heroDestination.name}
-              </span>
-              {placeLabel ? (
-                <span className="hb-mono hb-home-hero__caption-place">
-                  {placeLabel}
+        {slideCount > 0 ? (
+          <div className="hb-home-hero__switcher" aria-label="Featured destinations slideshow">
+            <div className="hb-home-hero__active-meta">
+              <Link to={activeHref} className="hb-home-hero__active-link">
+                <span className="hb-home-hero__active-copy">
+                  <span className="hb-home-hero__active-name">{activeDest.name}</span>
+                  {activePlace ? (
+                    <span className="hb-mono hb-home-hero__active-place">
+                      {activePlace}
+                    </span>
+                  ) : null}
                 </span>
+                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
+
+              {slideCount > 1 && !prefersReducedMotion ? (
+                <button
+                  type="button"
+                  className="hb-home-hero__pause-btn"
+                  onClick={() => setIsUserPaused((prev) => !prev)}
+                  aria-pressed={isUserPaused}
+                  aria-label={isUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  title={isUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                >
+                  {isUserPaused ? (
+                    <Play size={14} strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Pause size={14} strokeWidth={2} aria-hidden="true" />
+                  )}
+                </button>
               ) : null}
-            </figcaption>
-          </m.figure>
+            </div>
+
+            <div className="hb-home-hero__thumbs" role="tablist" aria-label="Choose featured photo">
+              {heroDestinations.map((dest, index) => {
+                const isActive = index === safeIndex;
+                return (
+                  <button
+                    key={dest.id ?? index}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show ${dest.name}`}
+                    className={`hb-home-hero__thumb${isActive ? ' is-active' : ''}`}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    <img
+                      src={dest.primaryImageUrl}
+                      {...getResponsiveImageProps(dest.primaryImageUrl, '140px')}
+                      alt=""
+                      className="hb-home-hero__thumb-img"
+                      decoding="async"
+                      draggable={false}
+                      onError={() => onHeroImageError?.(dest.primaryImageUrl)}
+                    />
+                    {isActive ? (
+                      <span
+                        key={`prog-${safeIndex}`}
+                        className="hb-home-hero__thumb-progress"
+                        style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         ) : null}
       </div>
     </section>

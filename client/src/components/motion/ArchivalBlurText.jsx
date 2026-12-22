@@ -42,7 +42,7 @@ export default function ArchivalBlurText({
           >
             {word}
           </m.span>
-          {index < words.length - 1 ? ' ' : null}
+          {index < words.length - 1 ? <span className="hb-blur-text__space" aria-hidden="true"> </span> : null}
         </Fragment>
       ))}
     </Tag>

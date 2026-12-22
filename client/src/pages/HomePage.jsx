@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import useHomeData from '../components/home/useHomeData.js';
 import HeroSection from '../components/home/HeroSection.jsx';
+import HomeMarqueeSection from '../components/home/HomeMarqueeSection.jsx';
 import RegionsSection from '../components/home/RegionsSection.jsx';
 import HomeCategoriesSection from '../components/home/HomeCategoriesSection.jsx';
 import HomeFeaturedSection, {
@@ -41,19 +42,73 @@ export default function HomePage() {
     });
   }, []);
 
-  const heroDestination = useMemo(() => {
-    if (destinationsState.status !== 'ready') return null;
-    return (
-      destinationsState.items.find(
-        (item) =>
-          item?.primaryImageUrl && !failedHeroUrls.has(item.primaryImageUrl)
-      ) ?? null
-    );
+  const heroDestinations = useMemo(() => {
+    if (destinationsState.status !== 'ready') return [];
+    const picked = [];
+    const seenIds = new Set();
+    const seenDivisions = new Set();
+    const skipNames = new Set(['al-aman bahela khatun mosque']);
+
+    const preferWide = [...destinationsState.items].sort((a, b) => {
+      const aPreferred =
+        /201 dome|sixty dome|lalbagh|ahsan manzil|kantanagar|paharpur|somapura|sajek|ratargul|jaflong|adinath|cox/i.test(
+          a?.name || ''
+        )
+          ? 0
+          : 1;
+      const bPreferred =
+        /201 dome|sixty dome|lalbagh|ahsan manzil|kantanagar|paharpur|somapura|sajek|ratargul|jaflong|adinath|cox/i.test(
+          b?.name || ''
+        )
+          ? 0
+          : 1;
+      if (aPreferred !== bPreferred) return aPreferred - bPreferred;
+      const aScore = (a?.name?.length || 0) <= 28 ? 0 : 1;
+      const bScore = (b?.name?.length || 0) <= 28 ? 0 : 1;
+      return aScore - bScore;
+    });
+
+    for (const item of preferWide) {
+      if (picked.length >= 4) break;
+      const nameLower = String(item?.name || '').trim().toLowerCase();
+      if (
+        !item?.primaryImageUrl ||
+        skipNames.has(nameLower) ||
+        failedHeroUrls.has(item.primaryImageUrl) ||
+        seenIds.has(item.id)
+      ) {
+        continue;
+      }
+      const divKey = item.divisionName || item.divisionId || item.id;
+      if (seenDivisions.has(divKey)) continue;
+      seenDivisions.add(divKey);
+      seenIds.add(item.id);
+      picked.push(item);
+    }
+
+    if (picked.length < 4) {
+      for (const item of preferWide) {
+        if (picked.length >= 4) break;
+        const nameLower = String(item?.name || '').trim().toLowerCase();
+        if (
+          !item?.primaryImageUrl ||
+          skipNames.has(nameLower) ||
+          failedHeroUrls.has(item.primaryImageUrl) ||
+          seenIds.has(item.id)
+        ) {
+          continue;
+        }
+        seenIds.add(item.id);
+        picked.push(item);
+      }
+    }
+
+    return picked;
   }, [destinationsState.status, destinationsState.items, failedHeroUrls]);
 
   const featuredRecords = useMemo(() => {
     if (heritage.status !== 'ready') return [];
-    return selectFeaturedHeritage(heritage.records, 6);
+    return selectFeaturedHeritage(heritage.records, 8);
   }, [heritage.status, heritage.records]);
 
   const recentRecords = useMemo(() => {
@@ -64,26 +119,23 @@ export default function HomePage() {
     return [...heritage.records]
       .reverse()
       .filter((r) => !featuredIds.has(r.id))
-      .slice(0, 6);
+      .slice(0, 8);
   }, [heritage.status, heritage.records, featuredRecords]);
 
   return (
     <>
       <HeroSection
-        divisionsCount={
-          divisionsState.status === 'ready' ? divisionsState.items.length : null
-        }
-        districtsTotal={districtsTotal}
-        heritageTotal={
-          heritage.status === 'ready' ? heritage.records.length : null
-        }
-        categoriesTotal={
-          categoriesState.status === 'ready' ? categoriesState.items.length : null
-        }
-        destinationsTotal={destinationsState.total}
-        heroDestination={heroDestination}
+        heroDestinations={heroDestinations}
         onHeroImageError={handleHeroImageError}
       />
+
+      <HomeMarqueeSection
+        heritage={heritage}
+        divisionsState={divisionsState}
+        categoriesState={categoriesState}
+      />
+
+      <HomeEditorialSection />
 
       <RegionsSection
         divisionsState={divisionsState}
@@ -104,6 +156,8 @@ export default function HomePage() {
         onRetry={reloadHeritage}
       />
 
+      <HomeSearchSection heritage={heritage} />
+
       <HomeRecentlyAddedSection
         heritageStatus={heritage.status}
         heritageError={heritage.error}
@@ -111,15 +165,13 @@ export default function HomePage() {
         onRetry={reloadHeritage}
       />
 
-      <HomeSearchSection heritage={heritage} />
-
       <HomeStatsSection
         heritage={heritage}
         divisionsState={divisionsState}
+        districtsTotal={districtsTotal}
         categoriesState={categoriesState}
+        destinationsTotal={destinationsState.total}
       />
-
-      <HomeEditorialSection />
     </>
   );
 }

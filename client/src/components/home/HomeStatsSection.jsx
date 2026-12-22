@@ -3,14 +3,12 @@ import ArchivalCountUp from '../motion/ArchivalCountUp.jsx';
 import './HomeShared.css';
 import './HomeStatsSection.css';
 
-/**
- * National Heritage Statistics.
- * Displays live database totals without hardcoding counts.
- */
 export default function HomeStatsSection({
   heritage,
   divisionsState,
+  districtsTotal,
   categoriesState,
+  destinationsTotal,
 }) {
   const isHeritageReady =
     heritage?.status === 'ready' && heritage?.isComplete && Array.isArray(heritage.records);
@@ -40,34 +38,36 @@ export default function HomeStatsSection({
           ).size
         : null;
 
-  const withPhotographs = isHeritageReady
-    ? heritage.records.filter((r) => Boolean(r.primaryImageUrl)).length
-    : null;
-
   const stats = [
     {
       id: 'published',
       value: totalPublished,
-      label: 'Published Heritage Records',
-      note: 'Verified entries in the live national archive',
+      label: 'Archive Entries',
+      note: 'Published records in the live national archive',
+    },
+    {
+      id: 'destinations',
+      value: typeof destinationsTotal === 'number' ? destinationsTotal : null,
+      label: 'Destinations',
+      note: 'Curated cultural and travel sites across Bangladesh',
     },
     {
       id: 'divisions',
       value: divisionsRepresented,
-      label: 'Divisions Represented',
-      note: 'Complete national coverage across Bangladesh',
+      label: 'Divisions',
+      note: 'Complete national coverage from Dhaka to Sylhet',
+    },
+    {
+      id: 'districts',
+      value: typeof districtsTotal === 'number' ? districtsTotal : null,
+      label: 'Districts',
+      note: 'Administrative districts mapped in the atlas',
     },
     {
       id: 'categories',
       value: categoriesRepresented,
-      label: 'Categories Represented',
+      label: 'Categories',
       note: 'Thematic domains from geography to living crafts',
-    },
-    {
-      id: 'photographs',
-      value: withPhotographs,
-      label: 'Records with Photographs',
-      note: 'Documented with verified archival & Commons imagery',
     },
   ];
 

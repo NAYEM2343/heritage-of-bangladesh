@@ -14,9 +14,10 @@ export default function ArchivalCountUp({
   const isInView = useInView(ref, { once: true, amount: 0.25 });
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, {
-    stiffness: 110,
-    damping: 22,
-    mass: 0.8,
+    stiffness: 190,
+    damping: 26,
+    mass: 0.55,
+    restDelta: 0.01,
   });
 
   useEffect(() => {
@@ -36,11 +37,12 @@ export default function ArchivalCountUp({
     if (prefersReducedMotion) return undefined;
 
     return springValue.on('change', (latest) => {
-      if (ref.current) {
-        ref.current.textContent = `${prefix}${Math.round(latest).toLocaleString()}${suffix}`;
-      }
+      if (!ref.current) return;
+      const snapped =
+        Math.abs(latest - numericValue) < 0.5 ? numericValue : Math.round(latest);
+      ref.current.textContent = `${prefix}${snapped.toLocaleString()}${suffix}`;
     });
-  }, [prefersReducedMotion, prefix, springValue, suffix]);
+  }, [numericValue, prefersReducedMotion, prefix, springValue, suffix]);
 
   return (
     <span ref={ref} className={`hb-count-up ${className}`.trim()}>
