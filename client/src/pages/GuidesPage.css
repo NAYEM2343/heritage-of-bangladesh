@@ -243,7 +243,7 @@
   color: var(--hb-status-verified);
   border: 1px solid var(--hb-status-verified);
   border-radius: var(--hb-radius-sharp);
-  background-color: rgba(46, 107, 78, 0.08);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
 }
 
 .hb-guide-card__bio {

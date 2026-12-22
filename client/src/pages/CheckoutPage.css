@@ -64,8 +64,8 @@
 .hb-checkout__alert {
   margin: 0 0 var(--hb-space-5) 0;
   padding: var(--hb-space-3) var(--hb-space-4);
-  border: 1px solid rgba(153, 51, 43, 0.35);
-  background-color: rgba(153, 51, 43, 0.08);
+  border: 1px solid color-mix(in srgb, var(--hb-status-critical) 42%, transparent);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
   border-radius: var(--hb-radius-sharp);
   color: var(--hb-status-critical);
   font-size: var(--hb-text-small);

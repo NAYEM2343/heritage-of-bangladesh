@@ -250,14 +250,14 @@
 }
 
 .hb-product-detail__cart-alert--success {
-  background-color: rgba(29, 107, 79, 0.1);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
   border-color: var(--hb-accent-emerald);
   color: var(--hb-accent-emerald);
 }
 
 .hb-product-detail__cart-alert--error {
-  background-color: rgba(153, 51, 43, 0.08);
-  border-color: rgba(153, 51, 43, 0.35);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
+  border-color: color-mix(in srgb, var(--hb-status-critical) 42%, transparent);
   color: var(--hb-status-critical);
 }
 
