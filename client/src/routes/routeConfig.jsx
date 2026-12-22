@@ -30,6 +30,7 @@ const CommunityPage = lazy(() => import('../pages/CommunityPage.jsx'));
 const CommunityPostDetailPage = lazy(() => import('../pages/CommunityPostDetailPage.jsx'));
 const MemberProfilePage = lazy(() => import('../pages/MemberProfilePage.jsx'));
 const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
+const VisitedDistrictsPage = lazy(() => import('../pages/VisitedDistrictsPage.jsx'));
 const SellerApplicationPage = lazy(() => import('../pages/SellerApplicationPage.jsx'));
 const SellerDashboardPage = lazy(() => import('../pages/SellerDashboardPage.jsx'));
 const SellerProductFormPage = lazy(() => import('../pages/SellerProductFormPage.jsx'));
@@ -38,6 +39,7 @@ const SellerOrderDetailPage = lazy(() => import('../pages/SellerOrderDetailPage.
 const LoginPage = lazy(() => import('../pages/LoginPage.jsx'));
 const RegisterPage = lazy(() => import('../pages/RegisterPage.jsx'));
 const AdminDashboardPage = lazy(() => import('../pages/AdminDashboardPage.jsx'));
+const AdminHeritagePage = lazy(() => import('../pages/AdminHeritagePage.jsx'));
 const AdminSellersPage = lazy(() => import('../pages/AdminSellersPage.jsx'));
 const AdminOrdersPage = lazy(() => import('../pages/AdminOrdersPage.jsx'));
 const AdminOrderDetailPage = lazy(() => import('../pages/AdminOrderDetailPage.jsx'));
@@ -132,6 +134,7 @@ export const router = createBrowserRouter([
             element: <ProtectedRoute />,
             children: [
               { path: 'profile', element: withLazy(ProfilePage) },
+              { path: 'profile/visited', element: withLazy(VisitedDistrictsPage) },
               { path: 'cart', element: withLazy(CartPage) },
               { path: 'checkout', element: withLazy(CheckoutPage) },
               { path: 'orders', element: withLazy(OrdersPage) },
@@ -150,6 +153,7 @@ export const router = createBrowserRouter([
         ),
         children: [
           { index: true, element: withLazy(AdminDashboardPage) },
+          { path: 'heritage', element: withLazy(AdminHeritagePage) },
           { path: 'sellers', element: withLazy(AdminSellersPage) },
           { path: 'orders', element: withLazy(AdminOrdersPage) },
           { path: 'orders/:id', element: withLazy(AdminOrderDetailPage) },

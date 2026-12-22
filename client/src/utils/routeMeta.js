@@ -74,6 +74,11 @@ const EXACT_META = {
     description: 'Manage your account identity, roles, and workspace shortcuts.',
     noIndex: true,
   },
+  '/profile/visited': {
+    title: '64-District Travel Passport',
+    description: 'Track the districts of Bangladesh you have visited across all 8 divisions.',
+    noIndex: true,
+  },
   '/cart': {
     title: 'Shopping Cart',
     description: 'Review artisan products in your Heritage of Bangladesh cart.',
@@ -92,6 +97,11 @@ const EXACT_META = {
   '/admin': {
     title: 'Admin Workspace Overview',
     description: 'Heritage of Bangladesh administration workspace.',
+    noIndex: true,
+  },
+  '/admin/heritage': {
+    title: 'Admin Heritage Records',
+    description: 'Create, edit, publish, and archive heritage records across Bangladesh.',
     noIndex: true,
   },
   '/admin/sellers': {

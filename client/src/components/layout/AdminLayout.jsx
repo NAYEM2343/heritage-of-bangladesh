@@ -50,6 +50,9 @@ export default function AdminLayout() {
             <Link to="/admin" className="hb-admin-layout__exit">
               <span>Overview</span>
             </Link>
+            <Link to="/admin/heritage" className="hb-admin-layout__exit">
+              <span>Heritage Records</span>
+            </Link>
             <Link to="/admin/sellers" className="hb-admin-layout__exit">
               <span>Seller Review</span>
             </Link>

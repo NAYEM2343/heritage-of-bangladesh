@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
 import { fetchAdminOverview } from '../services/adminService.js';
 import Button from '../components/ui/Button.jsx';
@@ -85,7 +86,7 @@ export default function AdminDashboardPage() {
                 <p className="hb-admin-stat__detail">Indexed in archive</p>
               </div>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/heritage" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Heritage Records
                 </span>
@@ -97,7 +98,7 @@ export default function AdminDashboardPage() {
                   {overview.draft_heritage_count} draft ·{' '}
                   {overview.archived_heritage_count} archived
                 </p>
-              </div>
+              </Link>
 
               <div className="hb-admin-stat">
                 <span className="hb-mono hb-admin-stat__label">
@@ -163,7 +164,10 @@ export default function AdminDashboardPage() {
           )}
 
           <div className="hb-admin-actions">
-            <Button variant="brand" to="/admin/sellers">
+            <Button variant="brand" to="/admin/heritage">
+              Manage Heritage Records
+            </Button>
+            <Button variant="secondary" to="/admin/sellers">
               Review Seller Applications
             </Button>
             <Button variant="secondary" to="/admin/orders">

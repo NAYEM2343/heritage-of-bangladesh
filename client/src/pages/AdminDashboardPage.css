@@ -42,10 +42,27 @@
 }
 
 .hb-admin-stat {
+  display: block;
   padding: var(--hb-space-4);
   background-color: var(--hb-bg-primary);
   border: 1px solid var(--hb-border-hairline);
   border-radius: var(--hb-radius-sharp);
+}
+
+.hb-admin-stat--link {
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-admin-stat--link:hover {
+  border-color: var(--hb-accent-terracotta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-admin-stat--link {
+    transition: none;
+  }
 }
 
 .hb-admin-stat__label {
