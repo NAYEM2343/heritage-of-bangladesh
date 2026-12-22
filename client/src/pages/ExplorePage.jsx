@@ -62,12 +62,20 @@ export default function ExplorePage() {
   const [categories, setCategories] = useState([]);
   const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [divisions, setDivisions] = useState([]);
-  const [selectedDivision, setSelectedDivision] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [status, setStatus] = useState('loading');
   const [reloadCount, setReloadCount] = useState(0);
 
   const rawCategoryParam = searchParams.get('category');
+  const rawDivisionParam = searchParams.get('division');
+  const rawQueryParam = searchParams.get('q') || '';
+  const rawSortParam = searchParams.get('sort') || '';
+
+  const [searchQuery, setSearchQuery] = useState(rawQueryParam);
+  const selectedDivision = rawDivisionParam || 'all';
+
+  useEffect(() => {
+    setSearchQuery(rawQueryParam);
+  }, [rawQueryParam]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -151,6 +159,38 @@ export default function ExplorePage() {
     [categories, searchParams, setSearchParams]
   );
 
+  const handleSearch = useCallback(
+    (nextQuery) => {
+      const clean = String(nextQuery || '').trim();
+      setSearchQuery(clean);
+      const next = new URLSearchParams(searchParams);
+      if (clean) {
+        next.set('q', clean);
+      } else {
+        next.delete('q');
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
+
+  const handleDivisionChange = useCallback(
+    (nextDivision) => {
+      const next = new URLSearchParams(searchParams);
+      if (!nextDivision || nextDivision === 'all') {
+        next.delete('division');
+      } else {
+        next.set('division', nextDivision);
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
+
   const filteredRecords = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const pendingCategorySlug =
@@ -158,7 +198,7 @@ export default function ExplorePage() {
         ? rawCategoryParam.trim().toLowerCase()
         : null;
 
-    return records.filter((record) => {
+    const matched = records.filter((record) => {
       if (selectedCategory !== 'all') {
         if (String(record.categoryId) !== selectedCategory) {
           return false;
@@ -197,6 +237,11 @@ export default function ExplorePage() {
       }
       return true;
     });
+
+    if (rawSortParam === 'newest') {
+      return [...matched].reverse();
+    }
+    return matched;
   }, [
     records,
     selectedCategory,
@@ -204,6 +249,7 @@ export default function ExplorePage() {
     rawCategoryParam,
     selectedDivision,
     searchQuery,
+    rawSortParam,
   ]);
 
   const handleRetry = useCallback(() => {
@@ -218,7 +264,7 @@ export default function ExplorePage() {
         aria-label="Search and filter heritage records"
       >
         <div className="hb-explore-page__search-inner">
-          <ExploreSearchBar onSearch={setSearchQuery} />
+          <ExploreSearchBar value={searchQuery} onSearch={handleSearch} />
           <ExploreCategoryFilter
             categories={categories}
             value={selectedCategory}
@@ -227,7 +273,7 @@ export default function ExplorePage() {
           <ExploreDivisionFilter
             divisions={divisions}
             value={selectedDivision}
-            onChange={setSelectedDivision}
+            onChange={handleDivisionChange}
           />
         </div>
       </section>

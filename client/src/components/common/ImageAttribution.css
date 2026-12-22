@@ -5,7 +5,7 @@
   margin-top: 0.55rem;
   font-size: 0.84rem;
   line-height: 1.45;
-  color: #4a5a54;
+  color: var(--hb-text-muted);
 }
 
 .hb-image-attribution__caption {
@@ -28,10 +28,4 @@
 
 .hb-image-attribution__link:hover {
   opacity: 0.75;
-}
-
-@media (prefers-color-scheme: dark) {
-  .hb-image-attribution {
-    color: #b4c6bd;
-  }
 }
