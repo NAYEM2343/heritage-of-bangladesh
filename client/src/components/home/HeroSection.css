@@ -1,7 +1,7 @@
 .hb-home-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--hb-bg-primary);
+  background-color: transparent;
   padding: var(--hb-space-8) 0 var(--hb-space-10);
   border-bottom: 1px solid var(--hb-border-hairline);
 }
@@ -12,9 +12,7 @@
   z-index: 0;
   background-image: var(--hb-glow-gradient);
   background-size: 100% 100%;
-  will-change: transform;
-  animation: hb-glow-drift 18s ease-in-out infinite alternate;
-  opacity: 0.6;
+  opacity: 0.24;
   pointer-events: none;
 }
 
@@ -78,9 +76,9 @@
   width: 100%;
   min-height: 46px;
   padding: 0.65rem 1rem 0.65rem 2.75rem;
-  border: 1px solid var(--hb-border-strong, rgba(20, 51, 42, 0.25));
+  border: 1px solid var(--hb-border-strong);
   border-radius: var(--hb-radius-sharp);
-  background-color: var(--hb-bg-surface, #fffdf9);
+  background-color: var(--hb-surface);
   color: var(--hb-text-primary);
   font-family: var(--hb-font-body);
   font-size: 0.95rem;
@@ -88,7 +86,7 @@
 }
 
 .hb-home-hero__search-input:focus {
-  outline: 2px solid var(--hb-bg-brand);
+  outline: 2px solid var(--hb-border-focus);
   outline-offset: 2px;
 }
 

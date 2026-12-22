@@ -8,7 +8,8 @@
 .hb-mobile-drawer__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(12, 31, 25, 0.55);
+  background-color: var(--hb-backdrop);
+  backdrop-filter: blur(4px);
 }
 
 .hb-mobile-drawer {
@@ -23,7 +24,33 @@
   background-color: var(--hb-bg-brand);
   color: var(--hb-text-inverse);
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   will-change: transform;
+}
+
+.hb-mobile-drawer__drag-hint {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--hb-accent-gold) 60%, transparent);
+  pointer-events: none;
+}
+
+.hb-mobile-drawer__theme-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-3);
+}
+
+.hb-mobile-drawer__swipe-note {
+  color: var(--hb-text-inverse-muted);
 }
 
 .hb-mobile-drawer__top {

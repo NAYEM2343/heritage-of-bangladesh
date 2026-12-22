@@ -26,7 +26,7 @@
 }
 
 .hb-member__back:hover {
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
 }
 
 .hb-member__card {

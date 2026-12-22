@@ -35,8 +35,10 @@
   }
 }
 
-.hb-explore-heritage-card--linked:hover {
-  border-color: var(--hb-border-hover);
+@media (hover: hover) and (pointer: fine) {
+  .hb-explore-heritage-card--linked:hover {
+    border-color: var(--hb-border-hover);
+  }
 }
 
 /* Image */
@@ -54,8 +56,10 @@
   transition: transform 0.35s ease;
 }
 
-.hb-explore-heritage-card--linked:hover .hb-explore-heritage-card__image {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .hb-explore-heritage-card--linked:hover .hb-explore-heritage-card__image {
+    transform: scale(1.03);
+  }
 }
 
 /* Text */

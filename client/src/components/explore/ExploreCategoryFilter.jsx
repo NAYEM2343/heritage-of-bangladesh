@@ -1,17 +1,7 @@
 import { useState } from "react";
+import SlidingPillTabs from "../motion/SlidingPillTabs.jsx";
 import "./ExploreCategoryFilter.css";
 
-/**
- * Single-choice heritage category filter for the Explore page.
- *
- * categories: array of strings, or objects shaped { value, label }.
- * value:      selected category value (optional; makes the component controlled).
- * onChange:   called with the selected category value (optional).
- * allValue:   the value used for the "All categories" option (default "all").
- *
- * Built on native radio inputs, so Tab, arrow keys, and screen readers
- * work without extra scripting.
- */
 export default function ExploreCategoryFilter({
   categories = [],
   value,
@@ -29,12 +19,29 @@ export default function ExploreCategoryFilter({
     { value: allValue, label: allLabel },
     ...categories.map((category) =>
       typeof category === "object" && category !== null
-        ? { value: category.value, label: category.label ?? String(category.value) }
+        ? {
+            value: category.value,
+            label: category.label ?? String(category.value),
+            count:
+              typeof category.count === "number"
+                ? category.count
+                : typeof category.publishedCount === "number"
+                  ? category.publishedCount
+                  : undefined,
+          }
         : { value: category, label: String(category) }
     ),
   ];
 
-  const handleChange = (nextValue) => {
+  const items = options.map((option) => ({
+    key: String(option.value),
+    label: option.label,
+    count: option.count,
+  }));
+
+  const handleSelect = (nextKey) => {
+    const matched = options.find((option) => String(option.value) === nextKey);
+    const nextValue = matched ? matched.value : nextKey;
     if (!isControlled) setInternalValue(nextValue);
     if (typeof onChange === "function") onChange(nextValue);
   };
@@ -42,21 +49,13 @@ export default function ExploreCategoryFilter({
   return (
     <fieldset className="hb-category-filter">
       <legend className="hb-category-filter__legend">{label}</legend>
-      <div className="hb-category-filter__list">
-        {options.map((option) => (
-          <label className="hb-category-filter__item" key={String(option.value)}>
-            <input
-              className="hb-category-filter__input"
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={selected === option.value}
-              onChange={() => handleChange(option.value)}
-            />
-            <span className="hb-category-filter__chip">{option.label}</span>
-          </label>
-        ))}
-      </div>
+      <SlidingPillTabs
+        items={items}
+        activeKey={String(selected)}
+        onSelect={handleSelect}
+        layoutId={`hb-category-pill-${name}`}
+        ariaLabel={label}
+      />
     </fieldset>
   );
 }

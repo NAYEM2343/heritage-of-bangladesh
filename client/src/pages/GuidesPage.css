@@ -307,7 +307,7 @@
   font-family: var(--hb-font-mono);
   font-size: var(--hb-text-ui);
   font-weight: 600;
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
 }
 
 .hb-guides__pagination {

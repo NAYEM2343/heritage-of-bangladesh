@@ -1,22 +1,30 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate, useOutlet } from 'react-router';
-import { AnimatePresence } from 'motion/react';
+import { Link, NavLink, useLocation, useNavigate, useOutlet } from 'react-router';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowLeft, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import PageTransition from '../ui/PageTransition.jsx';
 import PageMeta from '../common/PageMeta.jsx';
+import EditorialProgressBar from '../motion/EditorialProgressBar.jsx';
+import ThemeToggle from '../motion/ThemeToggle.jsx';
 import { resolveRouteMeta } from '../../utils/routeMeta.js';
 import './AdminLayout.css';
 
-/**
- * Isolated administrative layout for /admin, protected by ProtectedRoute (ADMIN).
- */
+const ADMIN_NAV_LINKS = [
+  { to: '/admin', label: 'Overview', end: true },
+  { to: '/admin/sellers', label: 'Seller Review' },
+  { to: '/admin/orders', label: 'Orders' },
+  { to: '/admin/guides', label: 'Guide Review' },
+  { to: '/admin/community', label: 'Community' },
+];
+
 export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const outlet = useOutlet();
   const routeMeta = resolveRouteMeta(location.pathname);
   const { isAuthenticated, logout } = useAuth();
+  const prefersReducedMotion = useReducedMotion();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   async function handleLogout() {
@@ -33,6 +41,7 @@ export default function AdminLayout() {
   return (
     <div className="hb-admin-layout">
       <PageMeta {...routeMeta} noIndex isFallback />
+      <EditorialProgressBar />
       <a className="hb-skip-link" href="#main-content">
         Skip to main content
       </a>
@@ -46,22 +55,36 @@ export default function AdminLayout() {
             </span>
           </div>
 
-          <div className="hb-admin-layout__actions">
-            <Link to="/admin" className="hb-admin-layout__exit">
-              <span>Overview</span>
-            </Link>
-            <Link to="/admin/sellers" className="hb-admin-layout__exit">
-              <span>Seller Review</span>
-            </Link>
-            <Link to="/admin/orders" className="hb-admin-layout__exit">
-              <span>Orders</span>
-            </Link>
-            <Link to="/admin/guides" className="hb-admin-layout__exit">
-              <span>Guide Review</span>
-            </Link>
-            <Link to="/admin/community" className="hb-admin-layout__exit">
-              <span>Community</span>
-            </Link>
+          <nav className="hb-admin-layout__actions" aria-label="Admin workspace navigation">
+            {ADMIN_NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={Boolean(link.end)}
+                className={({ isActive }) =>
+                  `hb-admin-layout__nav-link${isActive ? ' is-active' : ''}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <m.span
+                        layoutId={
+                          prefersReducedMotion ? undefined : 'hb-admin-nav-pill'
+                        }
+                        className="hb-admin-layout__nav-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="hb-admin-layout__nav-label">{link.label}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+
+            <ThemeToggle variant="pill" className="hb-admin-layout__theme-btn" />
+
             {isAuthenticated && (
               <button
                 type="button"
@@ -77,7 +100,7 @@ export default function AdminLayout() {
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Public Site</span>
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 

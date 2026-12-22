@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { getResponsiveImageProps } from "../../utils/responsiveImage.js";
+import ArchivalSpotlightCard from "../motion/ArchivalSpotlightCard.jsx";
 import "./ExploreHeritageCard.css";
 
 /**
@@ -25,6 +26,7 @@ export default function ExploreHeritageCard({
   href,
   imageAlt,
   headingLevel = 3,
+  index = 0,
 }) {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -42,7 +44,7 @@ export default function ExploreHeritageCard({
     .join(" ");
 
   return (
-    <article className={classes}>
+    <ArchivalSpotlightCard className={classes} index={index}>
       {showImage ? (
         <div className="hb-explore-heritage-card__media">
           <img
@@ -110,6 +112,6 @@ export default function ExploreHeritageCard({
           </p>
         )}
       </div>
-    </article>
+    </ArchivalSpotlightCard>
   );
 }

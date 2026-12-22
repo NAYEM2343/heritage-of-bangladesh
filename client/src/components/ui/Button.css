@@ -29,20 +29,10 @@
   color: var(--hb-text-inverse);
 }
 
-.hb-btn--primary:hover {
-  background-color: var(--hb-accent-terracotta-hover);
-  border-color: var(--hb-accent-terracotta-hover);
-}
-
 .hb-btn--secondary {
   background-color: transparent;
-  border-color: var(--hb-bg-brand);
+  border-color: var(--hb-border-strong);
   color: var(--hb-text-primary);
-}
-
-.hb-btn--secondary:hover {
-  background-color: var(--hb-bg-secondary);
-  border-color: var(--hb-bg-brand);
 }
 
 .hb-btn--brand {
@@ -51,20 +41,32 @@
   color: var(--hb-text-inverse);
 }
 
-.hb-btn--brand:hover {
-  background-color: var(--hb-bg-brand-hover);
-  border-color: var(--hb-bg-brand-hover);
-}
-
 .hb-btn--inverse {
   background-color: transparent;
   border-color: var(--hb-accent-gold);
   color: var(--hb-text-inverse);
 }
 
-.hb-btn--inverse:hover {
-  background-color: var(--hb-bg-brand-hover);
-  border-color: var(--hb-accent-gold-tint);
+@media (hover: hover) and (pointer: fine) {
+  .hb-btn--primary:hover {
+    background-color: var(--hb-accent-terracotta-hover);
+    border-color: var(--hb-accent-terracotta-hover);
+  }
+
+  .hb-btn--secondary:hover {
+    background-color: var(--hb-bg-secondary);
+    border-color: var(--hb-heading);
+  }
+
+  .hb-btn--brand:hover {
+    background-color: var(--hb-bg-brand-hover);
+    border-color: var(--hb-bg-brand-hover);
+  }
+
+  .hb-btn--inverse:hover {
+    background-color: var(--hb-bg-brand-hover);
+    border-color: var(--hb-accent-gold-tint);
+  }
 }
 
 .hb-btn:disabled,

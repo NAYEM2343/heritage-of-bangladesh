@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { motion, useInView, animate, useReducedMotion } from 'motion/react';
+import { m, useInView, animate, useReducedMotion } from 'motion/react';
+import ArchivalBlurText from '../motion/ArchivalBlurText.jsx';
 import Button from '../ui/Button.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
@@ -107,30 +108,31 @@ export default function HeroSection({
           hasVisual ? '' : ' hb-home-hero__grid--solo'
         }`}
       >
-        <motion.div
+        <m.div
           className="hb-home-hero__copy"
           variants={copyVariants}
           initial="hidden"
           animate="show"
         >
-          <motion.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
+          <m.p variants={itemVariants} className="hb-eyebrow hb-home-hero__eyebrow">
             The Living Monograph
-          </motion.p>
-          <motion.h1
-            variants={itemVariants}
+          </m.p>
+          <ArchivalBlurText
+            text="Heritage of Bangladesh"
+            as="h1"
             id="home-hero-heading"
             className="hb-display hb-home-hero__title"
-          >
-            Heritage of Bangladesh
-          </motion.h1>
-          <motion.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
+            delay={0.08}
+            stagger={0.06}
+          />
+          <m.p variants={itemVariants} className="hb-lead hb-prose hb-home-hero__lead">
             A curated national archive documenting Bangladesh’s historic
             monuments, riverine geography, indigenous agriculture, regional
             fruits and flora, folk music, and living crafts across all eight
             divisions.
-          </motion.p>
+          </m.p>
 
-          <motion.form
+          <m.form
             variants={itemVariants}
             className="hb-home-hero__search"
             role="search"
@@ -159,10 +161,10 @@ export default function HeroSection({
             <button type="submit" className="hb-btn hb-btn--brand hb-home-hero__search-btn">
               Search Archive
             </button>
-          </motion.form>
+          </m.form>
 
           {scopeItems.length > 0 ? (
-            <motion.ul
+            <m.ul
               variants={itemVariants}
               className="hb-home-hero__scope"
               aria-label="Archive scope"
@@ -175,21 +177,21 @@ export default function HeroSection({
                   {item.label}
                 </li>
               ))}
-            </motion.ul>
+            </m.ul>
           ) : null}
 
-          <motion.div variants={itemVariants} className="hb-home-hero__actions">
+          <m.div variants={itemVariants} className="hb-home-hero__actions">
             <Button variant="brand" to="/explore">
               Explore the Heritage
             </Button>
             <Button variant="secondary" href="#divisions">
               Explore by Division
             </Button>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {hasVisual ? (
-          <motion.figure
+          <m.figure
             className="hb-home-hero__plate"
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -227,7 +229,7 @@ export default function HeroSection({
                 </span>
               ) : null}
             </figcaption>
-          </motion.figure>
+          </m.figure>
         ) : null}
       </div>
     </section>

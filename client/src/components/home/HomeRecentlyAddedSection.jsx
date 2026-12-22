@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import ArchivalSpotlightCard from '../motion/ArchivalSpotlightCard.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
@@ -45,7 +46,7 @@ export default function HomeRecentlyAddedSection({
   } else {
     body = (
       <ul className="hb-home-cards__grid">
-        {records.map((record) => {
+        {records.map((record, index) => {
           const place = formatPlaceLabel(record.districtName, record.divisionName);
           const hasImage =
             Boolean(record.primaryImageUrl) &&
@@ -53,7 +54,7 @@ export default function HomeRecentlyAddedSection({
 
           return (
             <li key={record.id} className="hb-home-cards__item">
-              <article className="hb-home-cards__card">
+              <ArchivalSpotlightCard className="hb-home-cards__card" index={index}>
                 {hasImage ? (
                   <Link
                     to={`/heritage/${record.id}`}
@@ -97,7 +98,7 @@ export default function HomeRecentlyAddedSection({
                     <p className="hb-mono hb-home-cards__location">{place}</p>
                   ) : null}
                 </div>
-              </article>
+              </ArchivalSpotlightCard>
             </li>
           );
         })}

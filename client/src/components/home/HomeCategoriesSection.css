@@ -75,7 +75,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
 }
 
 .hb-home-cats__card:hover .hb-home-cats__action {

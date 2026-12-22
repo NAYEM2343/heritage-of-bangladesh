@@ -34,9 +34,10 @@
     transform var(--hb-duration-fast) var(--hb-ease-standard);
 }
 
-.hb-home-cards__card:hover {
-  border-color: var(--hb-bg-brand);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .hb-home-cards__card:hover {
+    border-color: var(--hb-bg-brand);
+  }
 }
 
 .hb-home-cards__media {
@@ -54,8 +55,10 @@
   transition: transform 420ms var(--hb-ease-standard);
 }
 
-.hb-home-cards__card:hover .hb-home-cards__img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .hb-home-cards__card:hover .hb-home-cards__img {
+    transform: scale(1.03);
+  }
 }
 
 .hb-home-cards__body {
@@ -85,7 +88,7 @@
 }
 
 .hb-home-cards__link:hover {
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

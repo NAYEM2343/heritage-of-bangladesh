@@ -239,11 +239,12 @@ export default function ExplorePage() {
           {status === 'ready' ? (
             filteredRecords.length > 0 ? (
               <ExploreHeritageGrid label="Heritage records">
-                {filteredRecords.map((record) => {
+                {filteredRecords.map((record, index) => {
                   const validId = parsePositiveHeritageId(record.id);
                   return (
                     <ExploreHeritageCard
                       key={record.id ?? record.title}
+                      index={index}
                       title={record.title}
                       description={record.summary || record.details || undefined}
                       image={record.primaryImageUrl || undefined}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FOOTER_INFO, NAVIGATION_LINKS } from '../../data/homepageData.js';
 import { fetchDestinationDivisions } from '../../services/heritageService.js';
+import Reveal from '../ui/Reveal.jsx';
 import './SiteFooter.css';
 
 /**
@@ -96,7 +97,7 @@ export default function SiteFooter() {
     <footer id="footer" className="hb-site-footer">
       <div className="hb-site-footer__container">
         <div className="hb-site-footer__grid">
-          <div className="hb-site-footer__brand-col">
+          <Reveal className="hb-site-footer__brand-col">
             <Link to="/" className="hb-site-footer__brand-link">
               <p className="hb-site-footer__title">{FOOTER_INFO.brandTitle}</p>
               <p className="hb-site-footer__bn hb-bn-display" lang="bn">
@@ -106,9 +107,9 @@ export default function SiteFooter() {
             <p className="hb-site-footer__mission hb-prose">
               {FOOTER_INFO.mission}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="hb-site-footer__col">
+          <Reveal delay={0.05} className="hb-site-footer__col">
             <h2 className="hb-eyebrow hb-site-footer__heading">Navigation</h2>
             <ul className="hb-site-footer__list">
               {NAVIGATION_LINKS.map((link) => (
@@ -119,16 +120,16 @@ export default function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="hb-site-footer__col">
+          <Reveal delay={0.1} className="hb-site-footer__col">
             <h2 className="hb-eyebrow hb-site-footer__heading">
               {divisionsHeading}
             </h2>
             {divisionsContent}
-          </div>
+          </Reveal>
 
-          <div className="hb-site-footer__col">
+          <Reveal delay={0.15} className="hb-site-footer__col">
             <h2 className="hb-eyebrow hb-site-footer__heading">Archive Info</h2>
             <dl className="hb-site-footer__details">
               <div className="hb-site-footer__detail">
@@ -156,7 +157,7 @@ export default function SiteFooter() {
                 </dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
         </div>
 
         <div className="hb-site-footer__colophon">

@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal.jsx';
+import ArchivalCountUp from '../motion/ArchivalCountUp.jsx';
 import './HomeShared.css';
 import './HomeStatsSection.css';
 
@@ -96,7 +97,7 @@ export default function HomeStatsSection({
             {stats.map((stat) => (
               <div key={stat.id} className="hb-home-stats__card">
                 <dd className="hb-home-stats__value">
-                  {stat.value !== null ? stat.value : '—'}
+                  {stat.value !== null ? <ArchivalCountUp value={stat.value} /> : '—'}
                 </dd>
                 <dt className="hb-home-stats__label">{stat.label}</dt>
                 <p className="hb-home-stats__note">{stat.note}</p>

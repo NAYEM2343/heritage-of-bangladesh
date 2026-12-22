@@ -3,7 +3,7 @@ import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-
 import { LazyMotion, MotionConfig } from 'motion/react';
 
 const loadMotionFeatures = () =>
-  import('motion/react').then((mod) => mod.domAnimation);
+  import('motion/react').then((mod) => mod.domMax);
 import MainLayout from '../components/layout/MainLayout.jsx';
 import ProtectedRoute from '../components/common/ProtectedRoute.jsx';
 import HomePage from '../pages/HomePage.jsx';

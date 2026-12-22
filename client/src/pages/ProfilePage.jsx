@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
 import Button from '../components/ui/Button.jsx';
+import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import './ProfilePage.css';
 
 function formatMemberSince(isoDate) {
@@ -117,7 +118,7 @@ export default function ProfilePage() {
                 Visited Districts · Member Since
               </span>
               <p className="hb-profile-item__value">
-                {user?.visited_districts_count ?? 0} districts ·{' '}
+                <ArchivalCountUp value={user?.visited_districts_count ?? 0} /> districts ·{' '}
                 {formatMemberSince(user?.created_at)}
               </p>
             </div>
