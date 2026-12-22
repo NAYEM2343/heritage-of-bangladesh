@@ -94,7 +94,7 @@
 }
 
 .hb-admin-status--error {
-  border-color: rgba(153, 51, 43, 0.35);
+  border-color: color-mix(in srgb, var(--hb-status-critical) 42%, transparent);
   color: var(--hb-status-critical);
 }
 

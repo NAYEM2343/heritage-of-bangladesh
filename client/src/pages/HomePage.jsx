@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import useHomeData from '../components/home/useHomeData.js';
 import HeroSection from '../components/home/HeroSection.jsx';
+import HomeScrollRail from '../components/home/HomeScrollRail.jsx';
+import HomeMarqueeSection from '../components/home/HomeMarqueeSection.jsx';
 import RegionsSection from '../components/home/RegionsSection.jsx';
 import HomeCategoriesSection from '../components/home/HomeCategoriesSection.jsx';
 import HomeFeaturedSection, {
@@ -10,13 +12,8 @@ import HomeRecentlyAddedSection from '../components/home/HomeRecentlyAddedSectio
 import HomeSearchSection from '../components/home/HomeSearchSection.jsx';
 import HomeStatsSection from '../components/home/HomeStatsSection.jsx';
 import HomeEditorialSection from '../components/home/HomeEditorialSection.jsx';
+import { formatPlaceLabel } from '../components/home/homeFormatters.js';
 
-/**
- * Heritage of Bangladesh — The Living Monograph homepage.
- * Presents the complete national heritage experience in sections A–H:
- * Hero, Divisions, Categories, Featured Heritage, Recently Added,
- * Heritage Search, National Heritage Statistics, and Editorial Introduction.
- */
 export default function HomePage() {
   const {
     heritage,
@@ -41,20 +38,66 @@ export default function HomePage() {
     });
   }, []);
 
-  const heroDestination = useMemo(() => {
-    if (destinationsState.status !== 'ready') return null;
-    return (
-      destinationsState.items.find(
-        (item) =>
-          item?.primaryImageUrl && !failedHeroUrls.has(item.primaryImageUrl)
-      ) ?? null
-    );
-  }, [destinationsState.status, destinationsState.items, failedHeroUrls]);
-
   const featuredRecords = useMemo(() => {
     if (heritage.status !== 'ready') return [];
-    return selectFeaturedHeritage(heritage.records, 6);
+    return selectFeaturedHeritage(heritage.records, 8);
   }, [heritage.status, heritage.records]);
+
+  const slidesLoading =
+    heritage.status === 'loading' && destinationsState.status === 'loading';
+
+  const slides = useMemo(() => {
+    if (slidesLoading) return [];
+    const usable = (item) =>
+      Boolean(item?.primaryImageUrl) && !failedHeroUrls.has(item.primaryImageUrl);
+    const seenUrls = new Set();
+    const collected = [];
+
+    const addSlide = (slide) => {
+      if (!slide.image || seenUrls.has(slide.image)) return;
+      seenUrls.add(slide.image);
+      collected.push(slide);
+    };
+
+    const records = heritage.status === 'ready'
+      ? selectFeaturedHeritage(heritage.records.filter(usable), 6)
+      : [];
+
+    records.forEach((r) => {
+      addSlide({
+        key: `h-${r.id}`,
+        title: r.title,
+        category: r.categoryName || 'Heritage',
+        to: `/heritage/${r.id}`,
+        image: r.primaryImageUrl,
+        place: formatPlaceLabel(r.districtName, r.divisionName),
+      });
+    });
+
+    if (destinationsState.status === 'ready') {
+      const destinations = destinationsState.items.filter((d) => usable(d) && d.slug);
+      destinations.slice(0, 3).forEach((d) => {
+        if (collected.length >= 8) return;
+        addSlide({
+          key: `d-${d.id}`,
+          title: d.name,
+          category: d.categoryName || 'Destination',
+          to: `/destinations/${d.slug}`,
+          image: d.primaryImageUrl,
+          place: formatPlaceLabel(d.districtName, d.divisionName),
+        });
+      });
+    }
+
+    return collected;
+  }, [
+    slidesLoading,
+    heritage.status,
+    heritage.records,
+    destinationsState.status,
+    destinationsState.items,
+    failedHeroUrls,
+  ]);
 
   const recentRecords = useMemo(() => {
     if (heritage.status !== 'ready' || !Array.isArray(heritage.records)) {
@@ -64,26 +107,26 @@ export default function HomePage() {
     return [...heritage.records]
       .reverse()
       .filter((r) => !featuredIds.has(r.id))
-      .slice(0, 6);
+      .slice(0, 8);
   }, [heritage.status, heritage.records, featuredRecords]);
 
   return (
     <>
+      <HomeScrollRail />
+
       <HeroSection
-        divisionsCount={
-          divisionsState.status === 'ready' ? divisionsState.items.length : null
-        }
-        districtsTotal={districtsTotal}
-        heritageTotal={
-          heritage.status === 'ready' ? heritage.records.length : null
-        }
-        categoriesTotal={
-          categoriesState.status === 'ready' ? categoriesState.items.length : null
-        }
-        destinationsTotal={destinationsState.total}
-        heroDestination={heroDestination}
+        slides={slides}
+        slidesLoading={slidesLoading}
         onHeroImageError={handleHeroImageError}
       />
+
+      <HomeMarqueeSection
+        heritage={heritage}
+        divisionsState={divisionsState}
+        categoriesState={categoriesState}
+      />
+
+      <HomeEditorialSection />
 
       <RegionsSection
         divisionsState={divisionsState}
@@ -104,6 +147,8 @@ export default function HomePage() {
         onRetry={reloadHeritage}
       />
 
+      <HomeSearchSection heritage={heritage} />
+
       <HomeRecentlyAddedSection
         heritageStatus={heritage.status}
         heritageError={heritage.error}
@@ -111,15 +156,13 @@ export default function HomePage() {
         onRetry={reloadHeritage}
       />
 
-      <HomeSearchSection heritage={heritage} />
-
       <HomeStatsSection
         heritage={heritage}
         divisionsState={divisionsState}
+        districtsTotal={districtsTotal}
         categoriesState={categoriesState}
+        destinationsTotal={destinationsState.total}
       />
-
-      <HomeEditorialSection />
     </>
   );
 }

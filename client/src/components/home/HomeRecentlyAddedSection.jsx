@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import ArchivalSpotlightCard from '../motion/ArchivalSpotlightCard.jsx';
+import DraggableCarousel from '../motion/DraggableCarousel.jsx';
 import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
@@ -44,64 +46,72 @@ export default function HomeRecentlyAddedSection({
     );
   } else {
     body = (
-      <ul className="hb-home-cards__grid">
-        {records.map((record) => {
+      <DraggableCarousel
+        label="Recently added heritage records"
+        hint="Drag or use arrows to browse recent additions"
+      >
+        {records.map((record, index) => {
           const place = formatPlaceLabel(record.districtName, record.divisionName);
           const hasImage =
             Boolean(record.primaryImageUrl) &&
             !failedUrls.has(record.primaryImageUrl);
 
           return (
-            <li key={record.id} className="hb-home-cards__item">
-              <article className="hb-home-cards__card">
-                {hasImage ? (
+            <ArchivalSpotlightCard
+              key={record.id}
+              className="hb-home-cards__card"
+              index={index}
+            >
+              {hasImage ? (
+                <Link
+                  to={`/heritage/${record.id}`}
+                  className="hb-home-cards__media"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  draggable={false}
+                >
+                  <img
+                    src={record.primaryImageUrl}
+                    {...getResponsiveImageProps(
+                      record.primaryImageUrl,
+                      '(max-width: 640px) 100vw, 480px'
+                    )}
+                    alt={place ? `${record.title} — ${place}` : record.title}
+                    className="hb-home-cards__img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    onError={() => markFailed(record.primaryImageUrl)}
+                  />
+                </Link>
+              ) : null}
+
+              <div className="hb-home-cards__body">
+                {record.categoryName ? (
+                  <p className="hb-mono hb-home-cards__category">
+                    {record.categoryName}
+                  </p>
+                ) : null}
+                <h3 className="hb-h3 hb-home-cards__title">
                   <Link
                     to={`/heritage/${record.id}`}
-                    className="hb-home-cards__media"
-                    tabIndex={-1}
-                    aria-hidden="true"
+                    className="hb-home-cards__link"
+                    draggable={false}
                   >
-                    <img
-                      src={record.primaryImageUrl}
-                      {...getResponsiveImageProps(
-                        record.primaryImageUrl,
-                        '(max-width: 640px) 100vw, 480px'
-                      )}
-                      alt={place ? `${record.title} — ${place}` : record.title}
-                      className="hb-home-cards__img"
-                      loading="lazy"
-                      decoding="async"
-                      onError={() => markFailed(record.primaryImageUrl)}
-                    />
+                    {record.title}
                   </Link>
+                </h3>
+                {record.summary ? (
+                  <p className="hb-home-cards__summary">{record.summary}</p>
                 ) : null}
-
-                <div className="hb-home-cards__body">
-                  {record.categoryName ? (
-                    <p className="hb-mono hb-home-cards__category">
-                      {record.categoryName}
-                    </p>
-                  ) : null}
-                  <h3 className="hb-h3 hb-home-cards__title">
-                    <Link
-                      to={`/heritage/${record.id}`}
-                      className="hb-home-cards__link"
-                    >
-                      {record.title}
-                    </Link>
-                  </h3>
-                  {record.summary ? (
-                    <p className="hb-home-cards__summary">{record.summary}</p>
-                  ) : null}
-                  {place ? (
-                    <p className="hb-mono hb-home-cards__location">{place}</p>
-                  ) : null}
-                </div>
-              </article>
-            </li>
+                {place ? (
+                  <p className="hb-mono hb-home-cards__location">{place}</p>
+                ) : null}
+              </div>
+            </ArchivalSpotlightCard>
           );
         })}
-      </ul>
+      </DraggableCarousel>
     );
   }
 

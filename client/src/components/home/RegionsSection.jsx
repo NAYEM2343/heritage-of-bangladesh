@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../motion/TiltCard.jsx';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './RegionsSection.css';
@@ -107,52 +108,67 @@ export default function RegionsSection({
     );
   } else {
     body = (
-      <ul className="hb-regions-sec__grid">
-        {items.map((division) => {
+      <ul className="hb-regions-sec__grid hb-regions-sec__grid--bento">
+        {items.map((division, index) => {
           const heritageCount = divisionStats.counts
             ? divisionStats.counts.get(division.id) ?? 0
             : null;
           const meta = formatDivisionMeta(division, heritageCount);
           const imageUrl = divisionStats.images.get(division.id) ?? null;
+          const isFeature = index === 0;
+          const isWide = index === 3;
+          const itemClasses = [
+            'hb-regions-sec__item',
+            isFeature ? 'hb-regions-sec__item--feature' : '',
+            isWide ? 'hb-regions-sec__item--wide' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
 
           return (
-            <li key={division.id} className="hb-regions-sec__item">
-              <Link
-                to={`/discover/${division.slug}`}
-                className="hb-regions-sec__card"
-              >
-                {imageUrl ? (
-                  <div className="hb-regions-sec__media">
-                    <img
-                      src={imageUrl}
-                      {...getResponsiveImageProps(
-                        imageUrl,
-                        '(max-width: 640px) 100vw, 480px'
-                      )}
-                      alt={`${division.name} Division heritage`}
-                      className="hb-regions-sec__img"
-                      loading="lazy"
-                      decoding="async"
-                      onError={() => markFailed(imageUrl)}
-                    />
-                  </div>
-                ) : null}
-
-                <div className="hb-regions-sec__card-body">
-                  <div className="hb-regions-sec__head">
-                    <span className="hb-regions-sec__name">{division.name}</span>
-                    <ArrowRight
-                      size={16}
-                      strokeWidth={1.6}
-                      className="hb-regions-sec__arrow"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  {meta ? (
-                    <span className="hb-mono hb-regions-sec__meta">{meta}</span>
+            <li key={division.id} className={itemClasses}>
+              <TiltCard maxTilt={isFeature ? 2.5 : 3.5}>
+                <Link
+                  to={`/discover/${division.slug}`}
+                  className={`hb-regions-sec__card${
+                    isFeature ? ' hb-regions-sec__card--feature' : ''
+                  }`}
+                >
+                  {imageUrl ? (
+                    <div className="hb-regions-sec__media">
+                      <img
+                        src={imageUrl}
+                        {...getResponsiveImageProps(
+                          imageUrl,
+                          isFeature
+                            ? '(max-width: 640px) 100vw, 720px'
+                            : '(max-width: 640px) 100vw, 480px'
+                        )}
+                        alt={`${division.name} Division heritage`}
+                        className="hb-regions-sec__img"
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => markFailed(imageUrl)}
+                      />
+                    </div>
                   ) : null}
-                </div>
-              </Link>
+
+                  <div className="hb-regions-sec__card-body">
+                    <div className="hb-regions-sec__head">
+                      <span className="hb-regions-sec__name">{division.name}</span>
+                      <ArrowRight
+                        size={16}
+                        strokeWidth={1.6}
+                        className="hb-regions-sec__arrow"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    {meta ? (
+                      <span className="hb-mono hb-regions-sec__meta">{meta}</span>
+                    ) : null}
+                  </div>
+                </Link>
+              </TiltCard>
             </li>
           );
         })}

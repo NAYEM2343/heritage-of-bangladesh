@@ -35,7 +35,7 @@
 .hb-order-detail__banner {
   margin: 0 0 var(--hb-space-6) 0;
   padding: var(--hb-space-4) var(--hb-space-5);
-  background-color: rgba(29, 107, 79, 0.1);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
   border: 1px solid var(--hb-accent-emerald);
   border-radius: var(--hb-radius-sharp);
   color: var(--hb-accent-emerald);
@@ -46,8 +46,8 @@
 .hb-order-detail__alert-error {
   margin: 0 0 var(--hb-space-6) 0;
   padding: var(--hb-space-4) var(--hb-space-5);
-  background-color: rgba(153, 51, 43, 0.08);
-  border: 1px solid rgba(153, 51, 43, 0.35);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hb-status-critical) 42%, transparent);
   border-radius: var(--hb-radius-sharp);
   color: var(--hb-status-critical);
   font-size: var(--hb-text-ui);
@@ -280,7 +280,7 @@
   padding: var(--hb-space-2) var(--hb-space-4);
   border: 1px solid var(--hb-status-critical);
   border-radius: var(--hb-radius-sharp);
-  background-color: rgba(153, 51, 43, 0.08);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
   color: var(--hb-status-critical);
   font-family: var(--hb-font-body);
   font-size: var(--hb-text-ui);

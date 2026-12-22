@@ -9,6 +9,7 @@ import {
 } from '../services/userService.js';
 import { fetchDestinationDistricts } from '../services/heritageService.js';
 import Button from '../components/ui/Button.jsx';
+import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import './ProfilePage.css';
 
 const ALLOWED_AVATAR_TYPES = new Set([
@@ -555,7 +556,7 @@ export default function ProfilePage() {
               </div>
               <p className="hb-profile-passport__count">
                 <strong className="hb-profile-passport__num">
-                  {visitedCount} / {TOTAL_DISTRICTS}
+                  <ArchivalCountUp value={visitedCount} /> / {TOTAL_DISTRICTS}
                 </strong>{' '}
                 Districts Visited ({completionPercent}%)
               </p>

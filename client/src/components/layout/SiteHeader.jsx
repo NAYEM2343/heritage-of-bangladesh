@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { ChevronDown } from 'lucide-react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { ChevronDown, Search } from 'lucide-react';
 import {
   NAVIGATION_LINKS,
   PRIMARY_NAVIGATION_LINKS,
@@ -8,26 +9,68 @@ import {
 } from '../../data/homepageData.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import MobileNavDrawer from './MobileNavDrawer.jsx';
+import CommandQuickJump from '../motion/CommandQuickJump.jsx';
+import ThemeToggle from '../motion/ThemeToggle.jsx';
 import './SiteHeader.css';
 
-/**
- * Sticky editorial masthead with skip-to-content link, bilingual wordmark,
- * prioritized primary navigation (Home, Destinations, Archive),
- * secondary menu for Guides / Marketplace / Community, and accessible mobile drawer.
- */
 export default function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const menuButtonRef = useRef(null);
   const moreMenuRef = useRef(null);
   const moreToggleRef = useRef(null);
+  const searchTriggerRef = useRef(null);
   const location = useLocation();
   const { isLoading, isAuthenticated, hasRole } = useAuth();
+
+  const isApplePlatform =
+    typeof navigator !== 'undefined' &&
+    /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+  const shortcutLabel = isApplePlatform ? '⌘K' : 'Ctrl K';
 
   const handleCloseDrawer = useCallback(() => {
     setIsDrawerOpen(false);
   }, []);
+
+  const handleCloseCommand = useCallback(() => {
+    setIsCommandOpen(false);
+  }, []);
+
+  useEffect(() => {
+    function handleCommandShortcut(event) {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') {
+        return;
+      }
+
+      if (isCommandOpen) {
+        event.preventDefault();
+        setIsCommandOpen(false);
+        return;
+      }
+
+      const target = event.target;
+      const isEditable =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          Boolean(
+            target.closest('input, textarea, select, [contenteditable="true"]')
+          ));
+      if (isEditable) {
+        return;
+      }
+
+      event.preventDefault();
+      setIsMoreOpen(false);
+      setIsDrawerOpen(false);
+      setIsCommandOpen(true);
+    }
+
+    document.addEventListener('keydown', handleCommandShortcut);
+    return () => document.removeEventListener('keydown', handleCommandShortcut);
+  }, [isCommandOpen]);
 
   const isSecondaryActive = SECONDARY_NAVIGATION_LINKS.some((item) =>
     location.pathname.startsWith(item.to)
@@ -107,7 +150,21 @@ export default function SiteHeader() {
                       }`
                     }
                   >
-                    {link.label}
+                    {({ isActive }) => (
+                      <>
+                        <span>{link.label}</span>
+                        {isActive && (
+                          <m.span
+                            layoutId={
+                              prefersReducedMotion ? undefined : 'hb-header-nav-underline'
+                            }
+                            className="hb-site-header__underline"
+                            transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </>
+                    )}
                   </NavLink>
                 </li>
               ))}
@@ -133,38 +190,76 @@ export default function SiteHeader() {
                       isMoreOpen ? ' hb-site-header__chevron--open' : ''
                     }`}
                   />
+                  {isSecondaryActive && (
+                    <m.span
+                      layoutId={
+                        prefersReducedMotion ? undefined : 'hb-header-nav-underline'
+                      }
+                      className="hb-site-header__underline"
+                      transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
 
-                {isMoreOpen && (
-                  <ul
-                    id="hb-header-more-menu"
-                    className="hb-site-header__dropdown"
-                    aria-label="Additional platform sections"
-                  >
-                    {SECONDARY_NAVIGATION_LINKS.map((link) => (
-                      <li key={link.id}>
-                        <NavLink
-                          to={link.to}
-                          className={({ isActive }) =>
-                            `hb-site-header__dropdown-link${
-                              isActive
-                                ? ' hb-site-header__dropdown-link--active'
-                                : ''
-                            }`
-                          }
-                          onClick={() => setIsMoreOpen(false)}
-                        >
-                          {link.label}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <AnimatePresence>
+                  {isMoreOpen && (
+                    <m.ul
+                      id="hb-header-more-menu"
+                      className="hb-site-header__dropdown"
+                      aria-label="Additional platform sections"
+                      initial={
+                        prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }
+                      }
+                      animate={
+                        prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
+                      }
+                      exit={
+                        prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }
+                      }
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {SECONDARY_NAVIGATION_LINKS.map((link) => (
+                        <li key={link.id}>
+                          <NavLink
+                            to={link.to}
+                            className={({ isActive }) =>
+                              `hb-site-header__dropdown-link${
+                                isActive
+                                  ? ' hb-site-header__dropdown-link--active'
+                                  : ''
+                              }`
+                            }
+                            onClick={() => setIsMoreOpen(false)}
+                          >
+                            {link.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </m.ul>
+                  )}
+                </AnimatePresence>
               </li>
             </ul>
           </nav>
 
           <div className="hb-site-header__actions">
+            <button
+              ref={searchTriggerRef}
+              type="button"
+              className="hb-site-header__search-trigger"
+              aria-label={`Search archive (${shortcutLabel})`}
+              aria-haspopup="dialog"
+              aria-expanded={isCommandOpen}
+              onClick={() => setIsCommandOpen(true)}
+            >
+              <Search size={15} strokeWidth={1.75} aria-hidden="true" />
+              <span className="hb-site-header__search-label">Search</span>
+              <kbd className="hb-site-header__search-kbd">{shortcutLabel}</kbd>
+            </button>
+
+            <ThemeToggle className="hb-site-header__theme-btn" />
+
             {!isLoading &&
               (isAuthenticated ? (
                 <>
@@ -202,6 +297,12 @@ export default function SiteHeader() {
         onClose={handleCloseDrawer}
         links={NAVIGATION_LINKS}
         returnFocusRef={menuButtonRef}
+      />
+
+      <CommandQuickJump
+        isOpen={isCommandOpen}
+        onClose={handleCloseCommand}
+        returnFocusRef={searchTriggerRef}
       />
     </>
   );

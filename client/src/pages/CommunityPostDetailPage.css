@@ -26,7 +26,7 @@
 }
 
 .hb-post-detail__back:hover {
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
 }
 
 .hb-post-detail__card {
@@ -52,7 +52,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--hb-space-2);
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
   font-weight: 600;
   text-decoration: none;
 }
@@ -107,13 +107,13 @@
 
 .hb-post-detail__alert--error {
   border-color: var(--hb-status-critical);
-  background-color: rgba(153, 51, 43, 0.08);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 12%, transparent);
   color: var(--hb-status-critical);
 }
 
 .hb-post-detail__alert--success {
   border-color: var(--hb-status-verified);
-  background-color: rgba(46, 107, 78, 0.08);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 14%, transparent);
   color: var(--hb-status-verified);
 }
 

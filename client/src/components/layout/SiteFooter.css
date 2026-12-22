@@ -1,7 +1,7 @@
 .hb-site-footer {
   box-sizing: border-box;
-  background-color: var(--hb-bg-primary);
-  border-top: 2px solid var(--hb-bg-brand);
+  background: linear-gradient(180deg, var(--hb-bg-secondary) 0%, var(--hb-bg-primary) 100%);
+  border-top: 2px solid var(--hb-accent-gold);
   padding: var(--hb-space-14) 0 var(--hb-space-8);
 }
 
@@ -47,7 +47,7 @@
 
 .hb-site-footer__heading {
   margin: 0 0 var(--hb-space-4) 0;
-  color: var(--hb-text-primary);
+  color: var(--hb-heading);
 }
 
 .hb-site-footer__list {
@@ -76,9 +76,11 @@
   transition: color var(--hb-duration-fast) var(--hb-ease-standard);
 }
 
-.hb-site-footer__link:hover,
-.hb-site-footer__jump-btn:hover {
-  color: var(--hb-accent-terracotta);
+@media (hover: hover) and (pointer: fine) {
+  .hb-site-footer__link:hover,
+  .hb-site-footer__jump-btn:hover {
+    color: var(--hb-accent-terracotta);
+  }
 }
 
 .hb-site-footer__details {

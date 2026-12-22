@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useAuth } from '../../hooks/useAuth.js';
+import ThemeToggle from '../motion/ThemeToggle.jsx';
 import './MobileNavDrawer.css';
 
 const FOCUSABLE_SELECTOR =
@@ -103,7 +104,7 @@ export default function MobileNavDrawer({
     <AnimatePresence>
       {isOpen ? (
         <div className="hb-mobile-drawer-overlay">
-          <motion.div
+          <m.div
             className="hb-mobile-drawer__backdrop"
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -112,18 +113,28 @@ export default function MobileNavDrawer({
             transition={backdropTransition}
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             id="mobile-nav-drawer"
             ref={drawerRef}
             className="hb-mobile-drawer hb-surface-dark"
             role="dialog"
             aria-modal="true"
             aria-label="Primary site navigation"
+            drag={shouldReduceMotion ? false : 'x'}
+            dragDirectionLock
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={{ left: 0, right: 0.55 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.x > 90 || info.velocity.x > 500) {
+                onClose();
+              }
+            }}
             initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
             animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
             transition={drawerTransition}
           >
+            <div className="hb-mobile-drawer__drag-hint" aria-hidden="true" />
       <div className="hb-mobile-drawer__top">
         <Link to="/" className="hb-mobile-drawer__brand" onClick={onClose}>
           <span className="hb-mobile-drawer__title">HERITAGE OF BANGLADESH</span>
@@ -146,7 +157,17 @@ export default function MobileNavDrawer({
       <nav className="hb-mobile-drawer__nav" aria-label="Mobile navigation">
         <ul className="hb-mobile-drawer__list">
           {links.map((link, index) => (
-            <li className="hb-mobile-drawer__item" key={link.id}>
+            <m.li
+              className="hb-mobile-drawer__item"
+              key={link.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, x: 18 }}
+              animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.28,
+                delay: Math.min(0.06 + index * 0.04, 0.28),
+                ease: DRAWER_EASE,
+              }}
+            >
               <NavLink
                 to={link.to}
                 end={Boolean(link.end)}
@@ -162,12 +183,18 @@ export default function MobileNavDrawer({
                 </span>
                 <span className="hb-mobile-drawer__label">{link.label}</span>
               </NavLink>
-            </li>
+            </m.li>
           ))}
         </ul>
       </nav>
 
       <div className="hb-mobile-drawer__footer">
+        <div className="hb-mobile-drawer__theme-row">
+          <ThemeToggle variant="pill" />
+          <span className="hb-mono hb-mobile-drawer__swipe-note">
+            Swipe right to close
+          </span>
+        </div>
         {!isLoading && (
           <div className="hb-mobile-drawer__auth">
             {isAuthenticated ? (
@@ -221,7 +248,7 @@ export default function MobileNavDrawer({
           8 DIVISIONS · 64 DISTRICTS · HERITAGE ARCHIVE
         </span>
       </div>
-          </motion.div>
+          </m.div>
         </div>
       ) : null}
     </AnimatePresence>

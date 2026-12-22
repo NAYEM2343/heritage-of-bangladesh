@@ -46,7 +46,7 @@
   letter-spacing: var(--hb-tracking-button);
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--hb-bg-brand);
+  color: var(--hb-heading);
   border-bottom: 1px solid var(--hb-border-hairline);
   transition:
     color var(--hb-duration-fast) var(--hb-ease-standard),

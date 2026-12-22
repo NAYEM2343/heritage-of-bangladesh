@@ -70,11 +70,12 @@ export default function ExplorePage() {
   const [categories, setCategories] = useState([]);
   const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [divisions, setDivisions] = useState([]);
-  const [selectedDivision, setSelectedDivision] = useState('all');
   const [status, setStatus] = useState('loading');
   const [reloadCount, setReloadCount] = useState(0);
 
   const rawCategoryParam = searchParams.get('category');
+  const rawDivisionParam = searchParams.get('division');
+  const selectedDivision = rawDivisionParam || 'all';
   const rawQueryParam = searchParams.get('q') ?? '';
   const searchQuery = rawQueryParam.trim();
   const rawSortParam = (searchParams.get('sort') || '').trim().toLowerCase();
@@ -201,6 +202,21 @@ export default function ExplorePage() {
     [categories, searchParams, setSearchParams]
   );
 
+  const handleDivisionChange = useCallback(
+    (nextDivision) => {
+      const next = new URLSearchParams(searchParams);
+      if (!nextDivision || nextDivision === 'all') {
+        next.delete('division');
+      } else {
+        next.set('division', nextDivision);
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
+
   const filteredRecords = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const pendingCategorySlug =
@@ -208,7 +224,7 @@ export default function ExplorePage() {
         ? rawCategoryParam.trim().toLowerCase()
         : null;
 
-    return records.filter((record) => {
+    const matched = records.filter((record) => {
       if (selectedCategory !== 'all') {
         if (String(record.categoryId) !== selectedCategory) {
           return false;
@@ -247,6 +263,11 @@ export default function ExplorePage() {
       }
       return true;
     });
+
+    if (rawSortParam === 'newest') {
+      return [...matched].reverse();
+    }
+    return matched;
   }, [
     records,
     selectedCategory,
@@ -254,6 +275,7 @@ export default function ExplorePage() {
     rawCategoryParam,
     selectedDivision,
     searchQuery,
+    rawSortParam,
   ]);
 
   const handleRetry = useCallback(() => {
@@ -277,7 +299,7 @@ export default function ExplorePage() {
           <ExploreDivisionFilter
             divisions={divisions}
             value={selectedDivision}
-            onChange={setSelectedDivision}
+            onChange={handleDivisionChange}
           />
           <ExploreDivisionFilter
             id="hb-explore-sort-filter"
@@ -298,11 +320,12 @@ export default function ExplorePage() {
           {status === 'ready' ? (
             filteredRecords.length > 0 ? (
               <ExploreHeritageGrid label="Heritage records">
-                {filteredRecords.map((record) => {
+                {filteredRecords.map((record, index) => {
                   const validId = parsePositiveHeritageId(record.id);
                   return (
                     <ExploreHeritageCard
                       key={record.id ?? record.title}
+                      index={index}
                       title={record.title}
                       description={record.summary || record.details || undefined}
                       image={record.primaryImageUrl || undefined}

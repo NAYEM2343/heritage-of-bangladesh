@@ -1,13 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import "./ExploreSearchBar.css";
 
-/**
- * Explore page search bar for Heritage of Bangladesh.
- * Self-contained: calls `onSearch(text)` on submit and does nothing else.
- */
 export default function ExploreSearchBar({
-  onSearch,
   value: controlledValue,
+  onSearch,
   placeholder = "Search sites, crafts, and traditions",
   label = "Search heritage records",
   inputId,

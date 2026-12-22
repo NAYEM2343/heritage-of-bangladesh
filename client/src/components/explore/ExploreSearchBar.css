@@ -1,37 +1,20 @@
-/* ExploreSearchBar: all selectors are namespaced with .hb-explore-search */
-
 .hb-explore-search {
-  --hb-bg: #f8faf6;
-  --hb-text: #0f3b33;          /* delta green */
-  --hb-text-soft: #5a6d66;
-  --hb-border: #3f7d58;        /* paddy */
-  --hb-accent: #27336f;        /* indigo-dye, used for focus */
-  --hb-button-bg: #0f3b33;
-  --hb-button-bg-hover: #1b5446;
-  --hb-button-text: #f4f7f1;
-  --hb-gold: #c79a3b;
-  --hb-tint: rgba(15, 59, 51, 0.08);
+  --hb-bg: var(--hb-surface);
+  --hb-text: var(--hb-text-primary);
+  --hb-text-soft: var(--hb-text-secondary);
+  --hb-border: var(--hb-border-strong);
+  --hb-accent: var(--hb-border-focus);
+  --hb-button-bg: var(--hb-bg-brand);
+  --hb-button-bg-hover: var(--hb-bg-brand-hover);
+  --hb-button-text: var(--hb-text-inverse);
+  --hb-gold: var(--hb-accent-gold);
+  --hb-tint: var(--hb-bg-secondary);
 
   width: 100%;
   max-width: 42rem;
-  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--hb-font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  .hb-explore-search {
-    --hb-bg: #12302a;
-    --hb-text: #e8efe6;
-    --hb-text-soft: #a3b8ae;
-    --hb-border: #5fa27a;
-    --hb-accent: #b9c3f5;
-    --hb-button-bg: #c79a3b;
-    --hb-button-bg-hover: #d8ac4f;
-    --hb-button-text: #0c1f1b;
-    --hb-tint: rgba(232, 239, 230, 0.1);
-  }
-}
-
-/* Visually hidden, still read by screen readers */
 .hb-explore-search__label,
 .hb-explore-search__submit-text {
   position: absolute;
@@ -76,7 +59,7 @@
   background: transparent;
   color: var(--hb-text);
   font: inherit;
-  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+  font-size: 1rem;
   line-height: 1.4;
   outline: none;
   -webkit-appearance: none;
@@ -88,7 +71,6 @@
   opacity: 1;
 }
 
-/* The component provides its own clear control */
 .hb-explore-search__input::-webkit-search-cancel-button,
 .hb-explore-search__input::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -110,9 +92,11 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.hb-explore-search__clear:hover {
-  background: var(--hb-tint);
-  color: var(--hb-text);
+@media (hover: hover) and (pointer: fine) {
+  .hb-explore-search__clear:hover {
+    background: var(--hb-tint);
+    color: var(--hb-text);
+  }
 }
 
 .hb-explore-search__clear:focus-visible,
@@ -134,17 +118,27 @@
   background: var(--hb-button-bg);
   color: var(--hb-button-text);
   font: inherit;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
-.hb-explore-search__submit:hover {
-  background: var(--hb-button-bg-hover);
+:root[data-theme='dark'] .hb-explore-search__submit {
+  background: var(--hb-accent-gold);
+  color: #0b1c16;
 }
 
-/* The button label is visible on larger screens; the icon takes over on small ones */
+@media (hover: hover) and (pointer: fine) {
+  .hb-explore-search__submit:hover {
+    background: var(--hb-button-bg-hover);
+  }
+
+  :root[data-theme='dark'] .hb-explore-search__submit:hover {
+    background: var(--hb-accent-gold-tint);
+  }
+}
+
 .hb-explore-search__submit-text {
   position: static;
   width: auto;
