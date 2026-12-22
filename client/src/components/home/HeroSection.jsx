@@ -1,55 +1,55 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight, Pause, Play, Search } from 'lucide-react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Search } from 'lucide-react';
 import ArchivalBlurText from '../motion/ArchivalBlurText.jsx';
 import useOffscreenPause from '../motion/useOffscreenPause.js';
-import { formatPlaceLabel } from './homeFormatters.js';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
 import './HeroSection.css';
 
-const SLIDE_DURATION_MS = 7000;
+const SLIDE_DURATION_MS = 6000;
+
+function padNumber(value) {
+  return String(value).padStart(2, '0');
+}
 
 export default function HeroSection({
-  heroDestinations = [],
+  slides = [],
+  slidesLoading = false,
   onHeroImageError,
 }) {
   const navigate = useNavigate();
+  const reduced = useReducedMotion();
   const heroRef = useRef(null);
   const { ref: visibilityRef, isVisible } = useOffscreenPause({ rootMargin: '60px 0px' });
-  const prefersReducedMotion = useReducedMotion();
 
   const [heroQuery, setHeroQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isUserPaused, setIsUserPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocusedInside, setIsFocusedInside] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-
-  const slideCount = heroDestinations.length;
-  const safeIndex = slideCount > 0 ? activeIndex % slideCount : 0;
-  const activeDest = slideCount > 0 ? heroDestinations[safeIndex] : null;
-  const isPaused =
-    Boolean(prefersReducedMotion) ||
-    isUserPaused ||
-    isHovered ||
-    isFocusedInside ||
-    !isVisible ||
-    slideCount <= 1;
+  const [[step], setStep] = useState([0, 1]);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const [hidden, setHidden] = useState(() =>
+    typeof document !== 'undefined' ? document.hidden : false
+  );
 
   useEffect(() => {
-    if (isPaused) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slideCount);
-    }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [isPaused, safeIndex, slideCount]);
+    const sync = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+
+  const count = slides.length;
+  const index = count > 0 ? ((step % count) + count) % count : 0;
+  const activeSlide = count > 0 ? slides[index] : null;
+  const many = count > 1;
+  const auto = many && !reduced && !stopped;
+  const paused = hovered || focused || hidden || !isVisible;
+
+  const go = (delta) => {
+    if (!many || !delta) return;
+    setStep(([prev]) => [prev + delta, Math.sign(delta)]);
+  };
 
   const setRefs = (node) => {
     heroRef.current = node;
@@ -64,60 +64,61 @@ export default function HeroSection({
 
   const handleBlurCapture = (event) => {
     if (!heroRef.current?.contains(event.relatedTarget)) {
-      setIsFocusedInside(false);
+      setFocused(false);
     }
   };
 
-  const activePlace = activeDest
-    ? formatPlaceLabel(activeDest.districtName, activeDest.divisionName)
-    : '';
-  const activeHref = activeDest?.slug
-    ? `/destinations/${activeDest.slug}`
-    : '/destinations';
-
   return (
     <section
+      id="overview"
       ref={setRefs}
-      className={`hb-home-hero${isPaused ? ' is-paused' : ''}`}
+      className="hb-home-hero"
       aria-labelledby="home-hero-heading"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setIsFocusedInside(true)}
+      aria-roledescription={many ? 'carousel' : undefined}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={handleBlurCapture}
+      onKeyDown={(e) => {
+        if (e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          go(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(1);
+        }
+      }}
     >
-      {activeDest?.primaryImageUrl ? (
-        <div className="hb-home-hero__canvas" aria-hidden="true">
+      <div className="hb-home-hero__canvas" aria-hidden="true">
+        {activeSlide?.image ? (
           <AnimatePresence initial={false} mode="sync">
             <m.img
-              key={activeDest.id ?? activeDest.primaryImageUrl}
-              src={activeDest.primaryImageUrl}
-              {...getResponsiveImageProps(activeDest.primaryImageUrl, '100vw')}
+              key={activeSlide.key}
+              src={activeSlide.image}
+              {...getResponsiveImageProps(activeSlide.image, '100vw')}
               alt=""
               className="hb-home-hero__bg-img"
-              style={prefersReducedMotion ? undefined : { y: bgY }}
-              initial={
-                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 1.02 }
-              }
-              animate={
-                prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1.08 }
-              }
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 1.02 }}
+              animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1.09 }}
+              exit={{ opacity: 0 }}
               transition={{
-                opacity: { duration: prefersReducedMotion ? 0.01 : 1.05, ease: [0.22, 1, 0.36, 1] },
+                opacity: { duration: reduced ? 0.01 : 0.95, ease: [0.22, 1, 0.36, 1] },
                 scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
               }}
               decoding="async"
+              draggable={false}
               onLoad={(e) => {
                 if (e.currentTarget.naturalWidth === 0) {
-                  onHeroImageError?.(activeDest.primaryImageUrl);
+                  onHeroImageError?.(activeSlide.image);
                 }
               }}
-              onError={() => onHeroImageError?.(activeDest.primaryImageUrl)}
+              onError={() => onHeroImageError?.(activeSlide.image)}
             />
           </AnimatePresence>
-          <div className="hb-home-hero__scrim" />
-        </div>
-      ) : null}
+        ) : null}
+        <div className="hb-home-hero__scrim" />
+      </div>
 
       <div className="hb-home-container hb-home-hero__inner">
         <div className="hb-home-hero__copy">
@@ -174,74 +175,107 @@ export default function HeroSection({
           </form>
         </div>
 
-        {slideCount > 0 ? (
-          <div className="hb-home-hero__switcher" aria-label="Featured destinations slideshow">
-            <div className="hb-home-hero__active-meta">
-              <Link to={activeHref} className="hb-home-hero__active-link">
-                <span className="hb-home-hero__active-copy">
-                  <span className="hb-home-hero__active-name">{activeDest.name}</span>
-                  {activePlace ? (
-                    <span className="hb-mono hb-home-hero__active-place">
-                      {activePlace}
+        {activeSlide ? (
+          <div className="hb-home-hero__feature-bar">
+            <AnimatePresence mode="wait">
+              <m.div
+                key={activeSlide.key}
+                className="hb-home-hero__meta"
+                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reduced ? 0.01 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="hb-home-hero__meta-top">
+                  <span className="hb-mono hb-home-hero__slide-num">
+                    {padNumber(index + 1)} / {padNumber(count)}
+                  </span>
+                  {activeSlide.category ? (
+                    <span className="hb-mono hb-home-hero__category">
+                      {activeSlide.category}
                     </span>
                   ) : null}
-                </span>
-                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-              </Link>
+                </div>
 
-              {slideCount > 1 && !prefersReducedMotion ? (
-                <button
-                  type="button"
-                  className="hb-home-hero__pause-btn"
-                  onClick={() => setIsUserPaused((prev) => !prev)}
-                  aria-pressed={isUserPaused}
-                  aria-label={isUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                  title={isUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                >
-                  {isUserPaused ? (
-                    <Play size={14} strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <Pause size={14} strokeWidth={2} aria-hidden="true" />
-                  )}
-                </button>
-              ) : null}
-            </div>
-
-            <div className="hb-home-hero__thumbs" role="tablist" aria-label="Choose featured photo">
-              {heroDestinations.map((dest, index) => {
-                const isActive = index === safeIndex;
-                return (
-                  <button
-                    key={dest.id ?? index}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Show ${dest.name}`}
-                    className={`hb-home-hero__thumb${isActive ? ' is-active' : ''}`}
-                    onClick={() => setActiveIndex(index)}
-                  >
-                    <img
-                      src={dest.primaryImageUrl}
-                      {...getResponsiveImageProps(dest.primaryImageUrl, '140px')}
-                      alt=""
-                      className="hb-home-hero__thumb-img"
-                      decoding="async"
-                      draggable={false}
-                      onError={() => onHeroImageError?.(dest.primaryImageUrl)}
-                    />
-                    {isActive ? (
-                      <span
-                        key={`prog-${safeIndex}`}
-                        className="hb-home-hero__thumb-progress"
-                        style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
-                        aria-hidden="true"
-                      />
+                <Link to={activeSlide.to} className="hb-home-hero__meta-link">
+                  <span className="hb-home-hero__meta-copy">
+                    <span className="hb-home-hero__meta-title">{activeSlide.title}</span>
+                    {activeSlide.place ? (
+                      <span className="hb-mono hb-home-hero__meta-place">
+                        {activeSlide.place}
+                      </span>
                     ) : null}
+                  </span>
+                  <ArrowUpRight size={17} strokeWidth={1.9} aria-hidden="true" />
+                </Link>
+              </m.div>
+            </AnimatePresence>
+
+            {many ? (
+              <div className="hb-home-hero__controls">
+                <div className="hb-home-hero__dots" aria-label="Choose background slide">
+                  {slides.map((slide, i) => (
+                    <button
+                      key={slide.key}
+                      type="button"
+                      className="hb-home-hero__dot"
+                      aria-label={`Show ${slide.title}`}
+                      aria-current={i === index ? 'true' : undefined}
+                      onClick={() => go(i - index)}
+                    >
+                      {i === index && auto ? (
+                        <span
+                          key={step}
+                          className="hb-home-hero__progress"
+                          style={{
+                            animationDuration: `${SLIDE_DURATION_MS}ms`,
+                            animationPlayState: paused ? 'paused' : 'running',
+                          }}
+                          onAnimationEnd={() => go(1)}
+                        />
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="hb-home-hero__btns">
+                  {!reduced ? (
+                    <button
+                      type="button"
+                      className="hb-home-hero__btn"
+                      aria-label={stopped ? 'Resume slideshow' : 'Pause slideshow'}
+                      aria-pressed={stopped}
+                      onClick={() => setStopped((prev) => !prev)}
+                    >
+                      {stopped ? <Play size={15} /> : <Pause size={15} />}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="hb-home-hero__btn"
+                    aria-label="Previous slide"
+                    onClick={() => go(-1)}
+                  >
+                    <ChevronLeft size={17} />
                   </button>
-                );
-              })}
-            </div>
+                  <button
+                    type="button"
+                    className="hb-home-hero__btn"
+                    aria-label="Next slide"
+                    onClick={() => go(1)}
+                  >
+                    <ChevronRight size={17} />
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </div>
+        ) : slidesLoading ? (
+          <div
+            className="hb-home-hero__feature-skeleton"
+            role="status"
+            aria-label="Loading featured heritage"
+          />
         ) : null}
       </div>
     </section>
