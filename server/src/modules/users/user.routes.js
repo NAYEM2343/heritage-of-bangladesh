@@ -12,6 +12,7 @@ router.post(
     '/profile/avatar',
     authenticateToken,
     upload.single('avatar'),
+    upload.verifyUploadedImages,
     userController.uploadAvatar
 );
 module.exports = router;

@@ -20,7 +20,7 @@ const DEMO_HERITAGE_RECORDS = [
     },
     status: 'Published',
     image: {
-      image_url: '/images/heritage/shat-gambuj-mosque.jpg',
+      image_url: '/images/heritage/sixty-dome-mosque-shat-gambuj-masjid.jpg',
       caption: 'Sixty Dome Mosque in Bagerhat',
       is_primary: 1
     }
@@ -60,7 +60,7 @@ const DEMO_HERITAGE_RECORDS = [
     },
     status: 'Published',
     image: {
-      image_url: '/images/heritage/jamdani-weaving.jpg',
+      image_url: '/images/heritage/jamdani-weaving-of-sonargaon.jpg',
       caption: 'Artisan weaving traditional Jamdani saree on a pit loom',
       is_primary: 1
     }
@@ -80,7 +80,7 @@ const DEMO_HERITAGE_RECORDS = [
     },
     status: 'Published',
     image: {
-      image_url: '/images/heritage/bogura-doi.jpg',
+      image_url: '/images/heritage/bogura-doi-traditional-sweet-yogurt.jpg',
       caption: 'Traditional Bogura Doi served in clay pots',
       is_primary: 1
     }
@@ -100,7 +100,7 @@ const DEMO_HERITAGE_RECORDS = [
     },
     status: 'Published',
     image: {
-      image_url: '/images/heritage/lalon-akhra.jpg',
+      image_url: '/images/heritage/lalon-shah-akhra-baul-tradition.jpg',
       caption: 'Lalon Shah Akhra in Chheuria, Kushtia',
       is_primary: 1
     }

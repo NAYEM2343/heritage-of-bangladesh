@@ -4,6 +4,7 @@ import { Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { addCartItem } from '../services/cartService.js';
+import { fetchMySellerApplication } from '../services/sellerService.js';
 import {
   PRODUCT_SORT_OPTIONS,
   fetchProductCategories,
@@ -15,7 +16,7 @@ import './MarketplacePage.css';
 
 const PAGE_SIZE = 12;
 
-function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
+function ProductCard({ product, isAuthenticated, isAuthLoading, isOwnListing, returnTo }) {
   const [imgFailed, setImgFailed] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [cartFeedback, setCartFeedback] = useState('');
@@ -34,7 +35,7 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
       : originParts.join(', ');
 
   async function handleAddToCart() {
-    if (isAdding || isOutOfStock) return;
+    if (isAdding || isOutOfStock || isOwnListing) return;
     setIsAdding(true);
     setCartFeedback('');
     setCartError('');
@@ -114,7 +115,11 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, returnTo }) {
         </div>
 
         <div className="hb-product-card__actions">
-          {isOutOfStock ? (
+          {isOwnListing ? (
+            <Button type="button" variant="secondary" disabled>
+              Your Listing
+            </Button>
+          ) : isOutOfStock ? (
             <Button type="button" variant="secondary" disabled>
               Out of stock
             </Button>
@@ -177,15 +182,39 @@ export default function MarketplacePage() {
 
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [categories, setCategories] = useState([]);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
+  const [ownSellerId, setOwnSellerId] = useState(null);
   const [products, setProducts] = useState([]);
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [reloadCount, setReloadCount] = useState(0);
 
+  const isSeller = isAuthenticated && hasRole('SELLER');
+
   useEffect(() => {
     setSearchInput(urlQuery);
   }, [urlQuery]);
+
+  useEffect(() => {
+    if (!isSeller) {
+      setOwnSellerId(null);
+      return undefined;
+    }
+    const controller = new AbortController();
+    fetchMySellerApplication({ signal: controller.signal })
+      .then((app) => {
+        if (!controller.signal.aborted) {
+          setOwnSellerId(app?.seller_id ? Number(app.seller_id) : null);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setOwnSellerId(null);
+        }
+      });
+    return () => controller.abort();
+  }, [isSeller]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -193,11 +222,13 @@ export default function MarketplacePage() {
       .then((list) => {
         if (!controller.signal.aborted) {
           setCategories(list);
+          setCategoriesLoaded(true);
         }
       })
       .catch((error) => {
         if (error?.name !== 'AbortError') {
           setCategories([]);
+          setCategoriesLoaded(true);
         }
       });
     return () => controller.abort();
@@ -244,9 +275,8 @@ export default function MarketplacePage() {
   }, [searchInput, urlQuery, updateParams]);
 
   useEffect(() => {
-    // Wait for categories if URL references a slug so we pass a valid numeric category_id
-    if (urlCategory && !parsePositiveProductId(urlCategory) && categories.length === 0) {
-      // If categories failed or none exist, still query without blocking indefinitely unless needed
+    if (urlCategory && !parsePositiveProductId(urlCategory) && !categoriesLoaded) {
+      return undefined;
     }
 
     const controller = new AbortController();
@@ -280,7 +310,7 @@ export default function MarketplacePage() {
       });
 
     return () => controller.abort();
-  }, [resolvedCategoryId, urlCategory, urlQuery, urlSort, urlPage, reloadCount, categories.length]);
+  }, [resolvedCategoryId, urlCategory, urlQuery, urlSort, urlPage, reloadCount, categoriesLoaded]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const hasActiveFilters = Boolean(urlQuery.trim() || urlCategory);
@@ -518,6 +548,7 @@ export default function MarketplacePage() {
                   product={product}
                   isAuthenticated={isAuthenticated}
                   isAuthLoading={isAuthLoading}
+                  isOwnListing={Boolean(ownSellerId && product.sellerId === ownSellerId)}
                   returnTo={returnTo}
                 />
               ))}

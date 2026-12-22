@@ -45,10 +45,9 @@ export default function AdminDashboardPage() {
             Admin Overview
           </h1>
           <p className="hb-prose hb-admin-card__subtitle">
-            Authenticated as <strong>{user?.email}</strong>. Heritage curation
-            and community moderation workflows are outside this authentication
-            phase; this view verifies live server-side <code>ADMIN</code>{' '}
-            authorization against <code>/api/admin/overview</code>.
+            Authenticated as <strong>{user?.email}</strong>. Monitor platform
+            totals and manage seller verification, guide applications,
+            marketplace orders, and community moderation.
           </p>
 
           {isLoading && (

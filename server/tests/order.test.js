@@ -6,6 +6,7 @@ const http = require('node:http');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const orderService = require('../src/modules/marketplace/order.service');
 const { signAuthToken } = require('../src/utils/jwt');
 const { AUTH_COOKIE_NAME, CSRF_COOKIE_NAME } = require('../src/utils/cookies');
@@ -137,45 +138,53 @@ describe('Orders API input validation and tamper protection', () => {
     });
     const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
     const cookieHeader = `${AUTH_COOKIE_NAME}=${encodeURIComponent(token)}; ${csrfCookiePair}`;
+    const stateStub = mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
 
-    const badBodies = [
-      {},
-      { ...VALID_SHIPPING, recipient_name: 'A' },
-      { ...VALID_SHIPPING, phone: 'bad' },
-      { ...VALID_SHIPPING, district_id: 0 },
-      { ...VALID_SHIPPING, address_line: 'abc' },
-      { ...VALID_SHIPPING, postal_code: '1' },
-      { ...VALID_SHIPPING, buyer_user_id: 1 },
-      { ...VALID_SHIPPING, total_amount: 1 },
-      { ...VALID_SHIPPING, subtotal_amount: 0 },
-      { ...VALID_SHIPPING, shipping_fee: 0 },
-      { ...VALID_SHIPPING, order_status: 'CONFIRMED' },
-      { ...VALID_SHIPPING, order_items: [] },
-      { shipping_address: { ...VALID_SHIPPING, price: 10 } },
-    ];
+    try {
+      const badBodies = [
+        {},
+        { ...VALID_SHIPPING, recipient_name: 'A' },
+        { ...VALID_SHIPPING, phone: 'bad' },
+        { ...VALID_SHIPPING, district_id: 0 },
+        { ...VALID_SHIPPING, address_line: 'abc' },
+        { ...VALID_SHIPPING, postal_code: '1' },
+        { ...VALID_SHIPPING, buyer_user_id: 1 },
+        { ...VALID_SHIPPING, total_amount: 1 },
+        { ...VALID_SHIPPING, subtotal_amount: 0 },
+        { ...VALID_SHIPPING, shipping_fee: 0 },
+        { ...VALID_SHIPPING, order_status: 'CONFIRMED' },
+        { ...VALID_SHIPPING, order_items: [] },
+        { shipping_address: { ...VALID_SHIPPING, price: 10 } },
+      ];
 
-    for (const payload of badBodies) {
-      const res = await fetch(`${baseUrl}/api/orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Cookie: cookieHeader,
-          'X-CSRF-Token': csrfToken,
-        },
-        body: JSON.stringify(payload),
+      for (const payload of badBodies) {
+        const res = await fetch(`${baseUrl}/api/orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Cookie: cookieHeader,
+            'X-CSRF-Token': csrfToken,
+          },
+          body: JSON.stringify(payload),
+        });
+        assert.equal(res.status, 400, `Expected 400 for ${JSON.stringify(payload)}`);
+      }
+
+      const badId = await fetch(`${baseUrl}/api/orders/abc`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
-      assert.equal(res.status, 400, `Expected 400 for ${JSON.stringify(payload)}`);
+      assert.equal(badId.status, 400);
+
+      const badStatus = await fetch(`${baseUrl}/api/orders?order_status=UNKNOWN`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      assert.equal(badStatus.status, 400);
+    } finally {
+      stateStub.mock.restore();
     }
-
-    const badId = await fetch(`${baseUrl}/api/orders/abc`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    assert.equal(badId.status, 400);
-
-    const badStatus = await fetch(`${baseUrl}/api/orders?order_status=UNKNOWN`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    assert.equal(badStatus.status, 400);
   });
 });
 
@@ -186,6 +195,10 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
       if (sql.includes('FROM shopping_carts')) return [[]];
       return [[]];
     });
+    mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
     mock.method(pool, 'getConnection', async () => fake.conn);
 
     try {
@@ -217,7 +230,11 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
         }
         return [[]];
       });
-      mock.method(pool, 'getConnection', async () => fake.conn);
+      mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
+    mock.method(pool, 'getConnection', async () => fake.conn);
       try {
         await assert.rejects(
           () => orderService.placeOrder(999, VALID_SHIPPING),
@@ -245,7 +262,11 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
         }
         return [[]];
       });
-      mock.method(pool, 'getConnection', async () => fake.conn);
+      mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
+    mock.method(pool, 'getConnection', async () => fake.conn);
       try {
         await assert.rejects(
           () => orderService.placeOrder(999, VALID_SHIPPING),
@@ -276,7 +297,11 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
         if (sql.includes('UPDATE products')) return [{ affectedRows: 0 }];
         return [{ affectedRows: 1 }];
       });
-      mock.method(pool, 'getConnection', async () => fake.conn);
+      mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
+    mock.method(pool, 'getConnection', async () => fake.conn);
       try {
         await assert.rejects(
           () => orderService.placeOrder(999, VALID_SHIPPING),
@@ -340,6 +365,10 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
       return [{ affectedRows: 1 }];
     });
 
+    mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
     mock.method(pool, 'getConnection', async () => fake.conn);
     mock.method(pool, 'query', async (sql) => {
       if (sql.includes('FROM orders')) {
@@ -423,6 +452,10 @@ describe('Order service placement, snapshots, locking, and rollback', () => {
 
 describe('Order read endpoints and cross-user isolation', () => {
   it('returns 404 when accessing an order belonging to another user', async () => {
+    mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
     mock.method(pool, 'query', async (sql, params) => {
       assert.match(sql, /WHERE id = \? AND buyer_user_id = \?/i);
       assert.deepEqual(params, [42, 999]);

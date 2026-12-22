@@ -6,6 +6,7 @@ const http = require('node:http');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const { signAuthToken } = require('../src/utils/jwt');
 const { AUTH_COOKIE_NAME, CSRF_COOKIE_NAME } = require('../src/utils/cookies');
 
@@ -34,7 +35,17 @@ async function fetchCsrfPair() {
   };
 }
 
+const authRolesByUserId = new Map();
+
+function stubAuthState() {
+  return mock.method(authService, 'getUserAuthState', async (userId) => {
+    const roles = authRolesByUserId.get(Number(userId));
+    return roles ? { account_status: 'ACTIVE', roles } : null;
+  });
+}
+
 function makeAuthToken(id, roles, email = `user${id}@example.com`) {
+  authRolesByUserId.set(Number(id), roles);
   return signAuthToken({ id, email, roles });
 }
 
@@ -88,6 +99,8 @@ after(async () => {
 
 beforeEach(() => {
   mock.restoreAll();
+  authRolesByUserId.clear();
+  stubAuthState();
 });
 
 describe('Guides Directory, Application & Verification', () => {
@@ -345,6 +358,7 @@ describe('Guides Directory, Application & Verification', () => {
     assert.equal(selfFake.state.rolledBack, true);
 
     mock.restoreAll();
+    stubAuthState();
     const approveFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM guide_verification gv') && sql.includes('FOR UPDATE')) {
         return [
@@ -627,6 +641,7 @@ describe('Community Discussions, Comments, Reporting & Moderation', () => {
     assert.equal(selfRes.status, 400);
 
     mock.restoreAll();
+    stubAuthState();
     const dupFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM community_posts WHERE id = ?')) {
         return [[{ id: 10, user_id: 18 }]];
@@ -654,6 +669,7 @@ describe('Community Discussions, Comments, Reporting & Moderation', () => {
     assert.equal(dupRes.status, 409);
 
     mock.restoreAll();
+    stubAuthState();
     const createFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM community_posts WHERE id = ?')) {
         return [[{ id: 10, user_id: 18 }]];
@@ -739,6 +755,7 @@ describe('Community Discussions, Comments, Reporting & Moderation', () => {
     assert.equal(selfModFake.state.rolledBack, true);
 
     mock.restoreAll();
+    stubAuthState();
     const modFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM reports WHERE id = ? FOR UPDATE')) {
         return [

@@ -9,8 +9,10 @@
     "build": "npm --prefix client run build",
     "test": "npm --prefix server test",
     "db:migrate": "npm --prefix server run db:migrate",
+    "seed:lookups": "npm --prefix server run seed:lookups",
     "seed:categories": "npm --prefix server run seed:categories --",
     "seed:heritage": "npm --prefix server run seed:heritage",
+    "seed:heritage:dhaka": "npm --prefix server run seed:heritage:dhaka",
     "seed:admin": "npm --prefix server run seed:admin"
   }
 }

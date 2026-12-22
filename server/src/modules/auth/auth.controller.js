@@ -136,7 +136,9 @@ async function login(req, res) {
 }
 
 function logout(req, res) {
-    res.clearCookie(AUTH_COOKIE_NAME, getClearAuthCookieOptions());
+    const clearOpts = getClearAuthCookieOptions();
+    res.clearCookie(AUTH_COOKIE_NAME, clearOpts);
+    res.clearCookie(CSRF_COOKIE_NAME, clearOpts);
     return res.status(200).json({
         success: true,
         message: 'Logout successful'

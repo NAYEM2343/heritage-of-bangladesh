@@ -5,6 +5,7 @@ import Button from '../components/ui/Button.jsx';
 import PageMeta from '../components/common/PageMeta.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { addCartItem } from '../services/cartService.js';
+import { fetchMySellerApplication } from '../services/sellerService.js';
 import {
   fetchProductBySlug,
   formatProductPrice,
@@ -15,11 +16,13 @@ import './ProductDetailPage.css';
 export default function ProductDetailPage() {
   const { productSlug } = useParams();
   const location = useLocation();
-  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const { isAuthenticated, isLoading: isAuthLoading, hasRole } = useAuth();
+  const isSeller = isAuthenticated && hasRole('SELLER');
   const validSlug = parseProductSlug(productSlug);
   const returnTo = `${location.pathname}${location.search}`;
 
   const [product, setProduct] = useState(null);
+  const [ownSellerId, setOwnSellerId] = useState(null);
   const [status, setStatus] = useState(validSlug ? 'loading' : 'not_found');
   const [errorMessage, setErrorMessage] = useState('');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -29,6 +32,26 @@ export default function ProductDetailPage() {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [cartFeedback, setCartFeedback] = useState('');
   const [cartError, setCartError] = useState('');
+
+  useEffect(() => {
+    if (!isSeller) {
+      setOwnSellerId(null);
+      return undefined;
+    }
+    const controller = new AbortController();
+    fetchMySellerApplication({ signal: controller.signal })
+      .then((app) => {
+        if (!controller.signal.aborted) {
+          setOwnSellerId(app?.seller_id ? Number(app.seller_id) : null);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setOwnSellerId(null);
+        }
+      });
+    return () => controller.abort();
+  }, [isSeller]);
 
   useEffect(() => {
     if (!validSlug) {
@@ -84,9 +107,13 @@ export default function ProductDetailPage() {
     product?.stockQuantity !== undefined &&
     product.stockQuantity <= 0;
 
+  const isOwnListing = Boolean(
+    ownSellerId && product?.sellerId && ownSellerId === product.sellerId
+  );
+
   async function handleAddToCart(event) {
     event.preventDefault();
-    if (!product || isAddingToCart || isOutOfStock) return;
+    if (!product || isAddingToCart || isOutOfStock || isOwnListing) return;
 
     const parsedQty = Number(quantity);
     if (!Number.isInteger(parsedQty) || parsedQty < 1) {
@@ -314,7 +341,11 @@ export default function ProductDetailPage() {
               )}
 
               <div className="hb-product-detail__purchase">
-                {isOutOfStock ? (
+                {isOwnListing ? (
+                  <Button type="button" variant="secondary" disabled>
+                    Your Listing
+                  </Button>
+                ) : isOutOfStock ? (
                   <Button type="button" variant="secondary" disabled>
                     Currently Out of Stock
                   </Button>

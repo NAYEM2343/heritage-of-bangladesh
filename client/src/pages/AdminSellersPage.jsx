@@ -7,6 +7,7 @@ import {
 import './AdminSellersPage.css';
 
 const STATUS_TABS = ['PENDING', 'APPROVED', 'REJECTED', 'ALL'];
+const PAGE_SIZE = 15;
 
 function formatDateTime(value) {
   if (!value) return '—';
@@ -26,6 +27,12 @@ export default function AdminSellersPage() {
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [applications, setApplications] = useState([]);
+  const [pagination, setPagination] = useState({
+    total: 0,
+    limit: PAGE_SIZE,
+    offset: 0,
+  });
+  const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
@@ -42,14 +49,19 @@ export default function AdminSellersPage() {
       fetchAdminSellerApplications({
         status: statusFilter,
         q: searchQuery,
-        limit: 50,
-        offset: 0,
+        limit: PAGE_SIZE,
+        offset: (page - 1) * PAGE_SIZE,
         signal,
       })
         .then((res) => {
           if (signal?.aborted) return;
           const items = res.applications || [];
           setApplications(items);
+          setPagination({
+            total: res.pagination?.total ?? items.length,
+            limit: res.pagination?.limit ?? PAGE_SIZE,
+            offset: res.pagination?.offset ?? (page - 1) * PAGE_SIZE,
+          });
           setSelectedId((prev) =>
             items.some((item) => item.id === prev) ? prev : items[0]?.id ?? null
           );
@@ -65,7 +77,7 @@ export default function AdminSellersPage() {
           setStatus('error');
         });
     },
-    [statusFilter, searchQuery]
+    [statusFilter, searchQuery, page]
   );
 
   useEffect(() => {
@@ -77,9 +89,20 @@ export default function AdminSellersPage() {
   const selectedApplication =
     applications.find((item) => item.id === selectedId) || null;
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil((pagination.total || 0) / (pagination.limit || PAGE_SIZE))
+  );
+  const startItem = pagination.total === 0 ? 0 : pagination.offset + 1;
+  const endItem = Math.min(
+    pagination.total,
+    pagination.offset + applications.length
+  );
+
   function handleSearchSubmit(event) {
     event.preventDefault();
     setSearchQuery(searchInput.trim());
+    setPage(1);
   }
 
   async function handleDecision(decision) {
@@ -147,6 +170,7 @@ export default function AdminSellersPage() {
                 onClick={() => {
                   setActionStatus({ type: '', message: '' });
                   setStatusFilter(tab);
+                  setPage(1);
                 }}
                 aria-pressed={statusFilter === tab}
               >
@@ -180,6 +204,7 @@ export default function AdminSellersPage() {
                 onClick={() => {
                   setSearchInput('');
                   setSearchQuery('');
+                  setPage(1);
                 }}
               >
                 Clear
@@ -227,41 +252,44 @@ export default function AdminSellersPage() {
         )}
 
         {status === 'ready' && applications.length > 0 && (
-          <div className="hb-admin-sellers__grid">
-            <div
-              className="hb-admin-sellers__list"
-              role="list"
-              aria-label="Seller verification applications"
-            >
-              {applications.map((item) => {
-                const isSelected = item.id === selectedApplication?.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`hb-admin-seller-item${
-                      isSelected ? ' hb-admin-seller-item--selected' : ''
-                    }`}
-                    onClick={() => {
-                      setSelectedId(item.id);
-                      setReviewNotes('');
-                      setActionStatus({ type: '', message: '' });
-                    }}
-                  >
-                    <div className="hb-admin-seller-item__top">
-                      <h2 className="hb-h3 hb-admin-seller-item__shop">
-                        {item.shop_name}
-                      </h2>
-                      <span className="hb-mono">{item.status}</span>
+          <>
+            <div className="hb-admin-sellers__grid">
+              <div
+                className="hb-admin-sellers__list"
+                role="list"
+                aria-label="Seller verification applications"
+              >
+                {applications.map((item) => {
+                  const isSelected = item.id === selectedApplication?.id;
+                  return (
+                    <div key={item.id} role="listitem">
+                      <button
+                        type="button"
+                        className={`hb-admin-seller-item${
+                          isSelected ? ' hb-admin-seller-item--selected' : ''
+                        }`}
+                        aria-current={isSelected ? 'true' : undefined}
+                        onClick={() => {
+                          setSelectedId(item.id);
+                          setReviewNotes('');
+                          setActionStatus({ type: '', message: '' });
+                        }}
+                      >
+                        <div className="hb-admin-seller-item__top">
+                          <h2 className="hb-h3 hb-admin-seller-item__shop">
+                            {item.shop_name}
+                          </h2>
+                          <span className="hb-mono">{item.status}</span>
+                        </div>
+                        <p className="hb-admin-seller-item__meta">
+                          Applicant: {item.applicant_name || 'Unknown'} ·{' '}
+                          {item.origin_district_name}
+                        </p>
+                      </button>
                     </div>
-                    <p className="hb-admin-seller-item__meta">
-                      Applicant: {item.applicant_name || 'Unknown'} ·{' '}
-                      {item.origin_district_name}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
 
             {selectedApplication && (
               <div className="hb-admin-sellers__detail">
@@ -406,6 +434,39 @@ export default function AdminSellersPage() {
               </div>
             )}
           </div>
+
+          <nav
+            className="hb-admin-sellers__pagination"
+            aria-label="Seller applications pagination"
+          >
+            <span className="hb-mono hb-admin-sellers__pagination-info">
+              Showing {startItem}–{endItem} of {pagination.total}
+            </span>
+            {totalPages > 1 && (
+              <div className="hb-admin-sellers__pagination-controls">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  Previous
+                </Button>
+                <span className="hb-mono">
+                  Page {page} of {totalPages}
+                </span>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Next
+                </Button>
+              </div>
+            )}
+          </nav>
+          </>
         )}
       </div>
     </section>

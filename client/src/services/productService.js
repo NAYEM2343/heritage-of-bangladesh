@@ -1,19 +1,16 @@
+import { apiRequest } from './api.js';
+
 async function requestEndpoint(url, label, validateData, { signal } = {}) {
-  const response = await fetch(url, { signal });
-
-  let payload = null;
+  let payload;
   try {
-    payload = await response.json();
-  } catch {
-    payload = null;
-  }
-
-  if (!response.ok || payload?.success === false) {
-    const error = new Error(
-      payload?.message || `Failed to load ${label} (HTTP ${response.status})`
+    payload = await apiRequest(url, { method: 'GET', signal });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    const wrapped = new Error(
+      error?.message || `Failed to load ${label} (HTTP ${error?.status || 500})`
     );
-    error.status = response.status;
-    throw error;
+    wrapped.status = error?.status;
+    throw wrapped;
   }
 
   if (!validateData(payload?.data)) {

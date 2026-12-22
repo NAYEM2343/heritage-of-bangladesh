@@ -177,7 +177,7 @@ export default function OrderDetailPage() {
                   {order.order_number}
                 </h1>
                 <div className="hb-order-detail__meta-line">
-                  <span className={getStatusBadgeClass(order.order_status)}>
+                  <span className={getOrderStatusBadgeClass(order.order_status)}>
                     {order.order_status}
                   </span>
                   <span>Placed {formatOrderTimestamp(order.placed_at)}</span>

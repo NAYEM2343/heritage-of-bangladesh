@@ -63,7 +63,7 @@ export default function ProfilePage() {
           <div className="hb-profile-card__header">
             <div>
               <p className="hb-eyebrow hb-profile-card__eyebrow">
-                Authenticated Profile · /api/auth/me
+                Authenticated Member Profile
               </p>
               <h1 id="profile-heading" className="hb-h1 hb-profile-card__title">
                 {user?.full_name || 'Archive Member'}
@@ -170,9 +170,13 @@ export default function ProfilePage() {
                 Guide Application
               </Button>
             )}
-            {hasRole('SELLER') && (
+            {hasRole('SELLER') ? (
               <Button variant="secondary" to="/marketplace/seller">
                 Open Seller Dashboard
+              </Button>
+            ) : (
+              <Button variant="secondary" to="/marketplace/sell">
+                Become a Seller
               </Button>
             )}
             {hasRole('ADMIN') && (

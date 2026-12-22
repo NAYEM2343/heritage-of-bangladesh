@@ -33,16 +33,32 @@ function buildSetClause(data) {
   return { fields, values };
 }
 
-// Verify foreign key existence (category & district)
-async function verifyCategoryId(categoryId) {
-  const [rows] = await pool.query(
+function createHttpError(message, statusCode) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
+function isPositiveIntegerValue(value) {
+  if (typeof value === 'boolean' || value === null || value === undefined || value === '') {
+    return false;
+  }
+  if (typeof value !== 'number' && typeof value !== 'string') {
+    return false;
+  }
+  const num = Number(value);
+  return Number.isFinite(num) && Number.isSafeInteger(num) && num > 0;
+}
+
+async function verifyCategoryId(categoryId, connectionOrPool = pool) {
+  const [rows] = await connectionOrPool.query(
     'SELECT id FROM heritage_categories WHERE id = ?',
     [categoryId]
   );
   return rows.length > 0;
 }
-async function verifyDistrictId(districtId) {
-  const [rows] = await pool.query('SELECT id FROM districts WHERE id = ?', [
+async function verifyDistrictId(districtId, connectionOrPool = pool) {
+  const [rows] = await connectionOrPool.query('SELECT id FROM districts WHERE id = ?', [
     districtId,
   ]);
   return rows.length > 0;
@@ -59,32 +75,32 @@ function normalizeHeritageStatus(status) {
 }
 
 function validateRecordFields(data) {
-  if (data.district_id !== undefined && (!Number.isInteger(Number(data.district_id)) || Number(data.district_id) <= 0)) {
-    throw new Error('Invalid district_id');
+  if (data.district_id !== undefined && !isPositiveIntegerValue(data.district_id)) {
+    throw createHttpError('Invalid district_id', 400);
   }
-  if (data.category_id !== undefined && (!Number.isInteger(Number(data.category_id)) || Number(data.category_id) <= 0)) {
-    throw new Error('Invalid category_id');
+  if (data.category_id !== undefined && !isPositiveIntegerValue(data.category_id)) {
+    throw createHttpError('Invalid category_id', 400);
   }
   if (data.title !== undefined) {
     if (typeof data.title !== 'string' || !data.title.trim() || data.title.trim().length > 180) {
-      throw new Error('Invalid title; must be a non-empty string up to 180 characters');
+      throw createHttpError('Invalid title; must be a non-empty string up to 180 characters', 400);
     }
     data.title = data.title.trim();
   }
   if (data.details !== undefined) {
     if (typeof data.details !== 'string' || !data.details.trim()) {
-      throw new Error('Invalid details; must be a non-empty string');
+      throw createHttpError('Invalid details; must be a non-empty string', 400);
     }
     data.details = data.details.trim();
   }
   if (data.summary !== undefined && data.summary !== null) {
     if (typeof data.summary !== 'string' || data.summary.length > 500) {
-      throw new Error('Invalid summary; must be a string up to 500 characters');
+      throw createHttpError('Invalid summary; must be a string up to 500 characters', 400);
     }
   }
   if (data.specialty_tag !== undefined && data.specialty_tag !== null) {
     if (typeof data.specialty_tag !== 'string' || data.specialty_tag.length > 120) {
-      throw new Error('Invalid specialty_tag; must be a string up to 120 characters');
+      throw createHttpError('Invalid specialty_tag; must be a string up to 120 characters', 400);
     }
   }
   if (data.attributes_json !== undefined && data.attributes_json !== null) {
@@ -92,10 +108,10 @@ function validateRecordFields(data) {
       try {
         JSON.parse(data.attributes_json);
       } catch {
-        throw new Error('Invalid attributes_json; must be valid JSON');
+        throw createHttpError('Invalid attributes_json; must be valid JSON', 400);
       }
     } else if (typeof data.attributes_json !== 'object') {
-      throw new Error('Invalid attributes_json; must be a JSON object, array, or valid JSON string');
+      throw createHttpError('Invalid attributes_json; must be a JSON object, array, or valid JSON string', 400);
     }
   }
 }
@@ -108,27 +124,25 @@ async function createRecord(data, images = []) {
     (f) => !(f in data) || data[f] === undefined || data[f] === null
   );
   if (missing.length) {
-    throw new Error(`Missing required fields: ${missing.join(', ')}`);
+    throw createHttpError(`Missing required fields: ${missing.join(', ')}`, 400);
   }
 
   const normalizedStatus = normalizeHeritageStatus(data.status);
   if (!normalizedStatus) {
-    throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+    throw createHttpError(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`, 400);
   }
   const cleanData = { ...data, status: normalizedStatus };
   validateRecordFields(cleanData);
 
-  // Foreign key validation
-  if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id))) {
-    throw new Error('Invalid category_id');
-  }
-  if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id))) {
-    throw new Error('Invalid district_id');
-  }
-
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
+    if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id, connection))) {
+      throw createHttpError('Invalid category_id', 400);
+    }
+    if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id, connection))) {
+      throw createHttpError('Invalid district_id', 400);
+    }
     const { fields, values } = buildSetClause(cleanData);
     // Append created_by explicitly (trusted value supplied by controller)
     if (Object.prototype.hasOwnProperty.call(cleanData, 'created_by')) {
@@ -136,7 +150,7 @@ async function createRecord(data, images = []) {
       values.push(cleanData.created_by);
     }
     if (fields.length === 0) {
-      throw new Error('No valid fields to insert');
+      throw createHttpError('No valid fields to insert', 400);
     }
     const sql = `INSERT INTO heritage_records (${fields
       .map((f) => f.includes('=') ? f.split(' = ')[0] : f)
@@ -390,7 +404,7 @@ async function updateRecord(id, data, images) {
       [id]
     );
     if (!exist.length) {
-      throw new Error('Record not found');
+      throw createHttpError('Record not found', 404);
     }
 
     // Prevent changing created_by via updates
@@ -402,7 +416,7 @@ async function updateRecord(id, data, images) {
     if (Object.prototype.hasOwnProperty.call(cleanData, 'status') && cleanData.status !== undefined) {
       const normalizedStatus = normalizeHeritageStatus(cleanData.status);
       if (!normalizedStatus) {
-        throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+        throw createHttpError(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`, 400);
       }
       cleanData.status = normalizedStatus;
     }
@@ -410,11 +424,11 @@ async function updateRecord(id, data, images) {
     validateRecordFields(cleanData);
 
     // Foreign key validation (if fields provided)
-    if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id))) {
-      throw new Error('Invalid category_id');
+    if (cleanData.category_id && !(await verifyCategoryId(cleanData.category_id, connection))) {
+      throw createHttpError('Invalid category_id', 400);
     }
-    if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id))) {
-      throw new Error('Invalid district_id');
+    if (cleanData.district_id && !(await verifyDistrictId(cleanData.district_id, connection))) {
+      throw createHttpError('Invalid district_id', 400);
     }
 
     // Build UPDATE clause
@@ -449,7 +463,7 @@ async function updateRecord(id, data, images) {
 async function updateRecordStatus(id, status) {
   const normalizedStatus = normalizeHeritageStatus(status);
   if (!normalizedStatus) {
-    throw new Error(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`);
+    throw createHttpError(`Invalid status; allowed: ${VALID_ADMIN_STATUSES.join(', ')}`, 400);
   }
 
   const [exist] = await pool.query(
@@ -457,7 +471,7 @@ async function updateRecordStatus(id, status) {
     [id]
   );
   if (!exist.length) {
-    throw new Error('Record not found');
+    throw createHttpError('Record not found', 404);
   }
 
   await pool.query(
@@ -470,7 +484,7 @@ async function updateRecordStatus(id, status) {
 
 // DELETE – not permitted (per requirement)
 async function deleteRecord() {
-  throw new Error('Deletion of heritage records is not permitted');
+  throw createHttpError('Deletion of heritage records is not permitted', 403);
 }
 
 module.exports = {

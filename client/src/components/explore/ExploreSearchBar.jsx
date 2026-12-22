@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import "./ExploreSearchBar.css";
 
 /**
@@ -7,14 +7,21 @@ import "./ExploreSearchBar.css";
  */
 export default function ExploreSearchBar({
   onSearch,
+  value: controlledValue,
   placeholder = "Search sites, crafts, and traditions",
   label = "Search heritage records",
   inputId,
 }) {
   const generatedId = useId();
   const resolvedInputId = inputId || generatedId;
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(controlledValue ?? "");
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (controlledValue !== undefined) {
+      setValue(controlledValue);
+    }
+  }, [controlledValue]);
 
   const handleSubmit = (event) => {
     event.preventDefault();

@@ -2,9 +2,10 @@ const express = require('express');
 const authenticateToken = require('../../middleware/auth.middleware');
 const authorizeRoles = require('../../middleware/role.middleware');
 const requireApprovedSeller = require('../../middleware/seller.middleware');
-const { productUpload } = require('../../middleware/upload.middleware');
+const { productUpload, verifyUploadedImages } = require('../../middleware/upload.middleware');
 const sellerController = require('./seller.controller');
 const sellerProductController = require('./sellerProduct.controller');
+const { MAX_IMAGES_PER_PRODUCT } = require('./sellerProduct.service');
 const orderManagementController = require('./orderManagement.controller');
 
 const router = express.Router();
@@ -38,7 +39,8 @@ router.post(
   '/me/products/:id/images',
   ...sellerGuard,
   sellerProductController.verifyOwnedProductParam,
-  productUpload.array('images', 6),
+  productUpload.array('images', MAX_IMAGES_PER_PRODUCT),
+  verifyUploadedImages,
   sellerProductController.uploadImages
 );
 router.patch(

@@ -218,6 +218,25 @@
   border-radius: var(--hb-radius-sharp);
 }
 
+.hb-admin-sellers__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-3);
+  margin-top: var(--hb-space-6);
+}
+
+.hb-admin-sellers__pagination-info {
+  color: var(--hb-text-secondary);
+}
+
+.hb-admin-sellers__pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-space-3);
+}
+
 @media (min-width: 1024px) {
   .hb-admin-sellers {
     padding: var(--hb-space-12) 0 var(--hb-space-24);

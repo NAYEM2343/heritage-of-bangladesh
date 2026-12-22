@@ -155,6 +155,7 @@ export const router = createBrowserRouter([
           { path: 'orders/:id', element: withLazy(AdminOrderDetailPage) },
           { path: 'guides', element: withLazy(AdminGuidesPage) },
           { path: 'community', element: withLazy(AdminCommunityPage) },
+          { path: '*', element: <NotFoundPage /> },
         ],
       },
     ],

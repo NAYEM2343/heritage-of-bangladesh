@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
@@ -52,6 +52,7 @@ export default function SellerProductFormPage() {
   const [isSaving, setIsSaving] = useState(false);
 
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const fileInputRef = useRef(null);
   const [imageAlert, setImageAlert] = useState({ type: '', message: '' });
   const [isUploadingImages, setIsUploadingImages] = useState(false);
   const [imageBusyId, setImageBusyId] = useState(null);
@@ -210,6 +211,7 @@ export default function SellerProductFormPage() {
           message: 'Only JPG, PNG, and WEBP images are allowed.',
         });
         setSelectedFiles([]);
+        if (fileInputRef.current) fileInputRef.current.value = '';
         return;
       }
       if (file.size > MAX_IMAGE_BYTES) {
@@ -218,6 +220,7 @@ export default function SellerProductFormPage() {
           message: 'Each image must be 5 MB or smaller.',
         });
         setSelectedFiles([]);
+        if (fileInputRef.current) fileInputRef.current.value = '';
         return;
       }
     }
@@ -229,6 +232,7 @@ export default function SellerProductFormPage() {
         message: `At most ${MAX_IMAGES_PER_PRODUCT} images are allowed per product.`,
       });
       setSelectedFiles([]);
+      if (fileInputRef.current) fileInputRef.current.value = '';
       return;
     }
 
@@ -245,6 +249,7 @@ export default function SellerProductFormPage() {
       const res = await uploadSellerProductImages(validProductId, selectedFiles);
       populateFields(res.data);
       setSelectedFiles([]);
+      if (fileInputRef.current) fileInputRef.current.value = '';
       setImageAlert({
         type: 'success',
         message: res?.message || 'Images uploaded.',
@@ -407,9 +412,9 @@ export default function SellerProductFormPage() {
                 {isEditMode ? 'Edit Product' : 'Create Product'}
               </h1>
               <p className="hb-prose hb-seller-form-card__subtitle">
-                Publication is seller-controlled: new products start
-                unpublished (`is_published = 0`) and become public only when you
-                explicitly click Publish.
+                Publication is seller-controlled: new products start unpublished
+                as drafts and become public only when you explicitly click
+                Publish.
               </p>
 
               {categoriesUnavailable && (
@@ -653,8 +658,8 @@ export default function SellerProductFormPage() {
                   Product Images
                 </h2>
                 <p className="hb-prose hb-seller-form-card__subtitle">
-                  JPG, PNG, or WEBP up to 5 MB each. Stored in{' '}
-                  <code>/uploads/products/</code>.
+                  JPG, PNG, or WEBP up to 5 MB each. Images are securely hosted
+                  with your listing.
                 </p>
 
                 {imageAlert.message && (
@@ -718,6 +723,7 @@ export default function SellerProductFormPage() {
                     Add product images
                   </label>
                   <input
+                    ref={fileInputRef}
                     id="prod-images-input"
                     type="file"
                     accept="image/jpeg,image/png,image/webp"

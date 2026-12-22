@@ -47,6 +47,12 @@ async function list(req, res) {
  */
 async function add(req, res) {
     try {
+        if (Array.isArray(req.body)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid request body; expected a JSON object'
+            });
+        }
         const body = req.body && typeof req.body === 'object' ? req.body : {};
         const { district_id, visited_date, note } = body;
 

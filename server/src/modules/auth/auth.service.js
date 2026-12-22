@@ -1,7 +1,17 @@
 
+const crypto = require('crypto');
 const pool = require('../../config/db');
 const bcrypt = require('bcryptjs');
 const { signAuthToken } = require('../../utils/jwt');
+
+let dummyHashPromise = null;
+
+function getDummyPasswordHash() {
+    if (!dummyHashPromise) {
+        dummyHashPromise = bcrypt.hash(crypto.randomBytes(16).toString('hex'), 12);
+    }
+    return dummyHashPromise;
+}
 
 async function registerUser({ full_name, email, phone, password }) {
     const connection = await pool.getConnection();
@@ -10,12 +20,16 @@ async function registerUser({ full_name, email, phone, password }) {
         await connection.beginTransaction();
 
         const [existingUsers] = await connection.query(
-            'SELECT id FROM users WHERE email = ?',
-            [email]
+            'SELECT email, phone FROM users WHERE email = ? OR (phone IS NOT NULL AND phone = ?) LIMIT 1',
+            [email, phone || null]
         );
 
         if (existingUsers.length > 0) {
-            const error = new Error('Email is already registered');
+            const conflictMessage =
+                existingUsers[0].email === email
+                    ? 'Email is already registered'
+                    : 'Phone number is already registered';
+            const error = new Error(conflictMessage);
             error.statusCode = 409;
             throw error;
         }
@@ -49,7 +63,8 @@ async function registerUser({ full_name, email, phone, password }) {
             id: result.insertId,
             full_name,
             email,
-            role: 'REGISTERED_USER'
+            role: 'REGISTERED_USER',
+            roles: ['REGISTERED_USER']
         };
     } catch (error) {
         await connection.rollback();
@@ -72,6 +87,8 @@ async function loginUser({ email, password }) {
     );
 
     if (users.length === 0) {
+        const dummyHash = await getDummyPasswordHash();
+        await bcrypt.compare(password, dummyHash);
         const error = new Error('Invalid email or password');
         error.statusCode = 401;
         throw error;
@@ -188,8 +205,30 @@ async function getAuthenticatedUser(userId) {
     };
 }
 
+async function getUserAuthState(userId) {
+    const [rows] = await pool.query(
+        `SELECT u.account_status, r.role_code
+         FROM users u
+         LEFT JOIN user_roles ur ON ur.user_id = u.id
+         LEFT JOIN roles r ON r.id = ur.role_id
+         WHERE u.id = ?
+         ORDER BY r.id ASC`,
+        [userId]
+    );
+
+    if (rows.length === 0) {
+        return null;
+    }
+
+    return {
+        account_status: rows[0].account_status,
+        roles: rows.map((row) => row.role_code).filter(Boolean),
+    };
+}
+
 module.exports = {
     registerUser,
     loginUser,
-    getAuthenticatedUser
+    getAuthenticatedUser,
+    getUserAuthState
 };

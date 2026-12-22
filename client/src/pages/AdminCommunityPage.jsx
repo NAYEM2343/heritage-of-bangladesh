@@ -169,11 +169,13 @@ export default function AdminCommunityPage() {
           Self-moderation on your own submitted reports is blocked server-side.
         </p>
 
-        <div className="hb-admin-community__mode-tabs" role="tablist">
+        <div className="hb-admin-community__mode-tabs" role="tablist" aria-label="Moderation view">
           <button
+            id="admin-community-tab-posts"
             type="button"
             role="tab"
             aria-selected={activeTab === 'posts'}
+            aria-controls="admin-community-tabpanel"
             className={`hb-admin-community__tab${
               activeTab === 'posts' ? ' hb-admin-community__tab--active' : ''
             }`}
@@ -186,9 +188,11 @@ export default function AdminCommunityPage() {
             Discussion Posts
           </button>
           <button
+            id="admin-community-tab-reports"
             type="button"
             role="tab"
             aria-selected={activeTab === 'reports'}
+            aria-controls="admin-community-tabpanel"
             className={`hb-admin-community__tab${
               activeTab === 'reports' ? ' hb-admin-community__tab--active' : ''
             }`}
@@ -203,6 +207,11 @@ export default function AdminCommunityPage() {
         </div>
       </header>
 
+      <div
+        id="admin-community-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`admin-community-tab-${activeTab}`}
+      >
       {activeTab === 'posts' ? (
         <div className="hb-admin-community__controls">
           <div className="hb-admin-community__mode-tabs">
@@ -233,8 +242,13 @@ export default function AdminCommunityPage() {
               setPostPage(1);
             }}
           >
+            <label htmlFor="admin-community-search" className="hb-sr-only">
+              Search community posts
+            </label>
             <input
+              id="admin-community-search"
               type="search"
+              aria-label="Search community posts"
               className="hb-admin-community__input"
               placeholder="Search post title, content, or author..."
               value={postSearchInput}
@@ -615,6 +629,7 @@ export default function AdminCommunityPage() {
           </Button>
         </nav>
       )}
+      </div>
     </section>
   );
 }

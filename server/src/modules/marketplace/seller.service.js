@@ -346,7 +346,14 @@ async function reviewSellerApplication(
       throw err;
     }
 
-    const finalNotes = notes !== undefined ? notes : row.notes;
+    const existingNotes = typeof row.notes === 'string' ? row.notes.trim() : '';
+    const reviewerNotes = typeof notes === 'string' ? notes.trim() : '';
+    let finalNotes = row.notes ?? null;
+    if (reviewerNotes) {
+      finalNotes = existingNotes
+        ? `${existingNotes}\n\n[Reviewer note]: ${reviewerNotes}`
+        : reviewerNotes;
+    }
 
     if (normalizedDecision === 'APPROVED') {
       const [roleRows] = await connection.query(

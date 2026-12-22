@@ -56,6 +56,14 @@ function resolveCategoryParam(rawParam, categories) {
   );
 }
 
+const VALID_SORTS = new Set(['newest', 'oldest', 'title_asc', 'title_desc']);
+
+const SORT_OPTIONS = [
+  { value: 'oldest', label: 'Oldest' },
+  { value: 'title_asc', label: 'Title (A–Z)' },
+  { value: 'title_desc', label: 'Title (Z–A)' },
+];
+
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [records, setRecords] = useState([]);
@@ -63,17 +71,20 @@ export default function ExplorePage() {
   const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [divisions, setDivisions] = useState([]);
   const [selectedDivision, setSelectedDivision] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [status, setStatus] = useState('loading');
   const [reloadCount, setReloadCount] = useState(0);
 
   const rawCategoryParam = searchParams.get('category');
+  const rawQueryParam = searchParams.get('q') ?? '';
+  const searchQuery = rawQueryParam.trim();
+  const rawSortParam = (searchParams.get('sort') || '').trim().toLowerCase();
+  const selectedSort = VALID_SORTS.has(rawSortParam) ? rawSortParam : 'newest';
 
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
 
-    fetchAllHeritageRecords({ signal: controller.signal })
+    fetchAllHeritageRecords({ sort: selectedSort, signal: controller.signal })
       .then((nextRecords) => {
         if (controller.signal.aborted) return;
         setRecords(nextRecords);
@@ -84,6 +95,14 @@ export default function ExplorePage() {
         setRecords([]);
         setStatus('error');
       });
+
+    return () => {
+      controller.abort();
+    };
+  }, [selectedSort, reloadCount]);
+
+  useEffect(() => {
+    const controller = new AbortController();
 
     fetchHeritageCategories({ signal: controller.signal })
       .then((nextCategories) => {
@@ -134,6 +153,37 @@ export default function ExplorePage() {
   }, [categoriesLoaded, rawCategoryParam, matchedCategory, categories.length, searchParams, setSearchParams]);
 
   const selectedCategory = matchedCategory ? matchedCategory.value : 'all';
+
+  const handleSearchChange = useCallback(
+    (nextQuery) => {
+      const trimmed = typeof nextQuery === 'string' ? nextQuery.trim() : '';
+      const next = new URLSearchParams(searchParams);
+      if (trimmed) {
+        next.set('q', trimmed);
+      } else {
+        next.delete('q');
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
+
+  const handleSortChange = useCallback(
+    (nextSort) => {
+      const next = new URLSearchParams(searchParams);
+      if (!nextSort || nextSort === 'newest') {
+        next.delete('sort');
+      } else if (VALID_SORTS.has(nextSort)) {
+        next.set('sort', nextSort);
+      }
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: false, preventScrollReset: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
 
   const handleCategoryChange = useCallback(
     (nextValue) => {
@@ -218,7 +268,7 @@ export default function ExplorePage() {
         aria-label="Search and filter heritage records"
       >
         <div className="hb-explore-page__search-inner">
-          <ExploreSearchBar onSearch={setSearchQuery} />
+          <ExploreSearchBar value={rawQueryParam} onSearch={handleSearchChange} />
           <ExploreCategoryFilter
             categories={categories}
             value={selectedCategory}
@@ -228,6 +278,15 @@ export default function ExplorePage() {
             divisions={divisions}
             value={selectedDivision}
             onChange={setSelectedDivision}
+          />
+          <ExploreDivisionFilter
+            id="hb-explore-sort-filter"
+            label="Sort"
+            allValue="newest"
+            allLabel="Newest"
+            divisions={SORT_OPTIONS}
+            value={selectedSort}
+            onChange={handleSortChange}
           />
         </div>
       </section>

@@ -381,7 +381,7 @@ export default function GuideApplicationPage() {
                   <input
                     type="number"
                     min="1"
-                    max="500000"
+                    max="9999999.99"
                     step="0.01"
                     className="hb-guide-apply__input"
                     value={dailyRate}

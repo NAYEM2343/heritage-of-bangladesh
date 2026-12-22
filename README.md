@@ -10,7 +10,7 @@ Heritage of Bangladesh is a full-stack web platform organizing Bangladesh's regi
 
 - **Frontend (`client/`):** React 19 + React Router 8 single-page application bundled with Vite 8. Uses `fetch` with cookie credentials (`credentials: 'include'`), in-memory CSRF token handling, and Vite's dev proxy for `/api` and `/uploads`.
 - **Backend (`server/`):** Node.js + Express 5 REST API with MySQL (`mysql2/promise`), `HS256` JWT authentication stored in `HttpOnly` cookies (with Bearer token header compatibility), HMAC-SHA256 signed double-submit CSRF protection, `helmet`, allowlisted `cors`, `express-rate-limit`, and `multer` file uploads.
-- **Database (`database/`):** MySQL 8.0+ (`InnoDB`, `utf8mb4_unicode_ci`) canonical 51-table schema initialized from `database/baseline/01_canonical_schema.sql` (`47` tables) plus `database/migrations/001_destination_metadata_links.sql` (`3` destination metadata tables + `schema_migrations`).
+- **Database (`database/`):** MySQL 8.0+ (`InnoDB`, `utf8mb4_unicode_ci`) canonical **52-table** schema initialized from `database/baseline/01_canonical_schema.sql` (`47` tables) plus `schema_migrations`, `database/migrations/001_destination_metadata_links.sql` (`3` destination metadata tables), and `database/migrations/002_heritage_image_attributions.sql` (`heritage_image_attributions`).
 
 ---
 
@@ -27,6 +27,7 @@ Heritage of Bangladesh is a full-stack web platform organizing Bangladesh's regi
 ```text
 heritage-of-bangladesh/
 ├── package.json                     # Root convenience scripts (delegates via npm --prefix)
+├── .github/workflows/ci.yml         # CI pipeline (frontend build + MySQL-backed backend tests)
 ├── README.md                        # Developer setup and operations guide
 ├── client/                          # React + Vite frontend
 │   ├── .env.example                 # Notes Vite built-in env behavior (no VITE_* vars required)
@@ -34,27 +35,30 @@ heritage-of-bangladesh/
 │   ├── vite.config.js               # Dev server on :5173 + proxy (/api, /uploads -> :5000)
 │   ├── public/
 │   │   ├── geo/                     # District GeoJSON boundaries & mapping JSON
-│   │   └── images/destinations/     # 164 destination images served publicly
+│   │   └── images/
+│   │       ├── destinations/        # 189 destination images served publicly
+│   │       └── heritage/            # 60 heritage images served publicly
 │   └── src/                         # Pages, routes, auth context, services, UI components
 ├── server/                          # Express 5 REST API
 │   ├── .env.example                 # Safe backend environment template
 │   ├── package.json                 # Backend scripts: start, dev, db:migrate, seed:*, test
 │   ├── src/
 │   │   ├── app.js                   # Express app, Helmet, CORS, CSRF middleware, /uploads, routes
-│   │   ├── server.js                # Startup env validation & HTTP listener (default port 5000)
+│   │   ├── server.js                # Startup env validation, HTTP listener & graceful shutdown
 │   │   ├── config/                  # MySQL pool (db.js) & env/security validators (env.js)
-│   │   ├── middleware/              # Auth, RBAC, CSRF, rate limiters, Multer upload, error handlers
+│   │   ├── middleware/              # Auth (live DB role refresh), RBAC, CSRF, rate limiters, Multer + magic-byte upload checks, error handlers
 │   │   ├── modules/                 # auth, users, districts, heritage, tourism, marketplace, community, visited, admin
-│   │   ├── scripts/                 # runMigrations.js, seedAdmin.js, seedDemoHeritage.js, importDestinations.js
-│   │   └── uploads/                 # Runtime avatar upload directory (.gitkeep tracked; uploads ignored)
+│   │   ├── scripts/                 # runMigrations.js, seedCoreLookups.js, seedProductCategories.js, seedAdmin.js, seedDemoHeritage.js, importResearchHeritage.js, importDestinations.js
+│   │   └── uploads/                 # Runtime avatar & product upload directory (.gitkeep tracked; uploads ignored)
 │   └── tests/                       # Backend automated tests (`node --test`)
 └── database/
     ├── baseline/
     │   └── 01_canonical_schema.sql  # Canonical 47-table pre-migration MySQL DDL (schema only)
     ├── migrations/
-    │   └── 001_destination_metadata_links.sql  # Adds destination_sources, destination_image_attributions, destination_heritage_links
+    │   ├── 001_destination_metadata_links.sql  # Adds destination_sources, destination_image_attributions, destination_heritage_links
+    │   └── 002_heritage_image_attributions.sql # Adds heritage_image_attributions
     ├── schema/                      # Legacy pre-refactor SQL DDL (NOT compatible with canonical live schema)
-    └── seed/                        # Legacy SQL seeds (incompatible) + destinations_dataset.json
+    └── seed/                        # Legacy SQL seeds + destinations_dataset.json + heritage_dhaka_part01.json
 ```
 
 ---
@@ -88,7 +92,7 @@ cp server/.env.example server/.env
 *(On Windows PowerShell, use `Copy-Item server\.env.example server\.env`.)*
 
 Required keys in `server/.env`:
-- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (and optional `DB_PORT`, default `3306`)
+- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (and optional `DB_PORT`, default `3306`; optional `DB_SSL=true` and `DB_SSL_REJECT_UNAUTHORIZED=true|false`)
 - `JWT_SECRET` (startup validates presence via `validateEnv()`)
 
 Optional keys in `server/.env`:
@@ -98,6 +102,7 @@ Optional keys in `server/.env`:
 - `CSRF_SECRET` (if unset, derived via HMAC-SHA256 from `JWT_SECRET`)
 - `AUTH_LOGIN_RATE_LIMIT_MAX` (default `10`), `AUTH_REGISTER_RATE_LIMIT_MAX` (default `5`)
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` (used only by `npm run seed:admin`)
+- `SEED_DRY_RUN` (optional dry-run flag for `npm run seed:categories`)
 
 Frontend environment: see [client/.env.example](client/.env.example). No custom `VITE_*` variables are currently required.
 
@@ -108,7 +113,7 @@ Frontend environment: see [client/.env.example](client/.env.example). No custom 
 > **WARNING — Existing Populated Databases:**
 > **NEVER** run `database/baseline/01_canonical_schema.sql` against an existing populated `heritage_of_bangladesh` database unless you are intentionally setting up an empty schema. Always point `DB_NAME` to a fresh, empty database for clean initialization.
 >
-> Also note that the legacy SQL files in `database/schema/` and `database/seed/*.sql` target an outdated 17-table design and **are not compatible** with the canonical 51-table schema or the current backend.
+> Also note that the legacy SQL files in `database/schema/` and `database/seed/*.sql` target an outdated 17-table design and **are not compatible** with the canonical 52-table schema or the current backend.
 
 ### Initializing a fresh database
 
@@ -128,7 +133,7 @@ Frontend environment: see [client/.env.example](client/.env.example). No custom 
 
    This creates the **47 pre-migration domain tables** (`InnoDB`, `utf8mb4_unicode_ci`, zero seed rows).
 
-3. **Run pending migrations** (creates `schema_migrations` and applies `001_destination_metadata_links.sql`, adding `destination_sources`, `destination_image_attributions`, and `destination_heritage_links` for a total of **51 tables**):
+3. **Run pending migrations** (creates `schema_migrations`, applies `001_destination_metadata_links.sql` adding `destination_sources`, `destination_image_attributions`, and `destination_heritage_links`, and applies `002_heritage_image_attributions.sql` adding `heritage_image_attributions` for a total of **52 tables**):
 
    ```bash
    npm run db:migrate
@@ -138,23 +143,39 @@ Frontend environment: see [client/.env.example](client/.env.example). No custom 
 
 ### Existing populated database behavior
 
-If your database already has all 51 tables and `schema_migrations` already records `001_destination_metadata_links.sql`, `npm run db:migrate` safely skips previously recorded migrations.
+If your database already has all 52 tables and `schema_migrations` already records both migrations, `npm run db:migrate` safely skips previously recorded migrations.
 
 ---
 
 ## 6. Reference Data, Demo Data & Administrator Setup
 
-### Current repository setup limitation (fresh databases)
+### `npm run seed:lookups` (canonical lookup seed for fresh databases)
 
-While `01_canonical_schema.sql` + `npm run db:migrate` reproduce the full **51-table structure**, the repository **does not yet include canonical SQL or Node seed scripts** for core lookup tables (`roles`, `divisions`, `districts`, `heritage_categories`, `destination_categories`, `product_categories`, `payment_methods`).
+Runs `server/src/scripts/seedCoreLookups.js` idempotently using `INSERT ... ON DUPLICATE KEY UPDATE` to populate:
+- `roles` (`REGISTERED_USER`, `SELLER`, `GUIDE`, `ADMIN`)
+- `divisions` (8 divisions)
+- `districts` (64 districts aligned with `client/public/geo/district-mapping.json`)
+- `heritage_categories` (10 canonical categories)
+- `destination_categories` (6 categories from `database/seed/destinations_dataset.json`)
+- `payment_methods` (`COD`, `BKASH`, `NAGAD`, `SSLCOMMERZ`)
 
-Because the legacy files under `database/seed/*.sql` use old column/table names (`division_name`, `district_name`, `heritage_items`, `users.name/role`), the following scripts **require canonical lookup data to already exist** in the target database before running:
+```bash
+npm run seed:lookups
+```
+
+### `npm run seed:categories` (marketplace product categories)
+
+Runs `server/src/scripts/seedProductCategories.js`. Supports `SEED_DRY_RUN=true` (or `--dry-run`) to preview operations without writing to MySQL.
+
+```bash
+npm run seed:categories
+```
 
 ### `npm run seed:admin` (optional)
 
 Runs `server/src/scripts/seedAdmin.js`. Safely creates an `ADMIN` user (or promotes an existing user by email without altering their password) inside a transaction.
 - **Prerequisites:**
-  - `roles` table must contain `role_code = 'ADMIN'`.
+  - `roles` table must contain `role_code = 'ADMIN'` (run `npm run seed:lookups` first on fresh DBs).
   - Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (minimum 8 characters when creating a new account) and optionally `ADMIN_NAME` in `server/.env` or process environment.
 - **Command:**
 
@@ -164,14 +185,21 @@ Runs `server/src/scripts/seedAdmin.js`. Safely creates an `ADMIN` user (or promo
 
 ### `npm run seed:heritage` (optional demo data)
 
-Runs `server/src/scripts/seedDemoHeritage.js`. Idempotently inserts 5 sample `heritage_records` and `heritage_images` rows.
-- **Prerequisites:** `districts` must contain slugs `bagerhat`, `dhaka`, `narayanganj`, `bogura`, `kushtia`, and `heritage_categories` must contain slugs `landmarks`, `history`, `arts-and-crafts`, `traditional-food`, `folk-music`.
-- **Known media limitation:** `seedDemoHeritage.js` writes `/images/heritage/*.jpg` image paths, but `client/public/images/heritage/` does not currently exist in the repository.
+Runs `server/src/scripts/seedDemoHeritage.js`. Idempotently inserts 5 sample `heritage_records` and `heritage_images` rows referencing files under `client/public/images/heritage/`.
+- **Prerequisites:** Run `npm run seed:lookups` first so `districts` (`bagerhat`, `dhaka`, `narayanganj`, `bogura`, `kushtia`) and `heritage_categories` (`landmarks`, `history`, `arts-and-crafts`, `traditional-food`, `folk-music`) exist.
 - **Command:**
 
   ```bash
   npm run seed:heritage
   ```
+
+### `npm run seed:heritage:dhaka` (research-backed Dhaka batch import)
+
+Runs `server/src/scripts/importResearchHeritage.js --batch BD-HER-DHA-01 --file ../database/seed/heritage_dhaka_part01.json` (preview-first unless approved with `--approve` and matching `--preview-hash`).
+
+```bash
+npm run seed:heritage:dhaka
+```
 
 ### Destination dataset import (optional, no npm script)
 
@@ -223,7 +251,9 @@ From the repository root:
   npm test
   ```
 
-  Verifies environment/CORS config validation, `HS256` JWT signing and verification, Helmet security headers, `401`/`403` RBAC protection, `HttpOnly` cookie auth sessions, signed CSRF protection, and auth rate limits.
+  Verifies environment/CORS config validation, `HS256` JWT signing and verification, live DB role refresh & account-status enforcement, Helmet security headers, `401`/`403` RBAC protection, `HttpOnly` cookie auth sessions, signed CSRF protection, and auth rate limits.
+
+GitHub Actions CI (`.github/workflows/ci.yml`) runs `frontend-build` (`client/`) and `backend-test` (`server/` against `mysql:8.0`, loading `database/baseline/01_canonical_schema.sql`, running `npm run db:migrate`, and running `npm run seed:lookups` before `npm test`).
 
 ---
 
@@ -241,10 +271,10 @@ From the repository root:
 
 - **Startup fails with `JWT_SECRET environment variable is not configured`:** Ensure `server/.env` exists (copied from `server/.env.example`) and sets a non-empty `JWT_SECRET`.
 - **MySQL connection fails (`GET /api/health/db` returns `500`):** Confirm MySQL 8 is running on `DB_HOST:DB_PORT`, `DB_NAME` exists, and `DB_USER`/`DB_PASSWORD` in `server/.env` are valid.
-- **Registration or `seed:admin` fails (`Default user role not found` / `ADMIN role not found`):** Ensure the `roles` table is populated with `REGISTERED_USER` and `ADMIN` role codes (see Section 6 limitation).
+- **Registration or `seed:admin` fails (`Default user role not found` / `ADMIN role not found`):** Run `npm run seed:lookups` so the `roles` table contains `REGISTERED_USER`, `SELLER`, `GUIDE`, and `ADMIN`.
 - **Port `5000` or `5173` already in use:** Stop the conflicting local process or set a different `PORT` in `server/.env` (updating [client/vite.config.js](client/vite.config.js) proxy targets if `PORT` changes from `5000`).
 - **Frontend API requests fail or return `401`/`403` in development:** Verify the backend is running on `http://localhost:5000` and access the frontend via `http://localhost:5173` (or `http://127.0.0.1:5173`) so the Vite proxy and `SameSite=Lax` cookies share the browser origin.
-- **Avatar uploads (`POST /api/users/profile/avatar`):** Uploaded files are saved to and served from `server/src/uploads` via `/uploads/<filename>`. The directory is kept in Git via `server/src/uploads/.gitkeep` and created automatically at runtime via `ensureUploadsDir()` in [server/src/middleware/upload.middleware.js](server/src/middleware/upload.middleware.js), while uploaded user files inside `server/src/uploads/` remain gitignored.
+- **Avatar and product image uploads:** Uploaded files are validated by both MIME type and magic-byte file signature, saved under `server/src/uploads` (avatars, replacing and cleaning up the previous local file) and `server/src/uploads/products` (marketplace listings, max 8 images), and served via `/uploads/*`. The base directory is kept in Git via `server/src/uploads/.gitkeep` and created automatically at runtime via `ensureUploadsDir()` in [server/src/middleware/upload.middleware.js](server/src/middleware/upload.middleware.js), while uploaded user files remain gitignored.
 
 ---
 

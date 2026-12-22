@@ -6,6 +6,7 @@ const http = require('node:http');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const cartService = require('../src/modules/marketplace/cart.service');
 const { signAuthToken } = require('../src/utils/jwt');
 const { AUTH_COOKIE_NAME, CSRF_COOKIE_NAME } = require('../src/utils/cookies');
@@ -141,53 +142,61 @@ describe('Cart API input and tamper validation', () => {
     });
     const { csrfToken, csrfCookiePair } = await fetchCsrfPair();
     const cookieHeader = `${AUTH_COOKIE_NAME}=${encodeURIComponent(token)}; ${csrfCookiePair}`;
+    const stateStub = mock.method(authService, 'getUserAuthState', async () => ({
+      account_status: 'ACTIVE',
+      roles: ['REGISTERED_USER'],
+    }));
 
-    const badPayloads = [
-      { product_id: 1, quantity: 1, user_id: 1 },
-      { product_id: 1, quantity: 1, price: 0.01 },
-      { product_id: 1, quantity: 1, seller_id: 5 },
-      { product_id: 0, quantity: 1 },
-      { product_id: 'abc', quantity: 1 },
-      { product_id: 1, quantity: 0 },
-      { product_id: 1, quantity: -2 },
-      { product_id: 1, quantity: 1001 },
-      { product_id: 1, quantity: 1.5 },
-    ];
+    try {
+      const badPayloads = [
+        { product_id: 1, quantity: 1, user_id: 1 },
+        { product_id: 1, quantity: 1, price: 0.01 },
+        { product_id: 1, quantity: 1, seller_id: 5 },
+        { product_id: 0, quantity: 1 },
+        { product_id: 'abc', quantity: 1 },
+        { product_id: 1, quantity: 0 },
+        { product_id: 1, quantity: -2 },
+        { product_id: 1, quantity: 1001 },
+        { product_id: 1, quantity: 1.5 },
+      ];
 
-    for (const payload of badPayloads) {
-      const res = await fetch(`${baseUrl}/api/cart/items`, {
-        method: 'POST',
+      for (const payload of badPayloads) {
+        const res = await fetch(`${baseUrl}/api/cart/items`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Cookie: cookieHeader,
+            'X-CSRF-Token': csrfToken,
+          },
+          body: JSON.stringify(payload),
+        });
+        assert.equal(res.status, 400, `Expected 400 for ${JSON.stringify(payload)}`);
+      }
+
+      const badUpdate = await fetch(`${baseUrl}/api/cart/items/not-an-id`, {
+        method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           Cookie: cookieHeader,
           'X-CSRF-Token': csrfToken,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ quantity: 2 }),
       });
-      assert.equal(res.status, 400, `Expected 400 for ${JSON.stringify(payload)}`);
+      assert.equal(badUpdate.status, 400);
+
+      const zeroQtyUpdate = await fetch(`${baseUrl}/api/cart/items/1`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: cookieHeader,
+          'X-CSRF-Token': csrfToken,
+        },
+        body: JSON.stringify({ quantity: 0 }),
+      });
+      assert.equal(zeroQtyUpdate.status, 400);
+    } finally {
+      stateStub.mock.restore();
     }
-
-    const badUpdate = await fetch(`${baseUrl}/api/cart/items/not-an-id`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: cookieHeader,
-        'X-CSRF-Token': csrfToken,
-      },
-      body: JSON.stringify({ quantity: 2 }),
-    });
-    assert.equal(badUpdate.status, 400);
-
-    const zeroQtyUpdate = await fetch(`${baseUrl}/api/cart/items/1`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: cookieHeader,
-        'X-CSRF-Token': csrfToken,
-      },
-      body: JSON.stringify({ quantity: 0 }),
-    });
-    assert.equal(zeroQtyUpdate.status, 400);
   });
 });
 

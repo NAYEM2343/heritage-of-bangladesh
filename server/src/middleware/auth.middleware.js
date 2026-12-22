@@ -1,6 +1,7 @@
 
 const { verifyAuthToken } = require('../utils/jwt');
 const { AUTH_COOKIE_NAME, parseCookies } = require('../utils/cookies');
+const authService = require('../modules/auth/auth.service');
 
 function extractToken(req) {
     const authHeader = req.headers.authorization;
@@ -20,7 +21,7 @@ function extractToken(req) {
     return null;
 }
 
-function authenticateToken(req, res, next) {
+async function authenticateToken(req, res, next) {
     const token = extractToken(req);
 
     if (!token) {
@@ -30,12 +31,9 @@ function authenticateToken(req, res, next) {
         });
     }
 
+    let decoded;
     try {
-        const decoded = verifyAuthToken(token);
-
-        req.user = decoded;
-
-        next();
+        decoded = verifyAuthToken(token);
     } catch (error) {
         if (error.code === 'JWT_CONFIG_ERROR') {
             console.error('JWT_SECRET environment variable is not configured.');
@@ -47,6 +45,35 @@ function authenticateToken(req, res, next) {
         return res.status(401).json({
             success: false,
             message: 'Invalid or expired authentication token.'
+        });
+    }
+
+    try {
+        const authState = await authService.getUserAuthState(decoded.id);
+        if (!authState) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid or expired authentication token.'
+            });
+        }
+        if (authState.account_status !== 'ACTIVE') {
+            return res.status(403).json({
+                success: false,
+                message: 'Your account is not active'
+            });
+        }
+
+        req.user = {
+            ...decoded,
+            roles: authState.roles
+        };
+
+        return next();
+    } catch (error) {
+        console.error('Authentication state lookup failed:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Authentication verification failed.'
         });
     }
 }

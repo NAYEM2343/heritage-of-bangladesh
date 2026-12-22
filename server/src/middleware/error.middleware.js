@@ -25,9 +25,8 @@ function errorHandler(err, req, res, next) {
         });
     }
 
-    // Multer fileFilter rejection from upload.middleware.js
-    if (err.message === 'Only JPG, PNG and WEBP images are allowed.') {
-        return res.status(400).json({
+    if (err.code === 'INVALID_IMAGE_TYPE' || err.code === 'INVALID_IMAGE_FILE') {
+        return res.status(err.statusCode || 400).json({
             success: false,
             message: err.message
         });

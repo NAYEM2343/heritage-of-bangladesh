@@ -25,56 +25,61 @@ function normalizeReportStatus(status) {
  * Lightweight platform overview counts for admin dashboard.
  */
 async function getPlatformOverview() {
-  const [userRows] = await pool.query('SELECT COUNT(*) AS total FROM users');
-  const [districtRows] = await pool.query('SELECT COUNT(*) AS total FROM districts');
-
-  const [heritageRows] = await pool.query(
-    `SELECT COUNT(*) AS total,
-            COALESCE(SUM(status = 'Published'), 0) AS published_count,
-            COALESCE(SUM(status = 'Draft'), 0) AS draft_count,
-            COALESCE(SUM(status = 'Archived'), 0) AS archived_count
-     FROM heritage_records`
-  );
-
-  const [postRows] = await pool.query(
-    `SELECT COUNT(*) AS total,
-            COALESCE(SUM(moderation_status = 'APPROVED'), 0) AS approved_count,
-            COALESCE(SUM(moderation_status = 'PENDING'), 0) AS pending_count,
-            COALESCE(SUM(moderation_status = 'REJECTED'), 0) AS rejected_count
-     FROM community_posts`
-  );
-
-  const [sellerRows] = await pool.query(
-    `SELECT COUNT(*) AS total_sellers,
-            COALESCE(SUM(is_approved = 1), 0) AS approved_sellers_count
-     FROM sellers`
-  );
-
-  const [sellerVerifRows] = await pool.query(
-    `SELECT COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
-     FROM seller_verification`
-  );
-
-  const [orderRows] = await pool.query(
-    `SELECT COUNT(*) AS total,
-            COALESCE(SUM(order_status = 'PENDING'), 0) AS pending_count
-     FROM orders`
-  );
-
-  const [guideRows] = await pool.query(
-    `SELECT COALESCE(SUM(is_verified = 1), 0) AS approved_guides_count
-     FROM guides`
-  );
-
-  const [guideVerifRows] = await pool.query(
-    `SELECT COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
-     FROM guide_verification`
-  );
-
-  const [reportRows] = await pool.query(
-    `SELECT COALESCE(SUM(status = 'OPEN'), 0) AS open_count
-     FROM reports`
-  );
+  const [
+    [userRows],
+    [districtRows],
+    [heritageRows],
+    [postRows],
+    [sellerRows],
+    [sellerVerifRows],
+    [orderRows],
+    [guideRows],
+    [guideVerifRows],
+    [reportRows],
+  ] = await Promise.all([
+    pool.query('SELECT COUNT(*) AS total FROM users'),
+    pool.query('SELECT COUNT(*) AS total FROM districts'),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(status = 'Published'), 0) AS published_count,
+              COALESCE(SUM(status = 'Draft'), 0) AS draft_count,
+              COALESCE(SUM(status = 'Archived'), 0) AS archived_count
+       FROM heritage_records`
+    ),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(moderation_status = 'APPROVED'), 0) AS approved_count,
+              COALESCE(SUM(moderation_status = 'PENDING'), 0) AS pending_count,
+              COALESCE(SUM(moderation_status = 'REJECTED'), 0) AS rejected_count
+       FROM community_posts`
+    ),
+    pool.query(
+      `SELECT COUNT(*) AS total_sellers,
+              COALESCE(SUM(is_approved = 1), 0) AS approved_sellers_count
+       FROM sellers`
+    ),
+    pool.query(
+      `SELECT COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
+       FROM seller_verification`
+    ),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(order_status = 'PENDING'), 0) AS pending_count
+       FROM orders`
+    ),
+    pool.query(
+      `SELECT COALESCE(SUM(is_verified = 1), 0) AS approved_guides_count
+       FROM guides`
+    ),
+    pool.query(
+      `SELECT COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
+       FROM guide_verification`
+    ),
+    pool.query(
+      `SELECT COALESCE(SUM(status = 'OPEN'), 0) AS open_count
+       FROM reports`
+    ),
+  ]);
 
   return {
     users_count: Number(userRows[0].total),

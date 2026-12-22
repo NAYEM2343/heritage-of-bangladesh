@@ -238,7 +238,11 @@ describe('Authentication and RBAC protection', () => {
             roles: ['REGISTERED_USER'],
         });
 
-        mock.method(authService, 'getAuthenticatedUser', async (userId) => ({
+        const authStateStub = mock.method(authService, 'getUserAuthState', async () => ({
+            account_status: 'ACTIVE',
+            roles: ['REGISTERED_USER'],
+        }));
+        const authUserStub = mock.method(authService, 'getAuthenticatedUser', async (userId) => ({
             id: userId,
             full_name: 'Traveler Test',
             email: 'traveler@example.com',
@@ -263,30 +267,64 @@ describe('Authentication and RBAC protection', () => {
             assert.equal(meBody.success, true);
             assert.equal(meBody.user.id, 999);
             assert.deepEqual(meBody.user.roles, ['REGISTERED_USER']);
+
+            const adminRoutes = [
+                { method: 'GET', path: '/api/admin/overview' },
+                { method: 'GET', path: '/api/admin/heritage' },
+                { method: 'GET', path: '/api/admin/community/posts' },
+                { method: 'GET', path: '/api/heritage/admin/records' },
+                { method: 'POST', path: '/api/heritage' },
+            ];
+
+            for (const route of adminRoutes) {
+                const res = await fetch(`${baseUrl}${route.path}`, {
+                    method: route.method,
+                    headers: {
+                        Authorization: `Bearer ${userToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: route.method === 'POST' ? JSON.stringify({}) : undefined,
+                });
+                assert.equal(res.status, 403, `Expected 403 for ${route.method} ${route.path}`);
+                const body = await res.json();
+                assert.equal(body.success, false);
+            }
         } finally {
-            mock.restoreAll();
+            authUserStub.mock.restore();
+            authStateStub.mock.restore();
         }
+    });
 
-        const adminRoutes = [
-            { method: 'GET', path: '/api/admin/overview' },
-            { method: 'GET', path: '/api/admin/heritage' },
-            { method: 'GET', path: '/api/admin/community/posts' },
-            { method: 'GET', path: '/api/heritage/admin/records' },
-            { method: 'POST', path: '/api/heritage' },
-        ];
+    it('refreshes stale JWT roles from DB and rejects inactive or missing accounts', async () => {
+        const staleToken = signAuthToken({
+            id: 999,
+            email: 'promoted@example.com',
+            roles: ['REGISTERED_USER'],
+        });
 
-        for (const route of adminRoutes) {
-            const res = await fetch(`${baseUrl}${route.path}`, {
-                method: route.method,
-                headers: {
-                    Authorization: `Bearer ${userToken}`,
-                    'Content-Type': 'application/json',
-                },
-                body: route.method === 'POST' ? JSON.stringify({}) : undefined,
+        let state = { account_status: 'ACTIVE', roles: ['REGISTERED_USER', 'ADMIN'] };
+        const stateStub = mock.method(authService, 'getUserAuthState', async () => state);
+        const poolStub = mock.method(pool, 'query', async () => [[{ total: 0 }]]);
+        try {
+            const promotedRes = await fetch(`${baseUrl}/api/admin/overview`, {
+                headers: { Authorization: `Bearer ${staleToken}` },
             });
-            assert.equal(res.status, 403, `Expected 403 for ${route.method} ${route.path}`);
-            const body = await res.json();
-            assert.equal(body.success, false);
+            assert.equal(promotedRes.status, 200);
+
+            state = { account_status: 'SUSPENDED', roles: ['REGISTERED_USER'] };
+            const suspendedRes = await fetch(`${baseUrl}/api/auth/me`, {
+                headers: { Authorization: `Bearer ${staleToken}` },
+            });
+            assert.equal(suspendedRes.status, 403);
+
+            state = null;
+            const missingRes = await fetch(`${baseUrl}/api/auth/me`, {
+                headers: { Authorization: `Bearer ${staleToken}` },
+            });
+            assert.equal(missingRes.status, 401);
+        } finally {
+            poolStub.mock.restore();
+            stateStub.mock.restore();
         }
     });
 
@@ -303,13 +341,21 @@ describe('Authentication and RBAC protection', () => {
             email: 'admin-test@example.com',
             roles: ['ADMIN'],
         });
-        const res = await fetch(`${baseUrl}/api/admin/overview`, {
-            headers: { Authorization: `Bearer ${adminToken}` },
-        });
-        assert.equal(res.status, 200);
-        const body = await res.json();
-        assert.equal(body.success, true);
-        assert.ok(typeof body.data.districts_count === 'number');
+        const stateStub = mock.method(authService, 'getUserAuthState', async () => ({
+            account_status: 'ACTIVE',
+            roles: ['ADMIN'],
+        }));
+        try {
+            const res = await fetch(`${baseUrl}/api/admin/overview`, {
+                headers: { Authorization: `Bearer ${adminToken}` },
+            });
+            assert.equal(res.status, 200);
+            const body = await res.json();
+            assert.equal(body.success, true);
+            assert.ok(typeof body.data.districts_count === 'number');
+        } finally {
+            stateStub.mock.restore();
+        }
     });
 });
 
@@ -330,6 +376,10 @@ describe('Cookie sessions and signed CSRF protection', () => {
                 roles: ['REGISTERED_USER'],
             },
             token: issuedJwt,
+        }));
+        mock.method(authService, 'getUserAuthState', async () => ({
+            account_status: 'ACTIVE',
+            roles: ['REGISTERED_USER'],
         }));
         mock.method(authService, 'getAuthenticatedUser', async (userId) => ({
             id: userId,
@@ -386,7 +436,7 @@ describe('Cookie sessions and signed CSRF protection', () => {
             assert.equal(meBody.user.id, 999);
             assert.equal(meBody.user.visited_districts_count, 2);
 
-            // 3. Logout clears hb_auth_token cookie when valid CSRF is provided
+            // 3. Logout clears hb_auth_token and hb_csrf_token cookies when valid CSRF is provided
             const logoutRes = await fetch(`${baseUrl}/api/auth/logout`, {
                 method: 'POST',
                 headers: {
@@ -395,9 +445,13 @@ describe('Cookie sessions and signed CSRF protection', () => {
                 },
             });
             assert.equal(logoutRes.status, 200);
-            const clearHeader = findCookieHeader(getSetCookies(logoutRes), AUTH_COOKIE_NAME);
+            const logoutSetCookies = getSetCookies(logoutRes);
+            const clearHeader = findCookieHeader(logoutSetCookies, AUTH_COOKIE_NAME);
             assert.ok(clearHeader, 'Expected hb_auth_token clear Set-Cookie header');
             assert.equal(extractCookieValue(clearHeader, AUTH_COOKIE_NAME), '');
+            const clearCsrfHeader = findCookieHeader(logoutSetCookies, CSRF_COOKIE_NAME);
+            assert.ok(clearCsrfHeader, 'Expected hb_csrf_token clear Set-Cookie header');
+            assert.equal(extractCookieValue(clearCsrfHeader, CSRF_COOKIE_NAME), '');
         } finally {
             mock.restoreAll();
         }
@@ -486,16 +540,24 @@ describe('Cookie sessions and signed CSRF protection', () => {
         assert.equal(mismatchRes.status, 403);
 
         // Valid signed CSRF permits cookie-authenticated request past CSRF & auth middleware (reaches 400 validation)
-        const validCsrfRes = await fetch(`${baseUrl}/api/visited`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                Cookie: `${authCookiePair}; ${csrfCookiePair}`,
-                'X-CSRF-Token': csrfToken,
-            },
-            body: JSON.stringify({}),
-        });
-        assert.equal(validCsrfRes.status, 400);
+        const stateStub = mock.method(authService, 'getUserAuthState', async () => ({
+            account_status: 'ACTIVE',
+            roles: ['REGISTERED_USER'],
+        }));
+        try {
+            const validCsrfRes = await fetch(`${baseUrl}/api/visited`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Cookie: `${authCookiePair}; ${csrfCookiePair}`,
+                    'X-CSRF-Token': csrfToken,
+                },
+                body: JSON.stringify({}),
+            });
+            assert.equal(validCsrfRes.status, 400);
+        } finally {
+            stateStub.mock.restore();
+        }
     });
 
     it('never assigns ADMIN role during registration even if role is supplied in payload', async () => {

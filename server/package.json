@@ -2,7 +2,7 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/server.js",
   "directories": {
     "test": "tests"
   },
@@ -10,6 +10,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
+    "seed:lookups": "node src/scripts/seedCoreLookups.js",
     "seed:heritage": "node src/scripts/seedDemoHeritage.js",
     "seed:heritage:dhaka": "node src/scripts/importResearchHeritage.js --batch BD-HER-DHA-01 --file ../database/seed/heritage_dhaka_part01.json",
     "seed:categories": "node src/scripts/seedProductCategories.js",

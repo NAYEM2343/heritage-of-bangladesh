@@ -3,6 +3,7 @@
 // They delegate to the service layer defined in heritage.service.js and translate
 // service results / errors into appropriate HTTP responses.
 
+const { isSafeImageUrl } = require('../../utils/urlValidator');
 const heritageService = require('./heritage.service');
 
 function parsePositiveInt(val) {
@@ -265,6 +266,9 @@ function validateImagesPayload(images) {
     if (cleanUrl.length > 255) {
       return { error: 'image_url must not exceed 255 characters' };
     }
+    if (!isSafeImageUrl(cleanUrl)) {
+      return { error: 'image_url must be a relative path starting with / or an http/https URL' };
+    }
     let cleanCaption = null;
     if (img.caption !== undefined && img.caption !== null) {
       if (typeof img.caption !== 'string') {
@@ -313,8 +317,8 @@ async function create(req, res) {
     return res.status(201).json({ success: true, data: created });
   } catch (err) {
     console.error('Heritage create error:', err);
-    if (err.message.includes('Invalid') || err.message.includes('Missing')) {
-      return res.status(400).json({ success: false, message: err.message });
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
     }
     return res.status(500).json({ success: false, message: 'Server error' });
   }
@@ -349,11 +353,8 @@ async function update(req, res) {
     return res.status(200).json({ success: true, data: updated });
   } catch (err) {
     console.error('Heritage update error:', err);
-    if (err.message.includes('Invalid')) {
-      return res.status(400).json({ success: false, message: err.message });
-    }
-    if (err.message.includes('not found')) {
-      return res.status(404).json({ success: false, message: err.message });
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
     }
     return res.status(500).json({ success: false, message: 'Server error' });
   }
@@ -381,11 +382,8 @@ async function updateStatus(req, res) {
     return res.status(200).json({ success: true, data: updated });
   } catch (err) {
     console.error('Heritage status update error:', err);
-    if (err.message.includes('Invalid')) {
-      return res.status(400).json({ success: false, message: err.message });
-    }
-    if (err.message.includes('not found')) {
-      return res.status(404).json({ success: false, message: err.message });
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
     }
     return res.status(500).json({ success: false, message: 'Server error' });
   }

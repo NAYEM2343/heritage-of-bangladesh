@@ -149,7 +149,7 @@ async function getBySlug(req, res) {
   try {
     const slug = parseDestinationSlug(req.params.slug);
     if (!slug) {
-      return res.status(404).json({ success: false, message: 'Destination not found' });
+      return res.status(400).json({ success: false, message: 'Invalid destination slug parameter' });
     }
     const destination = await destinationService.getPublishedDestinationBySlug(slug);
     if (!destination) {

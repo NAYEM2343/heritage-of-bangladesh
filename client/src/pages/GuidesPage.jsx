@@ -95,12 +95,10 @@ export default function GuidesPage() {
 
   const filteredDistricts = useMemo(() => {
     if (!urlDivisionId) return districts;
-    const selectedDivision = divisions.find(
-      (d) => String(d.id) === String(urlDivisionId)
-    );
-    if (!selectedDivision) return districts;
-    return districts.filter((d) => d.divisionName === selectedDivision.name);
-  }, [districts, divisions, urlDivisionId]);
+    const divId = Number(urlDivisionId);
+    if (!Number.isFinite(divId)) return districts;
+    return districts.filter((d) => d.divisionId === divId);
+  }, [districts, urlDivisionId]);
 
   const updateParams = useCallback(
     (updates) => {

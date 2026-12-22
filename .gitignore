@@ -36,3 +36,6 @@ Thumbs.db
 
 # Antigravity temporary files
 .cph/
+
+# Local IDE agent config
+.continue/

@@ -28,8 +28,8 @@ INSERT INTO districts (id, division_id, district_name, district_name_bn, slug, l
     (15, 2, 'Brahmanbaria', 'ব্রাহ্মণবাড়িয়া', 'brahmanbaria', 23.95709000, 91.11192900),
     (16, 2, 'Chandpur',     'চাঁদপুর',     'chandpur',     23.23325800, 90.67129100),
     (17, 2, 'Chattogram',   'চট্টগ্রাম',   'chattogram',   22.35685100, 91.78318200),
-    (18, 2, 'Cox''s Bazar', 'কক্সবাজার',   'coxs-bazar',   21.42722800, 92.00580700),
-    (19, 2, 'Cumilla',      'কুমিল্লা',      'cumilla',      23.46065700, 91.18090700),
+    (18, 2, 'Cumilla',      'কুমিল্লা',      'cumilla',      23.46065700, 91.18090700),
+    (19, 2, 'Cox''s Bazar', 'কক্সবাজার',   'coxs-bazar',   21.42722800, 92.00580700),
     (20, 2, 'Feni',         'ফেনী',         'feni',         23.01591300, 91.39758300),
     (21, 2, 'Khagrachhari', 'খাগড়াছড়ি', 'khagrachhari', 23.11928500, 91.98466300),
     (22, 2, 'Lakshmipur',   'লক্ষ্মীপুর',   'lakshmipur',   22.94467400, 90.82819100),
@@ -58,19 +58,19 @@ INSERT INTO districts (id, division_id, district_name, district_name_bn, slug, l
     (41, 4, 'Narail',    'নড়াইল',    'narail',    23.17253400, 89.51267200),
     (42, 4, 'Satkhira',  'সাতক্ষীরা',  'satkhira',  22.71850000, 89.07050000),
 
-    -- Division 5: Barishal (6 districts)
-    (43, 5, 'Barguna',    'বরগুনা',    'barguna',    22.15918200, 90.12558100),
-    (44, 5, 'Barishal',   'বরিশাল',   'barishal',   22.70100200, 90.35345100),
-    (45, 5, 'Bhola',      'ভোলা',      'bhola',      22.68592300, 90.64817900),
-    (46, 5, 'Jhalokati',  'ঝালকাঠি',  'jhalokati',  22.64059500, 90.19870000),
-    (47, 5, 'Patuakhali', 'পটুয়াখালী', 'patuakhali', 22.35963200, 90.32987100),
-    (48, 5, 'Pirojpur',   'পিরোজপুর',   'pirojpur',   22.58410000, 89.97200000),
-
     -- Division 6: Sylhet (4 districts)
-    (49, 6, 'Habiganj',    'হবিগঞ্জ',    'habiganj',    24.37494500, 91.41553000),
-    (50, 6, 'Moulvibazar', 'মৌলভীবাজার', 'moulvibazar', 24.48293400, 91.77741700),
-    (51, 6, 'Sunamganj',   'সুনামগঞ্জ',   'sunamganj',   25.06580400, 91.39501200),
-    (52, 6, 'Sylhet',      'সিলেট',      'sylhet',      24.89492900, 91.86870600),
+    (43, 6, 'Habiganj',    'হবিগঞ্জ',    'habiganj',    24.37494500, 91.41553000),
+    (44, 6, 'Moulvibazar', 'মৌলভীবাজার', 'moulvibazar', 24.48293400, 91.77741700),
+    (45, 6, 'Sunamganj',   'সুনামগঞ্জ',   'sunamganj',   25.06580400, 91.39501200),
+    (46, 6, 'Sylhet',      'সিলেট',      'sylhet',      24.89492900, 91.86870600),
+
+    -- Division 5: Barishal (6 districts)
+    (47, 5, 'Barguna',    'বরগুনা',    'barguna',    22.15918200, 90.12558100),
+    (48, 5, 'Barishal',   'বরিশাল',   'barishal',   22.70100200, 90.35345100),
+    (49, 5, 'Bhola',      'ভোলা',      'bhola',      22.68592300, 90.64817900),
+    (50, 5, 'Jhalokati',  'ঝালকাঠি',  'jhalokati',  22.64059500, 90.19870000),
+    (51, 5, 'Patuakhali', 'পটুয়াখালী', 'patuakhali', 22.35963200, 90.32987100),
+    (52, 5, 'Pirojpur',   'পিরোজপুর',   'pirojpur',   22.58410000, 89.97200000),
 
     -- Division 7: Rangpur (8 districts)
     (53, 7, 'Dinajpur',    'দিনাজপুর',    'dinajpur',    25.62170600, 88.63545000),

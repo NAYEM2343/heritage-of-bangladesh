@@ -41,12 +41,34 @@ function stripHtml(html) {
   return html ? String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
 }
 
+function detectImageExtension(buf) {
+  if (!buf || buf.length < 12) return null;
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return '.jpg';
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return '.png';
+  if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') return '.webp';
+  return null;
+}
+
 function isImageBuffer(buf) {
-  if (!buf || buf.length < 1024) return false;
-  const isJpeg = buf[0] === 0xff && buf[1] === 0xd8;
-  const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
-  const isWebp = buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP';
-  return isJpeg || isPng || isWebp;
+  return buf && buf.length >= 1024 && detectImageExtension(buf) !== null;
+}
+
+function resolveExistingImageFile(dir, baseName) {
+  for (const ext of ['.jpg', '.png', '.webp']) {
+    const candidate = path.join(dir, `${baseName}${ext}`);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).size > 2048) {
+      return `${baseName}${ext}`;
+    }
+  }
+  return null;
+}
+
+function extensionFromContentType(contentType) {
+  const ct = String(contentType || '').toLowerCase();
+  if (ct.includes('image/png')) return '.png';
+  if (ct.includes('image/webp')) return '.webp';
+  if (ct.includes('image/jpeg') || ct.includes('image/jpg')) return '.jpg';
+  return null;
 }
 
 async function fetchCommonsThumbAndMeta(fileTitle) {
@@ -77,9 +99,10 @@ async function fetchCommonsThumbAndMeta(fileTitle) {
   };
 }
 
-async function downloadFilePolite(url, destPath, fallbackUrl) {
-  if (fs.existsSync(destPath) && fs.statSync(destPath).size > 2048) {
-    return true;
+async function downloadFilePolite(url, destDir, baseName, fallbackUrl) {
+  const existingFilename = resolveExistingImageFile(destDir, baseName);
+  if (existingFilename) {
+    return existingFilename;
   }
   const urls = [url, fallbackUrl].filter(Boolean);
   for (const target of urls) {
@@ -95,14 +118,16 @@ async function downloadFilePolite(url, destPath, fallbackUrl) {
         const arrBuf = await res.arrayBuffer();
         const buf = Buffer.from(arrBuf);
         if (!isImageBuffer(buf)) break;
-        fs.writeFileSync(destPath, buf);
-        return true;
+        const ext = detectImageExtension(buf) || extensionFromContentType(res.headers.get('content-type')) || '.jpg';
+        const filename = `${baseName}${ext}`;
+        fs.writeFileSync(path.join(destDir, filename), buf);
+        return filename;
       } catch {
         // retry
       }
     }
   }
-  return false;
+  return null;
 }
 
 async function upsertHeritageImage(record, localUrl, meta) {
@@ -196,9 +221,7 @@ async function main() {
   for (const r of verifiedHeritage) {
     const fileMatch = r.source_page_url.match(/\/wiki\/(File:[^#?]+)/);
     const fileTitle = fileMatch ? decodeURIComponent(fileMatch[1]) : null;
-    const filename = `${slugify(r.heritage_title)}.jpg`;
-    const localPath = path.join(HERITAGE_IMG_DIR, filename);
-    const localUrl = `/images/heritage/${filename}`;
+    const baseName = slugify(r.heritage_title);
 
     let thumbUrl = r.image_url;
     if (fileTitle) {
@@ -208,8 +231,9 @@ async function main() {
       } catch {}
     }
 
-    const ok = await downloadFilePolite(thumbUrl, localPath, r.image_url);
-    if (ok) {
+    const filename = await downloadFilePolite(thumbUrl, HERITAGE_IMG_DIR, baseName, r.image_url);
+    if (filename) {
+      const localUrl = `/images/heritage/${filename}`;
       await upsertHeritageImage(r, localUrl);
       hSuccess++;
       console.log(`[HERITAGE OK] #${r.heritage_record_id} ${r.heritage_title} -> ${localUrl}`);
@@ -225,9 +249,6 @@ async function main() {
     const [destRows] = await pool.query('SELECT id, name FROM tourist_destinations WHERE id = ?', [d.id]);
     if (!destRows.length) continue;
     const destName = destRows[0].name;
-    const filename = `${d.slug}.jpg`;
-    const localPath = path.join(DEST_IMG_DIR, filename);
-    const localUrl = `/images/destinations/${filename}`;
 
     try {
       const meta = await fetchCommonsThumbAndMeta(d.file);
@@ -235,8 +256,9 @@ async function main() {
         dFail++;
         continue;
       }
-      const ok = await downloadFilePolite(meta.download_url, localPath, meta.fallback_url);
-      if (ok) {
+      const filename = await downloadFilePolite(meta.download_url, DEST_IMG_DIR, d.slug, meta.fallback_url);
+      if (filename) {
+        const localUrl = `/images/destinations/${filename}`;
         const inserted = await insertDestinationImageIfMissing(d.id, destName, localUrl, meta);
         if (inserted) dSuccess++;
         console.log(`[DEST OK] #${d.id} ${destName} -> ${localUrl}`);

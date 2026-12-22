@@ -64,7 +64,7 @@ async function attachPostRelations(connectionOrPool, posts) {
  */
 async function listApprovedPosts({ district_id, user_id, q, sort = 'newest', limit = 20, offset = 0 }) {
   const orderBy = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
-  const where = ['cp.moderation_status = "APPROVED"'];
+  const where = ['cp.moderation_status = "APPROVED"', "u.account_status = 'ACTIVE'"];
   const params = [];
 
   if (district_id) {
@@ -84,7 +84,10 @@ async function listApprovedPosts({ district_id, user_id, q, sort = 'newest', lim
   const whereClause = `WHERE ${where.join(' AND ')}`;
 
   const [countRows] = await pool.query(
-    `SELECT COUNT(*) AS total FROM community_posts cp ${whereClause}`,
+    `SELECT COUNT(*) AS total
+     FROM community_posts cp
+     INNER JOIN users u ON u.id = cp.user_id
+     ${whereClause}`,
     params
   );
   const total = countRows[0].total;
@@ -113,7 +116,9 @@ async function getPostByIdInternal(
   connectionOrPool = pool,
   viewerUserId = null
 ) {
-  const statusCondition = requireApproved ? 'AND cp.moderation_status = "APPROVED"' : '';
+  const statusCondition = requireApproved
+    ? `AND cp.moderation_status = "APPROVED" AND u.account_status = 'ACTIVE'`
+    : '';
   const [rows] = await connectionOrPool.query(
     `SELECT cp.id, cp.user_id, cp.title, cp.content, cp.moderation_status, cp.created_at, cp.updated_at,
             u.full_name AS author_name, up.avatar_url AS author_avatar,

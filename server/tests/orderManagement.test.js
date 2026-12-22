@@ -6,6 +6,7 @@ const http = require('node:http');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const sellerProductService = require('../src/modules/marketplace/sellerProduct.service');
 const { signAuthToken } = require('../src/utils/jwt');
 const { AUTH_COOKIE_NAME, CSRF_COOKIE_NAME } = require('../src/utils/cookies');
@@ -68,7 +69,17 @@ function createFakeConnection(queryHandler) {
   };
 }
 
+const authRolesByUserId = new Map();
+
+function stubAuthState() {
+  return mock.method(authService, 'getUserAuthState', async (userId) => {
+    const roles = authRolesByUserId.get(Number(userId));
+    return roles ? { account_status: 'ACTIVE', roles } : null;
+  });
+}
+
 function makeAuthToken(id, roles, email = `user${id}@example.com`) {
+  authRolesByUserId.set(Number(id), roles);
   return signAuthToken({ id, email, roles });
 }
 
@@ -89,6 +100,8 @@ after(async () => {
 
 beforeEach(() => {
   mock.restoreAll();
+  authRolesByUserId.clear();
+  stubAuthState();
 });
 
 describe('Order management authentication, authorization, and CSRF protection', () => {
@@ -149,6 +162,7 @@ describe('Order management authentication, authorization, and CSRF protection', 
     assert.equal(productRes.status, 403);
 
     mock.restoreAll();
+    stubAuthState();
     mock.method(sellerProductService, 'getApprovedSellerByUserId', async () => ({
       id: 2,
       shop_name: 'Inactive Looms',
@@ -475,6 +489,7 @@ describe('Customer cancellation and atomic stock restoration', () => {
     assert.equal(otherBuyerFake.state.rolledBack, true);
 
     mock.restoreAll();
+    stubAuthState();
     const confirmedFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM orders') && sql.includes('FOR UPDATE')) {
         return [[{ id: 601, order_number: 'HB-601', buyer_user_id: 99, order_status: 'CONFIRMED' }]];

@@ -257,3 +257,101 @@ export async function reviewAdminCommunityReport(
   );
   return payload?.data || null;
 }
+
+export async function fetchAdminHeritageRecords({
+  status,
+  category_id,
+  division_id,
+  district_id,
+  q = '',
+  sort = 'newest',
+  limit = 15,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (status && status !== 'All') params.set('status', status);
+  if (category_id !== undefined && category_id !== null && String(category_id).trim() !== '') {
+    params.set('category_id', String(category_id).trim());
+  }
+  if (division_id !== undefined && division_id !== null && String(division_id).trim() !== '') {
+    params.set('division_id', String(division_id).trim());
+  }
+  if (district_id !== undefined && district_id !== null && String(district_id).trim() !== '') {
+    params.set('district_id', String(district_id).trim());
+  }
+  if (typeof q === 'string' && q.trim()) params.set('q', q.trim());
+  if (sort) params.set('sort', sort);
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const payload = await apiRequest(`/api/admin/heritage?${params.toString()}`, {
+    method: 'GET',
+    signal,
+  });
+
+  return {
+    records: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchAdminHeritageRecordById(id, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/admin/heritage/${encodeURIComponent(id)}`,
+    {
+      method: 'GET',
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function createAdminHeritageRecord({ data, images }, { signal } = {}) {
+  const body = { data };
+  if (Array.isArray(images) && images.length > 0) {
+    body.images = images;
+  }
+  const payload = await apiRequest('/api/admin/heritage', {
+    method: 'POST',
+    body,
+    signal,
+  });
+  return payload?.data || null;
+}
+
+export async function updateAdminHeritageRecord(id, { data, images }, { signal } = {}) {
+  const body = { data };
+  if (Array.isArray(images) && images.length > 0) {
+    body.images = images;
+  }
+  const payload = await apiRequest(
+    `/api/admin/heritage/${encodeURIComponent(id)}`,
+    {
+      method: 'PUT',
+      body,
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function updateAdminHeritageStatus(id, status, { signal } = {}) {
+  const payload = await apiRequest(
+    `/api/admin/heritage/${encodeURIComponent(id)}/status`,
+    {
+      method: 'PATCH',
+      body: { status },
+      signal,
+    }
+  );
+  return payload?.data || null;
+}
+
+export async function deleteAdminHeritageRecord(id, { signal } = {}) {
+  const payload = await apiRequest(`/api/heritage/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    signal,
+  });
+  return payload;
+}

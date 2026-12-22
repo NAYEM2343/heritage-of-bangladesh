@@ -86,6 +86,41 @@ const extractResearchSources = (record) => {
     .filter((item) => Boolean(item.title || item.organization || item.url));
 };
 
+const extractTags = (record) => {
+  const result = [];
+  const seen = new Set();
+  const pushTag = (value) => {
+    const text = toText(value);
+    if (!text) return;
+    const key = text.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    result.push(text);
+  };
+
+  if (Array.isArray(record?.tags)) {
+    record.tags.forEach(pushTag);
+  }
+  pushTag(record?.specialty_tag);
+
+  let attrs = record?.attributes_json;
+  if (typeof attrs === "string") {
+    try {
+      attrs = JSON.parse(attrs);
+    } catch {
+      attrs = null;
+    }
+  }
+  if (attrs && typeof attrs === "object" && !Array.isArray(attrs)) {
+    for (const key of ["tags", "themes", "keywords"]) {
+      if (Array.isArray(attrs[key])) {
+        attrs[key].forEach(pushTag);
+      }
+    }
+  }
+  return result;
+};
+
 export default function HeritageDetailContent({ record, headingLevel = 1 }) {
   const titleId = `hb-heritage-detail-content-title-${useId()}`;
   const sourcesHeadingId = `hb-heritage-detail-content-sources-${useId()}`;
@@ -127,7 +162,7 @@ export default function HeritageDetailContent({ record, headingLevel = 1 }) {
   const facts = EXTRA_FIELDS.map(([key, label]) => [label, toText(record[key])]).filter(
     ([, value]) => value
   );
-  const tags = Array.isArray(record.tags) ? record.tags.map(toText).filter(Boolean) : [];
+  const tags = extractTags(record);
   const sources = extractResearchSources(record);
 
   const level = Math.min(6, Math.max(1, Number(headingLevel) || 1));

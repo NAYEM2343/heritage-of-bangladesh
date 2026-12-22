@@ -80,5 +80,13 @@ jobs:
       - name: Install backend dependencies
         run: npm ci
 
+      - name: Load baseline schema, migrate, and seed core lookups
+        env:
+          MYSQL_PWD: ${{ secrets.CI_DB_PASSWORD }}
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root heritage_of_bangladesh_test < ../database/baseline/01_canonical_schema.sql
+          npm run db:migrate
+          npm run seed:lookups
+
       - name: Run backend tests
         run: npm test

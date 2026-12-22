@@ -1,3 +1,4 @@
+const { isSafeImageUrl } = require('../../utils/urlValidator');
 const postService = require('./post.service');
 
 function parsePositiveInt(val) {
@@ -35,6 +36,9 @@ function validateImagesPayload(images) {
     const cleanUrl = img.image_url.trim();
     if (cleanUrl.length > 255) {
       return { error: 'image_url must not exceed 255 characters' };
+    }
+    if (!isSafeImageUrl(cleanUrl)) {
+      return { error: 'image_url must be a relative path starting with / or an http/https URL' };
     }
     let cleanCaption = null;
     if (img.caption !== undefined && img.caption !== null) {

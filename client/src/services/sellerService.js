@@ -43,6 +43,7 @@ export async function fetchDistrictOptions({ signal } = {}) {
     .map((d) => ({
       id: Number(d.id),
       name: d.name,
+      divisionId: d.division_id != null ? Number(d.division_id) : null,
       divisionName: d.division_name || null,
     }));
 }

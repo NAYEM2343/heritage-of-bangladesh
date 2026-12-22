@@ -201,7 +201,7 @@ async function getBySlug(req, res) {
   try {
     const slug = parseProductSlug(req.params.slug);
     if (!slug) {
-      return res.status(404).json({ success: false, message: 'Product not found' });
+      return res.status(400).json({ success: false, message: 'Invalid product slug parameter' });
     }
     const product = await productService.getPublishedProductBySlug(slug);
     if (!product) {

@@ -6,6 +6,7 @@ const http = require('node:http');
 
 const app = require('../src/app');
 const pool = require('../src/config/db');
+const authService = require('../src/modules/auth/auth.service');
 const { signAuthToken } = require('../src/utils/jwt');
 const { AUTH_COOKIE_NAME, CSRF_COOKIE_NAME } = require('../src/utils/cookies');
 
@@ -67,7 +68,17 @@ function createFakeConnection(queryHandler) {
   };
 }
 
+const authRolesByUserId = new Map();
+
+function stubAuthState() {
+  return mock.method(authService, 'getUserAuthState', async (userId) => {
+    const roles = authRolesByUserId.get(Number(userId));
+    return roles ? { account_status: 'ACTIVE', roles } : null;
+  });
+}
+
 function makeToken(id, roles, email = `user${id}@example.com`) {
+  authRolesByUserId.set(Number(id), roles);
   return signAuthToken({ id, email, roles });
 }
 
@@ -88,6 +99,8 @@ after(async () => {
 
 beforeEach(() => {
   mock.restoreAll();
+  authRolesByUserId.clear();
+  stubAuthState();
 });
 
 describe('Public product storefront visibility and validation', () => {
@@ -288,6 +301,7 @@ describe('Seller registration and admin verification safeguards', () => {
     assert.equal(selfFake.state.rolledBack, true);
 
     mock.restoreAll();
+    stubAuthState();
     const rejectFake = createFakeConnection(async (sql) => {
       if (sql.includes('FROM seller_verification sv') && sql.includes('FOR UPDATE')) {
         return [
@@ -410,6 +424,7 @@ describe('Seller product management authorization, ownership, and publication wo
     assert.equal(blockedCreate.status, 403);
 
     mock.restoreAll();
+    stubAuthState();
     mock.method(pool, 'query', async (sql) => {
       if (sql.includes('FROM sellers s')) {
         return [
@@ -554,6 +569,7 @@ describe('Seller product management authorization, ownership, and publication wo
       throw new Error(`Unexpected SQL: ${sql}`);
     });
     mock.restoreAll();
+    stubAuthState();
     mock.method(pool, 'query', async (sql) => {
       if (sql.includes('FROM sellers s')) {
         return [
@@ -590,6 +606,7 @@ describe('Seller product management authorization, ownership, and publication wo
     assert.equal(otherSellerFake.state.rolledBack, true);
 
     mock.restoreAll();
+    stubAuthState();
     let publishedFlag = 0;
     mock.method(pool, 'query', async (sql) => {
       if (sql.includes('FROM sellers s')) {

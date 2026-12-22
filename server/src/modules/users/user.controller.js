@@ -1,5 +1,22 @@
 const fs = require('fs');
+const path = require('path');
 const userService = require('./user.service');
+const { UPLOADS_DIR } = require('../../middleware/upload.middleware');
+
+function resolveSafeAvatarPath(avatarUrl) {
+    if (typeof avatarUrl !== 'string') return null;
+    const match = avatarUrl.match(/^\/uploads\/([A-Za-z0-9._-]+)$/);
+    if (!match) return null;
+    const filename = match[1];
+    if (filename.includes('..') || filename === '.' || filename === '..') {
+        return null;
+    }
+    const resolved = path.resolve(UPLOADS_DIR, filename);
+    if (!resolved.startsWith(UPLOADS_DIR + path.sep)) {
+        return null;
+    }
+    return resolved;
+}
 
 function parsePositiveInt(val) {
     if (typeof val !== 'string' && typeof val !== 'number') return null;
@@ -206,7 +223,15 @@ async function uploadAvatar(req, res) {
 
         const avatarUrl = `/uploads/${req.file.filename}`;
 
-        await userService.updateUserAvatar(req.user.id, avatarUrl);
+        const result = await userService.updateUserAvatar(req.user.id, avatarUrl);
+        const previousAvatarUrl =
+            result && typeof result === 'object' ? result.previousAvatarUrl : null;
+        if (previousAvatarUrl && previousAvatarUrl !== avatarUrl) {
+            const oldPath = resolveSafeAvatarPath(previousAvatarUrl);
+            if (oldPath && fs.existsSync(oldPath)) {
+                fs.unlink(oldPath, () => {});
+            }
+        }
 
         return res.status(200).json({
             success: true,
@@ -217,6 +242,13 @@ async function uploadAvatar(req, res) {
         if (req.file && req.file.path && fs.existsSync(req.file.path)) {
             fs.unlink(req.file.path, () => {});
         }
+        if (error.statusCode) {
+            return res.status(error.statusCode).json({
+                success: false,
+                message: error.message
+            });
+        }
+        console.error('Avatar upload error:', error);
         return res.status(500).json({
             success: false,
             message: 'Failed to upload profile picture'

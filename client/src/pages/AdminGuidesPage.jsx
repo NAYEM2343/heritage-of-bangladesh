@@ -120,9 +120,11 @@ export default function AdminGuidesPage() {
           {STATUS_TABS.map((tab) => (
             <button
               key={tab}
+              id={`admin-guides-tab-${tab.toLowerCase()}`}
               type="button"
               role="tab"
               aria-selected={statusFilter === tab}
+              aria-controls="admin-guides-tabpanel"
               className={`hb-admin-guides__tab${
                 statusFilter === tab ? ' hb-admin-guides__tab--active' : ''
               }`}
@@ -140,8 +142,13 @@ export default function AdminGuidesPage() {
           className="hb-admin-guides__search-form"
           onSubmit={handleSearchSubmit}
         >
+          <label htmlFor="admin-guides-search" className="hb-sr-only">
+            Search guide applications
+          </label>
           <input
+            id="admin-guides-search"
             type="search"
+            aria-label="Search guide applications"
             className="hb-admin-guides__input"
             placeholder="Search by applicant name, district, or document reference..."
             value={searchInput}
@@ -183,7 +190,12 @@ export default function AdminGuidesPage() {
         </div>
       )}
 
-      {loadState === 'loading' && (
+      <div
+        id="admin-guides-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`admin-guides-tab-${statusFilter.toLowerCase()}`}
+      >
+        {loadState === 'loading' && (
         <div className="hb-admin-guides__state" role="status">
           Loading guide verification applications...
         </div>
@@ -389,6 +401,7 @@ export default function AdminGuidesPage() {
           )}
         </>
       )}
+      </div>
     </section>
   );
 }

@@ -135,14 +135,30 @@ async function updateUserProfile(userId, { full_name, phone, bio, home_district_
 }
 
 async function updateUserAvatar(userId, avatarUrl) {
-    await pool.query(
-        `INSERT INTO user_profiles (user_id, avatar_url)
-         VALUES (?, ?)
-         ON DUPLICATE KEY UPDATE avatar_url = VALUES(avatar_url)`,
-        [userId, avatarUrl]
-    );
+    const connection = await pool.getConnection();
+    try {
+        await connection.beginTransaction();
+        const [existing] = await connection.query(
+            'SELECT avatar_url FROM user_profiles WHERE user_id = ? LIMIT 1 FOR UPDATE',
+            [userId]
+        );
+        const previousAvatarUrl = existing.length > 0 ? existing[0].avatar_url : null;
 
-    return avatarUrl;
+        await connection.query(
+            `INSERT INTO user_profiles (user_id, avatar_url)
+             VALUES (?, ?)
+             ON DUPLICATE KEY UPDATE avatar_url = VALUES(avatar_url)`,
+            [userId, avatarUrl]
+        );
+
+        await connection.commit();
+        return { avatarUrl, previousAvatarUrl };
+    } catch (error) {
+        await connection.rollback();
+        throw error;
+    } finally {
+        connection.release();
+    }
 }
 
 module.exports = {

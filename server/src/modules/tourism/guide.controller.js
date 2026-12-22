@@ -49,11 +49,17 @@ async function list(req, res) {
 
     let parsedMaxRate;
     if (max_rate !== undefined && max_rate !== '') {
-      const rateNum = Number(max_rate);
-      if (typeof max_rate !== 'string' || !Number.isFinite(rateNum) || rateNum < 0) {
+      if (typeof max_rate !== 'string') {
         return res.status(400).json({ success: false, message: 'Invalid max_rate; must be a non-negative number' });
       }
-      parsedMaxRate = rateNum;
+      const trimmedRate = max_rate.trim();
+      if (trimmedRate !== '') {
+        const rateNum = Number(trimmedRate);
+        if (!Number.isFinite(rateNum) || rateNum < 0) {
+          return res.status(400).json({ success: false, message: 'Invalid max_rate; must be a non-negative number' });
+        }
+        parsedMaxRate = rateNum;
+      }
     }
 
     const rawKeyword = q !== undefined ? q : search;
