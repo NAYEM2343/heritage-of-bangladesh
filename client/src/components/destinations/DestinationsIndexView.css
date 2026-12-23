@@ -364,7 +364,7 @@
 }
 
 .dest-index__map-btn {
-  color: var(--dest-bg-brand);
+  color: var(--hb-heading);
 }
 
 .dest-index__map-btn:hover {
@@ -377,8 +377,14 @@
   width: 112px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--hb-radius-sharp);
+  border: 1px solid var(--dest-border-hairline);
+  border-radius: 6px;
   background-color: var(--dest-bg-linen);
+  transition: border-color 180ms ease;
+}
+
+.dest-index__thumb-link:hover {
+  border-color: var(--hb-accent-gold);
 }
 
 .dest-index__thumb {
@@ -386,6 +392,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 280ms var(--hb-ease-standard);
+}
+
+.dest-index__thumb-link:hover .dest-index__thumb {
+  transform: scale(1.05);
 }
 
 .dest-index :is(a, button, input, select):focus-visible {

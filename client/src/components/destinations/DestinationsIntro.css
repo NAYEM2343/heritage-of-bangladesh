@@ -1,25 +1,16 @@
-/* DestinationsIntro: all selectors are namespaced with .hb-destinations-intro */
-
 .hb-destinations-intro {
-  /* Component-scoped variables, mapped to the shared project tokens.
-     Light archival theme by default. */
-  --hb-destinations-intro-bg: var(--hb-bg-primary);
   --hb-destinations-intro-text: var(--hb-text-primary);
   --hb-destinations-intro-text-soft: var(--hb-text-secondary);
   --hb-destinations-intro-accent: var(--hb-accent-terracotta);
   --hb-destinations-intro-marker: var(--hb-accent-gold);
   --hb-destinations-intro-rule: var(--hb-border-hairline);
-
-  background: var(--hb-destinations-intro-bg);
+  background: transparent;
   color: var(--hb-destinations-intro-text);
-  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--hb-destinations-intro-rule);
+  padding: var(--hb-space-2) var(--hb-space-2);
   font-family: var(--hb-font-body);
 }
 
-/* Explicit dark section: inverse text on the dark brand surface */
 .hb-destinations-intro.hb-surface-dark {
-  --hb-destinations-intro-bg: var(--hb-bg-brand);
   --hb-destinations-intro-text: var(--hb-text-inverse);
   --hb-destinations-intro-text-soft: var(--hb-text-inverse-muted);
   --hb-destinations-intro-accent: var(--hb-accent-gold);
@@ -28,65 +19,61 @@
 
 .hb-destinations-intro__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr); /* minmax(0, 1fr) prevents horizontal overflow */
-  gap: 1.75rem;
-  max-width: 72rem;
-  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hb-space-4);
+  align-items: center;
 }
 
 .hb-destinations-intro__text {
   min-width: 0;
 }
 
-/* Eyebrow: a Bengali word followed by a fine line */
 .hb-destinations-intro__label {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  margin: 0 0 1.25rem;
+  gap: 0.75rem;
+  margin: 0 0 0.55rem;
   font-family: var(--hb-font-bn-display);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.5;
-  color: var(--hb-destinations-intro-accent);
+  line-height: 1.45;
+  letter-spacing: 0 !important;
+  color: var(--hb-accent-gold);
 }
 
 .hb-destinations-intro__label::after {
   content: "";
   flex: none;
-  width: 3rem;
+  width: 2.5rem;
   height: 1px;
-  background: var(--hb-destinations-intro-accent);
+  background: linear-gradient(90deg, var(--hb-accent-gold), transparent);
 }
 
-/* Heading */
 .hb-destinations-intro__title {
-  margin: 0 0 1.4rem;
-  max-width: 18ch;
+  margin: 0 0 0.6rem;
+  max-width: 22ch;
   font-family: var(--hb-font-display);
-  font-size: clamp(2.1rem, 8vw, 4.25rem);
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: break-word;
-  color: var(--hb-destinations-intro-text);
+  color: var(--hb-heading);
 }
 
-/* Description */
 .hb-destinations-intro__description {
   margin: 0;
-  max-width: 36rem;
-  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
+  max-width: 44rem;
+  font-size: clamp(0.92rem, 1.3vw, 1.02rem);
+  line-height: 1.55;
   color: var(--hb-destinations-intro-text-soft);
 }
 
-/* Decorative mark: nested diamonds crossed by fine axes, like a map marker
-   or compass. Small and above the text on mobile. */
 .hb-destinations-intro__mark {
+  display: none;
   position: relative;
-  width: 5.5rem;
+  width: 6.75rem;
   aspect-ratio: 1;
 }
 
@@ -94,7 +81,7 @@
 .hb-destinations-intro__mark::after {
   content: "";
   position: absolute;
-  background: var(--hb-destinations-intro-rule);
+  background: color-mix(in srgb, var(--hb-accent-gold) 36%, var(--hb-destinations-intro-rule));
 }
 
 .hb-destinations-intro__mark::before {
@@ -111,20 +98,20 @@
   width: 1px;
 }
 
-/* The inset keeps the rotated square's corners inside the mark's own box,
-   so nothing can overflow the viewport */
 .hb-destinations-intro__diamond {
   position: absolute;
   inset: 14.64%;
-  border: 1px solid var(--hb-destinations-intro-accent);
+  border: 1px solid var(--hb-accent-gold);
+  box-shadow: 0 0 28px -8px color-mix(in srgb, var(--hb-accent-gold) 55%, transparent);
   transform: rotate(45deg);
+  animation: dest-crest-pulse 8s ease-in-out infinite alternate;
 }
 
 .hb-destinations-intro__diamond::before {
   content: "";
   position: absolute;
   inset: 16%;
-  border: 1px solid var(--hb-destinations-intro-rule);
+  border: 1px solid color-mix(in srgb, var(--hb-accent-gold) 45%, var(--hb-destinations-intro-rule));
 }
 
 .hb-destinations-intro__diamond::after {
@@ -134,24 +121,40 @@
   background: var(--hb-destinations-intro-marker);
 }
 
-/* Tablet and desktop: text on the left, mark on the right */
+@keyframes dest-crest-pulse {
+  from {
+    transform: rotate(45deg) scale(0.98);
+    opacity: 0.88;
+  }
+  to {
+    transform: rotate(50deg) scale(1.03);
+    opacity: 1;
+  }
+}
+
 @media (min-width: 48rem) {
   .hb-destinations-intro__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(1.5rem, 5vw, 3.5rem);
   }
 
   .hb-destinations-intro__mark {
+    display: block;
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-    width: 100%;
-    max-width: 15rem;
+    width: 7rem;
   }
 
   .hb-destinations-intro__text {
     grid-column: 1;
     grid-row: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-destinations-intro__diamond {
+    animation: none;
+    transform: rotate(45deg);
   }
 }

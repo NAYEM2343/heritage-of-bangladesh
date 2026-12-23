@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import Button from '../components/ui/Button.jsx';
 import {
+  fetchAdminSellerApplicationById,
   fetchAdminSellerApplications,
   reviewAdminSellerApplication,
+  toggleAdminSellerActive,
 } from '../services/adminService.js';
 import './AdminSellersPage.css';
 
@@ -23,16 +26,45 @@ function formatDateTime(value) {
 }
 
 export default function AdminSellersPage() {
-  const [statusFilter, setStatusFilter] = useState('PENDING');
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const statusFilter = searchParams.get('status') || 'PENDING';
+  const searchQuery = searchParams.get('q') || '';
+  const page = Math.max(1, Number(searchParams.get('page')) || 1);
+
+  const setStatusFilter = (nextStatus) => {
+    const next = new URLSearchParams(searchParams);
+    if (!nextStatus || nextStatus === 'PENDING') next.delete('status');
+    else next.set('status', nextStatus);
+    next.delete('page');
+    setSearchParams(next, { replace: true });
+  };
+
+  const setSearchQuery = (nextQuery) => {
+    const next = new URLSearchParams(searchParams);
+    if (!nextQuery) next.delete('q');
+    else next.set('q', nextQuery);
+    next.delete('page');
+    setSearchParams(next, { replace: true });
+  };
+
+  const setPage = (nextPageOrFn) => {
+    const val = typeof nextPageOrFn === 'function' ? nextPageOrFn(page) : nextPageOrFn;
+    const safe = Math.max(1, Number(val) || 1);
+    const next = new URLSearchParams(searchParams);
+    if (safe <= 1) next.delete('page');
+    else next.set('page', String(safe));
+    setSearchParams(next, { replace: true });
+  };
+
+  const [searchInput, setSearchInput] = useState(searchQuery);
+  const [selectedDetail, setSelectedDetail] = useState(null);
+  const [confirmToggleShop, setConfirmToggleShop] = useState(false);
   const [applications, setApplications] = useState([]);
   const [pagination, setPagination] = useState({
     total: 0,
     limit: PAGE_SIZE,
     offset: 0,
   });
-  const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
@@ -86,8 +118,50 @@ export default function AdminSellersPage() {
     return () => controller.abort();
   }, [loadApplications, reloadCount]);
 
+  useEffect(() => {
+    if (!selectedId) {
+      setSelectedDetail(null);
+      setConfirmToggleShop(false);
+      return undefined;
+    }
+    const controller = new AbortController();
+    setConfirmToggleShop(false);
+    fetchAdminSellerApplicationById(selectedId, { signal: controller.signal })
+      .then((detail) => {
+        if (!controller.signal.aborted) setSelectedDetail(detail);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [selectedId, reloadCount]);
+
   const selectedApplication =
-    applications.find((item) => item.id === selectedId) || null;
+    selectedDetail && selectedDetail.id === selectedId
+      ? selectedDetail
+      : applications.find((item) => item.id === selectedId) || null;
+
+  async function handleToggleSellerShop() {
+    const sellerId = selectedApplication?.seller_id;
+    if (!sellerId || isSubmittingDecision) return;
+    setIsSubmittingDecision(true);
+    setActionStatus({ type: '', message: '' });
+    try {
+      const nextActive = !(selectedApplication.seller_is_active === 1 || selectedApplication.seller_is_active === true);
+      await toggleAdminSellerActive(sellerId, nextActive);
+      setConfirmToggleShop(false);
+      setActionStatus({
+        type: 'success',
+        message: `Shop marked ${nextActive ? 'ACTIVE' : 'SUSPENDED'}.`,
+      });
+      setReloadCount((c) => c + 1);
+    } catch (err) {
+      setActionStatus({
+        type: 'error',
+        message: err?.message || 'Unable to update shop status.',
+      });
+    } finally {
+      setIsSubmittingDecision(false);
+    }
+  }
 
   const totalPages = Math.max(
     1,
@@ -430,6 +504,41 @@ export default function AdminSellersPage() {
                       </>
                     )}
                   </>
+                )}
+
+                {selectedApplication.status === 'APPROVED' && selectedApplication.seller_id && (
+                  <div className="hb-admin-sellers__actions" style={{ marginTop: '1rem' }}>
+                    {!confirmToggleShop ? (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        disabled={isSubmittingDecision}
+                        onClick={() => setConfirmToggleShop(true)}
+                      >
+                        {selectedApplication.seller_is_active === 0 ? 'Reactivate Shop' : 'Suspend Shop'}
+                      </Button>
+                    ) : (
+                      <>
+                        <Button
+                          type="button"
+                          variant="brand"
+                          disabled={isSubmittingDecision}
+                          onClick={handleToggleSellerShop}
+                        >
+                          {selectedApplication.seller_is_active === 0
+                            ? 'Confirm Reactivate'
+                            : 'Confirm Suspend'}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          onClick={() => setConfirmToggleShop(false)}
+                        >
+                          Cancel
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 )}
               </div>
             )}

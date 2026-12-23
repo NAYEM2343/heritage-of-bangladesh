@@ -36,6 +36,9 @@ async function getPlatformOverview() {
     [guideRows],
     [guideVerifRows],
     [reportRows],
+    [destinationRows],
+    [productRows],
+    [bookingRows],
   ] = await Promise.all([
     pool.query('SELECT COUNT(*) AS total FROM users'),
     pool.query('SELECT COUNT(*) AS total FROM districts'),
@@ -79,6 +82,21 @@ async function getPlatformOverview() {
       `SELECT COALESCE(SUM(status = 'OPEN'), 0) AS open_count
        FROM reports`
     ),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(status = 'Published'), 0) AS published_count
+       FROM tourist_destinations`
+    ),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(is_published = 1), 0) AS published_count
+       FROM products`
+    ),
+    pool.query(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(status = 'PENDING'), 0) AS pending_count
+       FROM guide_bookings`
+    ),
   ]);
 
   return {
@@ -99,6 +117,12 @@ async function getPlatformOverview() {
     approved_guides_count: Number(guideRows[0].approved_guides_count),
     pending_guide_applications_count: Number(guideVerifRows[0].pending_count),
     open_reports_count: Number(reportRows[0].open_count),
+    destinations_count: Number(destinationRows[0].total),
+    published_destinations_count: Number(destinationRows[0].published_count),
+    products_count: Number(productRows[0].total),
+    published_products_count: Number(productRows[0].published_count),
+    guide_bookings_count: Number(bookingRows[0].total),
+    pending_guide_bookings_count: Number(bookingRows[0].pending_count),
   };
 }
 

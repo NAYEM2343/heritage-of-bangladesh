@@ -1,19 +1,16 @@
-/* ==========================================================================
-   DestinationsHero.css
-   Editorial Frame Wrapper Composing DestinationsIntro
-   ========================================================================== */
-
 .dest-hero {
   position: relative;
   display: block;
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: var(--dest-space-10) var(--dest-space-6) var(--dest-space-8);
+  padding: var(--dest-space-6) var(--dest-space-5) var(--dest-space-5);
   box-sizing: border-box;
-  overflow-x: clip;
-
-  background-color: transparent;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 110% at 88% 50%, color-mix(in srgb, #1c6b53 26%, transparent), transparent 68%),
+    radial-gradient(45% 95% at 78% 46%, color-mix(in srgb, var(--hb-accent-gold) 16%, transparent), transparent 65%),
+    var(--hb-bg-primary);
   color: var(--dest-text-primary);
   border-bottom: 1px solid var(--dest-border-hairline);
 }
@@ -21,8 +18,8 @@
 .dest-hero::before {
   content: "";
   position: absolute;
-  inset: var(--dest-space-3);
-  border: 1px solid var(--dest-border-hairline);
+  inset: var(--dest-space-2);
+  border: 1px solid color-mix(in srgb, var(--hb-accent-gold) 22%, var(--dest-border-hairline));
   pointer-events: none;
 }
 
@@ -40,23 +37,13 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 64rem) {
+@media (min-width: 64rem) {
   .dest-hero {
-    padding: var(--dest-space-8) var(--dest-space-5) var(--dest-space-6);
+    padding: var(--dest-space-8) var(--dest-space-6) var(--dest-space-6);
   }
 
   .dest-hero::before {
-    inset: var(--dest-space-2);
-  }
-}
-
-@media (max-width: 40rem) {
-  .dest-hero {
-    padding: var(--dest-space-6) var(--dest-space-4) var(--dest-space-5);
-  }
-
-  .dest-hero::before {
-    inset: var(--dest-space-2);
+    inset: var(--dest-space-3);
   }
 }
 
@@ -64,9 +51,7 @@
   .dest-hero,
   .dest-hero::before,
   .dest-hero * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

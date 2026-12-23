@@ -7,10 +7,31 @@ const SORT_OPTIONS = {
   experience_desc: 'g.experience_years DESC, g.id DESC',
 };
 
-/**
- * List verified, active tour guides with optional district, division, language, rate, and keyword filters.
- * Excludes sensitive user credentials (email, phone, password_hash).
- */
+function formatIsoDate(value) {
+  if (!value) return null;
+  if (typeof value === 'string') return value.slice(0, 10);
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  return null;
+}
+
+function buildCoveredDistricts(primaryName, expertiseList) {
+  const seen = new Set();
+  const list = [];
+  if (primaryName) {
+    seen.add(primaryName);
+    list.push(primaryName);
+  }
+  for (const item of expertiseList || []) {
+    if (item?.district_name && !seen.has(item.district_name)) {
+      seen.add(item.district_name);
+      list.push(item.district_name);
+    }
+  }
+  return list;
+}
+
 async function listPublicGuides({
   district_id,
   division_id,
@@ -105,23 +126,41 @@ async function listPublicGuides({
         specialty: exp.specialty,
       });
     }
+
+    const [availRows] = await pool.query(
+      `SELECT guide_id, available_date
+       FROM guide_availability
+       WHERE guide_id IN (?) AND is_booked = 0 AND available_date >= CURDATE()
+       ORDER BY available_date ASC`,
+      [guideIds]
+    );
+    const availByGuide = new Map();
+    for (const row of availRows || []) {
+      const formatted = formatIsoDate(row.available_date);
+      if (!formatted) continue;
+      if (!availByGuide.has(row.guide_id)) availByGuide.set(row.guide_id, []);
+      availByGuide.get(row.guide_id).push(formatted);
+    }
+
     for (const guide of rows) {
       guide.expertise = expByGuide.get(guide.id) || [];
+      guide.covered_districts = buildCoveredDistricts(guide.district_name, guide.expertise);
+      guide.available_dates = availByGuide.get(guide.id) || [];
     }
   }
 
   return { guides: rows, total };
 }
 
-/**
- * Get a single verified, active tour guide by ID.
- */
-async function getPublicGuideById(id) {
+async function getPublicGuideById(id, { viewerUserId = null } = {}) {
+  const includeContact = Boolean(viewerUserId);
+  const contactSelect = includeContact ? ', g.user_id AS guide_user_id, u.email AS contact_email, u.phone AS contact_phone' : '';
+
   const [rows] = await pool.query(
     `SELECT g.id, g.primary_district_id, u.full_name AS guide_name, up.avatar_url,
             g.bio, g.languages, g.experience_years, g.daily_rate, g.is_verified,
             d.name AS district_name, d.slug AS district_slug,
-            dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug
+            dv.id AS division_id, dv.name AS division_name, dv.slug AS division_slug${contactSelect}
      FROM guides g
      INNER JOIN users u ON u.id = g.user_id
      LEFT JOIN user_profiles up ON up.user_id = u.id
@@ -134,7 +173,9 @@ async function getPublicGuideById(id) {
 
   if (!rows.length) return null;
 
-  const guide = rows[0];
+  const raw = rows[0];
+  const { contact_email, contact_phone, guide_user_id, ...guide } = raw;
+
   const [expRows] = await pool.query(
     `SELECT ge.id, ge.district_id, ge.specialty, d.name AS district_name
      FROM guide_expertise ge
@@ -143,7 +184,34 @@ async function getPublicGuideById(id) {
      ORDER BY ge.id ASC`,
     [id]
   );
-  guide.expertise = expRows;
+  const [availRows] = await pool.query(
+    `SELECT available_date
+     FROM guide_availability
+     WHERE guide_id = ? AND is_booked = 0 AND available_date >= CURDATE()
+     ORDER BY available_date ASC`,
+    [id]
+  );
+
+  guide.expertise = expRows || [];
+  guide.covered_districts = buildCoveredDistricts(guide.district_name, guide.expertise);
+  guide.available_dates = (availRows || [])
+    .map((r) => formatIsoDate(r.available_date))
+    .filter(Boolean);
+
+  if (includeContact) {
+    guide.contact = {
+      email: contact_email || null,
+      phone: contact_phone || null,
+    };
+    guide.contact_requires_auth = false;
+    guide.is_own_profile =
+      guide_user_id !== undefined && Number(guide_user_id) === Number(viewerUserId);
+  } else {
+    guide.contact = null;
+    guide.contact_requires_auth = true;
+    guide.is_own_profile = false;
+  }
+
   return guide;
 }
 

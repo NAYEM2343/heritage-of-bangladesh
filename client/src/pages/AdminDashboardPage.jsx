@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
 import { fetchAdminOverview } from '../services/adminService.js';
 import Button from '../components/ui/Button.jsx';
+import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import './AdminDashboardPage.css';
 
 export default function AdminDashboardPage() {
@@ -72,26 +73,31 @@ export default function AdminDashboardPage() {
 
           {!isLoading && !errorMessage && overview && (
             <div className="hb-admin-stats">
-              <div className="hb-admin-stat">
+              <Link to="/admin/users" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">Users</span>
-                <p className="hb-admin-stat__value">{overview.users_count}</p>
-                <p className="hb-admin-stat__detail">Registered accounts</p>
-              </div>
-
-              <div className="hb-admin-stat">
-                <span className="hb-mono hb-admin-stat__label">Districts</span>
                 <p className="hb-admin-stat__value">
-                  {overview.districts_count}
+                  <ArchivalCountUp value={overview.users_count ?? 0} />
                 </p>
-                <p className="hb-admin-stat__detail">Indexed in archive</p>
-              </div>
+                <p className="hb-admin-stat__detail">Registered accounts</p>
+              </Link>
+
+              <Link to="/admin/destinations" className="hb-admin-stat hb-admin-stat--link">
+                <span className="hb-mono hb-admin-stat__label">Destinations</span>
+                <p className="hb-admin-stat__value">
+                  <ArchivalCountUp value={overview.destinations_count ?? 0} />
+                </p>
+                <p className="hb-admin-stat__detail">
+                  {overview.published_destinations_count ?? 0} published ·{' '}
+                  {overview.districts_count ?? 0} districts
+                </p>
+              </Link>
 
               <Link to="/admin/heritage" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Heritage Records
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.heritage_records_count}
+                  <ArchivalCountUp value={overview.heritage_records_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.published_heritage_count} published ·{' '}
@@ -100,84 +106,115 @@ export default function AdminDashboardPage() {
                 </p>
               </Link>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/products" className="hb-admin-stat hb-admin-stat--link">
+                <span className="hb-mono hb-admin-stat__label">Products</span>
+                <p className="hb-admin-stat__value">
+                  <ArchivalCountUp value={overview.products_count ?? 0} />
+                </p>
+                <p className="hb-admin-stat__detail">
+                  {overview.published_products_count ?? 0} published listings
+                </p>
+              </Link>
+
+              <Link to="/admin/community" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Community Posts
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.community_posts_count}
+                  <ArchivalCountUp value={overview.community_posts_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.approved_community_posts_count} approved ·{' '}
                   {overview.pending_community_posts_count} pending
                 </p>
-              </div>
+              </Link>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/sellers" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Seller Applications
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.pending_seller_applications_count ?? 0}
+                  <ArchivalCountUp value={overview.pending_seller_applications_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   pending review · {overview.approved_sellers_count ?? 0} approved
                 </p>
-              </div>
+              </Link>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/orders" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Marketplace Orders
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.orders_count ?? 0}
+                  <ArchivalCountUp value={overview.orders_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   {overview.pending_orders_count ?? 0} pending orders
                 </p>
-              </div>
+              </Link>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/guides" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Guide Applications
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.pending_guide_applications_count ?? 0}
+                  <ArchivalCountUp value={overview.pending_guide_applications_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   pending review · {overview.approved_guides_count ?? 0} verified
                 </p>
-              </div>
+              </Link>
 
-              <div className="hb-admin-stat">
+              <Link to="/admin/guides?tab=bookings" className="hb-admin-stat hb-admin-stat--link">
+                <span className="hb-mono hb-admin-stat__label">
+                  Guide Bookings
+                </span>
+                <p className="hb-admin-stat__value">
+                  <ArchivalCountUp value={overview.guide_bookings_count ?? 0} />
+                </p>
+                <p className="hb-admin-stat__detail">
+                  {overview.pending_guide_bookings_count ?? 0} pending requests
+                </p>
+              </Link>
+
+              <Link to="/admin/community?tab=reports" className="hb-admin-stat hb-admin-stat--link">
                 <span className="hb-mono hb-admin-stat__label">
                   Community Moderation
                 </span>
                 <p className="hb-admin-stat__value">
-                  {overview.open_reports_count ?? 0}
+                  <ArchivalCountUp value={overview.open_reports_count ?? 0} />
                 </p>
                 <p className="hb-admin-stat__detail">
                   open content reports · {overview.community_posts_count ?? 0} posts
                 </p>
-              </div>
+              </Link>
             </div>
           )}
 
           <div className="hb-admin-actions">
             <Button variant="brand" to="/admin/heritage">
-              Manage Heritage Records
+              Manage Heritage
+            </Button>
+            <Button variant="secondary" to="/admin/destinations">
+              Manage Destinations
+            </Button>
+            <Button variant="secondary" to="/admin/products">
+              Manage Products
+            </Button>
+            <Button variant="secondary" to="/admin/users">
+              Manage Users
             </Button>
             <Button variant="secondary" to="/admin/sellers">
-              Review Seller Applications
+              Sellers
             </Button>
             <Button variant="secondary" to="/admin/orders">
-              Manage Orders
+              Orders
             </Button>
             <Button variant="secondary" to="/admin/guides">
-              Review Guide Applications
+              Guides & Bookings
             </Button>
             <Button variant="secondary" to="/admin/community">
-              Moderate Community
+              Community
             </Button>
             <Button
               type="button"
@@ -186,9 +223,6 @@ export default function AdminDashboardPage() {
               disabled={isLoading}
             >
               Refresh Overview
-            </Button>
-            <Button variant="primary" to="/profile">
-              View Profile
             </Button>
           </div>
         </div>

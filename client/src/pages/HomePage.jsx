@@ -1,11 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import useHomeData from '../components/home/useHomeData.js';
 import HeroSection from '../components/home/HeroSection.jsx';
+import { HomeScrollProgress } from '../components/home/HomeScrollChoreography.jsx';
 import HomeScrollRail from '../components/home/HomeScrollRail.jsx';
 import HomeMarqueeSection from '../components/home/HomeMarqueeSection.jsx';
 import RegionsSection from '../components/home/RegionsSection.jsx';
 import HomeCategoriesSection from '../components/home/HomeCategoriesSection.jsx';
 import HomeFeaturedSection, {
+  buildDiverseShowcaseItems,
   selectFeaturedHeritage,
 } from '../components/home/HomeFeaturedSection.jsx';
 import HomeRecentlyAddedSection from '../components/home/HomeRecentlyAddedSection.jsx';
@@ -37,6 +39,16 @@ export default function HomePage() {
       return next;
     });
   }, []);
+
+  const showcaseItems = useMemo(() => {
+    const heritageList = heritage.status === 'ready' ? heritage.records : [];
+    const destinationList = destinationsState.status === 'ready' ? destinationsState.items : [];
+    return buildDiverseShowcaseItems({
+      heritageRecords: heritageList,
+      destinations: destinationList,
+      targetCount: 12,
+    });
+  }, [heritage.status, heritage.records, destinationsState.status, destinationsState.items]);
 
   const featuredRecords = useMemo(() => {
     if (heritage.status !== 'ready') return [];
@@ -112,6 +124,7 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeScrollProgress />
       <HomeScrollRail />
 
       <HeroSection
@@ -143,7 +156,7 @@ export default function HomePage() {
       <HomeFeaturedSection
         heritageStatus={heritage.status}
         heritageError={heritage.error}
-        records={featuredRecords}
+        records={showcaseItems}
         onRetry={reloadHeritage}
       />
 

@@ -1,5 +1,9 @@
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import MapLayersControl from '../map/MapLayersControl.jsx';
+import GoogleMapsOverlayLayer from '../map/GoogleMapsOverlayLayer.jsx';
 import './VisitedDistrictMap.css';
+
+const GOOGLE_MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
 
 const EXPECTED_DISTRICT_COUNT = 64;
 const FEATURE_CODE_PROP = 'adm2_pcode';
@@ -160,6 +164,18 @@ export default function VisitedDistrictMap({
     mapping: null,
     error: '',
   });
+  const [activeLayer, setActiveLayer] = useState('heritage');
+  const [googleMapsError, setGoogleMapsError] = useState('');
+
+  const handleLayerChange = useCallback((nextLayer) => {
+    setGoogleMapsError('');
+    setActiveLayer(nextLayer);
+  }, []);
+
+  const handleGoogleMapsError = useCallback((message) => {
+    setGoogleMapsError(message || 'Unable to load Google Maps layer.');
+    setActiveLayer('heritage');
+  }, []);
   const [hoveredCode, setHoveredCode] = useState(null);
   const [focusedCode, setFocusedCode] = useState(null);
 
@@ -235,13 +251,25 @@ export default function VisitedDistrictMap({
 
   return (
     <figure className="hb-vmap">
-      <svg
-        className="hb-vmap__svg"
-        viewBox={geometry.viewBox}
-        role="group"
-        aria-label="Interactive visited districts map of Bangladesh"
-        preserveAspectRatio="xMidYMid meet"
-      >
+      <div className="hb-map-stage">
+        {activeLayer === 'google' && GOOGLE_MAPS_API_KEY ? (
+          <GoogleMapsOverlayLayer
+            apiKey={GOOGLE_MAPS_API_KEY}
+            geojsonUrl={assetUrl('bangladesh-districts.geojson')}
+            mappingUrl={assetUrl('district-mapping.json')}
+            selectedDistrictId={selectedDistrictId}
+            visitedIds={visitedIds}
+            onDistrictSelect={(record) => onDistrictSelect?.(record.id)}
+            onError={handleGoogleMapsError}
+          />
+        ) : (
+          <svg
+            className="hb-vmap__svg"
+            viewBox={geometry.viewBox}
+            role="group"
+            aria-label="Interactive visited districts map of Bangladesh"
+            preserveAspectRatio="xMidYMid meet"
+          >
         <g>
           {geometry.paths.map((path) => {
             const record = mapping.get(path.code);
@@ -282,7 +310,15 @@ export default function VisitedDistrictMap({
             />
           ))}
         </g>
-      </svg>
+          </svg>
+        )}
+        <MapLayersControl
+          activeLayer={activeLayer}
+          onLayerChange={handleLayerChange}
+          googleMapsConfigured={Boolean(GOOGLE_MAPS_API_KEY)}
+          googleMapsError={googleMapsError}
+        />
+      </div>
 
       <figcaption className="hb-vmap__caption" aria-live="polite">
         {activeRecord

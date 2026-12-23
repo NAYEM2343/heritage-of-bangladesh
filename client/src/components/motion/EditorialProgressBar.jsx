@@ -8,6 +8,7 @@ export default function EditorialProgressBar({ className = '' }) {
     stiffness: 180,
     damping: 30,
     restDelta: 0.001,
+    restSpeed: 0.001,
   });
 
   if (prefersReducedMotion) return null;

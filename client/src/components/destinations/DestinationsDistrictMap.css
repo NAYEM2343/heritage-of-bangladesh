@@ -1,87 +1,218 @@
-/* ==========================================================================
-   DestinationsDistrictMap.css
-   Uses verified project tokens from tokens.css via local --ddm-* aliases.
-   ========================================================================== */
 .ddm {
-  --ddm-surface: var(--hb-bg-linen);
-  --ddm-text: var(--hb-text-primary);
-  --ddm-muted: var(--hb-text-muted);
-  --ddm-border: var(--hb-border-hairline);
-  --ddm-accent: var(--hb-accent-terracotta);
-  --ddm-font-body: var(--hb-font-body);
-  --ddm-font-display: var(--hb-font-display);
-  --ddm-space-2: var(--hb-space-2);
-  --ddm-space-4: var(--hb-space-4);
-  --ddm-radius: var(--hb-radius-sharp);
-
+  --ddm-text: #f3ede0;
+  --ddm-muted: #b5c3bc;
+  --ddm-gold: #e5c77e;
+  --ddm-terracotta: #b95d3c;
   margin: 0;
-  color: var(--ddm-text);
-  font-family: var(--ddm-font-body);
+  color: var(--hb-text-primary);
+  font-family: var(--hb-font-body);
+}
+
+.ddm__frame {
+  overflow: hidden;
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: 6px;
+  background-color: #0d1f19;
+  box-shadow: var(--hb-shadow-card);
+}
+
+.ddm__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #0f261e;
+  border-bottom: 1px solid rgba(218, 196, 148, 0.24);
+}
+
+.ddm__toolbar-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 198, 126, 0.88);
+}
+
+.ddm__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ddm__ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(218, 196, 148, 0.32);
+  border-radius: 999px;
+  background-color: rgba(19, 45, 36, 0.72);
+  color: #f3ede0;
+  font-family: var(--hb-font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.ddm__ctrl-btn--reset {
+  padding: 0 0.65rem;
+}
+
+.ddm__ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ddm__ctrl-btn:focus-visible {
+  outline: 2px solid var(--ddm-gold);
+  outline-offset: 2px;
+}
+
+.ddm__zoom-pill {
+  min-width: 3rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ddm-gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ddm__stage {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(74% 72% at 50% 48%, #132d24 0%, #0d1f19 100%);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.ddm__stage.is-zoomed {
+  cursor: grab;
+}
+
+.ddm__stage.is-dragging {
+  cursor: grabbing;
 }
 
 .ddm__svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 80vh;
-  touch-action: manipulation;
+  max-height: 76vh;
 }
 
-/* National outline (outer half of a wide stroke shows beyond the fills). */
-.ddm__outline path {
-  fill: none;
-  stroke: var(--ddm-text);
-  stroke-width: 4;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Districts */
 .ddm__district {
-  fill: var(--ddm-surface);
-  stroke: var(--ddm-border);
+  stroke: rgba(218, 196, 148, 0.34);
   stroke-width: 0.75;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   outline: none;
-  transition: fill 120ms ease;
+  transition:
+    fill 160ms ease,
+    opacity 160ms ease,
+    stroke 160ms ease;
+}
+
+.ddm__district--tier-0 {
+  fill: #1c3f34;
+}
+
+.ddm__district--tier-1 {
+  fill: #235243;
+}
+
+.ddm__district--tier-2 {
+  fill: #2b6854;
+}
+
+.ddm__district--tier-3 {
+  fill: #357d64;
+}
+
+.ddm__district--div-highlight {
+  fill: #38795f;
+  stroke: rgba(229, 199, 126, 0.75);
+  stroke-width: 1.1;
+}
+
+.ddm__district--search-match {
+  fill: #4f855c;
+  stroke: #e5c77e;
+  stroke-width: 1.25;
+}
+
+.ddm__district--dimmed {
+  opacity: 0.56;
 }
 
 .ddm__district:hover {
-  fill: color-mix(in srgb, var(--ddm-accent) 25%, var(--ddm-surface));
+  fill: #b89146;
+  opacity: 1;
 }
 
 .ddm__district--selected,
 .ddm__district--selected:hover {
-  fill: color-mix(in srgb, var(--ddm-accent) 55%, var(--ddm-surface));
+  fill: #b95d3c;
+  opacity: 1;
 }
 
-.ddm__district--unmapped {
-  cursor: default;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Raised outlines drawn above neighbours */
 .ddm__raised path {
   fill: none;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
+.ddm__raised--hover {
+  stroke: #e5c77e;
+  stroke-width: 1.9;
+}
+
 .ddm__raised--selected {
-  stroke: var(--ddm-accent);
-  stroke-width: 2.5;
+  stroke: #e8c67e;
+  stroke-width: 2.2;
 }
 
 .ddm__raised--focus {
-  stroke: var(--ddm-text);
-  stroke-width: 2;
+  stroke: #f3ede0;
+  stroke-width: 1.8;
   stroke-dasharray: 5 3;
 }
 
-/* Destination Pins */
+.ddm__pulse-ring {
+  fill: none;
+  stroke: #e8c67e;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ddm-pulse 2.4s ease-out infinite;
+}
+
+.ddm__centroid-dot {
+  fill: #e8c67e;
+  stroke: #0d1f19;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes ddm-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
 .ddm__pin-group {
   cursor: pointer;
   outline: none;
@@ -89,65 +220,57 @@
 
 .ddm__pin-hit {
   fill: transparent;
-  stroke: none;
 }
 
 .ddm__pin {
-  fill: var(--hb-bg-brand);
-  stroke: var(--hb-bg-primary);
-  stroke-width: 1.5;
+  fill: #f3ede0;
+  stroke: #0d1f19;
+  stroke-width: 1.4;
   vector-effect: non-scaling-stroke;
-  transition:
-    fill 120ms ease,
-    transform 120ms ease;
+  transition: fill 120ms ease;
 }
 
 .ddm__pin-group:hover .ddm__pin,
 .ddm__pin-group:focus-visible .ddm__pin {
-  fill: var(--hb-accent-terracotta-hover);
-  stroke: var(--hb-accent-gold);
-  stroke-width: 2.25;
-}
-
-.ddm__pin-group:focus-visible .ddm__pin-ring {
-  stroke: var(--hb-border-focus);
+  fill: #e8c67e;
+  stroke: #0d1f19;
+  stroke-width: 2;
 }
 
 .ddm__pin--selected,
 .ddm__pin-group:hover .ddm__pin--selected {
-  fill: var(--hb-accent-gold);
-  stroke: var(--hb-bg-brand);
-  stroke-width: 2;
+  fill: #e8c67e;
+  stroke: #0d1f19;
+  stroke-width: 2.2;
 }
 
 .ddm__pin-ring {
   fill: none;
-  stroke: var(--hb-bg-brand);
-  stroke-width: 1.5;
+  stroke: #e8c67e;
+  stroke-width: 1.4;
   stroke-dasharray: 3 2;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 
 .ddm__spider-backdrop {
-  fill: color-mix(in srgb, var(--hb-bg-primary) 88%, transparent);
-  stroke: var(--hb-border-hairline);
+  fill: rgba(13, 31, 25, 0.88);
+  stroke: rgba(229, 199, 126, 0.45);
   stroke-width: 1;
   stroke-dasharray: 3 2;
   vector-effect: non-scaling-stroke;
 }
 
 .ddm__pin-leader {
-  stroke: var(--hb-bg-brand);
+  stroke: rgba(229, 199, 126, 0.72);
   stroke-width: 1;
-  stroke-opacity: 0.75;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 
 .ddm__pin-anchor {
-  fill: var(--hb-accent-terracotta);
-  stroke: var(--hb-bg-primary);
+  fill: #e8c67e;
+  stroke: #0d1f19;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
@@ -159,67 +282,128 @@
 }
 
 .ddm__cluster-badge circle {
-  fill: var(--hb-bg-brand);
-  stroke: var(--hb-bg-primary);
-  stroke-width: 1.75;
+  fill: #f3ede0;
+  stroke: #0d1f19;
+  stroke-width: 1.6;
   vector-effect: non-scaling-stroke;
 }
 
 .ddm__cluster-badge--selected circle {
-  fill: var(--hb-accent-gold);
-  stroke: var(--hb-bg-brand);
+  fill: #e8c67e;
+  stroke: #0d1f19;
 }
 
 .ddm__cluster-badge text {
-  fill: var(--hb-text-inverse);
+  fill: #0d1f19;
   font-family: var(--hb-font-mono);
-  font-size: 9px;
   font-weight: 700;
   pointer-events: none;
 }
 
-.ddm__cluster-badge--selected text {
-  fill: var(--hb-text-primary);
+.ddm__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 228px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 199, 126, 0.48);
+  border-radius: 8px;
+  background-color: rgba(13, 31, 25, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.75);
+  color: #f3ede0;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.ddm__cluster-badge:focus-visible circle {
-  stroke: var(--hb-border-focus);
-  stroke-width: 2.5;
+.ddm__tooltip-thumb {
+  display: block;
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(229, 199, 126, 0.25);
 }
 
-.ddm__caption {
-  min-height: 1.75rem;
-  margin-top: var(--ddm-space-2);
-  font-family: var(--ddm-font-display);
-  font-size: 1.125rem;
-  text-align: center;
+.ddm__tooltip-body {
+  padding: 0.55rem 0.7rem 0.6rem;
+}
+
+.ddm__tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ddm__tooltip-title {
+  font-family: var(--hb-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f8f3e8;
+}
+
+.ddm__tooltip-div {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 199, 126, 0.42);
+  font-size: 0.64rem;
+  color: var(--ddm-gold);
+  white-space: nowrap;
+}
+
+.ddm__tooltip-stats {
+  margin: 0.25rem 0 0.28rem;
+  font-size: 0.7rem;
+  color: #c5d1cb;
+}
+
+.ddm__tooltip-cta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e8c67e;
 }
 
 .ddm__notice {
-  margin: var(--ddm-space-2) 0 0;
-  font-size: 0.875rem;
-  color: var(--ddm-muted);
+  margin: var(--hb-space-2) 0 0;
+  font-size: 0.75rem;
+  color: var(--hb-text-muted);
   text-align: center;
 }
 
 .ddm__state {
-  padding: var(--ddm-space-4);
-  border: 1px dashed var(--ddm-border);
-  border-radius: var(--ddm-radius);
-  color: var(--ddm-muted);
+  padding: var(--hb-space-6);
+  border: 1px dashed var(--hb-border-hairline);
+  border-radius: 6px;
+  color: var(--hb-text-muted);
   text-align: center;
 }
 
-.ddm__state p {
-  margin: 0 0 var(--ddm-space-2);
+@media (hover: hover) and (pointer: fine) {
+  .ddm__ctrl-btn:hover:not(:disabled) {
+    background-color: rgba(229, 199, 126, 0.18);
+    border-color: rgba(229, 199, 126, 0.55);
+    color: var(--ddm-gold);
+  }
 }
 
-.ddm__detail {
-  font-size: 0.875rem;
+@media (hover: none), (pointer: coarse) {
+  .ddm__tooltip {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ddm__district {
+  .ddm__district,
+  .ddm__ctrl-btn,
+  .ddm__pin {
     transition: none;
+  }
+
+  .ddm__pulse-ring {
+    animation: none;
+    opacity: 0.6;
   }
 }

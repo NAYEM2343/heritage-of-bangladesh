@@ -1,0 +1,26 @@
+.hb-gmap-layer {
+  position: relative;
+  width: 100%;
+  height: clamp(24rem, 60vh, 42rem);
+  border-radius: var(--hb-radius-soft, 14px);
+  overflow: hidden;
+  border: 1px solid var(--hb-border-hairline, #e2ddd2);
+  background-color: var(--hb-map-land, #f3efe6);
+}
+
+.hb-gmap-layer__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hb-gmap-layer__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: color-mix(in srgb, var(--hb-bg-primary) 80%, transparent);
+  color: var(--hb-text-secondary);
+  font-family: var(--hb-font-mono);
+  font-size: 0.8rem;
+  pointer-events: none;
+}

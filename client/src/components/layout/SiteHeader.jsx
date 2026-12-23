@@ -26,11 +26,6 @@ export default function SiteHeader() {
   const location = useLocation();
   const { isLoading, isAuthenticated, hasRole } = useAuth();
 
-  const isApplePlatform =
-    typeof navigator !== 'undefined' &&
-    /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
-  const shortcutLabel = isApplePlatform ? '⌘K' : 'Ctrl K';
-
   const handleCloseDrawer = useCallback(() => {
     setIsDrawerOpen(false);
   }, []);
@@ -248,14 +243,13 @@ export default function SiteHeader() {
               ref={searchTriggerRef}
               type="button"
               className="hb-site-header__search-trigger"
-              aria-label={`Search archive (${shortcutLabel})`}
+              aria-label="Search archive"
               aria-haspopup="dialog"
               aria-expanded={isCommandOpen}
               onClick={() => setIsCommandOpen(true)}
             >
               <Search size={15} strokeWidth={1.75} aria-hidden="true" />
               <span className="hb-site-header__search-label">Search</span>
-              <kbd className="hb-site-header__search-kbd">{shortcutLabel}</kbd>
             </button>
 
             <ThemeToggle className="hb-site-header__theme-btn" />

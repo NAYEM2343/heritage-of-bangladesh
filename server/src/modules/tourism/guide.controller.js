@@ -1,4 +1,5 @@
 const guideService = require('./guide.service');
+const bookingService = require('./booking.service');
 
 function parsePositiveInt(val) {
   if (typeof val !== 'string' && typeof val !== 'number') return null;
@@ -16,9 +17,6 @@ function parseNonNegativeInt(val) {
   return Number.isSafeInteger(num) ? num : null;
 }
 
-/**
- * GET /api/guides
- */
 async function list(req, res) {
   try {
     const { district_id, division_id, language, max_rate, q, search, sort, limit, offset } = req.query;
@@ -126,16 +124,14 @@ async function list(req, res) {
   }
 }
 
-/**
- * GET /api/guides/:id
- */
 async function getById(req, res) {
   try {
     const id = parsePositiveInt(req.params.id);
     if (!id) {
       return res.status(400).json({ success: false, message: 'Invalid guide id parameter' });
     }
-    const guide = await guideService.getPublicGuideById(id);
+    const viewerUserId = req.user?.id ?? null;
+    const guide = await guideService.getPublicGuideById(id, { viewerUserId });
     if (!guide) {
       return res.status(404).json({ success: false, message: 'Guide not found' });
     }
@@ -146,7 +142,99 @@ async function getById(req, res) {
   }
 }
 
+async function createBooking(req, res) {
+  try {
+    const guideId = parsePositiveInt(req.params.id);
+    if (!guideId) {
+      return res.status(400).json({ success: false, message: 'Invalid guide id parameter' });
+    }
+    const booking = await bookingService.createGuideBooking(req.user.id, guideId, req.body);
+    return res.status(201).json({
+      success: true,
+      message: 'Tour inquiry submitted successfully.',
+      data: booking,
+    });
+  } catch (err) {
+    if (err instanceof bookingService.BookingError) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
+    }
+    console.error('Create guide booking error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+async function listMyBookings(req, res) {
+  try {
+    const bookings = await bookingService.listMyBookings(req.user.id);
+    return res.status(200).json({ success: true, data: bookings });
+  } catch (err) {
+    console.error('List my bookings error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+async function cancelMyBooking(req, res) {
+  try {
+    const bookingId = parsePositiveInt(req.params.bookingId);
+    if (!bookingId) {
+      return res.status(400).json({ success: false, message: 'Invalid booking id parameter' });
+    }
+    const updated = await bookingService.cancelMyBooking(req.user.id, bookingId);
+    return res.status(200).json({
+      success: true,
+      message: 'Booking request cancelled.',
+      data: updated,
+    });
+  } catch (err) {
+    if (err instanceof bookingService.BookingError) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
+    }
+    console.error('Cancel guide booking error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+async function listMyInquiries(req, res) {
+  try {
+    const inquiries = await bookingService.listIncomingGuideBookings(req.user.id);
+    return res.status(200).json({ success: true, data: inquiries });
+  } catch (err) {
+    console.error('List guide inquiries error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
+async function updateInquiryStatus(req, res) {
+  try {
+    const bookingId = parsePositiveInt(req.params.bookingId);
+    if (!bookingId) {
+      return res.status(400).json({ success: false, message: 'Invalid booking id parameter' });
+    }
+    const updated = await bookingService.respondToGuideBooking(
+      req.user.id,
+      bookingId,
+      req.body?.status
+    );
+    return res.status(200).json({
+      success: true,
+      message: `Inquiry marked as ${updated.status}.`,
+      data: updated,
+    });
+  } catch (err) {
+    if (err instanceof bookingService.BookingError) {
+      return res.status(err.statusCode).json({ success: false, message: err.message });
+    }
+    console.error('Update guide inquiry status error:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+}
+
 module.exports = {
   list,
   getById,
+  createBooking,
+  listMyBookings,
+  cancelMyBooking,
+  listMyInquiries,
+  updateInquiryStatus,
 };

@@ -7,10 +7,8 @@ const guideApplicationController = require('./guideApplication.controller');
 
 const router = express.Router();
 
-// Public guide listing
 router.get('/', guideController.list);
 
-// Authenticated guide application
 router.get(
   '/me/application',
   authenticateToken,
@@ -18,7 +16,13 @@ router.get(
 );
 router.post('/apply', authenticateToken, guideApplicationController.apply);
 
-// Verified guide profile management
+router.get('/me/bookings', authenticateToken, guideController.listMyBookings);
+router.patch(
+  '/me/bookings/:bookingId/cancel',
+  authenticateToken,
+  guideController.cancelMyBooking
+);
+
 const guideGuard = [
   authenticateToken,
   authorizeRoles('GUIDE'),
@@ -34,8 +38,18 @@ router.put(
   ...guideGuard,
   guideApplicationController.updateMyProfile
 );
+router.get('/me/inquiries', ...guideGuard, guideController.listMyInquiries);
+router.patch(
+  '/me/inquiries/:bookingId/status',
+  ...guideGuard,
+  guideController.updateInquiryStatus
+);
 
-// Public guide detail
-router.get('/:id', guideController.getById);
+router.get(
+  '/:id',
+  authenticateToken.optionalAuthenticateToken,
+  guideController.getById
+);
+router.post('/:id/bookings', authenticateToken, guideController.createBooking);
 
 module.exports = router;

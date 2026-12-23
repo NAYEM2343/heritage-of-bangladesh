@@ -1,7 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
-import { MapPin, ShieldCheck, User } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router';
+import { m, useReducedMotion } from 'motion/react';
+import {
+  ArrowRight,
+  Award,
+  Calendar,
+  MapPin,
+  Search,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import {
   GUIDE_SORT_OPTIONS,
@@ -14,29 +24,62 @@ import './GuidesPage.css';
 
 const PAGE_SIZE = 12;
 
-function GuideAvatar({ src, alt }) {
+function getInitials(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'HG';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function formatShortDate(isoDate) {
+  if (!isoDate) return null;
+  const parts = String(isoDate).slice(0, 10).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return isoDate;
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  if (Number.isNaN(dt.getTime())) return isoDate;
+  return dt.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function GuidePortrait({ src, name, toneIndex }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
   }, [src]);
 
-  if (!src || failed) {
-    return <User size={28} strokeWidth={1.5} aria-hidden="true" />;
+  if (src && !failed) {
+    return (
+      <div className={`hb-guide-card__avatar hb-guide-card__avatar--tone-${toneIndex % 3}`}>
+        <img
+          src={src}
+          alt={name || 'Guide portrait'}
+          className="hb-guide-card__avatar-img"
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    );
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="hb-guide-card__avatar-img"
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
+    <div
+      className={`hb-guide-card__avatar hb-guide-card__avatar--monogram hb-guide-card__avatar--tone-${toneIndex % 3}`}
+      aria-hidden="true"
+    >
+      <span>{getInitials(name)}</span>
+    </div>
   );
 }
 
 export default function GuidesPage() {
+  const reduced = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
   const { isAuthenticated, isLoading: isAuthLoading, hasRole } = useAuth();
 
@@ -89,7 +132,6 @@ export default function GuidesPage() {
         setDistricts(distRows);
       }
     });
-
     return () => controller.abort();
   }, []);
 
@@ -188,83 +230,144 @@ export default function GuidesPage() {
     Math.ceil((pagination.total || 0) / (pagination.limit || PAGE_SIZE))
   );
 
+  const coveredDivisionsCount = useMemo(() => {
+    const set = new Set();
+    for (const g of guides) {
+      if (g.division_id) set.add(g.division_id);
+    }
+    return set.size || divisions.length || 8;
+  }, [guides, divisions.length]);
+
   return (
     <section className="hb-guides" aria-labelledby="hb-guides-heading">
       <div className="hb-guides__container">
-        <header className="hb-guides__header">
-          <p className="hb-eyebrow hb-guides__eyebrow">
-            HERITAGE OF BANGLADESH · LOCAL GUIDES
-          </p>
-          <h1 id="hb-guides-heading" className="hb-title-1 hb-guides__title">
-            Verified Travel Guides
-          </h1>
-          <p className="hb-bn hb-guides__bn" lang="bn">
-            স্থানীয় ভ্রমণ নির্দেশক
-          </p>
-          <p className="hb-lead hb-guides__lead">
-            Connect with verified regional heritage guides across Bangladesh&apos;s
-            divisions and districts. Only guides approved through archive
-            verification appear in this public directory.
-          </p>
+        <header className="hb-guides__hero">
+          <div className="hb-guides__hero-copy">
+            <p className="hb-eyebrow hb-guides__eyebrow">
+              HERITAGE OF BANGLADESH · LOCAL GUIDES
+            </p>
+            <p className="hb-bn hb-guides__bn" lang="bn">
+              স্থানীয় ভ্রমণ নির্দেশক
+            </p>
+            <h1 id="hb-guides-heading" className="hb-display hb-guides__title">
+              Verified Travel Guides
+            </h1>
+            <p className="hb-lead hb-guides__lead">
+              Travel alongside credentialed regional historians, archaeologists, and
+              cultural liaisons across Bangladesh&apos;s eight divisions.
+            </p>
 
-          {!isAuthLoading && (
-            <div className="hb-guides__cta">
-              {isAuthenticated && hasRole('GUIDE') ? (
-                <Button variant="brand" to="/guides/me">
-                  Manage Guide Profile
-                </Button>
-              ) : (
-                <Button variant="secondary" to="/guides/apply">
-                  {isAuthenticated ? 'Apply as a Local Guide' : 'Sign in to Apply as a Guide'}
-                </Button>
-              )}
+            {!isAuthLoading && (
+              <div className="hb-guides__cta">
+                {isAuthenticated && hasRole('GUIDE') ? (
+                  <Button variant="brand" to="/guides/me">
+                    Manage Guide Profile
+                  </Button>
+                ) : (
+                  <Button variant="brand" to="/guides/apply">
+                    {isAuthenticated ? 'Apply to Become a Guide' : 'Sign in to Apply as a Guide'}
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+
+          <aside className="hb-guides__trust-card" aria-label="Directory credentials summary">
+            <div className="hb-guides__trust-head">
+              <ShieldCheck size={20} strokeWidth={1.85} aria-hidden="true" />
+              <span className="hb-mono hb-guides__trust-label">Verified Credentials</span>
             </div>
-          )}
+            <div className="hb-guides__trust-stats">
+              <div className="hb-guides__trust-stat">
+                <span className="hb-guides__trust-val">
+                  <ArchivalCountUp value={pagination.total || guides.length} />
+                </span>
+                <span className="hb-mono hb-guides__trust-key">Verified Guides</span>
+              </div>
+              <div className="hb-guides__trust-stat">
+                <span className="hb-guides__trust-val">
+                  <ArchivalCountUp value={divisions.length || coveredDivisionsCount} />
+                </span>
+                <span className="hb-mono hb-guides__trust-key">Divisions Covered</span>
+              </div>
+            </div>
+            <p className="hb-guides__trust-note">
+              Every listed specialist completes archive verification and regional
+              expertise review prior to public listing.
+            </p>
+          </aside>
         </header>
+
+        {divisions.length > 0 && (
+          <div className="hb-guides__division-strip" role="group" aria-label="Quick division filters">
+            <button
+              type="button"
+              className={`hb-guides__div-chip${!urlDivisionId ? ' is-active' : ''}`}
+              aria-pressed={!urlDivisionId}
+              onClick={() => updateParams({ division_id: null, district_id: null, page: null })}
+            >
+              All Divisions
+            </button>
+            {divisions.map((div) => {
+              const isActive = String(div.id) === urlDivisionId;
+              return (
+                <button
+                  key={div.id}
+                  type="button"
+                  className={`hb-guides__div-chip${isActive ? ' is-active' : ''}`}
+                  aria-pressed={isActive}
+                  onClick={() =>
+                    updateParams({
+                      division_id: isActive ? null : div.id,
+                      district_id: null,
+                      page: null,
+                    })
+                  }
+                >
+                  {div.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="hb-guides__controls">
           <form className="hb-guides__search-form" onSubmit={handleSearchSubmit}>
-            <input
-              type="search"
-              className="hb-guides__input hb-guides__input--search"
-              placeholder="Search guide name, bio, or spoken languages..."
-              aria-label="Search travel guides"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-            />
+            <div className="hb-guides__search-box">
+              <Search size={16} strokeWidth={1.8} className="hb-guides__search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                className="hb-guides__search-input"
+                placeholder="Search by guide name, specialty, district, or language…"
+                aria-label="Search travel guides"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  className="hb-guides__search-clear"
+                  aria-label="Clear search query"
+                  onClick={() => {
+                    setSearchInput('');
+                    updateParams({ q: null, page: null });
+                  }}
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              )}
+            </div>
             <Button type="submit" variant="primary">
-              Apply Search &amp; Filters
+              Apply Filters
             </Button>
             {hasActiveFilters && (
               <Button type="button" variant="secondary" onClick={handleClearFilters}>
-                Clear All
+                Reset
               </Button>
             )}
           </form>
 
           <div className="hb-guides__filter-grid">
-            <label className="hb-guides__field">
-              <span className="hb-mono hb-guides__label">Division</span>
-              <select
-                className="hb-guides__select"
-                value={urlDivisionId}
-                onChange={(e) =>
-                  updateParams({
-                    division_id: e.target.value || null,
-                    district_id: null,
-                    page: null,
-                  })
-                }
-              >
-                <option value="">All Divisions</option>
-                {divisions.map((div) => (
-                  <option key={div.id} value={div.id}>
-                    {div.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
             <label className="hb-guides__field">
               <span className="hb-mono hb-guides__label">District</span>
               <select
@@ -291,7 +394,7 @@ export default function GuidesPage() {
               <input
                 type="text"
                 className="hb-guides__input"
-                placeholder="e.g. Bangla, English"
+                placeholder="Bangla, English…"
                 value={languageInput}
                 onChange={(e) => setLanguageInput(e.target.value)}
                 onBlur={() => {
@@ -306,7 +409,7 @@ export default function GuidesPage() {
             </label>
 
             <label className="hb-guides__field">
-              <span className="hb-mono hb-guides__label">Max Daily Rate (BDT)</span>
+              <span className="hb-mono hb-guides__label">Max Rate (BDT)</span>
               <input
                 type="number"
                 min="1"
@@ -351,10 +454,8 @@ export default function GuidesPage() {
         <div className="hb-guides__meta-bar">
           <p className="hb-mono hb-guides__count">
             {status === 'loading'
-              ? 'Loading travel guides directory...'
-              : `${pagination.total} verified ${
-                  pagination.total === 1 ? 'guide' : 'guides'
-                } available`}
+              ? 'Loading travel guides directory…'
+              : `${pagination.total} verified ${pagination.total === 1 ? 'guide' : 'guides'} available`}
           </p>
         </div>
 
@@ -362,22 +463,16 @@ export default function GuidesPage() {
           <div className="hb-guides__state" role="status" aria-live="polite">
             <div className="hb-guides__loading-row">
               <span className="hb-guides__spinner" aria-hidden="true" />
-              <span>Fetching verified regional guides...</span>
+              <span>Fetching verified regional guides…</span>
             </div>
           </div>
         )}
 
         {status === 'error' && (
           <div className="hb-guides__state" role="alert">
-            <h2 className="hb-title-3 hb-guides__state-title">
-              Unable to load Travel Guides
-            </h2>
+            <h2 className="hb-h3 hb-guides__state-title">Unable to load Travel Guides</h2>
             <p className="hb-guides__state-text">{errorMessage}</p>
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => setReloadKey((k) => k + 1)}
-            >
+            <Button type="button" variant="primary" onClick={() => setReloadKey((k) => k + 1)}>
               Try Again
             </Button>
           </div>
@@ -385,15 +480,13 @@ export default function GuidesPage() {
 
         {status === 'success' && guides.length === 0 && (
           <div className="hb-guides__state">
-            <h2 className="hb-title-3 hb-guides__state-title">
-              {hasActiveFilters
-                ? 'No guides match these filters'
-                : 'No verified travel guides yet'}
+            <h2 className="hb-h3 hb-guides__state-title">
+              {hasActiveFilters ? 'No guides match these filters' : 'No verified travel guides yet'}
             </h2>
             <p className="hb-guides__state-text">
               {hasActiveFilters
-                ? 'Try clearing your search query, location, language, or daily rate filters.'
-                : 'Verified regional guides will appear here once applicants are reviewed and approved by an administrator.'}
+                ? 'Try clearing your search query, division, language, or daily rate filters.'
+                : 'Verified regional guides will appear here once applicants are reviewed and approved.'}
             </p>
             <div className="hb-guides__state-actions">
               {hasActiveFilters && (
@@ -411,64 +504,109 @@ export default function GuidesPage() {
         {status === 'success' && guides.length > 0 && (
           <>
             <div className="hb-guides__grid">
-              {guides.map((guide) => {
+              {guides.map((guide, index) => {
                 const rateText = formatProductPrice(guide.daily_rate);
-                const locationParts = [
-                  guide.district_name,
-                  guide.division_name,
-                ].filter(Boolean);
+                const locationParts = [guide.district_name, guide.division_name].filter(Boolean);
+                const coveredDistricts =
+                  Array.isArray(guide.covered_districts) && guide.covered_districts.length > 0
+                    ? guide.covered_districts
+                    : locationParts.slice(0, 1);
+                const nextAvailable =
+                  Array.isArray(guide.available_dates) && guide.available_dates.length > 0
+                    ? formatShortDate(guide.available_dates[0])
+                    : null;
+                const languages = String(guide.languages || '')
+                  .split(',')
+                  .map((v) => v.trim())
+                  .filter(Boolean);
 
                 return (
-                  <article key={guide.id} className="hb-guide-card">
+                  <m.article
+                    key={guide.id}
+                    className="hb-guide-card"
+                    initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: reduced ? 0.01 : 0.35,
+                      delay: reduced ? 0 : Math.min(index * 0.04, 0.24),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
                     <div className="hb-guide-card__top">
-                      <div className="hb-guide-card__avatar">
-                        <GuideAvatar
+                      <div className="hb-guide-card__identity-group">
+                        <GuidePortrait
                           src={guide.avatar_url}
-                          alt={guide.guide_name || 'Guide avatar'}
+                          name={guide.guide_name}
+                          toneIndex={index}
                         />
+                        <div className="hb-guide-card__identity">
+                          <h2 className="hb-guide-card__name">
+                            <Link to={`/guides/${guide.id}`} className="hb-guide-card__name-link">
+                              {guide.guide_name || 'Local Guide'}
+                            </Link>
+                          </h2>
+                          {Boolean(guide.is_verified) && (
+                            <span className="hb-guide-card__badge">
+                              <ShieldCheck size={12} strokeWidth={2.2} aria-hidden="true" />
+                              Verified Guide
+                            </span>
+                          )}
+                        </div>
                       </div>
 
-                      <div className="hb-guide-card__identity">
-                        <h2 className="hb-guide-card__name">
-                          {guide.guide_name || 'Local Guide'}
-                        </h2>
-                        {locationParts.length > 0 && (
-                          <div className="hb-guide-card__location">
-                            <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
-                            <span>{locationParts.join(', ')}</span>
-                          </div>
-                        )}
-                        {Boolean(guide.is_verified) && (
-                          <span className="hb-guide-card__badge">
-                            <ShieldCheck size={13} strokeWidth={2} aria-hidden="true" />
-                            Verified Guide
-                          </span>
-                        )}
+                      <div className="hb-guide-card__rate-box">
+                        <span className="hb-guide-card__rate hb-mono">
+                          {rateText || '—'}
+                        </span>
+                        <span className="hb-guide-card__rate-unit hb-mono">per day</span>
                       </div>
                     </div>
 
+                    <div className="hb-guide-card__meta-row">
+                      {locationParts.length > 0 && (
+                        <span className="hb-guide-card__location">
+                          <MapPin size={14} strokeWidth={1.8} aria-hidden="true" />
+                          <span>{locationParts.join(', ')}</span>
+                        </span>
+                      )}
+                      {nextAvailable && (
+                        <span className="hb-guide-card__avail-pill hb-mono">
+                          <Calendar size={12} strokeWidth={2} aria-hidden="true" />
+                          Available · {nextAvailable}
+                        </span>
+                      )}
+                    </div>
+
+                    {coveredDistricts.length > 0 && (
+                      <p className="hb-guide-card__coverage hb-mono">
+                        <span className="hb-guide-card__coverage-label">Available in:</span>{' '}
+                        {coveredDistricts.join(' · ')}
+                      </p>
+                    )}
+
                     {guide.bio && <p className="hb-guide-card__bio">{guide.bio}</p>}
 
-                    <dl className="hb-guide-card__facts">
-                      <div>
-                        <dt className="hb-mono hb-guide-card__fact-label">Languages</dt>
-                        <dd className="hb-guide-card__fact-value">
-                          {guide.languages || 'Not specified'}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="hb-mono hb-guide-card__fact-label">Experience</dt>
-                        <dd className="hb-guide-card__fact-value">
-                          {guide.experience_years ?? 0}{' '}
-                          {Number(guide.experience_years) === 1 ? 'year' : 'years'}
-                        </dd>
-                      </div>
-                    </dl>
+                    <div className="hb-guide-card__details-row">
+                      <span className="hb-guide-card__exp">
+                        <Award size={14} strokeWidth={1.8} aria-hidden="true" />
+                        {guide.experience_years ?? 0}{' '}
+                        {Number(guide.experience_years) === 1 ? 'yr' : 'yrs'} experience
+                      </span>
+                      {languages.length > 0 && (
+                        <div className="hb-guide-card__langs" aria-label="Spoken languages">
+                          {languages.map((lang) => (
+                            <span key={lang} className="hb-guide-card__lang-pill">
+                              {lang}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
 
                     {Array.isArray(guide.expertise) && guide.expertise.length > 0 && (
                       <div className="hb-guide-card__tags" aria-label="Specialties">
                         {guide.expertise.slice(0, 4).map((item, idx) => (
-                          <span key={idx} className="hb-guide-card__tag">
+                          <span key={item.id || idx} className="hb-guide-card__tag">
                             {item.specialty}
                           </span>
                         ))}
@@ -476,14 +614,12 @@ export default function GuidesPage() {
                     )}
 
                     <div className="hb-guide-card__footer">
-                      <span className="hb-guide-card__rate">
-                        {rateText ? `${rateText} / day` : 'Rate unavailable'}
-                      </span>
-                      <Button variant="primary" to={`/guides/${guide.id}`}>
-                        View Profile
-                      </Button>
+                      <Link to={`/guides/${guide.id}`} className="hb-guide-card__profile-link">
+                        <span>View Profile &amp; Contact</span>
+                        <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                      </Link>
                     </div>
-                  </article>
+                  </m.article>
                 );
               })}
             </div>

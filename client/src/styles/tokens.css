@@ -14,13 +14,13 @@
   /* --- Text & Ink (WCAG 2.1 AA/AAA Verified) --- */
   --hb-text-primary: #1c1f1d;        /* 14.8:1 on Ivory (AAA) */
   --hb-text-secondary: #575b56;      /* 6.1:1 on Ivory (AA) */
-  --hb-text-muted: #666963;          /* 4.95:1 on Ivory (AA safe for small text) */
+  --hb-text-muted: #565a54;          /* AA-safe on Ivory and Loom Linen */
   --hb-text-disabled: #848780;       /* Strictly for disabled UI & decorative rules */
   --hb-text-inverse: #f6f2ea;        /* 12.9:1 on Sundarbans Deep (AAA) */
   --hb-text-inverse-muted: #d5ccb9;  /* 9.4:1 on Sundarbans Deep (AAA) */
 
   /* --- Cultural Accents --- */
-  --hb-accent-terracotta: #a84a2f;       /* 5.2:1 on Ivory; 5.2:1 with Ivory text (AA) */
+  --hb-accent-terracotta: #943d24;       /* AA-safe on Ivory and Loom Linen */
   --hb-accent-terracotta-hover: #8a3a22; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
   --hb-accent-gold: #b08d4c;             /* Hairlines on light; 5.1:1 accent on dark */
   --hb-accent-gold-tint: #dfd1b4;

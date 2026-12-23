@@ -349,9 +349,215 @@ export async function updateAdminHeritageStatus(id, status, { signal } = {}) {
 }
 
 export async function deleteAdminHeritageRecord(id, { signal } = {}) {
-  const payload = await apiRequest(`/api/heritage/${encodeURIComponent(id)}`, {
+  const payload = await apiRequest(`/api/admin/heritage/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     signal,
   });
   return payload;
+}
+
+export async function fetchAdminUsers({
+  q = '',
+  role = 'ALL',
+  account_status = 'ALL',
+  limit = 20,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (q && q.trim()) params.set('q', q.trim());
+  if (role && role !== 'ALL') params.set('role', role);
+  if (account_status && account_status !== 'ALL') params.set('account_status', account_status);
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+  const payload = await apiRequest(`/api/admin/users?${params.toString()}`, { method: 'GET', signal });
+  return {
+    users: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchAdminRoles({ signal } = {}) {
+  const payload = await apiRequest('/api/admin/users/roles', { method: 'GET', signal });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
+export async function updateAdminUserStatus(id, account_status) {
+  const payload = await apiRequest(`/api/admin/users/${encodeURIComponent(id)}/status`, {
+    method: 'PATCH',
+    body: { account_status },
+  });
+  return payload?.data || null;
+}
+
+export async function updateAdminUserRoles(id, roles) {
+  const payload = await apiRequest(`/api/admin/users/${encodeURIComponent(id)}/roles`, {
+    method: 'PATCH',
+    body: { roles },
+  });
+  return payload?.data || null;
+}
+
+export async function fetchAdminDestinations({
+  q = '',
+  division_id,
+  district_id,
+  category_id,
+  is_published,
+  limit = 15,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (q && q.trim()) params.set('q', q.trim());
+  if (division_id) params.set('division_id', String(division_id));
+  if (district_id) params.set('district_id', String(district_id));
+  if (category_id) params.set('category_id', String(category_id));
+  if (is_published !== undefined && is_published !== 'ALL') params.set('is_published', String(is_published));
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+  const payload = await apiRequest(`/api/admin/destinations?${params.toString()}`, { method: 'GET', signal });
+  return {
+    destinations: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchAdminDestinationById(id, { signal } = {}) {
+  const payload = await apiRequest(`/api/admin/destinations/${encodeURIComponent(id)}`, { method: 'GET', signal });
+  return payload?.data || null;
+}
+
+export async function createAdminDestination(body) {
+  const payload = await apiRequest('/api/admin/destinations', { method: 'POST', body });
+  return payload?.data || null;
+}
+
+export async function updateAdminDestination(id, body) {
+  const payload = await apiRequest(`/api/admin/destinations/${encodeURIComponent(id)}`, { method: 'PUT', body });
+  return payload?.data || null;
+}
+
+export async function toggleAdminDestinationPublish(id, is_published) {
+  const payload = await apiRequest(`/api/admin/destinations/${encodeURIComponent(id)}/publish`, {
+    method: 'PATCH',
+    body: { is_published: Boolean(is_published) },
+  });
+  return payload?.data || null;
+}
+
+export async function deleteAdminDestination(id) {
+  return apiRequest(`/api/admin/destinations/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
+export async function fetchAdminProducts({
+  q = '',
+  category_id,
+  seller_id,
+  is_published,
+  limit = 15,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (q && q.trim()) params.set('q', q.trim());
+  if (category_id) params.set('category_id', String(category_id));
+  if (seller_id) params.set('seller_id', String(seller_id));
+  if (is_published !== undefined && is_published !== 'ALL') params.set('is_published', String(is_published));
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+  const payload = await apiRequest(`/api/admin/products?${params.toString()}`, { method: 'GET', signal });
+  return {
+    products: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function toggleAdminProductPublish(id, is_published) {
+  const payload = await apiRequest(`/api/admin/products/${encodeURIComponent(id)}/publish`, {
+    method: 'PATCH',
+    body: { is_published: Boolean(is_published) },
+  });
+  return payload?.data || null;
+}
+
+export async function deleteAdminProduct(id) {
+  return apiRequest(`/api/admin/products/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
+export async function fetchAdminSellersSummary({ signal } = {}) {
+  const payload = await apiRequest('/api/admin/sellers/list', { method: 'GET', signal });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
+export async function toggleAdminSellerActive(sellerId, is_active) {
+  const payload = await apiRequest(`/api/admin/sellers/${encodeURIComponent(sellerId)}/active`, {
+    method: 'PATCH',
+    body: { is_active: Boolean(is_active) },
+  });
+  return payload?.data || null;
+}
+
+export async function fetchAdminGuideApplicationById(id, { signal } = {}) {
+  const payload = await apiRequest(`/api/admin/guides/applications/${encodeURIComponent(id)}`, {
+    method: 'GET',
+    signal,
+  });
+  return payload?.data || null;
+}
+
+export async function fetchAdminGuideDirectory({
+  q = '',
+  division_id,
+  district_id,
+  is_active,
+  limit = 15,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (q && q.trim()) params.set('q', q.trim());
+  if (division_id) params.set('division_id', String(division_id));
+  if (district_id) params.set('district_id', String(district_id));
+  if (is_active !== undefined && is_active !== 'ALL') params.set('is_active', String(is_active));
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+  const payload = await apiRequest(`/api/admin/guides/directory?${params.toString()}`, { method: 'GET', signal });
+  return {
+    guides: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function toggleAdminGuideActive(guideId, is_active) {
+  const payload = await apiRequest(`/api/admin/guides/${encodeURIComponent(guideId)}/active`, {
+    method: 'PATCH',
+    body: { is_active: Boolean(is_active) },
+  });
+  return payload?.data || null;
+}
+
+export async function fetchAdminGuideBookings({
+  status = 'ALL',
+  limit = 15,
+  offset = 0,
+  signal,
+} = {}) {
+  const params = new URLSearchParams();
+  if (status && status !== 'ALL') params.set('status', status);
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+  const payload = await apiRequest(`/api/admin/guides/bookings?${params.toString()}`, { method: 'GET', signal });
+  return {
+    bookings: Array.isArray(payload?.data) ? payload.data : [],
+    pagination: payload?.pagination || { total: 0, limit, offset },
+  };
+}
+
+export async function fetchAdminCommunityPostById(postId, { signal } = {}) {
+  const payload = await apiRequest(`/api/admin/community/posts/${encodeURIComponent(postId)}`, {
+    method: 'GET',
+    signal,
+  });
+  return payload?.data || null;
 }

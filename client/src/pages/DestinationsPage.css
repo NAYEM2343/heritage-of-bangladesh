@@ -1,13 +1,16 @@
 .destinations-map-panel {
   width: 100%;
-  padding: var(--dest-space-6);
+  padding: var(--dest-space-3);
   box-sizing: border-box;
   background-color: var(--dest-bg-secondary);
-  border: 1px solid var(--dest-border-hairline);
+  border: 1px solid color-mix(in srgb, var(--hb-accent-gold) 26%, var(--dest-border-hairline));
+  border-radius: 8px;
 }
 
-@media (max-width: 40rem) {
+@media (min-width: 48rem) {
   .destinations-map-panel {
+    position: sticky;
+    top: calc(var(--hb-nav-height) + 4.25rem);
     padding: var(--dest-space-4);
   }
 }

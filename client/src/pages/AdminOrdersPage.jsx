@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
-import { fetchAdminOrders } from '../services/adminService.js';
+import { fetchAdminOrders, fetchAdminSellersSummary } from '../services/adminService.js';
 import {
   ORDER_STATUS_FILTERS,
   formatOrderDate,
@@ -25,6 +25,7 @@ export default function AdminOrdersPage() {
   const [offset, setOffset] = useState(0);
 
   const [orders, setOrders] = useState([]);
+  const [sellers, setSellers] = useState([]);
   const [pagination, setPagination] = useState({
     total: 0,
     limit: PAGE_SIZE,
@@ -33,6 +34,16 @@ export default function AdminOrdersPage() {
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [reloadCount, setReloadCount] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchAdminSellersSummary({ signal: controller.signal })
+      .then((rows) => {
+        if (!controller.signal.aborted) setSellers(rows);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -184,17 +195,26 @@ export default function AdminOrdersPage() {
                 htmlFor="admin-order-seller-id"
                 className="hb-mono hb-admin-orders__label"
               >
-                Seller ID (optional)
+                Seller (optional)
               </label>
-              <input
+              <select
                 id="admin-order-seller-id"
-                type="text"
-                inputMode="numeric"
                 className="hb-admin-orders__input"
-                placeholder="e.g. 2"
                 value={sellerIdInput}
-                onChange={(e) => setSellerIdInput(e.target.value)}
-              />
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setSellerIdInput(next);
+                  setAppliedSellerId(next);
+                  setOffset(0);
+                }}
+              >
+                <option value="">All Sellers</option>
+                {sellers.map((s) => (
+                  <option key={s.id} value={String(s.id)}>
+                    {s.shop_name}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <Button type="submit" variant="brand">

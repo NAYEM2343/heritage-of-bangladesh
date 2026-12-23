@@ -8,6 +8,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hb-space-6);
   align-items: start;
+  margin-top: var(--hb-space-8);
 }
 
 .hb-home-editorial__eyebrow {

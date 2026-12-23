@@ -1,5 +1,6 @@
 .hb-profile-page {
   box-sizing: border-box;
+  min-height: calc(100svh - var(--hb-nav-height, 64px));
   background-color: var(--hb-bg-primary);
   padding: var(--hb-space-8) 0 var(--hb-space-16);
 }
@@ -364,6 +365,82 @@
   gap: var(--hb-space-3);
   padding-top: var(--hb-space-5);
   border-top: 1px solid var(--hb-border-hairline);
+}
+
+.hb-profile-bookings {
+  margin: 0 0 var(--hb-space-6) 0;
+  padding: var(--hb-space-5);
+  background-color: var(--hb-bg-primary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-profile-bookings__title {
+  margin: 0 0 var(--hb-space-3);
+  color: var(--hb-heading);
+}
+
+.hb-profile-bookings__empty {
+  margin: 0;
+  color: var(--hb-text-secondary);
+  font-size: var(--hb-text-ui);
+}
+
+.hb-profile-bookings__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3);
+}
+
+.hb-profile-bookings__item {
+  padding: var(--hb-space-3) var(--hb-space-4);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: 6px;
+  background-color: var(--hb-bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hb-profile-bookings__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hb-profile-bookings__meta {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--hb-text-muted);
+}
+
+.hb-profile-bookings__badge {
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  font-family: var(--hb-font-mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--hb-border-hairline);
+}
+
+.hb-profile-bookings__badge--pending {
+  border-color: var(--hb-accent-gold);
+  color: var(--hb-heading);
+}
+
+.hb-profile-bookings__badge--confirmed {
+  border-color: var(--hb-status-verified);
+  color: var(--hb-status-verified);
+}
+
+.hb-profile-bookings__badge--declined,
+.hb-profile-bookings__badge--cancelled {
+  border-color: var(--hb-status-critical);
+  color: var(--hb-status-critical);
 }
 
 .hb-profile__sr-only {

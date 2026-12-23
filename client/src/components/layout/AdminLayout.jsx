@@ -12,11 +12,14 @@ import './AdminLayout.css';
 
 const ADMIN_NAV_LINKS = [
   { to: '/admin', label: 'Overview', end: true },
-  { to: '/admin/heritage', label: 'Heritage Records' },
-  { to: '/admin/sellers', label: 'Seller Review' },
+  { to: '/admin/heritage', label: 'Heritage' },
+  { to: '/admin/destinations', label: 'Destinations' },
+  { to: '/admin/products', label: 'Products' },
+  { to: '/admin/sellers', label: 'Sellers' },
   { to: '/admin/orders', label: 'Orders' },
-  { to: '/admin/guides', label: 'Guide Review' },
+  { to: '/admin/guides', label: 'Guides' },
   { to: '/admin/community', label: 'Community' },
+  { to: '/admin/users', label: 'Users' },
 ];
 
 export default function AdminLayout() {

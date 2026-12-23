@@ -13,6 +13,7 @@ import {
 } from '../services/heritageService.js';
 import VisitedDistrictMap from '../components/visited/VisitedDistrictMap.jsx';
 import Button from '../components/ui/Button.jsx';
+import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import './VisitedDistrictsPage.css';
 
 const FILTER_TABS = [
@@ -305,7 +306,7 @@ export default function VisitedDistrictsPage() {
               <span className="hb-visited-summary-card__pct">{completionPercent}%</span>
             </div>
             <p className="hb-visited-summary-card__count">
-              {visitedCount} / {effectiveTotal} Districts
+              <ArchivalCountUp value={visitedCount} /> / <ArchivalCountUp value={effectiveTotal} /> Districts
             </p>
             <div
               className="hb-visited-progress-track"

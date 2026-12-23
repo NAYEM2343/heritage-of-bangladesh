@@ -8,6 +8,11 @@ import {
   uploadUserAvatar,
 } from '../services/userService.js';
 import { fetchDestinationDistricts } from '../services/heritageService.js';
+import {
+  cancelMyGuideBooking,
+  fetchMyGuideBookings,
+} from '../services/guideService.js';
+import { formatProductPrice } from '../services/productService.js';
 import Button from '../components/ui/Button.jsx';
 import ArchivalCountUp from '../components/motion/ArchivalCountUp.jsx';
 import './ProfilePage.css';
@@ -101,6 +106,10 @@ export default function ProfilePage() {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [avatarFeedback, setAvatarFeedback] = useState({ type: '', message: '' });
 
+  const [guideBookings, setGuideBookings] = useState([]);
+  const [guideBookingsError, setGuideBookingsError] = useState('');
+  const [cancellingBookingId, setCancellingBookingId] = useState(null);
+
   const hydrateForm = useCallback((record) => {
     if (!record) return;
     setFullName(record.full_name || '');
@@ -115,6 +124,11 @@ export default function ProfilePage() {
     setFieldErrors({});
   }, []);
 
+  const userId = user?.id ?? null;
+  const userRef = useRef(user);
+  userRef.current = user;
+  const loadedUserIdRef = useRef(null);
+
   const loadData = useCallback(
     async (signal) => {
       setLoadState('loading');
@@ -128,7 +142,7 @@ export default function ProfilePage() {
           }),
         ]);
         if (signal?.aborted) return;
-        const resolved = profileData || user || null;
+        const resolved = profileData || userRef.current || null;
         setProfile(resolved);
         if (profileData) {
           updateUser(profileData);
@@ -136,26 +150,36 @@ export default function ProfilePage() {
         }
         setDistricts(Array.isArray(districtRows) ? districtRows : []);
         setLoadState('ready');
+        fetchMyGuideBookings({ signal })
+          .then((rows) => {
+            if (!signal?.aborted) setGuideBookings(rows);
+          })
+          .catch((err) => {
+            if (!signal?.aborted && err?.name !== 'AbortError') {
+              setGuideBookingsError(err?.message || 'Unable to load guide requests.');
+            }
+          });
       } catch (error) {
         if (signal?.aborted || error?.name === 'AbortError') return;
         setLoadError(error?.message || 'Unable to load full profile details.');
         setLoadState('error');
       }
     },
-    [user, updateUser, hydrateForm]
+    [updateUser, hydrateForm]
   );
 
-  const initialLoadRef = useRef(false);
   useEffect(() => {
-    if (initialLoadRef.current) return undefined;
-    initialLoadRef.current = true;
+    if (loadedUserIdRef.current === userId) return undefined;
+    loadedUserIdRef.current = userId;
     const controller = new AbortController();
     loadData(controller.signal);
     return () => {
       controller.abort();
-      initialLoadRef.current = false;
+      if (controller.signal.aborted) {
+        loadedUserIdRef.current = null;
+      }
     };
-  }, [loadData]);
+  }, [userId, loadData]);
 
   useEffect(() => {
     return () => {
@@ -317,6 +341,24 @@ export default function ProfilePage() {
       });
     } finally {
       setIsSavingProfile(false);
+    }
+  }
+
+  async function handleCancelGuideBooking(bookingId) {
+    if (cancellingBookingId) return;
+    setCancellingBookingId(bookingId);
+    setGuideBookingsError('');
+    try {
+      await cancelMyGuideBooking(bookingId);
+      setGuideBookings((prev) =>
+        prev.map((item) =>
+          item.id === bookingId ? { ...item, status: 'CANCELLED' } : item
+        )
+      );
+    } catch (error) {
+      setGuideBookingsError(error?.message || 'Unable to cancel booking request.');
+    } finally {
+      setCancellingBookingId(null);
     }
   }
 
@@ -794,6 +836,58 @@ export default function ProfilePage() {
               Refreshing account record…
             </p>
           )}
+
+          <section
+            className="hb-profile-bookings"
+            aria-labelledby="profile-guide-bookings-heading"
+          >
+            <h2 id="profile-guide-bookings-heading" className="hb-h3 hb-profile-bookings__title">
+              My Guide Requests ({guideBookings.length})
+            </h2>
+            {guideBookingsError && (
+              <p className="hb-profile-alert hb-profile-alert--error" role="alert">
+                {guideBookingsError}
+              </p>
+            )}
+            {guideBookings.length === 0 ? (
+              <p className="hb-profile-bookings__empty">
+                No tour guide requests sent yet.
+              </p>
+            ) : (
+              <ul className="hb-profile-bookings__list">
+                {guideBookings.map((booking) => (
+                  <li key={booking.id} className="hb-profile-bookings__item">
+                    <div className="hb-profile-bookings__head">
+                      <strong>{booking.guide_name}</strong>
+                      <span
+                        className={`hb-profile-bookings__badge hb-profile-bookings__badge--${String(booking.status || '').toLowerCase()}`}
+                      >
+                        {booking.status}
+                      </span>
+                    </div>
+                    <p className="hb-mono hb-profile-bookings__meta">
+                      {booking.district_name} · {booking.tour_start_date} to{' '}
+                      {booking.tour_end_date} · {formatProductPrice(booking.total_amount)}
+                    </p>
+                    {booking.status === 'PENDING' && (
+                      <div>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          disabled={cancellingBookingId === booking.id}
+                          onClick={() => handleCancelGuideBooking(booking.id)}
+                        >
+                          {cancellingBookingId === booking.id
+                            ? 'Cancelling…'
+                            : 'Cancel Request'}
+                        </Button>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           <div className="hb-profile-actions">
             <Button

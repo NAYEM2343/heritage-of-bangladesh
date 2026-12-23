@@ -83,6 +83,11 @@ body {
   scrollbar-color: var(--hb-border-medium) var(--hb-bg-primary);
 }
 
+input,
+textarea {
+  caret-color: var(--hb-accent-gold);
+}
+
 ::selection {
   background-color: var(--hb-accent-gold-tint);
   color: #14332a;

@@ -56,7 +56,7 @@ async function list(req, res) {
     } = req.query;
 
     let parsedCategoryId;
-    if (category_id !== undefined && category_id !== '') {
+    if (category_id !== undefined && category_id !== '' && String(category_id).trim().toLowerCase() !== 'all') {
       parsedCategoryId = parsePositiveInt(category_id);
       if (parsedCategoryId === null) {
         return res.status(400).json({ success: false, message: 'Invalid category_id; must be a positive integer' });

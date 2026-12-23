@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { Package } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
+import ArchivalSpotlightCard from '../components/motion/ArchivalSpotlightCard.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { addCartItem } from '../services/cartService.js';
 import { fetchMySellerApplication } from '../services/sellerService.js';
@@ -14,7 +15,7 @@ import {
 } from '../services/productService.js';
 import './MarketplacePage.css';
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 24;
 
 function ProductCard({ product, isAuthenticated, isAuthLoading, isOwnListing, returnTo }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -50,7 +51,7 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, isOwnListing, re
   }
 
   return (
-    <article className="hb-product-card">
+    <ArchivalSpotlightCard className="hb-product-card">
       <Link
         to={`/marketplace/${product.slug}`}
         className="hb-product-card__media-link"
@@ -162,7 +163,7 @@ function ProductCard({ product, isAuthenticated, isAuthLoading, isOwnListing, re
           </p>
         )}
       </div>
-    </article>
+    </ArchivalSpotlightCard>
   );
 }
 
@@ -173,7 +174,8 @@ export default function MarketplacePage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const urlQuery = searchParams.get('q') || '';
-  const urlCategory = searchParams.get('category') || '';
+  const urlCategoryRaw = searchParams.get('category') || searchParams.get('category_id') || '';
+  const urlCategory = urlCategoryRaw.trim().toLowerCase() === 'all' ? '' : urlCategoryRaw.trim();
   const urlSortRaw = searchParams.get('sort') || 'newest';
   const urlSort = PRODUCT_SORT_OPTIONS.some((opt) => opt.value === urlSortRaw)
     ? urlSortRaw
@@ -322,7 +324,7 @@ export default function MarketplacePage() {
 
   function handleClearFilters() {
     setSearchInput('');
-    updateParams({ q: null, category: null, sort: null, page: null });
+    updateParams({ q: null, category: null, category_id: null, sort: null, page: null });
   }
 
   return (
@@ -440,10 +442,13 @@ export default function MarketplacePage() {
                 className={`hb-marketplace__cat-btn${
                   !urlCategory ? ' hb-marketplace__cat-btn--active' : ''
                 }`}
-                onClick={() => updateParams({ category: null, page: null })}
+                onClick={() => updateParams({ category: null, category_id: null, page: null })}
                 aria-pressed={!urlCategory}
               >
                 All Categories
+                {categories.reduce((sum, c) => sum + (c.publishedCount || 0), 0) > 0
+                  ? ` (${categories.reduce((sum, c) => sum + (c.publishedCount || 0), 0)})`
+                  : ''}
               </button>
               {categories.map((cat) => {
                 const catKey = cat.slug || String(cat.id);

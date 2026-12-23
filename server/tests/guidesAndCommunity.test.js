@@ -515,6 +515,193 @@ describe('Guides Directory, Application & Verification', () => {
     assert.equal(okBody.data.experience_years, 6);
     assert.equal(fake.state.committed, true);
   });
+
+  it('rejects unauthenticated booking requests with 401 and protects guest contact info', async () => {
+    const csrf = await fetchCsrfPair();
+    const unauthRes = await fetch(`${baseUrl}/api/guides/7/bookings`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        cookie: csrf.csrfCookiePair,
+        'x-csrf-token': csrf.csrfToken,
+      },
+      body: JSON.stringify({
+        district_id: 1,
+        tour_start_date: '2027-01-10',
+        tour_end_date: '2027-01-12',
+        guests_count: 2,
+      }),
+    });
+    assert.equal(unauthRes.status, 401);
+
+    mock.method(pool, 'query', async (sql) => {
+      if (sql.includes('FROM guides g') && sql.includes('WHERE g.id = ?')) {
+        return [[{
+          id: 7,
+          primary_district_id: 12,
+          guide_name: 'Nusrat Jahan Kabir',
+          avatar_url: null,
+          bio: 'Regional specialist.',
+          languages: 'Bangla, English',
+          experience_years: 8,
+          daily_rate: '5200.00',
+          is_verified: 1,
+          district_name: 'Bagerhat',
+          division_id: 4,
+          division_name: 'Khulna',
+        }]];
+      }
+      return [[]];
+    });
+    const guestRes = await fetch(`${baseUrl}/api/guides/7`);
+    assert.equal(guestRes.status, 200);
+    const guestBody = await guestRes.json();
+    assert.equal(guestBody.data.contact, null);
+    assert.equal(guestBody.data.contact_requires_auth, true);
+  });
+
+  it('blocks self-booking with 400 and computes total_amount server-side on valid booking (201)', async () => {
+    const csrf = await fetchCsrfPair();
+    const guideOwnerToken = makeAuthToken(55, ['REGISTERED_USER', 'GUIDE']);
+    const travelerToken = makeAuthToken(88, ['REGISTERED_USER']);
+
+    const selfFake = createFakeConnection(async (sql) => {
+      if (sql.includes('FROM guides g') && sql.includes('WHERE g.id = ?')) {
+        return [[{ id: 10, user_id: 55, daily_rate: '4000.00', is_verified: 1, is_active: 1, guide_name: 'Farhana Yasmin Rahman' }]];
+      }
+      return [[]];
+    });
+    mock.method(pool, 'getConnection', async () => selfFake.conn);
+
+    const selfRes = await fetch(`${baseUrl}/api/guides/10/bookings`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        cookie: `${AUTH_COOKIE_NAME}=${guideOwnerToken}; ${csrf.csrfCookiePair}`,
+        'x-csrf-token': csrf.csrfToken,
+      },
+      body: JSON.stringify({
+        district_id: 5,
+        tour_start_date: '2027-02-10',
+        tour_end_date: '2027-02-11',
+        guests_count: 2,
+      }),
+    });
+    assert.equal(selfRes.status, 400);
+    assert.equal(selfFake.state.rolledBack, true);
+
+    mock.restoreAll();
+    stubAuthState();
+    const okFake = createFakeConnection(async (sql) => {
+      if (sql.includes('FROM guides g') && sql.includes('WHERE g.id = ?')) {
+        return [[{ id: 10, user_id: 55, daily_rate: '4000.00', is_verified: 1, is_active: 1, guide_name: 'Farhana Yasmin Rahman' }]];
+      }
+      if (sql.includes('SELECT id, name FROM districts WHERE id = ?')) {
+        return [[{ id: 5, name: 'Bogura' }]];
+      }
+      if (sql.includes('INSERT INTO guide_bookings')) {
+        return [{ insertId: 101 }];
+      }
+      if (sql.includes('FROM guide_bookings gb') && sql.includes('WHERE gb.id = ?')) {
+        return [[{
+          id: 101,
+          traveler_user_id: 88,
+          guide_id: 10,
+          district_id: 5,
+          tour_start_date: '2027-02-10',
+          tour_end_date: '2027-02-12',
+          guests_count: 2,
+          total_amount: '12000.00',
+          status: 'PENDING',
+          special_requests: 'Morning start preferred.',
+          guide_name: 'Farhana Yasmin Rahman',
+          district_name: 'Bogura',
+        }]];
+      }
+      return [[]];
+    });
+    mock.method(pool, 'getConnection', async () => okFake.conn);
+
+    const okRes = await fetch(`${baseUrl}/api/guides/10/bookings`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        cookie: `${AUTH_COOKIE_NAME}=${travelerToken}; ${csrf.csrfCookiePair}`,
+        'x-csrf-token': csrf.csrfToken,
+      },
+      body: JSON.stringify({
+        district_id: 5,
+        tour_start_date: '2027-02-10',
+        tour_end_date: '2027-02-12',
+        guests_count: 2,
+        total_amount: 1,
+        status: 'CONFIRMED',
+        special_requests: 'Morning start preferred.',
+      }),
+    });
+    assert.equal(okRes.status, 201);
+    const okBody = await okRes.json();
+    assert.equal(okBody.data.status, 'PENDING');
+    assert.equal(okBody.data.total_amount, 12000);
+    assert.equal(okFake.state.committed, true);
+  });
+
+  it('allows guide to confirm or decline inquiry and traveler to cancel pending request', async () => {
+    const csrf = await fetchCsrfPair();
+    const guideToken = makeAuthToken(55, ['REGISTERED_USER', 'GUIDE']);
+    const travelerToken = makeAuthToken(88, ['REGISTERED_USER']);
+
+    const guideFake = createFakeConnection(async (sql) => {
+      if (sql.includes('SELECT id FROM guides WHERE user_id = ?')) {
+        return [[{ id: 10 }]];
+      }
+      if (sql.includes('FROM guide_bookings gb') && sql.includes('FOR UPDATE')) {
+        return [[{ id: 101, status: 'PENDING', guide_user_id: 55 }]];
+      }
+      return [{ affectedRows: 1 }];
+    });
+    mock.method(pool, 'getConnection', async () => guideFake.conn);
+    mock.method(pool, 'query', async (sql) => {
+      if (sql.includes('FROM guides g') && sql.includes('WHERE g.user_id = ?')) {
+        return [[{ guide_id: 10, user_id: 55, is_verified: 1, is_active: 1, status: 'APPROVED' }]];
+      }
+      return [[]];
+    });
+
+    const confirmRes = await fetch(`${baseUrl}/api/guides/me/inquiries/101/status`, {
+      method: 'PATCH',
+      headers: {
+        'content-type': 'application/json',
+        cookie: `${AUTH_COOKIE_NAME}=${guideToken}; ${csrf.csrfCookiePair}`,
+        'x-csrf-token': csrf.csrfToken,
+      },
+      body: JSON.stringify({ status: 'CONFIRMED' }),
+    });
+    assert.equal(confirmRes.status, 200);
+    const confirmBody = await confirmRes.json();
+    assert.equal(confirmBody.data.status, 'CONFIRMED');
+
+    mock.restoreAll();
+    stubAuthState();
+    const cancelFake = createFakeConnection(async (sql) => {
+      if (sql.includes('FROM guide_bookings') && sql.includes('FOR UPDATE')) {
+        return [[{ id: 102, traveler_user_id: 88, status: 'PENDING' }]];
+      }
+      return [{ affectedRows: 1 }];
+    });
+    mock.method(pool, 'getConnection', async () => cancelFake.conn);
+
+    const cancelRes = await fetch(`${baseUrl}/api/guides/me/bookings/102/cancel`, {
+      method: 'PATCH',
+      headers: {
+        cookie: `${AUTH_COOKIE_NAME}=${travelerToken}; ${csrf.csrfCookiePair}`,
+        'x-csrf-token': csrf.csrfToken,
+      },
+    });
+    assert.equal(cancelRes.status, 200);
+    const cancelBody = await cancelRes.json();
+    assert.equal(cancelBody.data.status, 'CANCELLED');
+  });
 });
 
 describe('Community Discussions, Comments, Reporting & Moderation', () => {

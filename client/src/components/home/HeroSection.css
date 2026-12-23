@@ -17,6 +17,12 @@
   pointer-events: none;
 }
 
+.hb-home-hero__parallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
 .hb-home-hero__bg-img {
   position: absolute;
   inset: -4% 0 0;
@@ -190,18 +196,19 @@
 }
 
 .hb-home-hero__slide-num {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #ecd08c;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .hb-home-hero__category {
-  padding: 0.16rem 0.55rem;
-  border: 1px solid rgba(236, 208, 140, 0.4);
+  padding: 0.18rem 0.6rem;
+  border: 1px solid rgba(236, 208, 140, 0.44);
   border-radius: 999px;
   color: #f8f4ec;
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -243,8 +250,8 @@
 }
 
 .hb-home-hero__meta-place {
-  font-size: 0.68rem;
-  color: rgba(248, 244, 236, 0.78);
+  font-size: 0.75rem;
+  color: rgba(248, 244, 236, 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -385,6 +392,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hb-home-hero__parallax,
   .hb-home-hero__bg-img {
     will-change: auto;
   }

@@ -99,3 +99,46 @@ export async function updateMyGuideProfile(data) {
   });
   return payload?.data || null;
 }
+
+export async function createGuideBooking(guideId, data) {
+  const payload = await apiRequest(`/api/guides/${encodeURIComponent(guideId)}/bookings`, {
+    method: 'POST',
+    body: data,
+  });
+  return payload?.data || null;
+}
+
+export async function fetchMyGuideBookings({ signal } = {}) {
+  const payload = await apiRequest('/api/guides/me/bookings', {
+    method: 'GET',
+    signal,
+  });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
+export async function cancelMyGuideBooking(bookingId) {
+  const payload = await apiRequest(
+    `/api/guides/me/bookings/${encodeURIComponent(bookingId)}/cancel`,
+    { method: 'PATCH' }
+  );
+  return payload?.data || null;
+}
+
+export async function fetchIncomingGuideInquiries({ signal } = {}) {
+  const payload = await apiRequest('/api/guides/me/inquiries', {
+    method: 'GET',
+    signal,
+  });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
+export async function updateGuideInquiryStatus(bookingId, status) {
+  const payload = await apiRequest(
+    `/api/guides/me/inquiries/${encodeURIComponent(bookingId)}/status`,
+    {
+      method: 'PATCH',
+      body: { status },
+    }
+  );
+  return payload?.data || null;
+}

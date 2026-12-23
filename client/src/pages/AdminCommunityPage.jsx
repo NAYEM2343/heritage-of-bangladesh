@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import Button from '../components/ui/Button.jsx';
 import {
+  fetchAdminCommunityPostById,
   fetchAdminCommunityPosts,
   fetchAdminCommunityReports,
   moderateAdminCommunityPost,
@@ -44,8 +45,31 @@ export default function AdminCommunityPage() {
 
   const [submittingId, setSubmittingId] = useState(null);
   const [confirmRemoveReportId, setConfirmRemoveReportId] = useState(null);
+  const [expandedPostId, setExpandedPostId] = useState(null);
+  const [expandedPostDetail, setExpandedPostDetail] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
   const [actionError, setActionError] = useState('');
   const [actionSuccess, setActionSuccess] = useState('');
+
+  async function handleInspectPost(postId) {
+    if (expandedPostId === postId) {
+      setExpandedPostId(null);
+      setExpandedPostDetail(null);
+      return;
+    }
+    setExpandedPostId(postId);
+    setExpandedPostDetail(null);
+    setDetailLoading(true);
+    try {
+      const detail = await fetchAdminCommunityPostById(postId);
+      setExpandedPostDetail(detail);
+    } catch (err) {
+      setActionError(err?.message || 'Unable to load full post details.');
+      setExpandedPostId(null);
+    } finally {
+      setDetailLoading(false);
+    }
+  }
 
   const loadData = useCallback(
     async (signal) => {
@@ -392,7 +416,60 @@ export default function AdminCommunityPage() {
 
                   <p className="hb-admin-mod-card__body">{post.content}</p>
 
+                  {expandedPostId === post.id && (
+                    <div
+                      style={{
+                        padding: '0.875rem',
+                        marginBottom: '0.75rem',
+                        border: '1px solid var(--hb-border-hairline)',
+                        background: 'var(--hb-bg-secondary)',
+                      }}
+                    >
+                      {detailLoading && <p className="hb-mono">Loading full post details...</p>}
+                      {!detailLoading && expandedPostDetail && (
+                        <>
+                          <p style={{ margin: '0 0 0.5rem', whiteSpace: 'pre-wrap' }}>
+                            {expandedPostDetail.content}
+                          </p>
+                          {Array.isArray(expandedPostDetail.images) &&
+                            expandedPostDetail.images.length > 0 && (
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                                {expandedPostDetail.images.map((img) => (
+                                  <img
+                                    key={img.id}
+                                    src={img.image_url}
+                                    alt={img.caption || expandedPostDetail.title}
+                                    style={{ width: 112, height: 80, objectFit: 'cover', border: '1px solid var(--hb-border-hairline)' }}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          {Array.isArray(expandedPostDetail.comments) &&
+                            expandedPostDetail.comments.length > 0 && (
+                              <div>
+                                <p className="hb-mono" style={{ margin: '0.5rem 0 0.25rem' }}>
+                                  Comments ({expandedPostDetail.comments.length})
+                                </p>
+                                {expandedPostDetail.comments.map((c) => (
+                                  <p key={c.id} style={{ margin: '0.25rem 0', fontSize: '0.875rem' }}>
+                                    <strong>{c.author_name}:</strong> {c.comment_text}
+                                  </p>
+                                ))}
+                              </div>
+                            )}
+                        </>
+                      )}
+                    </div>
+                  )}
+
                   <div className="hb-admin-mod-card__actions">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => handleInspectPost(post.id)}
+                    >
+                      {expandedPostId === post.id ? 'Hide Details' : 'Inspect Post'}
+                    </Button>
                     {post.moderation_status === 'APPROVED' && (
                       <Button variant="secondary" to={`/community/${post.id}`}>
                         View Public Post

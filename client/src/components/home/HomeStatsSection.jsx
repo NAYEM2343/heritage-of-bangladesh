@@ -1,4 +1,5 @@
-import Reveal from '../ui/Reveal.jsx';
+import { m, useReducedMotion } from 'motion/react';
+import { EditorialReveal, ScrollHairlineRule } from './HomeScrollChoreography.jsx';
 import ArchivalCountUp from '../motion/ArchivalCountUp.jsx';
 import './HomeShared.css';
 import './HomeStatsSection.css';
@@ -10,6 +11,7 @@ export default function HomeStatsSection({
   categoriesState,
   destinationsTotal,
 }) {
+  const reduced = useReducedMotion();
   const isHeritageReady =
     heritage?.status === 'ready' && heritage?.isComplete && Array.isArray(heritage.records);
 
@@ -78,7 +80,7 @@ export default function HomeStatsSection({
       aria-labelledby="home-stats-heading"
     >
       <div className="hb-home-container">
-        <Reveal>
+        <EditorialReveal>
           <header className="hb-home-stats__head">
             <p className="hb-eyebrow hb-home-stats__eyebrow">
               Live Archive Metrics
@@ -90,21 +92,36 @@ export default function HomeStatsSection({
               National Heritage Statistics
             </h2>
           </header>
-        </Reveal>
+        </EditorialReveal>
 
-        <Reveal delay={0.08}>
-          <dl className="hb-home-stats__grid">
-            {stats.map((stat) => (
-              <div key={stat.id} className="hb-home-stats__card">
-                <dd className="hb-home-stats__value">
-                  {stat.value !== null ? <ArchivalCountUp value={stat.value} /> : '—'}
-                </dd>
-                <dt className="hb-home-stats__label">{stat.label}</dt>
-                <p className="hb-home-stats__note">{stat.note}</p>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+        <ScrollHairlineRule />
+
+        <dl className="hb-home-stats__grid">
+          {stats.map((stat, index) => (
+            <m.div
+              key={stat.id}
+              className="hb-home-stats__card"
+              initial={reduced ? undefined : { opacity: 0, y: 20 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={
+                reduced
+                  ? undefined
+                  : {
+                      duration: 0.5,
+                      delay: index * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }
+              }
+            >
+              <dd className="hb-home-stats__value">
+                {stat.value !== null ? <ArchivalCountUp value={stat.value} /> : '—'}
+              </dd>
+              <dt className="hb-home-stats__label">{stat.label}</dt>
+              <p className="hb-home-stats__note">{stat.note}</p>
+            </m.div>
+          ))}
+        </dl>
       </div>
     </section>
   );

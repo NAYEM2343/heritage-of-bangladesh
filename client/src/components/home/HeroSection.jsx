@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Search } from 'lucide-react';
 import ArchivalBlurText from '../motion/ArchivalBlurText.jsx';
 import useOffscreenPause from '../motion/useOffscreenPause.js';
@@ -23,6 +29,15 @@ export default function HeroSection({
   const reduced = useReducedMotion();
   const heroRef = useRef(null);
   const { ref: visibilityRef, isVisible } = useOffscreenPause({ rootMargin: '60px 0px' });
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0]);
 
   const [heroQuery, setHeroQuery] = useState('');
   const [[step], setStep] = useState([0, 1]);
@@ -91,37 +106,46 @@ export default function HeroSection({
       }}
     >
       <div className="hb-home-hero__canvas" aria-hidden="true">
-        {activeSlide?.image ? (
-          <AnimatePresence initial={false} mode="sync">
-            <m.img
-              key={activeSlide.key}
-              src={activeSlide.image}
-              {...getResponsiveImageProps(activeSlide.image, '100vw')}
-              alt=""
-              className="hb-home-hero__bg-img"
-              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 1.02 }}
-              animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1.09 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: reduced ? 0.01 : 0.95, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
-              }}
-              decoding="async"
-              draggable={false}
-              onLoad={(e) => {
-                if (e.currentTarget.naturalWidth === 0) {
-                  onHeroImageError?.(activeSlide.image);
-                }
-              }}
-              onError={() => onHeroImageError?.(activeSlide.image)}
-            />
-          </AnimatePresence>
-        ) : null}
+        <m.div
+          className="hb-home-hero__parallax"
+          style={reduced ? undefined : { y: bgY, scale: bgScale }}
+        >
+          {activeSlide?.image ? (
+            <AnimatePresence initial={false} mode="sync">
+              <m.img
+                key={activeSlide.key}
+                src={activeSlide.image}
+                {...getResponsiveImageProps(activeSlide.image, '100vw')}
+                alt=""
+                className="hb-home-hero__bg-img"
+                initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 1.02 }}
+                animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1.09 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  opacity: { duration: reduced ? 0.01 : 0.95, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
+                }}
+                decoding="async"
+                fetchPriority="high"
+                draggable={false}
+                onLoad={(e) => {
+                  if (e.currentTarget.naturalWidth === 0) {
+                    onHeroImageError?.(activeSlide.image);
+                  }
+                }}
+                onError={() => onHeroImageError?.(activeSlide.image)}
+              />
+            </AnimatePresence>
+          ) : null}
+        </m.div>
         <div className="hb-home-hero__scrim" />
       </div>
 
       <div className="hb-home-container hb-home-hero__inner">
-        <div className="hb-home-hero__copy">
+        <m.div
+          className="hb-home-hero__copy"
+          style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
+        >
           <ArchivalBlurText
             text="Heritage of Bangladesh"
             as="h1"
@@ -173,7 +197,7 @@ export default function HeroSection({
               />
             </button>
           </form>
-        </div>
+        </m.div>
 
         {activeSlide ? (
           <div className="hb-home-hero__feature-bar">

@@ -1,17 +1,22 @@
 .dest-viewbar {
+  position: sticky;
+  top: var(--hb-nav-height);
+  z-index: 25;
   width: 100%;
-  background-color: var(--dest-bg-secondary);
-  border-bottom: 1px solid var(--dest-border-hairline);
+  background-color: color-mix(in srgb, var(--dest-bg-secondary) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--hb-accent-gold) 24%, var(--dest-border-hairline));
 }
 
 .dest-viewbar__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--dest-space-4);
+  gap: var(--dest-space-3);
   width: 100%;
   max-width: var(--dest-container-max);
   margin-inline: auto;
-  padding: var(--dest-space-4) var(--dest-space-4);
+  padding: 0.65rem var(--dest-space-4);
   box-sizing: border-box;
 }
 
@@ -19,12 +24,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--dest-space-2) var(--dest-space-4);
+  gap: var(--dest-space-2) var(--dest-space-3);
   min-width: 0;
 }
 
 .dest-viewbar__scope {
   margin: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--dest-text-secondary);
   overflow-wrap: anywhere;
 }
@@ -32,16 +39,16 @@
 .dest-viewbar__clear {
   display: inline-flex;
   align-items: center;
-  gap: var(--dest-space-1);
-  min-height: 44px;
-  padding: var(--dest-space-2) var(--dest-space-3);
-  border: 1px solid var(--dest-border-hairline);
-  border-radius: var(--hb-radius-sharp);
+  gap: 0.3rem;
+  min-height: 30px;
+  padding: 0 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--hb-accent-gold) 45%, var(--dest-border-hairline));
+  border-radius: 999px;
   background-color: var(--dest-bg-primary);
-  color: var(--dest-text-secondary);
+  color: var(--dest-text-primary);
   font-family: var(--dest-font-mono);
-  font-size: var(--dest-text-eyebrow);
-  letter-spacing: var(--dest-tracking-eyebrow);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -49,49 +56,114 @@
     color var(--dest-duration-fast) var(--dest-ease-standard);
 }
 
-.dest-viewbar__clear:hover {
+.dest-viewbar__tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dest-space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.dest-viewbar__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+  padding: 0 0.5rem 0 0.75rem;
+  border: 1px solid var(--dest-border-hairline);
+  border-radius: 999px;
+  background-color: var(--dest-bg-primary);
+  transition: border-color var(--dest-duration-fast) var(--dest-ease-standard);
+}
+
+.dest-viewbar__search:focus-within {
+  border-color: var(--hb-accent-gold);
+}
+
+.dest-viewbar__search-icon {
+  flex-shrink: 0;
+  color: var(--hb-accent-gold);
+  pointer-events: none;
+}
+
+.dest-viewbar__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--dest-text-primary);
-  border-color: var(--dest-text-primary);
+  font-family: var(--dest-font-body);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.dest-viewbar__search-input::placeholder {
+  color: var(--dest-text-muted);
+}
+
+.dest-viewbar__search-clear {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dest-text-muted);
+  cursor: pointer;
 }
 
 .dest-viewbar__switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--dest-border-hairline);
-  border-radius: var(--hb-radius-sharp);
+  border-radius: 999px;
   background-color: var(--dest-bg-primary);
-  padding: 2px;
+  padding: 3px;
   gap: 2px;
 }
 
 .dest-viewbar__tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--dest-space-2);
-  min-height: 44px;
-  padding: var(--dest-space-2) var(--dest-space-4);
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0 0.85rem;
   border: none;
-  border-radius: var(--hb-radius-sharp);
+  border-radius: 999px;
   background: transparent;
   color: var(--dest-text-secondary);
   font-family: var(--dest-font-body);
-  font-size: var(--dest-text-ui);
+  font-size: 0.8125rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color var(--dest-duration-fast) var(--dest-ease-standard),
-    color var(--dest-duration-fast) var(--dest-ease-standard);
+  transition: color var(--dest-duration-fast) var(--dest-ease-standard);
 }
 
-.dest-viewbar__tab:hover {
-  color: var(--dest-text-primary);
-  background-color: var(--dest-bg-secondary);
+.dest-viewbar__tab > :not(.dest-viewbar__tab-pill) {
+  position: relative;
+  z-index: 1;
 }
 
-.dest-viewbar__tab--active,
-.dest-viewbar__tab--active:hover {
+.dest-viewbar__tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
   background-color: var(--dest-bg-brand);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.35);
+}
+
+.dest-viewbar__tab--active {
   color: var(--dest-text-inverse);
 }
 
@@ -100,9 +172,18 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 40rem) {
-  .dest-viewbar__inner {
-    padding: var(--dest-space-4) var(--dest-space-5);
+@media (hover: hover) and (pointer: fine) {
+  .dest-viewbar__clear:hover {
+    border-color: var(--hb-accent-gold);
+    color: var(--hb-heading);
+  }
+
+  .dest-viewbar__search-clear:hover {
+    color: var(--dest-text-primary);
+  }
+
+  .dest-viewbar__tab:not(.dest-viewbar__tab--active):hover {
+    color: var(--dest-text-primary);
   }
 }
 
@@ -111,7 +192,18 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: var(--dest-space-4) var(--dest-space-6);
+    padding: 0.65rem var(--dest-space-6);
+  }
+
+  .dest-viewbar__tools {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: var(--dest-space-3);
+  }
+
+  .dest-viewbar__search {
+    width: 17.5rem;
   }
 
   .dest-viewbar__switch {
@@ -122,6 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dest-viewbar__clear,
+  .dest-viewbar__search,
   .dest-viewbar__tab {
     transition: none;
   }

@@ -12,11 +12,11 @@ export const PRIMARY_NAVIGATION_LINKS = [
   { id: 'home', label: 'Home', to: '/', end: true },
   { id: 'destinations', label: 'Destinations', to: '/destinations' },
   { id: 'archive', label: 'Archive', to: '/explore' },
+  { id: 'guides', label: 'Guides', to: '/guides' },
+  { id: 'marketplace', label: 'Marketplace', to: '/marketplace' },
 ];
 
 export const SECONDARY_NAVIGATION_LINKS = [
-  { id: 'guides', label: 'Guides', to: '/guides' },
-  { id: 'marketplace', label: 'Marketplace', to: '/marketplace' },
   { id: 'community', label: 'Community', to: '/community' },
 ];
 

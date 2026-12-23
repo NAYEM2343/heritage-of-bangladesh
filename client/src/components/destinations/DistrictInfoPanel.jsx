@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, MapPin, X } from 'lucide-react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { ArrowRight, Compass, MapPin, X } from 'lucide-react';
+import ArchivalCountUp from '../motion/ArchivalCountUp.jsx';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './DistrictInfoPanel.css';
 
@@ -19,18 +21,20 @@ function formatLocationType(type) {
     .join(' ');
 }
 
-/**
- * Shows the selected district's tourism destinations (synced with map pins)
- * and its published heritage records in clearly separated sections.
- */
 export default function DistrictInfoPanel({
   district,
   divisions = [],
+  allDistricts = [],
+  divisionCounts = null,
+  featuredDestinations = [],
+  totalDestinationsCount = 0,
+  activeDistrictsCount = 0,
   selectedDivision = null,
   divisionDistricts = [],
   divisionDestinationsCount = null,
   divisionHeritageCount = null,
   onSelectDivision,
+  onHoverDivision,
   onSelectDistrict,
   onClearSelection,
   records,
@@ -45,6 +49,7 @@ export default function DistrictInfoPanel({
   onRetryDestinations,
   onRetryDestinationDetail,
 }) {
+  const reduced = useReducedMotion();
   const [failedImages, setFailedImages] = useState(() => new Set());
 
   useEffect(() => {
@@ -61,6 +66,38 @@ export default function DistrictInfoPanel({
     });
   };
 
+  const divisionSwitcher = divisions.length > 0 && onSelectDivision ? (
+    <section className="dest-panel__section dest-panel__divisions-dock" aria-label="Browse by division">
+      <h3 className="dest-panel__subtitle">Browse by Division</h3>
+      <ul className="dest-panel__division-grid">
+        {divisions.map((division) => {
+          const isActive = selectedDivision?.id === division.id;
+          const count = divisionCounts?.get(division.id) ?? null;
+          return (
+            <li key={division.id}>
+              <button
+                type="button"
+                className={`dest-panel__div-pill${isActive ? ' is-active' : ''}`}
+                onClick={() => onSelectDivision(division)}
+                onMouseEnter={() => onHoverDivision?.(division.id)}
+                onMouseLeave={() => onHoverDivision?.(null)}
+                onFocus={() => onHoverDivision?.(division.id)}
+                onBlur={() => onHoverDivision?.(null)}
+              >
+                <span className="dest-panel__div-name">{division.name}</span>
+                {typeof count === 'number' ? (
+                  <span className="dest-panel__div-count hb-mono">{count}</span>
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ) : null;
+
+  const panelKey = district ? `dist-${district.id}` : selectedDivision ? `div-${selectedDivision.id}` : 'atlas-home';
+
   let content;
 
   if (!district && selectedDivision) {
@@ -68,32 +105,18 @@ export default function DistrictInfoPanel({
       `${divisionDistricts.length} ${divisionDistricts.length === 1 ? 'district' : 'districts'}`,
     ];
     if (typeof divisionDestinationsCount === 'number') {
-      scopeParts.push(
-        `${divisionDestinationsCount} ${
-          divisionDestinationsCount === 1 ? 'destination' : 'destinations'
-        }`
-      );
+      scopeParts.push(`${divisionDestinationsCount} destinations`);
     }
     if (typeof divisionHeritageCount === 'number') {
-      scopeParts.push(
-        `${divisionHeritageCount} ${
-          divisionHeritageCount === 1 ? 'heritage record' : 'heritage records'
-        }`
-      );
+      scopeParts.push(`${divisionHeritageCount} heritage records`);
     }
 
     content = (
       <>
         <div className="dest-panel__geo-bar">
-          <span className="dest-panel__division dest-panel__division--inline">
-            Division Filter
-          </span>
+          <span className="dest-panel__badge hb-mono">Division Atlas</span>
           {onClearSelection ? (
-            <button
-              type="button"
-              className="dest-panel__clear-btn"
-              onClick={onClearSelection}
-            >
+            <button type="button" className="dest-panel__clear-btn" onClick={onClearSelection}>
               <X aria-hidden="true" size={14} />
               Clear selection
             </button>
@@ -104,19 +127,26 @@ export default function DistrictInfoPanel({
           {selectedDivision.name} Division
         </h2>
 
-        <p className="dest-panel__division-meta">{scopeParts.join(' · ')}</p>
+        <p className="dest-panel__division-meta hb-mono">{scopeParts.join(' · ')}</p>
 
         {selectedDivision.description ? (
           <p className="dest-panel__overview">{selectedDivision.description}</p>
         ) : (
-          <p className="dest-panel__state">
-            Select a district on the map or choose one below to inspect its destinations and heritage records.
+          <p className="dest-panel__overview">
+            Select a district below or directly on the map to explore its verified destinations and archive records.
           </p>
         )}
 
+        <div className="dest-panel__quick-links">
+          <Link to={`/discover/${selectedDivision.slug}`} className="dest-panel__cta-link">
+            <span>Open {selectedDivision.name} monograph</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+
         {divisionDistricts.length > 0 ? (
           <section className="dest-panel__section" aria-label={`Districts in ${selectedDivision.name}`}>
-            <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced dest-panel__subtitle--brand">
+            <h3 className="dest-panel__subtitle">
               Districts in {selectedDivision.name} ({divisionDistricts.length})
             </h3>
             <ul className="dest-panel__district-list">
@@ -134,34 +164,94 @@ export default function DistrictInfoPanel({
             </ul>
           </section>
         ) : null}
+
+        {divisionSwitcher}
       </>
     );
   } else if (!district) {
     content = (
       <>
-        <p className="dest-panel__empty">
-          Select a district on the map to see its details, heritage records, and destinations.
-        </p>
-        {divisions.length > 0 && onSelectDivision ? (
-          <section className="dest-panel__section" aria-label="Browse by division">
-            <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
-              Browse by division
-            </h3>
-            <ul className="dest-panel__district-list">
-              {divisions.map((division) => (
-                <li key={division.id}>
-                  <button
-                    type="button"
-                    className="dest-panel__district-chip"
-                    onClick={() => onSelectDivision(division)}
+        <div className="dest-panel__atlas-head">
+          <div className="dest-panel__geo-bar">
+            <span className="dest-panel__badge hb-mono">
+              <Compass size={13} aria-hidden="true" />
+              Interactive Cartography
+            </span>
+          </div>
+          <h2 id="dest-panel-title" className="dest-panel__title">
+            Explore Bangladesh Atlas
+          </h2>
+          <p className="dest-panel__overview">
+            Hover across the 64 districts to inspect density and highlights, or click any region to open its destinations and heritage dossier.
+          </p>
+        </div>
+
+        <div className="dest-panel__stats-strip" role="group" aria-label="Atlas totals">
+          <div className="dest-panel__stat">
+            <span className="dest-panel__stat-val">
+              <ArchivalCountUp value={totalDestinationsCount} />
+            </span>
+            <span className="dest-panel__stat-label hb-mono">Destinations</span>
+          </div>
+          <div className="dest-panel__stat">
+            <span className="dest-panel__stat-val">
+              <ArchivalCountUp value={activeDistrictsCount} />
+            </span>
+            <span className="dest-panel__stat-label hb-mono">Active Districts</span>
+          </div>
+          <div className="dest-panel__stat">
+            <span className="dest-panel__stat-val">
+              <ArchivalCountUp value={divisions.length || 8} />
+            </span>
+            <span className="dest-panel__stat-label hb-mono">Divisions</span>
+          </div>
+        </div>
+
+        {featuredDestinations.length > 0 ? (
+          <section className="dest-panel__section" aria-label="Featured destinations">
+            <h3 className="dest-panel__subtitle">Featured Destinations</h3>
+            <div className="dest-panel__featured-grid">
+              {featuredDestinations.slice(0, 4).map((dest) => {
+                const imgUrl =
+                  dest.primaryImageUrl && !failedImages.has(dest.primaryImageUrl)
+                    ? dest.primaryImageUrl
+                    : null;
+                return (
+                  <Link
+                    key={dest.id}
+                    to={dest.slug ? `/destinations/${dest.slug}` : '/destinations'}
+                    className="dest-panel__feat-card"
                   >
-                    {division.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    {imgUrl ? (
+                      <div className="dest-panel__feat-media">
+                        <img
+                          src={imgUrl}
+                          {...getResponsiveImageProps(imgUrl, '(max-width: 768px) 100vw, 280px')}
+                          alt={dest.name}
+                          className="dest-panel__feat-img"
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => markImageFailed(imgUrl)}
+                        />
+                      </div>
+                    ) : null}
+                    <div className="dest-panel__feat-body">
+                      {dest.categoryName ? (
+                        <span className="dest-panel__dest-category hb-mono">{dest.categoryName}</span>
+                      ) : null}
+                      <h4 className="dest-panel__feat-title">{dest.name}</h4>
+                      <span className="dest-panel__feat-place hb-mono">
+                        {[dest.districtName, dest.divisionName].filter(Boolean).join(', ')}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </section>
         ) : null}
+
+        {divisionSwitcher}
       </>
     );
   } else {
@@ -174,6 +264,17 @@ export default function DistrictInfoPanel({
       destinationDetailState.record?.id === selectedDestinationId
         ? destinationDetailState.record
         : listPreview;
+
+    const firstWithCoords = destinationsList.find(
+      (d) => typeof d.latitude === 'number' && typeof d.longitude === 'number'
+    );
+    const districtCoord = firstWithCoords
+      ? formatCoordinate(firstWithCoords.latitude, firstWithCoords.longitude)
+      : null;
+
+    const nearbyDistricts = allDistricts
+      .filter((d) => d.divisionId === district.divisionId && d.id !== district.id)
+      .slice(0, 6);
 
     let destinationsSection;
     if (destinationsState.status === 'loading') {
@@ -195,9 +296,31 @@ export default function DistrictInfoPanel({
       );
     } else if (destinationsList.length === 0) {
       destinationsSection = (
-        <p className="dest-panel__state">
-          No published tourism destinations are available for this district yet.
-        </p>
+        <div className="dest-panel__empty-card">
+          <p className="dest-panel__state">
+            No published destinations are listed for {district.name} yet.
+          </p>
+          {nearbyDistricts.length > 0 ? (
+            <>
+              <span className="dest-panel__nearby-label hb-mono">
+                Explore nearby in {district.divisionName || selectedDivision?.name}
+              </span>
+              <ul className="dest-panel__district-list">
+                {nearbyDistricts.map((dist) => (
+                  <li key={dist.id}>
+                    <button
+                      type="button"
+                      className="dest-panel__district-chip"
+                      onClick={() => onSelectDistrict?.(dist)}
+                    >
+                      {dist.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
       );
     } else {
       const selectedCoord = activeDestination
@@ -215,7 +338,7 @@ export default function DistrictInfoPanel({
           {selectedDestinationId !== null && selectedDestinationId !== undefined ? (
             <div className="dest-panel__selected-dest" aria-live="polite">
               <div className="dest-panel__selected-head">
-                <span className="dest-panel__dest-eyebrow">
+                <span className="dest-panel__badge hb-mono">
                   {activeDestination?.categoryName || 'Selected destination'}
                 </span>
                 {onClearDestinationSelect ? (
@@ -225,7 +348,7 @@ export default function DistrictInfoPanel({
                     onClick={onClearDestinationSelect}
                   >
                     <X aria-hidden="true" size={14} />
-                    Clear selection
+                    Close pin
                   </button>
                 ) : null}
               </div>
@@ -234,11 +357,7 @@ export default function DistrictInfoPanel({
                 <div className="dest-panel__state" role="alert">
                   <p>{destinationDetailState.error || 'Destination details could not be loaded.'}</p>
                   {onRetryDestinationDetail ? (
-                    <button
-                      type="button"
-                      className="dest-panel__retry"
-                      onClick={onRetryDestinationDetail}
-                    >
+                    <button type="button" className="dest-panel__retry" onClick={onRetryDestinationDetail}>
                       Try again
                     </button>
                   ) : null}
@@ -263,7 +382,7 @@ export default function DistrictInfoPanel({
                   <dl className="dest-panel__dest-meta">
                     {locationTypeLabel ? (
                       <div className="dest-panel__meta-row">
-                        <dt>Location type</dt>
+                        <dt>Type</dt>
                         <dd>{locationTypeLabel}</dd>
                       </div>
                     ) : null}
@@ -279,141 +398,99 @@ export default function DistrictInfoPanel({
                         <dd>{activeDestination.bestSeason}</dd>
                       </div>
                     ) : null}
-                    {activeDestination.entryInfo ? (
-                      <div className="dest-panel__meta-row">
-                        <dt>Visitor info</dt>
-                        <dd>{activeDestination.entryInfo}</dd>
-                      </div>
-                    ) : null}
                   </dl>
                   {activeDestination.slug ? (
-                    <div className="dest-panel__selected-actions">
-                      <Link
-                        className="dest-panel__record-link dest-panel__dest-link"
-                        to={`/destinations/${activeDestination.slug}`}
-                      >
-                        <span>View destination</span>
-                        <span className="dest-sr-only">
-                          {' '}
-                          page for {activeDestination.name}
-                        </span>
-                        <ArrowRight aria-hidden="true" size={16} />
-                      </Link>
-                    </div>
-                  ) : null}
-                  {destinationDetailState.status === 'loading' ? (
-                    <p className="dest-panel__loading-note" role="status">
-                      Loading full destination details…
-                    </p>
-                  ) : null}
-                  {destinationDetailState.status === 'error' ? (
-                    <p className="dest-panel__loading-note" role="alert">
-                      Showing summary data ({destinationDetailState.error})
-                    </p>
+                    <Link
+                      className="dest-panel__cta-link"
+                      to={`/destinations/${activeDestination.slug}`}
+                    >
+                      <span>Explore {activeDestination.name}</span>
+                      <ArrowRight aria-hidden="true" size={15} />
+                    </Link>
                   ) : null}
                 </>
               ) : null}
             </div>
           ) : null}
 
-          <ul className="dest-panel__destinations">
+          <div className="dest-panel__cards-grid">
             {destinationsList.map((dest) => {
               const isSelected = dest.id === selectedDestinationId;
-              const coordLabel = formatCoordinate(dest.latitude, dest.longitude);
               const thumbUrl =
                 dest.primaryImageUrl && !failedImages.has(dest.primaryImageUrl)
                   ? dest.primaryImageUrl
                   : null;
-              const destinationUrl = dest.slug
-                ? `/destinations/${dest.slug}`
-                : null;
+              const destinationUrl = dest.slug ? `/destinations/${dest.slug}` : null;
 
               return (
-                <li
+                <article
                   key={dest.id}
-                  className={`dest-panel__destination${isSelected ? ' dest-panel__destination--selected' : ''}`}
+                  className={`dest-panel__card${isSelected ? ' is-selected' : ''}`}
                 >
-                  <div className="dest-panel__destination-row">
-                    {thumbUrl ? (
+                  {thumbUrl ? (
+                    <Link
+                      to={destinationUrl || '/destinations'}
+                      className="dest-panel__card-media"
+                      aria-label={dest.name}
+                    >
                       <img
                         src={thumbUrl}
-                        {...getResponsiveImageProps(thumbUrl, '160px')}
+                        {...getResponsiveImageProps(thumbUrl, '(max-width: 768px) 100vw, 340px')}
                         alt={dest.name}
-                        className="dest-panel__dest-thumb"
+                        className="dest-panel__card-img"
                         loading="lazy"
                         decoding="async"
                         onError={() => markImageFailed(thumbUrl)}
                       />
+                    </Link>
+                  ) : null}
+                  <div className="dest-panel__card-body">
+                    {dest.categoryName ? (
+                      <span className="dest-panel__dest-category hb-mono">{dest.categoryName}</span>
                     ) : null}
-                    <div className="dest-panel__destination-body">
-                      {dest.categoryName ? (
-                        <span className="dest-panel__dest-category">{dest.categoryName}</span>
+                    <h4 className="dest-panel__card-title">
+                      {destinationUrl ? (
+                        <Link to={destinationUrl} className="dest-panel__dest-title-link">
+                          {dest.name}
+                        </Link>
+                      ) : (
+                        dest.name
+                      )}
+                    </h4>
+                    {dest.description ? (
+                      <p className="dest-panel__record-summary">{dest.description}</p>
+                    ) : null}
+                    <div className="dest-panel__card-actions">
+                      {destinationUrl ? (
+                        <Link to={destinationUrl} className="dest-panel__record-link">
+                          <span>Explore</span>
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
                       ) : null}
-                      <h4 className="dest-panel__record-title">
-                        {destinationUrl ? (
-                          <Link
-                            className="dest-panel__dest-title-link"
-                            to={destinationUrl}
-                          >
-                            {dest.name}
-                          </Link>
-                        ) : (
-                          dest.name
-                        )}
-                      </h4>
-                      {dest.description ? (
-                        <p className="dest-panel__record-summary">{dest.description}</p>
+                      {onSelectDestination ? (
+                        <button
+                          type="button"
+                          className="dest-panel__pin-btn"
+                          aria-pressed={isSelected}
+                          onClick={() => onSelectDestination(dest)}
+                        >
+                          <MapPin size={12} aria-hidden="true" />
+                          <span>{isSelected ? 'Pinned' : 'Pin'}</span>
+                        </button>
                       ) : null}
-                      <div className="dest-panel__dest-footer">
-                        {coordLabel ? (
-                          <span className="dest-panel__dest-coords">
-                            <MapPin aria-hidden="true" size={13} />
-                            {coordLabel}
-                          </span>
-                        ) : null}
-                        <div className="dest-panel__dest-actions">
-                          {destinationUrl ? (
-                            <Link
-                              className="dest-panel__record-link dest-panel__dest-link"
-                              to={destinationUrl}
-                            >
-                              <span>View destination</span>
-                              <span className="dest-sr-only">
-                                {' '}
-                                for {dest.name}
-                              </span>
-                              <ArrowRight aria-hidden="true" size={15} />
-                            </Link>
-                          ) : null}
-                          {onSelectDestination ? (
-                            <button
-                              type="button"
-                              className="dest-panel__pin-btn"
-                              aria-pressed={isSelected}
-                              onClick={() => onSelectDestination(dest)}
-                            >
-                              {isSelected ? 'Selected on map' : 'Inspect pin'}
-                            </button>
-                          ) : null}
-                        </div>
-                      </div>
                     </div>
                   </div>
-                </li>
+                </article>
               );
             })}
-          </ul>
+          </div>
         </>
       );
     }
 
     let heritage;
     if (heritageStatus === 'loading') {
-      heritage = (
-        <p className="dest-panel__state" role="status">
-          Loading heritage records…
-        </p>
-      );
+      heritage = <p className="dest-panel__state" role="status">Loading heritage records…</p>;
     } else if (heritageStatus === 'error') {
       heritage = (
         <div className="dest-panel__state" role="alert">
@@ -439,9 +516,8 @@ export default function DistrictInfoPanel({
                 <p className="dest-panel__record-summary">{record.summary}</p>
               ) : null}
               <Link className="dest-panel__record-link" to={`/heritage/${record.id}`}>
-                View record
-                <span className="dest-sr-only"> for {record.title}</span>
-                <ArrowRight aria-hidden="true" size={16} />
+                <span>View record</span>
+                <ArrowRight aria-hidden="true" size={14} />
               </Link>
             </li>
           ))}
@@ -449,65 +525,73 @@ export default function DistrictInfoPanel({
       );
     }
 
-    const destCountSuffix =
-      destinationsState.status === 'ready' ? ` (${destinationsList.length})` : '';
-    const heritageCountSuffix =
-      heritageStatus === 'ready' ? ` (${records.length})` : '';
-
     content = (
       <>
-        {(selectedDivision || onClearSelection) ? (
-          <div className="dest-panel__geo-bar">
-            {selectedDivision && onSelectDivision ? (
-              <button
-                type="button"
-                className="dest-panel__division dest-panel__division--btn"
-                onClick={() => onSelectDivision(selectedDivision)}
-              >
-                {selectedDivision.name} Division
-              </button>
-            ) : district.divisionName ? (
-              <span className="dest-panel__division dest-panel__division--inline">
-                {district.divisionName} Division
-              </span>
-            ) : <span />}
+        <div className="dest-panel__geo-bar">
+          {selectedDivision && onSelectDivision ? (
+            <button
+              type="button"
+              className="dest-panel__badge dest-panel__badge--btn hb-mono"
+              onClick={() => onSelectDivision(selectedDivision)}
+            >
+              {selectedDivision.name} Division
+            </button>
+          ) : district.divisionName ? (
+            <span className="dest-panel__badge hb-mono">{district.divisionName} Division</span>
+          ) : <span />}
 
-            {onClearSelection ? (
-              <button
-                type="button"
-                className="dest-panel__clear-btn"
-                onClick={onClearSelection}
-              >
-                <X aria-hidden="true" size={14} />
-                Clear selection
-              </button>
-            ) : null}
-          </div>
-        ) : null}
+          {onClearSelection ? (
+            <button type="button" className="dest-panel__clear-btn" onClick={onClearSelection}>
+              <X aria-hidden="true" size={14} />
+              All Bangladesh
+            </button>
+          ) : null}
+        </div>
 
         <h2 id="dest-panel-title" className="dest-panel__title">
           {district.name}
         </h2>
-        {!selectedDivision && !onClearSelection && district.divisionName ? (
-          <p className="dest-panel__division">{district.divisionName} Division</p>
-        ) : null}
-        {district.overview ? (
-          <p className="dest-panel__overview">{district.overview}</p>
-        ) : null}
+
+        <div className="dest-panel__stat-pills">
+          <span className="dest-panel__stat-pill hb-mono">
+            {destinationsList.length} destinations
+          </span>
+          <span className="dest-panel__stat-pill hb-mono">
+            {records.length} heritage records
+          </span>
+          {districtCoord ? (
+            <span className="dest-panel__stat-pill hb-mono">
+              <MapPin size={12} aria-hidden="true" />
+              {districtCoord}
+            </span>
+          ) : null}
+          {selectedDivision ? (
+            <Link
+              to={`/explore?division=${selectedDivision.id}`}
+              className="dest-panel__stat-pill dest-panel__stat-pill--link hb-mono"
+            >
+              Explore division →
+            </Link>
+          ) : null}
+        </div>
+
+        {district.overview ? <p className="dest-panel__overview">{district.overview}</p> : null}
 
         <section className="dest-panel__section" aria-label="Tourism destinations">
-          <h3 className="dest-panel__subtitle dest-panel__subtitle--brand">
-            Tourism destinations{destCountSuffix}
+          <h3 className="dest-panel__subtitle">
+            Destinations ({destinationsList.length})
           </h3>
           {destinationsSection}
         </section>
 
         <section className="dest-panel__section" aria-label="Heritage records">
-          <h3 className="dest-panel__subtitle dest-panel__subtitle--spaced">
-            Heritage records{heritageCountSuffix}
+          <h3 className="dest-panel__subtitle">
+            Heritage Records ({records.length})
           </h3>
           {heritage}
         </section>
+
+        {divisionSwitcher}
       </>
     );
   }
@@ -519,7 +603,17 @@ export default function DistrictInfoPanel({
       aria-label="Selected district information"
       aria-live="polite"
     >
-      {content}
+      <AnimatePresence mode="wait" initial={false}>
+        <m.div
+          key={panelKey}
+          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: reduced ? 0.01 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {content}
+        </m.div>
+      </AnimatePresence>
     </aside>
   );
 }

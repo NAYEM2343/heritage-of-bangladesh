@@ -13,6 +13,8 @@
     "seed:categories": "npm --prefix server run seed:categories --",
     "seed:heritage": "npm --prefix server run seed:heritage",
     "seed:heritage:dhaka": "npm --prefix server run seed:heritage:dhaka",
+    "seed:guides": "npm --prefix server run seed:guides",
+    "seed:products": "npm --prefix server run seed:products",
     "seed:admin": "npm --prefix server run seed:admin"
   }
 }

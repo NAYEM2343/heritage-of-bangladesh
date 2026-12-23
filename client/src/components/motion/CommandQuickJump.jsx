@@ -4,22 +4,24 @@ import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Compass,
-  CornerDownLeft,
+  Landmark,
   MapPin,
   MessageSquare,
+  Package,
   Search,
+  Shield,
   ShoppingBag,
   UserCheck,
   Users,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth.js';
 import './CommandQuickJump.css';
 
 const QUICK_JUMP_ITEMS = [
   {
     id: 'explore',
     label: 'Explore Archive',
-    description: 'Browse monuments, crafts, rivers, cuisine, and flora',
     path: '/explore',
     keywords: 'archive records heritage search filter categories',
     Icon: Compass,
@@ -27,7 +29,6 @@ const QUICK_JUMP_ITEMS = [
   {
     id: 'destinations',
     label: 'Destinations & Map',
-    description: 'Navigate all eight divisions and sixty-four districts',
     path: '/destinations',
     keywords: 'atlas map districts divisions travel tourism',
     Icon: MapPin,
@@ -35,33 +36,81 @@ const QUICK_JUMP_ITEMS = [
   {
     id: 'guides',
     label: 'Local Guides',
-    description: 'Discover verified regional heritage guides',
     path: '/guides',
     keywords: 'tours verified guide experts',
     Icon: Users,
   },
   {
     id: 'marketplace',
-    label: 'Artisan Marketplace',
-    description: 'Regional handlooms, crafts, and heritage goods',
+    label: 'Marketplace',
     path: '/marketplace',
     keywords: 'shop products crafts jamdani nakshi kantha sellers',
     Icon: ShoppingBag,
   },
   {
     id: 'community',
-    label: 'Community Discussions',
-    description: 'Field notes, travel questions, and local knowledge',
+    label: 'Community',
     path: '/community',
     keywords: 'forum posts discussions comments members',
     Icon: MessageSquare,
   },
   {
     id: 'profile',
-    label: 'Profile & Visited Districts',
-    description: 'Account overview and visited districts count',
+    label: 'Profile',
     path: '/profile',
     keywords: 'visited districts tracker account profile orders',
+    Icon: UserCheck,
+  },
+];
+
+const ADMIN_QUICK_JUMP_ITEMS = [
+  {
+    id: 'admin-overview',
+    label: 'Admin Overview',
+    path: '/admin',
+    keywords: 'admin dashboard overview metrics',
+    Icon: Shield,
+  },
+  {
+    id: 'admin-heritage',
+    label: 'Admin Heritage',
+    path: '/admin/heritage',
+    keywords: 'admin heritage records manage',
+    Icon: Landmark,
+  },
+  {
+    id: 'admin-destinations',
+    label: 'Admin Destinations',
+    path: '/admin/destinations',
+    keywords: 'admin destinations atlas manage',
+    Icon: MapPin,
+  },
+  {
+    id: 'admin-products',
+    label: 'Admin Products',
+    path: '/admin/products',
+    keywords: 'admin marketplace products moderate',
+    Icon: Package,
+  },
+  {
+    id: 'admin-orders',
+    label: 'Admin Orders',
+    path: '/admin/orders',
+    keywords: 'admin orders fulfillment',
+    Icon: ShoppingBag,
+  },
+  {
+    id: 'admin-guides',
+    label: 'Admin Guides',
+    path: '/admin/guides',
+    keywords: 'admin guides bookings review',
+    Icon: Users,
+  },
+  {
+    id: 'admin-users',
+    label: 'Admin Users',
+    path: '/admin/users',
+    keywords: 'admin users roles suspend',
     Icon: UserCheck,
   },
 ];
@@ -74,6 +123,8 @@ export default function CommandQuickJump({
   returnFocusRef,
 }) {
   const navigate = useNavigate();
+  const { hasRole } = useAuth();
+  const isAdmin = hasRole('ADMIN');
   const prefersReducedMotion = useReducedMotion();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -86,31 +137,33 @@ export default function CommandQuickJump({
 
   const trimmedQuery = query.trim();
 
+  const availableItems = useMemo(
+    () => (isAdmin ? [...QUICK_JUMP_ITEMS, ...ADMIN_QUICK_JUMP_ITEMS] : QUICK_JUMP_ITEMS),
+    [isAdmin]
+  );
+
   const options = useMemo(() => {
     const normalized = trimmedQuery.toLowerCase();
     const matched = normalized
-      ? QUICK_JUMP_ITEMS.filter((item) => {
-          const haystack = `${item.label} ${item.description} ${item.path} ${item.keywords}`.toLowerCase();
+      ? availableItems.filter((item) => {
+          const haystack = `${item.label} ${item.path} ${item.keywords}`.toLowerCase();
           return haystack.includes(normalized);
         })
-      : QUICK_JUMP_ITEMS;
+      : availableItems;
 
-    if (!trimmedQuery) {
-      return matched;
-    }
+    if (!trimmedQuery) return matched;
 
     return [
       {
         id: 'search-archive',
-        label: `Search archive for “${trimmedQuery}”`,
-        description: 'Open full archive results matching your query',
+        label: `Search “${trimmedQuery}”`,
         path: `/explore?q=${encodeURIComponent(trimmedQuery)}`,
         Icon: Search,
         isSearch: true,
       },
       ...matched,
     ];
-  }, [trimmedQuery]);
+  }, [trimmedQuery, availableItems]);
 
   const safeActiveIndex =
     options.length > 0 ? Math.min(activeIndex, options.length - 1) : 0;
@@ -151,10 +204,8 @@ export default function CommandQuickJump({
             )
           );
           if (focusables.length === 0) return;
-
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-
           if (event.shiftKey && document.activeElement === first) {
             event.preventDefault();
             last.focus();
@@ -194,7 +245,6 @@ export default function CommandQuickJump({
 
   const handleInputKeyDown = (event) => {
     if (options.length === 0) return;
-
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActiveIndex((prev) => (prev + 1) % options.length);
@@ -210,10 +260,10 @@ export default function CommandQuickJump({
   const activeOption = options[safeActiveIndex];
   const backdropTransition = prefersReducedMotion
     ? { duration: 0.01 }
-    : { duration: 0.18, ease: PANEL_EASE };
+    : { duration: 0.16, ease: PANEL_EASE };
   const panelTransition = prefersReducedMotion
     ? { duration: 0.01 }
-    : { duration: 0.22, ease: PANEL_EASE };
+    : { duration: 0.2, ease: PANEL_EASE };
 
   return (
     <AnimatePresence>
@@ -234,27 +284,15 @@ export default function CommandQuickJump({
             className="hb-cmd-dialog"
             role="dialog"
             aria-modal="true"
-            aria-label="Quick navigation and archive search"
-            initial={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: -12, scale: 0.98 }
-            }
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1 }
-            }
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: -8, scale: 0.98 }
-            }
+            aria-label="Quick navigation and search"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={panelTransition}
           >
             <div className="hb-cmd-input-row">
               <Search
-                size={18}
+                size={17}
                 strokeWidth={1.8}
                 className="hb-cmd-search-icon"
                 aria-hidden="true"
@@ -269,8 +307,8 @@ export default function CommandQuickJump({
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search archive or jump to a section…"
-                aria-label="Search archive or jump to a section"
+                placeholder="Search..."
+                aria-label="Search"
                 role="combobox"
                 aria-expanded="true"
                 aria-controls="hb-cmd-listbox"
@@ -285,16 +323,13 @@ export default function CommandQuickJump({
                 type="button"
                 className="hb-cmd-close-btn"
                 onClick={onClose}
-                aria-label="Close quick jump"
+                aria-label="Close search"
               >
-                <X size={16} strokeWidth={1.8} aria-hidden="true" />
+                <X size={15} strokeWidth={1.8} aria-hidden="true" />
               </button>
             </div>
 
             <div className="hb-cmd-body">
-              <p className="hb-cmd-section-label">
-                {trimmedQuery ? 'Archive Search & Matching Sections' : 'Quick Jump'}
-              </p>
               <ul
                 id="hb-cmd-listbox"
                 className="hb-cmd-list"
@@ -328,46 +363,17 @@ export default function CommandQuickJump({
                         onClick={() => executeOption(option)}
                       >
                         <span className="hb-cmd-item__icon" aria-hidden="true">
-                          <Icon size={16} strokeWidth={1.75} />
+                          <Icon size={15} strokeWidth={1.75} />
                         </span>
-                        <span className="hb-cmd-item__copy">
-                          <span className="hb-cmd-item__label">{option.label}</span>
-                          <span className="hb-cmd-item__meta">{option.description}</span>
-                        </span>
-                        {!option.isSearch && (
-                          <span className="hb-cmd-item__path">{option.path}</span>
-                        )}
+                        <span className="hb-cmd-item__label">{option.label}</span>
                         <span className="hb-cmd-item__arrow" aria-hidden="true">
-                          {option.isSearch ? (
-                            <CornerDownLeft size={15} strokeWidth={1.75} />
-                          ) : (
-                            <ArrowRight size={15} strokeWidth={1.75} />
-                          )}
+                          <ArrowRight size={15} strokeWidth={1.75} />
                         </span>
                       </button>
                     </li>
                   );
                 })}
               </ul>
-            </div>
-
-            <div className="hb-cmd-footer">
-              <span>Archival Quick Jump</span>
-              <div className="hb-cmd-hints" aria-hidden="true">
-                <span className="hb-cmd-hint">
-                  <kbd className="hb-cmd-kbd">↑</kbd>
-                  <kbd className="hb-cmd-kbd">↓</kbd>
-                  <span>Move</span>
-                </span>
-                <span className="hb-cmd-hint">
-                  <kbd className="hb-cmd-kbd">↵</kbd>
-                  <span>Open</span>
-                </span>
-                <span className="hb-cmd-hint">
-                  <kbd className="hb-cmd-kbd">Esc</kbd>
-                  <span>Close</span>
-                </span>
-              </div>
             </div>
           </m.div>
         </div>

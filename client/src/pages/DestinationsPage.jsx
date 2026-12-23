@@ -38,6 +38,8 @@ export default function DestinationsPage() {
 
   const [pendingMapRecord, setPendingMapRecord] = useState(null);
   const [selectedDestinationId, setSelectedDestinationId] = useState(null);
+  const [hoveredDivisionId, setHoveredDivisionId] = useState(null);
+  const [atlasQuery, setAtlasQuery] = useState('');
 
   const selectedId =
     selectedDistrict?.id ??
@@ -56,6 +58,124 @@ export default function DestinationsPage() {
     return null;
   }, [selectedDistrict, coreStatus, pendingMapRecord, selectedId]);
 
+  const districtStats = useMemo(() => {
+    const map = new Map();
+    for (const d of districts) {
+      map.set(d.id, {
+        destinations: 0,
+        heritage: 0,
+        featuredImage: null,
+        divisionName: d.divisionName || null,
+      });
+    }
+    if (destinations.status === 'ready') {
+      for (const item of destinations.items) {
+        if (!item?.districtId) continue;
+        const entry = map.get(item.districtId) ?? {
+          destinations: 0,
+          heritage: 0,
+          featuredImage: null,
+          divisionName: item.divisionName || null,
+        };
+        entry.destinations += 1;
+        if (!entry.featuredImage && item.primaryImageUrl) {
+          entry.featuredImage = item.primaryImageUrl;
+        }
+        map.set(item.districtId, entry);
+      }
+    }
+    if (heritage.status === 'ready') {
+      for (const rec of heritage.records) {
+        if (!rec?.districtId) continue;
+        const entry = map.get(rec.districtId) ?? {
+          destinations: 0,
+          heritage: 0,
+          featuredImage: null,
+          divisionName: rec.divisionName || null,
+        };
+        entry.heritage += 1;
+        map.set(rec.districtId, entry);
+      }
+    }
+    return map;
+  }, [districts, destinations.status, destinations.items, heritage.status, heritage.records]);
+
+  const divisionCounts = useMemo(() => {
+    const counts = new Map();
+    if (destinations.status !== 'ready') return counts;
+    for (const item of destinations.items) {
+      if (!item?.divisionId) continue;
+      counts.set(item.divisionId, (counts.get(item.divisionId) ?? 0) + 1);
+    }
+    return counts;
+  }, [destinations.status, destinations.items]);
+
+  const activeDistrictsCount = useMemo(() => {
+    let count = 0;
+    for (const stats of districtStats.values()) {
+      if (stats.destinations > 0) count += 1;
+    }
+    return count;
+  }, [districtStats]);
+
+  const featuredDestinations = useMemo(() => {
+    if (destinations.status !== 'ready') return [];
+    const seenDivs = new Set();
+    const picked = [];
+    for (const item of destinations.items) {
+      if (picked.length >= 4) break;
+      if (!item?.primaryImageUrl || !item?.slug) continue;
+      const divKey = item.divisionId ?? item.id;
+      if (seenDivs.has(divKey)) continue;
+      seenDivs.add(divKey);
+      picked.push(item);
+    }
+    if (picked.length < 4) {
+      for (const item of destinations.items) {
+        if (picked.length >= 4) break;
+        if (!item?.primaryImageUrl || !item?.slug) continue;
+        if (picked.some((p) => p.id === item.id)) continue;
+        picked.push(item);
+      }
+    }
+    return picked;
+  }, [destinations.status, destinations.items]);
+
+  const hoveredDivisionDistrictIds = useMemo(() => {
+    if (!hoveredDivisionId) return null;
+    const set = new Set();
+    for (const d of districts) {
+      if (d.divisionId === hoveredDivisionId) set.add(d.id);
+    }
+    return set.size > 0 ? set : null;
+  }, [hoveredDivisionId, districts]);
+
+  const searchMatchedDistrictIds = useMemo(() => {
+    const q = atlasQuery.trim().toLowerCase();
+    if (!q) return null;
+    const set = new Set();
+    for (const d of districts) {
+      if (
+        d.name?.toLowerCase().includes(q) ||
+        d.divisionName?.toLowerCase().includes(q)
+      ) {
+        set.add(d.id);
+      }
+    }
+    if (destinations.status === 'ready') {
+      for (const item of destinations.items) {
+        if (
+          item.districtId &&
+          (item.name?.toLowerCase().includes(q) ||
+            item.categoryName?.toLowerCase().includes(q))
+        ) {
+          set.add(item.districtId);
+        }
+      }
+    }
+    return set.size > 0 ? set : new Set();
+  }, [atlasQuery, districts, destinations.status, destinations.items]);
+
   const divisionDistricts = useMemo(() => {
     if (!selectedDivision) return [];
     return districts
@@ -65,16 +185,12 @@ export default function DestinationsPage() {
 
   const divisionDestinationsCount = useMemo(() => {
     if (!selectedDivision || destinations.status !== 'ready') return null;
-    return destinations.items.filter(
-      (item) => item.divisionId === selectedDivision.id
-    ).length;
+    return destinations.items.filter((item) => item.divisionId === selectedDivision.id).length;
   }, [selectedDivision, destinations.status, destinations.items]);
 
   const divisionHeritageCount = useMemo(() => {
     if (!selectedDivision || heritage.status !== 'ready') return null;
-    return heritage.records.filter(
-      (record) => record.divisionId === selectedDivision.id
-    ).length;
+    return heritage.records.filter((record) => record.divisionId === selectedDivision.id).length;
   }, [selectedDivision, heritage.status, heritage.records]);
 
   const {
@@ -171,7 +287,11 @@ export default function DestinationsPage() {
         selectedDistrict={selectedDistrict}
         onClearGeo={handleClearSelection}
         totalDestinations={totalCount}
+        activeDistrictsCount={activeDistrictsCount}
+        totalDistrictsCount={districts.length || 64}
         destinationsStatus={destinations.status}
+        searchQuery={atlasQuery}
+        onSearchChange={setAtlasQuery}
       />
 
       {view === 'index' ? (
@@ -189,6 +309,8 @@ export default function DestinationsPage() {
           onOpenOnMap={handleOpenOnMap}
           onRetryCore={reloadCore}
           onRetryDestinations={reloadDestinations}
+          externalSearchQuery={atlasQuery}
+          onExternalSearchChange={setAtlasQuery}
         />
       ) : (
         <DestinationsWorkspace>
@@ -196,6 +318,9 @@ export default function DestinationsPage() {
             <DestinationsDistrictMap
               selectedDistrictId={selectedId}
               zoomDistrictIds={divisionDistrictIds}
+              hoveredDivisionDistrictIds={hoveredDivisionDistrictIds}
+              searchMatchedDistrictIds={searchMatchedDistrictIds}
+              districtStats={districtStats}
               onDistrictSelect={handleMapDistrictSelect}
               destinations={destinationsState.items}
               selectedDestinationId={selectedDestinationId}
@@ -205,11 +330,17 @@ export default function DestinationsPage() {
           <DistrictInfoPanel
             district={activeDistrict}
             divisions={divisions}
+            allDistricts={districts}
+            divisionCounts={divisionCounts}
+            featuredDestinations={featuredDestinations}
+            totalDestinationsCount={totalCount ?? 0}
+            activeDistrictsCount={activeDistrictsCount}
             selectedDivision={selectedDivision}
             divisionDistricts={divisionDistricts}
             divisionDestinationsCount={divisionDestinationsCount}
             divisionHeritageCount={divisionHeritageCount}
             onSelectDivision={handlePanelSelectDivision}
+            onHoverDivision={setHoveredDivisionId}
             onSelectDistrict={handlePanelSelectDistrict}
             onClearSelection={handleClearSelection}
             records={records}

@@ -45,6 +45,9 @@ const AdminOrdersPage = lazy(() => import('../pages/AdminOrdersPage.jsx'));
 const AdminOrderDetailPage = lazy(() => import('../pages/AdminOrderDetailPage.jsx'));
 const AdminGuidesPage = lazy(() => import('../pages/AdminGuidesPage.jsx'));
 const AdminCommunityPage = lazy(() => import('../pages/AdminCommunityPage.jsx'));
+const AdminUsersPage = lazy(() => import('../pages/AdminUsersPage.jsx'));
+const AdminDestinationsPage = lazy(() => import('../pages/AdminDestinationsPage.jsx'));
+const AdminProductsPage = lazy(() => import('../pages/AdminProductsPage.jsx'));
 
 function RouteLoadingFallback() {
   return <SkeletonSection label="Preparing page view…" />;
@@ -154,11 +157,14 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: withLazy(AdminDashboardPage) },
           { path: 'heritage', element: withLazy(AdminHeritagePage) },
+          { path: 'destinations', element: withLazy(AdminDestinationsPage) },
+          { path: 'products', element: withLazy(AdminProductsPage) },
           { path: 'sellers', element: withLazy(AdminSellersPage) },
           { path: 'orders', element: withLazy(AdminOrdersPage) },
           { path: 'orders/:id', element: withLazy(AdminOrderDetailPage) },
           { path: 'guides', element: withLazy(AdminGuidesPage) },
           { path: 'community', element: withLazy(AdminCommunityPage) },
+          { path: 'users', element: withLazy(AdminUsersPage) },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

@@ -36,8 +36,14 @@ export default function DestinationsIndexView({
   onOpenOnMap,
   onRetryCore,
   onRetryDestinations,
+  externalSearchQuery,
+  onExternalSearchChange,
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [localSearchQuery, setLocalSearchQuery] = useState('');
+  const searchQuery =
+    typeof externalSearchQuery === 'string' ? externalSearchQuery : localSearchQuery;
+  const setSearchQuery =
+    typeof onExternalSearchChange === 'function' ? onExternalSearchChange : setLocalSearchQuery;
   const [selectedCategoryKey, setSelectedCategoryKey] = useState('all');
   const [failedImages, setFailedImages] = useState(() => new Set());
 

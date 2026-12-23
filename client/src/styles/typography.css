@@ -7,6 +7,8 @@ html {
   background-color: var(--hb-bg-primary);
   color: var(--hb-text-primary);
   text-rendering: optimizeLegibility;
+  scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 body {
@@ -23,6 +25,11 @@ h1, h2, h3, .hb-display {
   font-family: var(--hb-font-display);
   color: var(--hb-text-primary);
   margin-top: 0;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .hb-display {

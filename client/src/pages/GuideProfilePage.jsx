@@ -4,9 +4,12 @@ import { ArrowLeft } from 'lucide-react';
 import Button from '../components/ui/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import {
+  fetchIncomingGuideInquiries,
   fetchMyGuideProfile,
+  updateGuideInquiryStatus,
   updateMyGuideProfile,
 } from '../services/guideService.js';
+import { formatProductPrice } from '../services/productService.js';
 import { fetchDistrictOptions } from '../services/sellerService.js';
 import './GuideProfilePage.css';
 
@@ -29,6 +32,11 @@ export default function GuideProfilePage() {
   const [saveError, setSaveError] = useState('');
   const [saveSuccess, setSaveSuccess] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+
+  const [inquiries, setInquiries] = useState([]);
+  const [inquiriesLoading, setInquiriesLoading] = useState(false);
+  const [inquiriesError, setInquiriesError] = useState('');
+  const [updatingInquiryId, setUpdatingInquiryId] = useState(null);
 
   const hydrateForm = useCallback((data) => {
     setProfile(data);
@@ -62,6 +70,20 @@ export default function GuideProfilePage() {
         hydrateForm(guideData);
         setDistricts(distData);
         setStatus('ready');
+        setInquiriesLoading(true);
+        setInquiriesError('');
+        fetchIncomingGuideInquiries({ signal })
+          .then((rows) => {
+            if (!signal?.aborted) setInquiries(rows);
+          })
+          .catch((err) => {
+            if (!signal?.aborted && err?.name !== 'AbortError') {
+              setInquiriesError(err?.message || 'Unable to load traveler inquiries.');
+            }
+          })
+          .finally(() => {
+            if (!signal?.aborted) setInquiriesLoading(false);
+          });
       } catch (err) {
         if (err?.name === 'AbortError') return;
         if (err?.status === 403 || err?.status === 404) {
@@ -98,6 +120,24 @@ export default function GuideProfilePage() {
 
   function handleRemoveExpertise(index) {
     setExpertiseList((prev) => prev.filter((_, idx) => idx !== index));
+  }
+
+  async function handleInquiryDecision(bookingId, nextStatus) {
+    if (updatingInquiryId) return;
+    setUpdatingInquiryId(bookingId);
+    setInquiriesError('');
+    try {
+      await updateGuideInquiryStatus(bookingId, nextStatus);
+      setInquiries((prev) =>
+        prev.map((item) =>
+          item.id === bookingId ? { ...item, status: nextStatus } : item
+        )
+      );
+    } catch (err) {
+      setInquiriesError(err?.message || 'Unable to update inquiry status.');
+    } finally {
+      setUpdatingInquiryId(null);
+    }
   }
 
   async function handleSave(event) {
@@ -416,6 +456,85 @@ export default function GuideProfilePage() {
               </div>
             </form>
           </div>
+        )}
+
+        {status === 'ready' && (
+          <section
+            className="hb-guide-profile__inquiries"
+            aria-labelledby="guide-inquiries-heading"
+          >
+            <h2 id="guide-inquiries-heading" className="hb-h3 hb-guide-profile__inquiries-title">
+              Incoming Traveler Inquiries ({inquiries.length})
+            </h2>
+
+            {inquiriesError && (
+              <div className="hb-guide-profile__alert hb-guide-profile__alert--error" role="alert">
+                {inquiriesError}
+              </div>
+            )}
+
+            {inquiriesLoading ? (
+              <p className="hb-mono" role="status">Loading incoming inquiries…</p>
+            ) : inquiries.length === 0 ? (
+              <p className="hb-guide-profile__inquiries-empty">
+                No traveler inquiries received yet.
+              </p>
+            ) : (
+              <ul className="hb-guide-profile__inquiry-list">
+                {inquiries.map((inq) => (
+                  <li key={inq.id} className="hb-guide-profile__inquiry-card">
+                    <div className="hb-guide-profile__inquiry-head">
+                      <div>
+                        <strong className="hb-guide-profile__inquiry-name">
+                          {inq.traveler_name}
+                        </strong>
+                        <p className="hb-mono hb-guide-profile__inquiry-meta">
+                          {inq.traveler_email}
+                          {inq.traveler_phone ? ` · ${inq.traveler_phone}` : ''}
+                        </p>
+                      </div>
+                      <span
+                        className={`hb-guide-profile__status-badge hb-guide-profile__status-badge--${String(inq.status || '').toLowerCase()}`}
+                      >
+                        {inq.status}
+                      </span>
+                    </div>
+
+                    <p className="hb-mono hb-guide-profile__inquiry-meta">
+                      {inq.district_name} · {inq.tour_start_date} to {inq.tour_end_date} ·{' '}
+                      {inq.guests_count} {inq.guests_count === 1 ? 'guest' : 'guests'} ·{' '}
+                      {formatProductPrice(inq.total_amount)}
+                    </p>
+
+                    {inq.special_requests && (
+                      <p className="hb-guide-profile__inquiry-msg">{inq.special_requests}</p>
+                    )}
+
+                    {inq.status === 'PENDING' && (
+                      <div className="hb-guide-profile__inquiry-actions">
+                        <Button
+                          type="button"
+                          variant="brand"
+                          disabled={updatingInquiryId === inq.id}
+                          onClick={() => handleInquiryDecision(inq.id, 'CONFIRMED')}
+                        >
+                          Confirm
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          disabled={updatingInquiryId === inq.id}
+                          onClick={() => handleInquiryDecision(inq.id, 'DECLINED')}
+                        >
+                          Decline
+                        </Button>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )}
       </div>
     </section>

@@ -1,4 +1,16 @@
+#overview,
+#editorial,
+#divisions,
+#categories,
+#featured,
+#search,
+#recently-added,
+#statistics {
+  scroll-margin-top: var(--hb-nav-height);
+}
+
 .hb-scroll-rail {
+  --hb-rail-accent: #7a5b24;
   position: fixed;
   left: 50%;
   bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -11,20 +23,59 @@
   max-width: calc(100vw - 1.5rem);
 }
 
-.hb-scroll-rail__pill {
+:root[data-theme='dark'] .hb-scroll-rail {
+  --hb-rail-accent: #dcb96e;
+}
+
+.hb-scroll-rail__bar {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.35rem;
   max-width: 100%;
-  padding: 0.34rem 0.68rem;
-  border: 1px solid color-mix(in srgb, var(--hb-border-hairline) 85%, transparent);
+}
+
+.hb-scroll-rail__toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--hb-border-hairline) 90%, transparent);
   border-radius: 999px;
-  background-color: color-mix(in srgb, var(--hb-bg-surface) 84%, transparent);
+  background-color: color-mix(in srgb, var(--hb-bg-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+  color: var(--hb-rail-accent);
+  cursor: pointer;
+  transition:
+    border-color var(--hb-duration-fast) var(--hb-ease-standard),
+    background-color var(--hb-duration-fast) var(--hb-ease-standard);
+}
+
+.hb-scroll-rail__toggle:focus-visible {
+  outline: 2px solid var(--hb-border-focus);
+  outline-offset: 2px;
+}
+
+.hb-scroll-rail__pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  height: 30px;
+  padding: 0 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--hb-border-hairline) 90%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--hb-bg-surface) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
   color: var(--hb-text-primary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -42,12 +93,13 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.1rem;
-  color: var(--hb-text-muted);
-  font-size: 0.66rem;
+  color: var(--hb-text-secondary);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .hb-scroll-rail__current {
-  color: var(--hb-accent-gold);
+  color: var(--hb-rail-accent);
   font-weight: 600;
 }
 
@@ -64,6 +116,7 @@
 }
 
 .hb-scroll-rail__name {
+  display: inline-block;
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--hb-font-body);
@@ -80,6 +133,34 @@
 
 .hb-scroll-rail__chev.is-open {
   transform: rotate(180deg);
+}
+
+.hb-scroll-rail__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: color-mix(in srgb, var(--hb-accent-gold) 18%, transparent);
+  pointer-events: none;
+}
+
+.hb-scroll-rail__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--hb-accent-gold);
+  transform-origin: left;
+  animation: hb-scroll-rail-fill linear forwards;
+}
+
+@keyframes hb-scroll-rail-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .hb-scroll-rail__menu {
@@ -129,8 +210,9 @@
 }
 
 .hb-scroll-rail__item-num {
-  font-size: 0.64rem;
-  color: var(--hb-accent-gold);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--hb-rail-accent);
 }
 
 .hb-scroll-rail__item-label {
@@ -138,6 +220,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .hb-scroll-rail__toggle:hover,
   .hb-scroll-rail__pill:hover {
     border-color: var(--hb-accent-gold);
   }
@@ -165,9 +248,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hb-scroll-rail__toggle,
   .hb-scroll-rail__pill,
   .hb-scroll-rail__chev,
   .hb-scroll-rail__item {
     transition: none;
+  }
+
+  .hb-scroll-rail__fill {
+    animation: none;
+    transform: scaleX(1);
   }
 }

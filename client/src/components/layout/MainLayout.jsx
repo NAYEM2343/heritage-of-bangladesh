@@ -20,7 +20,7 @@ export default function MainLayout() {
   return (
     <div className="hb-main-layout">
       <PageMeta {...routeMeta} isFallback />
-      <EditorialProgressBar />
+      {!isHome ? <EditorialProgressBar /> : null}
       <SiteHeader />
 
       <main

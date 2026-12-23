@@ -1,25 +1,36 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import Reveal from '../ui/Reveal.jsx';
+import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { EditorialReveal, ScrollHairlineRule } from './HomeScrollChoreography.jsx';
 import './HomeShared.css';
 import './HomeEditorialSection.css';
 
-/**
- * Editorial Introduction.
- * Explains the purpose of the Heritage of Bangladesh national archive and
- * its cultural, geographic, and ecological significance.
- */
 export default function HomeEditorialSection() {
+  const sectionRef = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const leadY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
+  const bodyY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+
   return (
     <section
       id="editorial"
+      ref={sectionRef}
       className="hb-home-editorial"
       aria-labelledby="home-editorial-heading"
     >
       <div className="hb-home-container">
-        <Reveal>
+        <ScrollHairlineRule />
+        <EditorialReveal>
           <div className="hb-home-editorial__grid">
-            <div className="hb-home-editorial__lead-col">
+            <m.div
+              className="hb-home-editorial__lead-col"
+              style={reduced ? undefined : { y: leadY }}
+            >
               <p className="hb-eyebrow hb-home-editorial__eyebrow">
                 About the Archive
               </p>
@@ -29,9 +40,12 @@ export default function HomeEditorialSection() {
               >
                 A Living Monograph for Sixty-Four Districts
               </h2>
-            </div>
+            </m.div>
 
-            <div className="hb-home-editorial__body-col">
+            <m.div
+              className="hb-home-editorial__body-col"
+              style={reduced ? undefined : { y: bodyY }}
+            >
               <p className="hb-lead hb-prose hb-home-editorial__prose">
                 Heritage of Bangladesh preserves documented knowledge of the
                 country’s monuments, river systems, wetlands, agricultural
@@ -54,9 +68,9 @@ export default function HomeEditorialSection() {
                   <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </m.div>
           </div>
-        </Reveal>
+        </EditorialReveal>
       </div>
     </section>
   );

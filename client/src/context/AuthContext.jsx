@@ -118,7 +118,30 @@ export function AuthProvider({ children }) {
     if (!updates) return;
     setUser((prev) => {
       const next = typeof updates === 'function' ? updates(prev) : { ...(prev || {}), ...updates };
-      return next || prev;
+      if (!next) return prev;
+      if (prev && typeof next === 'object') {
+        const prevKeys = Object.keys(prev);
+        const nextKeys = Object.keys(next);
+        if (prevKeys.length === nextKeys.length) {
+          let identical = true;
+          for (const key of nextKeys) {
+            if (Array.isArray(prev[key]) && Array.isArray(next[key])) {
+              if (
+                prev[key].length !== next[key].length ||
+                prev[key].some((v, i) => v !== next[key][i])
+              ) {
+                identical = false;
+                break;
+              }
+            } else if (prev[key] !== next[key]) {
+              identical = false;
+              break;
+            }
+          }
+          if (identical) return prev;
+        }
+      }
+      return next;
     });
     setStatus('authenticated');
   }, []);

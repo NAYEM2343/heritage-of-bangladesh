@@ -177,6 +177,103 @@
   gap: var(--hb-space-3);
 }
 
+.hb-guide-profile__inquiries {
+  margin-top: var(--hb-space-8);
+  padding: var(--hb-space-6);
+  background-color: var(--hb-bg-secondary);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: var(--hb-radius-sharp);
+}
+
+.hb-guide-profile__inquiries-title {
+  margin: 0 0 var(--hb-space-4);
+  color: var(--hb-heading);
+}
+
+.hb-guide-profile__inquiries-empty {
+  margin: 0;
+  color: var(--hb-text-secondary);
+}
+
+.hb-guide-profile__inquiry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-4);
+}
+
+.hb-guide-profile__inquiry-card {
+  padding: var(--hb-space-4);
+  border: 1px solid var(--hb-border-hairline);
+  border-radius: 6px;
+  background-color: var(--hb-bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hb-guide-profile__inquiry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hb-guide-profile__inquiry-name {
+  font-family: var(--hb-font-display);
+  font-size: 1.25rem;
+  color: var(--hb-heading);
+}
+
+.hb-guide-profile__inquiry-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: var(--hb-text-muted);
+}
+
+.hb-guide-profile__inquiry-msg {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--hb-text-secondary);
+}
+
+.hb-guide-profile__inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.hb-guide-profile__status-badge {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--hb-font-mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--hb-border-hairline);
+}
+
+.hb-guide-profile__status-badge--pending {
+  border-color: var(--hb-accent-gold);
+  color: var(--hb-heading);
+}
+
+.hb-guide-profile__status-badge--confirmed {
+  border-color: var(--hb-status-verified);
+  background-color: color-mix(in srgb, var(--hb-status-verified) 12%, transparent);
+  color: var(--hb-status-verified);
+}
+
+.hb-guide-profile__status-badge--declined,
+.hb-guide-profile__status-badge--cancelled {
+  border-color: var(--hb-status-critical);
+  background-color: color-mix(in srgb, var(--hb-status-critical) 10%, transparent);
+  color: var(--hb-status-critical);
+}
+
 @media (min-width: 640px) {
   .hb-guide-profile__header {
     flex-direction: row;

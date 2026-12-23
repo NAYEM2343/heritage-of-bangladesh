@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
+import { m, useReducedMotion } from 'motion/react';
 import HomeStatusMessage from './HomeStatusMessage.jsx';
-import Reveal from '../ui/Reveal.jsx';
+import { EditorialReveal, ScrollHairlineRule } from './HomeScrollChoreography.jsx';
 import TiltCard from '../motion/TiltCard.jsx';
 import { getResponsiveImageProps } from '../../utils/responsiveImage.js';
 import './HomeShared.css';
@@ -39,6 +40,7 @@ export default function RegionsSection({
   onRetry,
 }) {
   const { status, items, error } = divisionsState;
+  const reduced = useReducedMotion();
   const [failedUrls, setFailedUrls] = useState(() => new Set());
 
   const markFailed = (url) => {
@@ -126,7 +128,22 @@ export default function RegionsSection({
             .join(' ');
 
           return (
-            <li key={division.id} className={itemClasses}>
+            <m.li
+              key={division.id}
+              className={itemClasses}
+              initial={reduced ? undefined : { opacity: 0, y: 22 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={
+                reduced
+                  ? undefined
+                  : {
+                      duration: 0.52,
+                      delay: Math.min(index * 0.05, 0.35),
+                      ease: [0.22, 1, 0.36, 1],
+                    }
+              }
+            >
               <TiltCard maxTilt={isFeature ? 2.5 : 3.5}>
                 <Link
                   to={`/discover/${division.slug}`}
@@ -169,7 +186,7 @@ export default function RegionsSection({
                   </div>
                 </Link>
               </TiltCard>
-            </li>
+            </m.li>
           );
         })}
       </ul>
@@ -183,7 +200,7 @@ export default function RegionsSection({
       aria-labelledby="regions-section-heading"
     >
       <div className="hb-home-container">
-        <Reveal>
+        <EditorialReveal>
           <header className="hb-home-section-head">
             <div className="hb-home-section-head__copy">
               <p className="hb-eyebrow hb-home-section-head__eyebrow">
@@ -206,9 +223,9 @@ export default function RegionsSection({
               <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
             </Link>
           </header>
-        </Reveal>
-
-        <Reveal delay={0.08}>{body}</Reveal>
+        </EditorialReveal>
+        <ScrollHairlineRule />
+        {body}
       </div>
     </section>
   );
