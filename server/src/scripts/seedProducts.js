@@ -1,9 +1,65 @@
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const pool = require('../config/db');
+
+const SELLER_PROFILES = {
+  'Sonargaon Jamdani Looms': {
+    districtName: 'Narayanganj',
+    description: 'Family-run pit-loom weaving studio in Narayanganj specializing in fine cotton and half-silk Jamdani.',
+    registrationRef: 'HB-STUDIO-SONARGAON-JAMDANI',
+  },
+  'Jamalpur Nakshi Stitch Guild': {
+    districtName: 'Jamalpur',
+    description: 'Women-led embroidery cooperative preserving traditional Bengali running-stitch Nakshi Kantha.',
+    registrationRef: 'HB-STUDIO-JAMALPUR-NAKSHI',
+  },
+  'Bogura Terracotta Workshop': {
+    districtName: 'Bogura',
+    description: 'Kiln-fired earthenware, terracotta relief plaques, and hand-thrown pottery from northern Bengal.',
+    registrationRef: 'HB-STUDIO-BOGURA-TERRACOTTA',
+  },
+  'Sylhet Shitalpati Collective': {
+    districtName: 'Sylhet',
+    description: 'Artisans crafting woven bamboo trays, cane baskets, and natural river-reed mats across Sylhet.',
+    registrationRef: 'HB-STUDIO-SYLHET-SHITALPATI',
+  },
+  'Dhamrai Brass & Bell-Metal Guild': {
+    districtName: 'Dhaka',
+    description: 'Traditional lost-wax brass casters and bell-metal smiths continuing centuries-old Dhamrai craft.',
+    registrationRef: 'HB-STUDIO-DHAMRAI-BRASS',
+  },
+  'Old Dhaka Heritage Artisans': {
+    districtName: 'Dhaka',
+    description: 'Woodcarvers, folk mask painters, and rickshaw-art studios rooted in Old Dhaka.',
+    registrationRef: 'HB-STUDIO-OLD-DHAKA-ARTISANS',
+  },
+  'Goynar baksho': {
+    districtName: 'Dhaka',
+    description: 'Independent Bangladeshi jewelry studio crafting traditional copper, filigree, lac, and glass ornaments.',
+    registrationRef: 'HB-STUDIO-GOYNAR-BAKSHO',
+  },
+  "Cox's Bazar Cane & Shell Studio": {
+    districtName: "Cox's Bazar",
+    description: 'Small-batch leatherwork, woven coastal cane goods, and handcrafted travel accessories.',
+    registrationRef: 'HB-STUDIO-COXS-BAZAR-STUDIO',
+  },
+  'Bandarban Hill Crafts': {
+    districtName: 'Bandarban',
+    description: 'Folk musical instruments, percussion drums, and hill-region crafts handmade in small batches.',
+    registrationRef: 'HB-STUDIO-BANDARBAN-CRAFTS',
+  },
+};
+
+function toSellerSlug(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 const SELLER_RENAMES = {
   'Demo Jamdani Loom House': {
@@ -450,11 +506,89 @@ async function seedProducts() {
     const [categories] = await connection.query(`SELECT id, slug FROM product_categories`);
     const categoryBySlug = new Map(categories.map((c) => [c.slug, c.id]));
 
-    const [sellers] = await connection.query(`SELECT id, shop_name FROM sellers`);
-    const sellerByName = new Map(sellers.map((s) => [s.shop_name, s.id]));
-
     const [districts] = await connection.query(`SELECT id, name FROM districts`);
     const districtByName = new Map(districts.map((d) => [d.name.toLowerCase(), d.id]));
+
+    const [roles] = await connection.query(`SELECT id, role_code FROM roles`);
+    const roleByCode = new Map(roles.map((r) => [r.role_code, r.id]));
+
+    const [existingSellers] = await connection.query(`SELECT id, shop_name FROM sellers`);
+    const sellerByName = new Map(existingSellers.map((s) => [s.shop_name, s.id]));
+
+    const requiredSellerNames = [...new Set(CURATED_PRODUCTS.map((item) => item.sellerName))];
+    let createdSellers = 0;
+
+    for (const shopName of requiredSellerNames) {
+      if (sellerByName.has(shopName)) {
+        continue;
+      }
+
+      const sellerRoleId = roleByCode.get('SELLER');
+      if (!sellerRoleId) {
+        throw new Error('Missing role_code SELLER in roles table');
+      }
+      const userRoleId = roleByCode.get('REGISTERED_USER');
+
+      const profile = SELLER_PROFILES[shopName];
+      const fallbackItem = CURATED_PRODUCTS.find((item) => item.sellerName === shopName);
+      const targetDistrictName = profile?.districtName || fallbackItem?.districtName;
+      const originDistrictId = districtByName.get(String(targetDistrictName || '').toLowerCase());
+      if (!originDistrictId) {
+        throw new Error(`Missing district for seller ${shopName}: ${targetDistrictName}`);
+      }
+
+      const slug = toSellerSlug(shopName);
+      const email = `${slug}@heritagebd.example`;
+      const [userRows] = await connection.query(
+        `SELECT id FROM users WHERE email = ? LIMIT 1`,
+        [email]
+      );
+
+      let userId;
+      if (userRows.length > 0) {
+        userId = userRows[0].id;
+      } else {
+        const passwordHash = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 12);
+        const [userResult] = await connection.query(
+          `INSERT INTO users (full_name, email, password_hash, account_status)
+           VALUES (?, ?, ?, 'ACTIVE')`,
+          [shopName, email, passwordHash]
+        );
+        userId = userResult.insertId;
+      }
+
+      if (userRoleId) {
+        await connection.query(
+          `INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (?, ?)`,
+          [userId, userRoleId]
+        );
+      }
+      await connection.query(
+        `INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (?, ?)`,
+        [userId, sellerRoleId]
+      );
+
+      const description =
+        profile?.description ||
+        `Independent artisan studio curating handcrafted ${shopName} pieces.`;
+      const [sellerResult] = await connection.query(
+        `INSERT INTO sellers (user_id, shop_name, origin_district_id, description, is_approved, is_active)
+         VALUES (?, ?, ?, ?, 1, 1)`,
+        [userId, shopName, originDistrictId, description]
+      );
+      const sellerId = sellerResult.insertId;
+
+      const registrationRef =
+        profile?.registrationRef || `HB-STUDIO-${slug.toUpperCase().slice(0, 64)}`;
+      await connection.query(
+        `INSERT INTO seller_verification (seller_id, business_registration_ref, notes, status, reviewed_at)
+         VALUES (?, ?, ?, 'APPROVED', CURRENT_TIMESTAMP)`,
+        [sellerId, registrationRef, 'Provisioned by curated product catalog seed.']
+      );
+
+      sellerByName.set(shopName, sellerId);
+      createdSellers += 1;
+    }
 
     await connection.query(`UPDATE products SET is_published = 0`);
 
@@ -539,7 +673,7 @@ async function seedProducts() {
 
     await connection.commit();
     console.log(
-      `Curated catalog synced: ${inserted} inserted, ${updated} updated | published=${verification.total_published_products}, primary_images=${verification.total_primary_images}, distinct_urls=${verification.distinct_image_urls}, categories=${verification.categories_covered}, demo_sellers=${demoCheck.demo_sellers}.`
+      `Curated catalog synced: ${createdSellers} sellers created, ${inserted} inserted, ${updated} updated | published=${verification.total_published_products}, primary_images=${verification.total_primary_images}, distinct_urls=${verification.distinct_image_urls}, categories=${verification.categories_covered}, demo_sellers=${demoCheck.demo_sellers}.`
     );
   } catch (error) {
     await connection.rollback();
