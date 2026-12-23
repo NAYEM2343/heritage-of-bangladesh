@@ -12,8 +12,8 @@
 }
 
 .hb-vmap__district {
-  fill: var(--hb-bg-linen);
-  stroke: var(--hb-border-hairline);
+  fill: var(--hb-map-land, #eaf3ff);
+  stroke: var(--hb-map-border, #bfd4eb);
   stroke-width: 0.75;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -25,24 +25,24 @@
 }
 
 .hb-vmap__district:hover {
-  fill: color-mix(in srgb, var(--hb-accent-terracotta) 25%, var(--hb-bg-linen));
+  fill: var(--hb-map-land-hover, #d4e6fc);
 }
 
 .hb-vmap__district--visited {
-  fill: var(--hb-status-verified);
+  fill: var(--hb-map-visited, #548ccb);
   stroke: var(--hb-bg-primary);
 }
 
 .hb-vmap__district--visited:hover {
-  fill: var(--hb-bg-brand-hover);
+  fill: var(--hb-map-visited-hover, #3976b5);
 }
 
 .hb-vmap__district--selected {
-  fill: color-mix(in srgb, var(--hb-accent-terracotta) 45%, var(--hb-bg-linen));
+  fill: var(--hb-map-land-selected, #9fc4ec);
 }
 
 .hb-vmap__district--visited.hb-vmap__district--selected {
-  fill: var(--hb-bg-brand);
+  fill: var(--hb-map-visited-selected, #263b53);
 }
 
 .hb-vmap__district--dimmed {
@@ -103,17 +103,17 @@
 }
 
 .hb-vmap__swatch--visited {
-  background-color: var(--hb-status-verified);
-  border-color: var(--hb-status-verified);
+  background-color: var(--hb-map-visited, #548ccb);
+  border-color: var(--hb-map-visited, #548ccb);
 }
 
 .hb-vmap__swatch--unvisited {
-  background-color: var(--hb-bg-linen);
+  background-color: var(--hb-map-land, #eaf3ff);
 }
 
 .hb-vmap__swatch--selected {
-  background-color: var(--hb-bg-brand);
-  border-color: var(--hb-accent-terracotta);
+  background-color: var(--hb-map-land-selected, #9fc4ec);
+  border-color: var(--hb-accent-gold);
   border-width: 2px;
 }
 

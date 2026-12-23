@@ -1,13 +1,13 @@
 :root {
-  --hb-surface: #fffdf9;
-  --hb-bg-surface: #fffdf9;
-  --hb-heading: #14332a;
-  --hb-text-on-dark: #f6f2ea;
-  --hb-border-medium: #bdb39e;
-  --hb-border-strong: rgba(20, 51, 42, 0.36);
+  --hb-surface: #ffffff;
+  --hb-bg-surface: #ffffff;
+  --hb-heading: #263b53;
+  --hb-text-on-dark: #ffffff;
+  --hb-border-medium: #c5d6e9;
+  --hb-border-strong: rgba(38, 59, 83, 0.28);
   --hb-text-small: 0.875rem;
   --hb-text-micro: 0.6875rem;
-  --hb-accent-emerald: #2e6b4e;
+  --hb-accent-emerald: #548ccb;
   --hb-font-heading: var(--hb-font-display);
   --hb-font-ui: var(--hb-font-body);
   --hb-weight-normal: 400;
@@ -15,16 +15,26 @@
   --hb-weight-semibold: 600;
   --hb-leading-snug: 1.3;
   --hb-transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --hb-shadow-card: 0 12px 30px -16px rgba(20, 51, 42, 0.16);
-  --hb-backdrop: rgba(12, 31, 25, 0.56);
-  --hb-glass-bg: rgba(246, 242, 234, 0.92);
-  --hb-glass-border: rgba(176, 141, 76, 0.3);
-  --hb-spotlight-tint: rgba(176, 141, 76, 0.16);
-  --hb-aurora-a: rgba(46, 107, 78, 0.18);
-  --hb-aurora-b: rgba(176, 141, 76, 0.2);
-  --hb-aurora-c: rgba(168, 74, 47, 0.13);
-  --hb-pill-active-bg: var(--hb-bg-brand);
+  --hb-shadow-card: 0 12px 30px -16px rgba(38, 59, 83, 0.16);
+  --hb-backdrop: rgba(24, 42, 64, 0.48);
+  --hb-glass-bg: rgba(244, 249, 255, 0.92);
+  --hb-glass-border: rgba(84, 140, 203, 0.28);
+  --hb-spotlight-tint: rgba(84, 140, 203, 0.14);
+  --hb-aurora-a: rgba(84, 140, 203, 0.18);
+  --hb-aurora-b: rgba(220, 234, 255, 0.42);
+  --hb-aurora-c: rgba(57, 118, 181, 0.12);
+  --hb-pill-active-bg: #548ccb;
   --hb-pill-active-border: transparent;
+  --hb-map-land: #eaf3ff;
+  --hb-map-land-hover: #d4e6fc;
+  --hb-map-land-selected: #9fc4ec;
+  --hb-map-border: #bfd4eb;
+  --hb-map-outline: #3976b5;
+  --hb-map-visited: #548ccb;
+  --hb-map-visited-hover: #3976b5;
+  --hb-map-visited-selected: #263b53;
+  --hb-map-pin: #263b53;
+  --hb-map-pin-stroke: #ffffff;
 }
 
 :root[data-theme='dark'] {
@@ -74,6 +84,16 @@
     radial-gradient(circle at 50% 90%, rgba(15, 36, 29, 0.55), transparent 60%);
   --hb-pill-active-bg: #173d31;
   --hb-pill-active-border: rgba(201, 162, 82, 0.55);
+  --hb-map-land: #142c24;
+  --hb-map-land-hover: #214539;
+  --hb-map-land-selected: #4a6b5e;
+  --hb-map-border: #27453b;
+  --hb-map-outline: #c9a252;
+  --hb-map-visited: #74c99e;
+  --hb-map-visited-hover: #53a97e;
+  --hb-map-visited-selected: #215141;
+  --hb-map-pin: #c9a252;
+  --hb-map-pin-stroke: #071410;
 }
 
 html,

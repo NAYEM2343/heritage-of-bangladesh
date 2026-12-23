@@ -5,16 +5,16 @@ const BANGLADESH_CENTER = { lat: 23.685, lng: 90.3563 };
 const GOOGLE_SCRIPT_ID = 'hb-google-maps-sdk';
 
 const LIGHT_MAP_STYLES = [
-  { elementType: 'geometry', stylers: [{ color: '#f3efe6' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#4c5049' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#f8f6f0' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#dce6ec' }] },
-  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#5b7080' }] },
-  { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#ece6da' }] },
-  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#e4e7dc' }] },
+  { elementType: 'geometry', stylers: [{ color: '#f4f9ff' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#263b53' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#ffffff' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cfe3fa' }] },
+  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#3976b5' }] },
+  { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#eaf3ff' }] },
+  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#dceaff' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
-  { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#e2ddd2' }] },
-  { featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [{ color: '#686b63' }] },
+  { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#d8e4f2' }] },
+  { featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [{ color: '#548ccb' }] },
 ];
 
 const DARK_MAP_STYLES = [
@@ -207,19 +207,19 @@ export default function GoogleMapsOverlayLayer({
       const isSelected = record && Number(record.id) === Number(selectedDistrictId);
       const isVisited = record && visitedIds instanceof Set && visitedIds.has(record.id);
 
-      let fillColor = isDark ? '#142c24' : '#f3efe6';
+      let fillColor = isDark ? '#142c24' : '#eaf3ff';
       let fillOpacity = 0.28;
-      let strokeColor = isDark ? '#c9a252' : '#8c7655';
+      let strokeColor = isDark ? '#c9a252' : '#548ccb';
       let strokeWeight = 1;
 
       if (isVisited) {
-        fillColor = isDark ? '#74c99e' : '#98a090';
-        fillOpacity = 0.52;
+        fillColor = isDark ? '#74c99e' : '#548ccb';
+        fillOpacity = 0.5;
       }
       if (isSelected) {
-        fillColor = isDark ? '#4a6b5e' : '#cdb797';
+        fillColor = isDark ? '#4a6b5e' : '#9fc4ec';
         fillOpacity = 0.62;
-        strokeColor = isDark ? '#ead8b4' : '#9c5238';
+        strokeColor = isDark ? '#ead8b4' : '#263b53';
         strokeWeight = 2.2;
       }
 

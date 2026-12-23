@@ -4,40 +4,40 @@
    ========================================================================== */
 
 :root {
-  /* --- Surfaces & Backgrounds --- */
-  --hb-bg-primary: #f6f2ea;          /* Archival Ivory */
-  --hb-bg-secondary: #ede6d8;        /* Warm Parchment */
-  --hb-bg-linen: #e4dac9;            /* Loom Linen / image mats */
-  --hb-bg-brand: #14332a;            /* Sundarbans Deep */
-  --hb-bg-brand-hover: #1e463a;      /* Forest Moss */
+  /* --- Surfaces & Backgrounds (Daylight: Icy-Blue & Pearl-White) --- */
+  --hb-bg-primary: #f4f9ff;          /* Main icy-blue canvas */
+  --hb-bg-secondary: #eaf3ff;        /* Secondary soft blue */
+  --hb-bg-linen: #dceaff;            /* Soft blue section surface */
+  --hb-bg-brand: #263b53;            /* Deep slate-navy brand */
+  --hb-bg-brand-hover: #3976b5;      /* Primary accent hover */
 
-  /* --- Text & Ink (WCAG 2.1 AA/AAA Verified) --- */
-  --hb-text-primary: #1c1f1d;        /* 14.8:1 on Ivory (AAA) */
-  --hb-text-secondary: #575b56;      /* 6.1:1 on Ivory (AA) */
-  --hb-text-muted: #565a54;          /* AA-safe on Ivory and Loom Linen */
-  --hb-text-disabled: #848780;       /* Strictly for disabled UI & decorative rules */
-  --hb-text-inverse: #f6f2ea;        /* 12.9:1 on Sundarbans Deep (AAA) */
-  --hb-text-inverse-muted: #d5ccb9;  /* 9.4:1 on Sundarbans Deep (AAA) */
+  /* --- Text & Ink (WCAG AA/AAA) --- */
+  --hb-text-primary: #263b53;        /* Primary slate-navy ink */
+  --hb-text-secondary: #647a91;      /* Secondary cool-blue ink */
+  --hb-text-muted: #5b728a;          /* AA-safe muted metadata ink */
+  --hb-text-disabled: #8ca1b6;       /* Disabled UI & decorative rules */
+  --hb-text-inverse: #ffffff;        /* Crisp white on dark navy surfaces */
+  --hb-text-inverse-muted: #d6e6f9;  /* Soft ice on dark navy surfaces */
 
-  /* --- Cultural Accents --- */
-  --hb-accent-terracotta: #943d24;       /* AA-safe on Ivory and Loom Linen */
-  --hb-accent-terracotta-hover: #8a3a22; /* 7.1:1 on Ivory; 7.1:1 with Ivory text (AAA) */
-  --hb-accent-gold: #b08d4c;             /* Hairlines on light; 5.1:1 accent on dark */
-  --hb-accent-gold-tint: #dfd1b4;
-  /* --- Futuristic Glow Accents --- */
---hb-accent-glow-emerald: #2ee6a8;
---hb-accent-glow-emerald-soft: rgba(46, 230, 168, 0.35);
---hb-accent-glow-gold: #ffd27a;
---hb-glow-gradient:
-  radial-gradient(circle at 20% 20%, rgba(46, 230, 168, 0.35), transparent 60%),
-  radial-gradient(circle at 80% 30%, rgba(176, 141, 76, 0.30), transparent 55%),
-  radial-gradient(circle at 50% 90%, rgba(20, 51, 42, 0.55), transparent 60%);
+  /* --- Cultural & UI Accents --- */
+  --hb-accent-terracotta: #548ccb;       /* Primary icy-blue accent */
+  --hb-accent-terracotta-hover: #3976b5; /* Accent hover */
+  --hb-accent-gold: #548ccb;             /* Primary accent border/highlight */
+  --hb-accent-gold-tint: #edf5ff;        /* Subtle icy highlight */
+  /* --- Ambient Icy-Blue Glow Accents --- */
+  --hb-accent-glow-emerald: #548ccb;
+  --hb-accent-glow-emerald-soft: rgba(84, 140, 203, 0.25);
+  --hb-accent-glow-gold: #dceaff;
+  --hb-glow-gradient:
+    radial-gradient(circle at 20% 20%, rgba(84, 140, 203, 0.16), transparent 60%),
+    radial-gradient(circle at 80% 30%, rgba(220, 234, 255, 0.45), transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(57, 118, 181, 0.14), transparent 60%);
 
   /* --- Borders & Dividers --- */
-  --hb-border-hairline: #d5ccb9;
-  --hb-border-dark: #2c5246;
-  --hb-border-focus: #a84a2f;
-  --hb-border-focus-inverse: #b08d4c;
+  --hb-border-hairline: #d8e4f2;
+  --hb-border-dark: #385575;
+  --hb-border-focus: #3976b5;
+  --hb-border-focus-inverse: #dceaff;
 
   /* --- Semantic Status (Muted Editorial) --- */
   --hb-status-verified: #2e6b4e;     /* 5.9:1 on Ivory (AA) */
