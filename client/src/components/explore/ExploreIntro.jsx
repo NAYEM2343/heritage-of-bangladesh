@@ -7,18 +7,20 @@ import "./ExploreIntro.css";
 export default function ExploreIntro({
   title = "Explore Bangladesh’s living heritage",
   description = "Discover the places, crafts, and traditions that tell the story of Bangladesh. Browse the archive and follow the heritage that interests you.",
-  label = { bn: "অন্বেষণ", gloss: "Bengali for “explore”" },
+  label = null,
 }) {
   return (
     <header className="hb-explore-intro" aria-labelledby="hb-explore-intro-title">
       <div className="hb-explore-intro__inner">
         <div className="hb-explore-intro__text">
-          <p className="hb-explore-intro__label">
-            <span className="hb-explore-intro__label-bn" lang="bn">
-              {label.bn}
-            </span>
-            <span className="hb-explore-intro__label-gloss">{label.gloss}</span>
-          </p>
+          {label ? (
+            <p className="hb-explore-intro__label">
+              <span className="hb-explore-intro__label-bn" lang="bn">
+                {label.bn}
+              </span>
+              <span className="hb-explore-intro__label-gloss">{label.gloss}</span>
+            </p>
+          ) : null}
           <h1 id="hb-explore-intro-title" className="hb-explore-intro__title">
             {title}
           </h1>
