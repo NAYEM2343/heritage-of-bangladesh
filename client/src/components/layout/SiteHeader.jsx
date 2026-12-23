@@ -120,6 +120,13 @@ export default function SiteHeader() {
       >
         <div className="hb-site-header__inner">
           <Link to="/" className="hb-site-header__brand">
+            <img
+              src="/favicon.png?v=3"
+              alt="Heritage of Bangladesh"
+              className="hb-site-header__mark"
+              width={26}
+              height={26}
+            />
             <span className="hb-site-header__wordmark">
               HERITAGE OF BANGLADESH
             </span>
