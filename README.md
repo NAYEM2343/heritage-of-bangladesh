@@ -1,301 +1,324 @@
-# Heritage of Bangladesh — A Unified Digital Heritage Platform
+# Heritage of Bangladesh — The Living Monograph
 
 > *"Discover, explore, experience, and preserve the heritage of Bangladesh."*
 
-Heritage of Bangladesh is a full-stack web platform organizing Bangladesh's regional heritage, division and district explorer, interactive district map, tourist destinations, local guides, regional marketplace, and community travel journal across all 8 divisions and 64 districts.
+A full-stack digital heritage platform uniting Bangladesh's historic monuments, regional traditions, **interactive 64-district GeoJSON atlas**, **Living Cultural Archive**, verified **local travel guides**, **artisan marketplace**, **community travel journal**, and a role-protected **Admin Workspace** across all **8 divisions and 64 districts**.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://heritage-of-bangladesh.vercel.app)
+[![Backend API](https://img.shields.io/badge/API-Render-46E3B7?logo=render&logoColor=black)](https://heritage-of-bangladesh.vercel.app)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
+[![MySQL](https://img.shields.io/badge/MySQL%208%20%2F%20TiDB-raw%20SQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com)
+
+**[Live Site](https://heritage-of-bangladesh.vercel.app)** · **[GitHub Repository](https://github.com/NAYEM2343/heritage-of-bangladesh)** · **[Documentation (`docs/`)](docs/)**
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Heritage of Bangladesh homepage hero slideshow and navigation bar" width="800" />
+</p>
 
 ---
 
-## 1. Project Overview & Architecture
+## Table of Contents
 
-- **Frontend (`client/`):** React 19 + React Router 8 single-page application bundled with Vite 8. Uses `fetch` with cookie credentials (`credentials: 'include'`), in-memory CSRF token handling, and Vite's dev proxy for `/api` and `/uploads`.
-- **Backend (`server/`):** Node.js + Express 5 REST API with MySQL (`mysql2/promise`), `HS256` JWT authentication stored in `HttpOnly` cookies (with Bearer token header compatibility), HMAC-SHA256 signed double-submit CSRF protection, `helmet`, allowlisted `cors`, `express-rate-limit`, and `multer` file uploads.
-- **Database (`database/`):** MySQL 8.0+ (`InnoDB`, `utf8mb4_unicode_ci`) canonical **52-table** schema initialized from `database/baseline/01_canonical_schema.sql` (`47` tables) plus `schema_migrations`, `database/migrations/001_destination_metadata_links.sql` (`3` destination metadata tables), and `database/migrations/002_heritage_image_attributions.sql` (`heritage_image_attributions`).
+1. [Project Overview & Key Features](#1-project-overview--key-features)
+2. [Screenshots Gallery](#2-screenshots-gallery)
+3. [Tech Stack & Production Architecture](#3-tech-stack--production-architecture)
+4. [Database Schema & Verified Data Snapshot](#4-database-schema--verified-data-snapshot)
+5. [Research & Heritage Data Pipeline](#5-research--heritage-data-pipeline)
+6. [Summary of Work Completed](#6-summary-of-work-completed)
+7. [API Overview](#7-api-overview)
+8. [Project Structure](#8-project-structure)
+9. [Local Development Setup](#9-local-development-setup)
+10. [Deployment Overview](#10-deployment-overview)
+11. [Known Issues & Roadmap](#11-known-issues--roadmap)
+12. [Author & Acknowledgments](#12-author--acknowledgments)
 
 ---
 
-## 2. Prerequisites
+## 1. Project Overview & Key Features
 
-- **Node.js & npm:** Modern Node.js LTS (`v20+` / `v22+` recommended; uses native `node:test` runner and global `fetch`/`FormData`; no `engines` constraint is pinned in `package.json`) with `npm`.
-- **MySQL:** MySQL `8.0+` supporting `InnoDB`, `utf8mb4_unicode_ci`, JSON columns, and `CHECK` constraints.
-- **Git:** For cloning and version control.
+### Public Experience
+- **Home (`/`):** Full-bleed hero slideshow, live archive marquee, editorial introduction, 8-division bento mosaic, heritage category directory, featured & recently added archive records, and platform statistics.
+- **Interactive 64-District Atlas & Destinations (`/destinations`, `/destinations/:slug`):** Custom zero-dependency Mercator-projected GeoJSON SVG map covering all 64 districts with zoom/pan controls, density tiers, division highlighting, tooltips, spider-clustered pins, index view, and optional Google Maps base layer toggle.
+- **Living Cultural Archive (`/explore`, `/heritage/:id`):** Keyword search, category filter pills, division filter, sort order (`newest`, `oldest`, `title_asc`, `title_desc`) synced to URL query parameters, source/image attribution display, and linked nearby destinations.
+- **Verified Travel Guides (`/guides`, `/guides/:id`, `/guides/apply`, `/guides/me`):** Filterable directory by division, district, language, and daily rate (BDT), guide application flow, and verified guide profile management.
+- **Artisan Marketplace (`/marketplace`, `/marketplace/:productSlug`, `/cart`, `/checkout`, `/orders`):** Category-filtered catalog of regional Bangladeshi crafts, seller application & dashboard (`/marketplace/sell`, `/marketplace/seller/*`), product image uploads, cart management, and order lifecycle tracking.
+- **Community & Travel Passport (`/community`, `/profile`, `/profile/visited`):** Community posts, comments, likes, public member profiles, content reporting, editable user profiles with avatar upload, and a **64-District Visited Passport**.
+
+### Admin Workspace (`/admin`)
+- Protected by `<ProtectedRoute requiredRole="ADMIN">` on the client and `authenticateToken` + `authorizeRoles('ADMIN')` on `/api/admin/*`.
+- **Overview (`/admin`):** Live KPI summary cards (users, districts, heritage records by status, community posts, seller/guide applications, orders, and open reports).
+- **Heritage Archive Management (`/admin/heritage`):** Full CRUD, `Draft` / `Published` / `Archived` workflow transitions, cascading division/district filters, server-side pagination, image rows, and two-step delete confirmation.
+- **Operations & Moderation:** Seller verification (`/admin/sellers`), guide application review (`/admin/guides`), marketplace order fulfillment (`/admin/orders`, `/admin/orders/:id`), community post/report moderation (`/admin/community`), plus destinations/products/users management pages.
+
+### Authentication & Security
+- `HS256` JWT sessions stored in **`HttpOnly` cookies** (`SameSite=Lax`, `Secure` in production) with `Authorization: Bearer` compatibility.
+- **Live DB role & status check:** `authenticateToken` queries active `account_status` and current `roles` from MySQL/TiDB on every protected request to prevent stale JWT privileges.
+- **CSRF protection:** HMAC-SHA256 signed double-submit CSRF tokens enforced by **`protectCookieMutations`** on `/api` mutations (with explicit route-level verification after rate limiters on `/api/auth/{login,register,logout}`).
+- **Normalized RBAC:** `users`, `roles` (`REGISTERED_USER`, `SELLER`, `GUIDE`, `ADMIN`), and `user_roles` join table.
+- **Hardening:** `helmet`, strict allowlisted `cors` (no wildcard default), `express-rate-limit` on login/register, and `multer` uploads validated by both MIME type and magic-byte header signature.
 
 ---
 
-## 3. Repository Structure
+## 2. Screenshots Gallery
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/home.png" alt="Home page hero slideshow featuring Wari-Bateshwar Archaeological Site" width="400" /><br />
+      <sub><strong>Home</strong> — Hero slideshow, logo mark &amp; navigation</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/destinations-map.png" alt="Interactive 64-district GeoJSON atlas map showing 189 destinations" width="400" /><br />
+      <sub><strong>Destinations Atlas</strong> — 189 destinations across 57/64 districts</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/archive.png" alt="Living Cultural Archive search and category filters" width="400" /><br />
+      <sub><strong>Living Cultural Archive</strong> — Search, division &amp; 10 category filters</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/guides.png" alt="Verified Travel Guides directory across 8 divisions" width="400" /><br />
+      <sub><strong>Verified Guides</strong> — 8 credentialed guides across 8 divisions</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/marketplace.png" alt="Regional Artisan Marketplace displaying 33 published products" width="520" /><br />
+      <sub><strong>Artisan Marketplace</strong> — 33 published products across 11 craft categories</sub>
+    </td>
+  </tr>
+</table>
+
+<!-- Uncomment after capturing docs/screenshots/admin-dashboard.png (requires admin login)
+<p align="center">
+  <img src="docs/screenshots/admin-dashboard.png" alt="Admin Workspace overview dashboard with live KPI cards" width="800" />
+</p>
+-->
+
+---
+
+## 3. Tech Stack & Production Architecture
+
+| Layer | Technology | Version (from `package.json`) | Hosting |
+| --- | --- | --- | --- |
+| **Frontend** | React, React Router, Vite, Motion, Lucide React | `react ^19.3.1`, `react-router ^8.5.3`, `vite ^8.4.0`, `motion ^14.14.0`, `lucide-react ^1.85.0` | **Vercel** |
+| **Backend** | Node.js, Express, `mysql2/promise`, `bcryptjs`, `jsonwebtoken`, `helmet`, `cors`, `express-rate-limit`, `multer`, `dotenv` | `express ^5.3.0`, `mysql2 ^3.26.0`, `bcryptjs ^3.0.3`, `jsonwebtoken ^9.0.3`, `helmet ^9.0.0`, `cors ^2.8.6`, `express-rate-limit ^8.7.5`, `multer ^2.5.0`, `dotenv ^18.0.10` | **Render** |
+| **Database** | TiDB Cloud Serverless (production, TLS via `DB_SSL=true`) / MySQL 8.0+ (local dev) | Raw SQL (`mysql2/promise`), **no ORM** | **TiDB Cloud** |
+
+```text
+  Browser (Desktop / Mobile)
+          │
+          ▼
+  ┌───────────────────────────┐
+  │   Vercel (React 19 SPA)   │  client/vercel.json
+  │   • Static assets & /geo  │  rewrites /api/* & /uploads/*
+  │   • SPA fallback /*       │  to Render backend origin
+  └────────────┬──────────────┘
+               │  Same-origin cookies + X-CSRF-Token
+               ▼
+  ┌───────────────────────────┐
+  │   Render (Express 5 API)  │  server/src/server.js
+  │   • JWT + CSRF + RBAC     │  (Free tier may spin down when idle)
+  │   • Multer uploads        │
+  └────────────┬──────────────┘
+               │  TLS (DB_SSL=true) / mysql2/promise
+               ▼
+  ┌───────────────────────────┐
+  │   TiDB Cloud (MySQL 8     │  52 canonical tables
+  │   wire-compatible)        │  InnoDB / utf8mb4_unicode_ci
+  └───────────────────────────┘
+```
+
+---
+
+## 4. Database Schema & Verified Data Snapshot
+
+The canonical **52-table** schema (`InnoDB`, `utf8mb4_unicode_ci`) is built from:
+- **`database/baseline/01_canonical_schema.sql`** — 47 baseline domain tables.
+- **`database/migrations/001_destination_metadata_links.sql`** — adds `destination_sources`, `destination_image_attributions`, and `destination_heritage_links`.
+- **`database/migrations/002_heritage_image_attributions.sql`** — adds `heritage_image_attributions`.
+- **`schema_migrations`** — tracks applied migrations via `npm run db:migrate`.
+
+### Table Groups
+- **Identity & RBAC:** `users`, `roles`, `user_roles`, `user_profiles`, `user_addresses`, `notifications`, `activity_logs`
+- **Geography:** `divisions`, `districts`, `geographical_locations`
+- **Cultural Archive & Attributions:** `heritage_categories`, `heritage_records`, `heritage_images`, `heritage_image_attributions`
+- **Tourism & Links:** `destination_categories`, `tourist_destinations`, `destination_images`, `destination_sources`, `destination_image_attributions`, `destination_heritage_links`, `favorite_destinations`, `travel_itineraries`, `itinerary_items`, `travel_journals`
+- **Guides:** `guides`, `guide_availability`, `guide_bookings`, `guide_expertise`, `guide_verification`
+- **Marketplace, Cart, Orders & Payments:** `sellers`, `seller_verification`, `product_categories`, `products`, `product_images`, `shopping_carts`, `cart_items`, `orders`, `order_items`, `shipping_addresses`, `payment_methods`, `payments`, `payment_transactions`, `refunds`
+- **Community & Travel Tracking:** `community_posts`, `post_comments`, `post_districts`, `post_images`, `post_likes`, `reports`, `reviews`, `visited_districts`
+
+### Production Data Snapshot (Verified TiDB Cloud)
+
+| Table | Production Count | Notes |
+| --- | --- | --- |
+| `districts` | **64** | 1:1 with `client/public/geo/district-mapping.json` |
+| `heritage_categories` | **10** | Canonical archive taxonomy |
+| `heritage_records` | **198 `Published` + 1 `Archived`** | `id = 19` (*Nateshwar Deul Archaeological Site*) retained strictly for FK integrity with `destination_id = 24` |
+| `heritage_images` | **198** | 1:1 with published heritage records |
+| `heritage_image_attributions` | **198** | License, author & source metadata |
+| `destination_heritage_links` | **26** | Cross-links between destinations and archive entries |
+| `tourist_destinations` | **189** | Live TiDB count (local MySQL currently holds 196) |
+| `guides` | **8** | Verified regional guides across 8 divisions |
+| `sellers` | **9** | Approved artisan studios |
+| `products` / `product_images` | **33 / 33** | 1:1 unique photography across 11 categories |
+
+*(User accounts and personal details are intentionally excluded.)*
+
+---
+
+## 5. Research & Heritage Data Pipeline
+
+Cultural archive data was assembled through a structured, auditable ingestion pipeline:
+- **Source & Audit Layers:** `research/normalized/` (batch JSONs), `research/reports/` (JSON/Markdown validation outputs), `research/images/` (`raw/`, `normalized/`, `inventory/`, `reports/`), and `docs/research/` (planning, editorial audits, publication & remediation reports).
+- **Batches:** Dhaka Batches **01–06** (`BD-HER-DHA-01` .. `BD-HER-DHA-06`) and National Expansion (**`BD-HER-NAT-01`**).
+- **Key Scripts (`server/src/scripts/`):**
+  - `importResearchHeritage.js` — Preview-first normalized batch importer requiring explicit approval hash before writing.
+  - `seedDemoHeritage.js` — Idempotent 5-record starter seed.
+  - `seedCoreLookups.js` — Canonical lookup seeder (`roles`, `divisions`, `districts`, `heritage_categories`, `destination_categories`, `payment_methods`).
+  - `seedProductCategories.js`, `seedGuides.js`, `seedProducts.js`, `seedAdmin.js`, `importDestinations.js`, `runMigrations.js`.
+- **Attribution Tracking:** Image licenses, authors, and institutional/encyclopedic references (including Wikimedia Commons, Banglapedia, UNESCO, and Ramsar sources cited in `docs/research/`) are tracked per record via `destination_image_attributions`, `destination_sources`, and `heritage_image_attributions`.
+
+---
+
+## 6. Summary of Work Completed
+
+Major milestones verified in `git log` and production rollout:
+- **Full-stack platform & interactive 64-district GeoJSON atlas** with zoom/pan, density tiers, division filtering, and optional Google Maps base layer toggle.
+- **Canonical 52-table schema consolidation** with repeatable migrations (`001_destination_metadata_links.sql`, `002_heritage_image_attributions.sql`) and CI MySQL verification (`.github/workflows/ci.yml`).
+- **Dark theme, motion primitives, hero slideshow, compact scroll rail, and URL-synced archive filtering** (`q`, `category`, `division`, `sort`).
+- **Research ingestion pipeline, editorial audits, and attribution enrichment** across Dhaka batches 01–06 and National Expansion.
+- **RBAC Admin Workspace** with full Heritage Archive CRUD, workflow transitions, seller/guide verification, order fulfillment, and community moderation.
+- **Brand identity update:** Transparent Bangladesh map silhouette favicon (`client/public/favicon.png`), `apple-touch-icon.png`, and header brand mark deployed via Vercel (`65bac1d`).
+- **Production deployment & archive sync:** Added `client/vercel.json` (`/api/*` & `/uploads/*` proxy rewrites to Render + SPA fallback) (`4385ef1`), idempotent seller provisioning in `seedProducts.js`, and synced production TiDB Cloud from the 5 starter demo rows to **198 published records + 1 FK-linked archived record, 198 images, 198 attributions, and 26 destination links** via pre-flight ID/FK parity checks and idempotent UTF-8 import.
+
+---
+
+## 7. API Overview
+
+Mounted in `server/src/app.js` (protected by `protectCookieMutations` CSRF middleware on `/api`):
+
+| Module | Base Path | Auth / Guard Summary |
+| --- | --- | --- |
+| Health | `/`, `/api/health/db` | Public |
+| Auth | `/api/auth` | Public (`csrf-token`, `register`, `login`, `logout` with rate limits); `authenticateToken` (`/me`) |
+| Users | `/api/users` | `authenticateToken` (profile read/update + validated avatar upload) |
+| Heritage Archive | `/api/heritage` | Public (categories, list, detail); `ADMIN` (create, update, status, delete, admin list) |
+| Geography | `/api/divisions`, `/api/districts` | Public |
+| Visited Passport | `/api/visited` | `authenticateToken` |
+| Destinations | `/api/destinations` | Public |
+| Guides | `/api/guides` | Public (list, detail); `authenticateToken` (apply); `GUIDE` + `requireVerifiedGuide` (`/me/profile`) |
+| Products | `/api/products` | Public |
+| Sellers | `/api/sellers` | `authenticateToken` (apply); `SELLER` + `requireApprovedSeller` (products, images, orders) |
+| Cart | `/api/cart` | `authenticateToken` |
+| Orders | `/api/orders` | `authenticateToken` |
+| Community | `/api/community/posts`, `/api/community/authors/:id`, `/api/community/reports` | Public read; `authenticateToken` for posts, comments, likes, and reports |
+| Admin | `/api/admin` | `authenticateToken` + `authorizeRoles('ADMIN')` |
+
+---
+
+## 8. Project Structure
 
 ```text
 heritage-of-bangladesh/
-├── package.json                     # Root convenience scripts (delegates via npm --prefix)
-├── .github/workflows/ci.yml         # CI pipeline (frontend build + MySQL-backed backend tests)
-├── README.md                        # Developer setup and operations guide
-├── client/                          # React + Vite frontend
-│   ├── .env.example                 # Notes Vite built-in env behavior (no VITE_* vars required)
-│   ├── package.json                 # Frontend scripts: dev, build, preview
-│   ├── vite.config.js               # Dev server on :5173 + proxy (/api, /uploads -> :5000)
-│   ├── public/
-│   │   ├── geo/                     # District GeoJSON boundaries & mapping JSON
-│   │   └── images/
-│   │       ├── destinations/        # 189 destination images served publicly
-│   │       └── heritage/            # 60 heritage images served publicly
-│   └── src/                         # Pages, routes, auth context, services, UI components
-├── server/                          # Express 5 REST API
-│   ├── .env.example                 # Safe backend environment template
-│   ├── package.json                 # Backend scripts: start, dev, db:migrate, seed:*, test
-│   ├── src/
-│   │   ├── app.js                   # Express app, Helmet, CORS, CSRF middleware, /uploads, routes
-│   │   ├── server.js                # Startup env validation, HTTP listener & graceful shutdown
-│   │   ├── config/                  # MySQL pool (db.js) & env/security validators (env.js)
-│   │   ├── middleware/              # Auth (live DB role refresh), RBAC, CSRF, rate limiters, Multer + magic-byte upload checks, error handlers
-│   │   ├── modules/                 # auth, users, districts, heritage, tourism, marketplace, community, visited, admin
-│   │   ├── scripts/                 # runMigrations.js, seedCoreLookups.js, seedProductCategories.js, seedAdmin.js, seedDemoHeritage.js, importResearchHeritage.js, importDestinations.js
-│   │   └── uploads/                 # Runtime avatar & product upload directory (.gitkeep tracked; uploads ignored)
-│   └── tests/                       # Backend automated tests (`node --test`)
-└── database/
-    ├── baseline/
-    │   └── 01_canonical_schema.sql  # Canonical 47-table pre-migration MySQL DDL (schema only)
-    ├── migrations/
-    │   ├── 001_destination_metadata_links.sql  # Adds destination_sources, destination_image_attributions, destination_heritage_links
-    │   └── 002_heritage_image_attributions.sql # Adds heritage_image_attributions
-    ├── schema/                      # Legacy pre-refactor SQL DDL (NOT compatible with canonical live schema)
-    └── seed/                        # Legacy SQL seeds + destinations_dataset.json + heritage_dhaka_part01.json
+├── package.json                  # Root delegation scripts (dev, build, test, db:migrate, seed:*)
+├── .github/workflows/ci.yml      # Frontend build + MySQL-backed backend test CI
+├── client/                       # React 19 + Vite 8 frontend (Vercel)
+│   ├── vercel.json               # SPA fallback + /api and /uploads rewrites to Render
+│   ├── vite.config.js            # Dev server (:5173) + proxy to :5000
+│   ├── .env.example              # Optional VITE_GOOGLE_MAPS_API_KEY
+│   ├── public/                   # favicon.png, apple-touch-icon.png, geo/, images/
+│   └── src/                      # pages/, components/, routes/, services/, context/, styles/
+├── server/                       # Express 5 REST API (Render)
+│   ├── .env.example              # Backend environment template (placeholders only)
+│   ├── src/                      # app.js, server.js, config/, middleware/, modules/, scripts/, uploads/
+│   └── tests/                    # Automated tests (`node --test`)
+├── database/
+│   ├── baseline/                 # 01_canonical_schema.sql (47 tables)
+│   ├── migrations/               # 001_destination_metadata_links.sql, 002_heritage_image_attributions.sql
+│   ├── schema/                   # Legacy pre-refactor SQL DDL (do not run against canonical DB)
+│   └── seed/                     # Legacy seeds + JSON datasets
+├── docs/                         # API_CONTRACT, DATABASE_SCHEMA, TESTING, admin-panel-overview, research/, screenshots/
+└── research/                     # normalized/, reports/, images/
 ```
 
 ---
 
-## 4. Installation
+## 9. Local Development Setup
 
-### 1. Clone the repository
+### Prerequisites
+- **Node.js** (LTS `v20+` recommended) & **npm**
+- **MySQL 8.0+** (`InnoDB`, `utf8mb4_unicode_ci`)
+- **Git**
 
+### Setup Steps
 ```bash
+# 1. Clone and install dependencies
 git clone https://github.com/NAYEM2343/heritage-of-bangladesh.git
 cd heritage-of-bangladesh
-```
-
-### 2. Install dependencies
-
-Root `package.json` holds delegation scripts only; install dependencies in each subproject:
-
-```bash
 npm --prefix server install
 npm --prefix client install
-```
 
-### 3. Configure environment files
-
-Copy the backend environment template to `server/.env` and fill in your local MySQL credentials and a strong `JWT_SECRET`:
-
-```bash
+# 2. Configure environment files (use placeholders from .env.example)
 cp server/.env.example server/.env
-```
+# Required in server/.env: DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET
+# Optional: DB_SSL, DB_SSL_REJECT_UNAUTHORIZED, CSRF_SECRET, CORS_ORIGIN, TRUST_PROXY,
+#           AUTH_LOGIN_RATE_LIMIT_MAX, AUTH_REGISTER_RATE_LIMIT_MAX, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME
 
-*(On Windows PowerShell, use `Copy-Item server\.env.example server\.env`.)*
+# 3. Initialize a fresh empty MySQL database
+mysql -u <mysql_user> -p -e "CREATE DATABASE heritage_of_bangladesh CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u <mysql_user> -p heritage_of_bangladesh < database/baseline/01_canonical_schema.sql
+npm run db:migrate
 
-Required keys in `server/.env`:
-- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (and optional `DB_PORT`, default `3306`; optional `DB_SSL=true` and `DB_SSL_REJECT_UNAUTHORIZED=true|false`)
-- `JWT_SECRET` (startup validates presence via `validateEnv()`)
-
-Optional keys in `server/.env`:
-- `PORT` (default `5000`)
-- `NODE_ENV` (`development` by default; `production` enables `Secure` cookies and disables dev CORS defaults)
-- `CORS_ORIGIN` (or `CORS_ORIGINS`; comma-separated allowed origins; defaults to `http://localhost:5173,http://127.0.0.1:5173` outside production)
-- `CSRF_SECRET` (if unset, derived via HMAC-SHA256 from `JWT_SECRET`)
-- `AUTH_LOGIN_RATE_LIMIT_MAX` (default `10`), `AUTH_REGISTER_RATE_LIMIT_MAX` (default `5`)
-- `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` (used only by `npm run seed:admin`)
-- `SEED_DRY_RUN` (optional dry-run flag for `npm run seed:categories`)
-
-Frontend environment: see [client/.env.example](client/.env.example). No custom `VITE_*` variables are currently required.
-
----
-
-## 5. Database Initialization
-
-> **WARNING — Existing Populated Databases:**
-> **NEVER** run `database/baseline/01_canonical_schema.sql` against an existing populated `heritage_of_bangladesh` database unless you are intentionally setting up an empty schema. Always point `DB_NAME` to a fresh, empty database for clean initialization.
->
-> Also note that the legacy SQL files in `database/schema/` and `database/seed/*.sql` target an outdated 17-table design and **are not compatible** with the canonical 52-table schema or the current backend.
-
-### Initializing a fresh database
-
-1. **Create an empty MySQL database** matching `DB_NAME` in `server/.env`:
-
-   ```sql
-   CREATE DATABASE heritage_of_bangladesh
-     CHARACTER SET utf8mb4
-     COLLATE utf8mb4_unicode_ci;
-   ```
-
-2. **Import the canonical 47-table baseline schema:**
-
-   ```bash
-   mysql -h 127.0.0.1 -P 3306 -u <your_mysql_user> -p heritage_of_bangladesh < database/baseline/01_canonical_schema.sql
-   ```
-
-   This creates the **47 pre-migration domain tables** (`InnoDB`, `utf8mb4_unicode_ci`, zero seed rows).
-
-3. **Run pending migrations** (creates `schema_migrations`, applies `001_destination_metadata_links.sql` adding `destination_sources`, `destination_image_attributions`, and `destination_heritage_links`, and applies `002_heritage_image_attributions.sql` adding `heritage_image_attributions` for a total of **52 tables**):
-
-   ```bash
-   npm run db:migrate
-   ```
-
-   *(Equivalent to `npm --prefix server run db:migrate`.)*
-
-### Existing populated database behavior
-
-If your database already has all 52 tables and `schema_migrations` already records both migrations, `npm run db:migrate` safely skips previously recorded migrations.
-
----
-
-## 6. Reference Data, Demo Data & Administrator Setup
-
-### `npm run seed:lookups` (canonical lookup seed for fresh databases)
-
-Runs `server/src/scripts/seedCoreLookups.js` idempotently using `INSERT ... ON DUPLICATE KEY UPDATE` to populate:
-- `roles` (`REGISTERED_USER`, `SELLER`, `GUIDE`, `ADMIN`)
-- `divisions` (8 divisions)
-- `districts` (64 districts aligned with `client/public/geo/district-mapping.json`)
-- `heritage_categories` (10 canonical categories)
-- `destination_categories` (6 categories from `database/seed/destinations_dataset.json`)
-- `payment_methods` (`COD`, `BKASH`, `NAGAD`, `SSLCOMMERZ`)
-
-```bash
+# 4. Seed canonical lookups, categories, guides, products, and optional demo/admin data
 npm run seed:lookups
-```
-
-### `npm run seed:categories` (marketplace product categories)
-
-Runs `server/src/scripts/seedProductCategories.js`. Supports `SEED_DRY_RUN=true` (or `--dry-run`) to preview operations without writing to MySQL.
-
-```bash
 npm run seed:categories
+npm run seed:guides
+npm run seed:products
+npm run seed:heritage          # optional 5 starter heritage records
+npm run seed:admin             # optional; requires ADMIN_EMAIL and ADMIN_PASSWORD in server/.env
+
+# 5. Run dev servers in two separate terminals
+npm run dev:server             # http://localhost:5000
+npm run dev:client             # http://localhost:5173 (proxies /api & /uploads -> :5000)
 ```
 
-### `npm run seed:admin` (optional)
-
-Runs `server/src/scripts/seedAdmin.js`. Safely creates an `ADMIN` user (or promotes an existing user by email without altering their password) inside a transaction.
-- **Prerequisites:**
-  - `roles` table must contain `role_code = 'ADMIN'` (run `npm run seed:lookups` first on fresh DBs).
-  - Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (minimum 8 characters when creating a new account) and optionally `ADMIN_NAME` in `server/.env` or process environment.
-- **Command:**
-
-  ```bash
-  npm run seed:admin
-  ```
-
-### `npm run seed:heritage` (optional demo data)
-
-Runs `server/src/scripts/seedDemoHeritage.js`. Idempotently inserts 5 sample `heritage_records` and `heritage_images` rows referencing files under `client/public/images/heritage/`.
-- **Prerequisites:** Run `npm run seed:lookups` first so `districts` (`bagerhat`, `dhaka`, `narayanganj`, `bogura`, `kushtia`) and `heritage_categories` (`landmarks`, `history`, `arts-and-crafts`, `traditional-food`, `folk-music`) exist.
-- **Command:**
-
-  ```bash
-  npm run seed:heritage
-  ```
-
-### `npm run seed:heritage:dhaka` (research-backed Dhaka batch import)
-
-Runs `server/src/scripts/importResearchHeritage.js --batch BD-HER-DHA-01 --file ../database/seed/heritage_dhaka_part01.json` (preview-first unless approved with `--approve` and matching `--preview-hash`).
-
+### Build & Test Commands
 ```bash
-npm run seed:heritage:dhaka
+npm run build                  # Vite production build -> client/dist/
+npm test                       # Backend automated tests (`node --test tests/*.test.js`)
 ```
 
-### Destination dataset import (optional, no npm script)
+---
 
-`server/src/scripts/importDestinations.js` imports `database/seed/destinations_dataset.json` into `destination_categories`, `tourist_destinations`, `geographical_locations`, `destination_sources`, `destination_images`, `destination_image_attributions`, and `destination_heritage_links` (verifying that image files exist under `client/public/`).
-- **Prerequisites:** Migration `001_destination_metadata_links.sql` must be applied, `districts` IDs referenced by the dataset must exist, and any referenced `heritage_record_id` values must already exist in `heritage_records`.
-- **Command:**
+## 10. Deployment Overview
 
-  ```bash
-  node server/src/scripts/importDestinations.js
-  ```
-
-*(Note: User registration via `/api/auth/register` also requires `role_code = 'REGISTERED_USER'` in the `roles` table.)*
+- **Frontend (Vercel):**
+  - Root directory: `client/` | Build command: `npm run build` | Output directory: `dist`
+  - `client/vercel.json` proxies `/api/:path*` and `/uploads/:path*` to the Render backend origin so `HttpOnly` `SameSite=Lax` auth and CSRF cookies share the same browser origin, followed by the SPA fallback `/(.*)` → `/index.html`.
+  - Optional env var: `VITE_GOOGLE_MAPS_API_KEY` (restrict by HTTP referrer in Google Cloud Console).
+- **Backend (Render):**
+  - Root directory: `server/` | Start command: `npm start`
+  - Required env vars: `NODE_ENV=production`, `TRUST_PROXY=1`, `CORS_ORIGIN` (explicit Vercel origin), `JWT_SECRET` (≥ 32 random chars), `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true`.
+- **Database (TiDB Cloud Serverless):**
+  - MySQL 8 wire-compatible over TLS (`DB_SSL=true`, `DB_SSL_REJECT_UNAUTHORIZED=true`).
+  - **Safe sync checklist:** Export SQL dumps with UTF-8 without BOM (`--default-character-set=utf8mb4 --single-transaction --no-create-info --skip-triggers --complete-insert --insert-ignore`), load tables in FK order, and run read-only ID/FK parity checks before applying.
 
 ---
 
-## 7. Running the Application
+## 11. Known Issues & Roadmap
 
-Run the backend and frontend development servers in **two separate terminals** from the repository root:
-
-- **Terminal 1 — Backend API (`nodemon src/server.js`, default `http://localhost:5000`):**
-
-  ```bash
-  npm run dev:server
-  ```
-
-- **Terminal 2 — Frontend UI (`vite`, default `http://localhost:5173`):**
-
-  ```bash
-  npm run dev:client
-  ```
-
-In development, Vite listens on `http://localhost:5173` and proxies `/api/*` and `/uploads/*` requests to `http://localhost:5000` (configured in [client/vite.config.js](client/vite.config.js)).
+- **Missing local heritage images (confirmed):** `30` of `198` `heritage_images` entries reference local `/images/heritage/*.jpg` paths that are not currently present under `client/public/images/heritage/` (`60` local files exist; `108` are external URLs). Restore those 30 files or update them to verified external URLs so they do not 404 in production.
+- **Destination count delta:** Local MySQL currently contains `196` `tourist_destinations` rows vs. `189` in production TiDB Cloud.
+- **Render Free-tier cold start:** The backend service may pause after periods of inactivity, causing a brief initial load delay on the first API request.
+- **Persistent upload storage:** `server/src/uploads/` on Render's free tier is ephemeral; migrating avatar/product uploads to S3-compatible object storage (e.g., Cloudflare R2) or Cloudinary is recommended for durable production media.
+- **Future enhancements:** Saved heritage bookmarks/wishlists, guide booking workflow integration, real payment gateway integration, and database-backed bilingual (`bn`/`en`) content.
 
 ---
 
-## 8. Build and Tests
+## 12. Author & Acknowledgments
 
-From the repository root:
-
-- **Frontend production build** (runs `vite build` in `client/`):
-
-  ```bash
-  npm run build
-  ```
-
-- **Backend automated test suite** (runs `node --test tests/*.test.js` in `server/`):
-
-  ```bash
-  npm test
-  ```
-
-  Verifies environment/CORS config validation, `HS256` JWT signing and verification, live DB role refresh & account-status enforcement, Helmet security headers, `401`/`403` RBAC protection, `HttpOnly` cookie auth sessions, signed CSRF protection, and auth rate limits.
-
-GitHub Actions CI (`.github/workflows/ci.yml`) runs `frontend-build` (`client/`) and `backend-test` (`server/` against `mysql:8.0`, loading `database/baseline/01_canonical_schema.sql`, running `npm run db:migrate`, and running `npm run seed:lookups` before `npm test`).
-
----
-
-## 9. Environment and Security Notes
-
-- **Never commit `.env` files:** `.env` and `.env.*` (except `!.env.example`) are ignored in [.gitignore](.gitignore).
-- **JWT secret:** Use a strong random `JWT_SECRET` of **at least 32 characters** in production; startup logs a warning in non-test mode if `JWT_SECRET` is shorter.
-- **CORS configuration:** In production (`NODE_ENV=production`), `CORS_ORIGIN` (or `CORS_ORIGINS`) **must** list explicit `http://` or `https://` origins. Wildcard `*` entries are rejected, and cross-origin requests are denied by default if `CORS_ORIGIN` is unset.
-- **CSRF fallback:** If `CSRF_SECRET` is not configured, the backend derives a domain-separated HMAC-SHA256 signing key from `JWT_SECRET` automatically; setting an explicit `CSRF_SECRET` in production allows independent key rotation.
-- **Frontend variables:** Never place backend secrets, database credentials, or signing keys in `client/.env` or `VITE_*` variables, as Vite bundles client environment values into browser-readable assets.
-
----
-
-## 10. Troubleshooting
-
-- **Startup fails with `JWT_SECRET environment variable is not configured`:** Ensure `server/.env` exists (copied from `server/.env.example`) and sets a non-empty `JWT_SECRET`.
-- **MySQL connection fails (`GET /api/health/db` returns `500`):** Confirm MySQL 8 is running on `DB_HOST:DB_PORT`, `DB_NAME` exists, and `DB_USER`/`DB_PASSWORD` in `server/.env` are valid.
-- **Registration or `seed:admin` fails (`Default user role not found` / `ADMIN role not found`):** Run `npm run seed:lookups` so the `roles` table contains `REGISTERED_USER`, `SELLER`, `GUIDE`, and `ADMIN`.
-- **Port `5000` or `5173` already in use:** Stop the conflicting local process or set a different `PORT` in `server/.env` (updating [client/vite.config.js](client/vite.config.js) proxy targets if `PORT` changes from `5000`).
-- **Frontend API requests fail or return `401`/`403` in development:** Verify the backend is running on `http://localhost:5000` and access the frontend via `http://localhost:5173` (or `http://127.0.0.1:5173`) so the Vite proxy and `SameSite=Lax` cookies share the browser origin.
-- **Avatar and product image uploads:** Uploaded files are validated by both MIME type and magic-byte file signature, saved under `server/src/uploads` (avatars, replacing and cleaning up the previous local file) and `server/src/uploads/products` (marketplace listings, max 8 images), and served via `/uploads/*`. The base directory is kept in Git via `server/src/uploads/.gitkeep` and created automatically at runtime via `ensureUploadsDir()` in [server/src/middleware/upload.middleware.js](server/src/middleware/upload.middleware.js), while uploaded user files remain gitignored.
-
----
-
-## 11. Production Build & Deployment Readiness
-
-When preparing a production host:
-
-1. **Frontend static build (`client/dist/`):**
-   - Run `npm run build` (`vite build`) to output static production assets under `client/dist/`.
-   - Serve `client/dist/` through a reverse proxy or static web server (e.g., Nginx) with **SPA history fallback routing** so deep links and page refreshes resolve to `index.html`:
-     ```nginx
-     location / {
-       try_files $uri $uri/ /index.html;
-     }
-     ```
-2. **Reverse proxy routing for `/api` and `/uploads`:**
-   - Proxy both `/api/` and `/uploads/` traffic directly to the Express server (`http://127.0.0.1:5000`), forwarding `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto`.
-   - When Express sits behind a TLS-terminating proxy, set `TRUST_PROXY=1` (or `loopback` / up to `5` hops) in `server/.env` so `express-rate-limit` reads client IPs accurately from `X-Forwarded-For` without enabling permissive `trust proxy = true`.
-3. **Production backend secrets & startup:**
-   - Set `NODE_ENV=production`, a strong random `JWT_SECRET` (`>= 32` chars; optionally an explicit `CSRF_SECRET`), and explicit `CORS_ORIGIN` origins (`http://` / `https://`; wildcard `*` is rejected).
-   - Start the backend process via `NODE_ENV=production npm --prefix server start`.
-4. **Persistent file upload storage:**
-   - User avatars are written to `server/src/uploads` (`/uploads/<filename>`) and marketplace product photos to `server/src/uploads/products` (`/uploads/products/<filename>`).
-   - Mount `server/src/uploads` on durable, persistent disk storage across container rebuilds or server redeployments so uploaded user and product media are never lost.
+- **Author:** **Md. Nayem Sheikh** ([@NAYEM2343](https://github.com/NAYEM2343)) — Computer Science & Engineering, Southeast University.
+- **Reference & Archival Sources:** Historical and cultural documentation compiled from verified sources recorded in `docs/research/` and database attribution tables, including Wikimedia Commons, Banglapedia, UNESCO, and Ramsar references.
